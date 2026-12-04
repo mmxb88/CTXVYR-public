@@ -7,7 +7,7 @@ CTXVYR is experimental software. Do not rely on it as the sole control for high-
 - Treat imported documents and model outputs as untrusted data.
 - Do not bypass failed trust admission or silently fall back from strict mode.
 - Use independently trusted integrity receipts for distributed artifacts. A checksum is not a digital signature.
-- The public documentation repository does not expose implementation code, private research data, journals or credentials.
+- The public repository distributes the selected experimental runtime wheel (including its Python source), but no private development history, research data, journals or credentials.
 
 Report suspected issues without including confidential data, credentials or exploit material in public issues. A dedicated private reporting channel has not yet been announced.
 

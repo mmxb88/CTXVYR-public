@@ -14,12 +14,20 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 ## Project status
 
-**Experimental research — not a production-certified release.** This public repository contains documentation only. The implementation and research evidence remain private. No public package or downloadable executable is announced here. Cognitive accuracy, token savings and platform compatibility depend on the workload and environment; no universal improvement or elimination of hallucinations is guaranteed.
+**Experimental research — not a production-certified release.** This repository publishes documentation and an experimental Python wheel. The development repository, private tests and research evidence remain private. The wheel contains the 46 Python runtime modules, licensed under MIT. Cognitive accuracy, token savings and platform compatibility depend on the workload and environment; no universal improvement or elimination of hallucinations is guaranteed.
 
 - [Architecture and scope](docs/architecture.md)
 - [Installation guide](docs/installation.md)
 - [Security and limitations](docs/security.md)
 - [MIT License](LICENSE)
+
+## Download
+
+- [CTXVYR 0.1.0a6.post1 Python wheel](dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) — experimental, unsigned public packaging of the a6 runtime.
+- [SHA-256 checksum](dist/SHA256SUMS.txt)
+- [Installation guide](docs/installation.md)
+
+This first public package retains the distribution name `ai-context-optimizer` and command `aco` for compatibility. No PyPI release is claimed.
 
 ## Author and attribution
 
@@ -27,4 +35,4 @@ Created by **Maher Daoud Brikci**.
 
 Copyright (c) 2026 Maher Daoud Brikci
 
-The public materials in this repository are provided under the MIT License. This repository does not distribute the private implementation or its research data.
+The public materials in this repository are provided under the MIT License. Only the selected public runtime package is distributed here; the private development history and research data are not distributed.

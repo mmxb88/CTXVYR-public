@@ -2,7 +2,7 @@
 
 ## Availability
 
-There is currently no public installer or package announced by this repository. The following instructions document the existing experimental Python distribution for authorized recipients of an official wheel. Do not install a similarly named package from an unverified publisher. A future public release will identify its exact package name, download location and verification instructions here.
+The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl](../dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) is available from this repository. Download it and verify the [SHA-256 checksum](../dist/SHA256SUMS.txt) before installation. This is an unsigned research release, not a production-certified package. No PyPI publication is claimed.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ There is currently no public installer or package announced by this repository. 
 
 The current research distribution has no runtime dependencies. Native Windows and macOS qualification remains incomplete. Strict trust mode is currently POSIX-only.
 
-## Install an authorized research wheel
+## Install the public experimental wheel
 
 Create a virtual environment and activate it. On a POSIX shell:
 
@@ -28,10 +28,10 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Verify the wheel against its trusted receipt before installation. Substitute the actual, verified wheel path in the following command:
+Verify the wheel against its trusted receipt before installation. From the folder containing the downloaded and verified wheel, use:
 
 ```sh
-python -m pip install --no-index --no-deps /path/to/verified-wheel.whl
+python -m pip install --no-index --no-deps ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl
 aco --version
 ```
 
