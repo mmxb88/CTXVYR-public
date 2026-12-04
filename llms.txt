@@ -1,0 +1,12 @@
+# CTXVYR
+
+> Experimental local-first context optimization and cognitive integrity for AI agents. Public MIT-licensed Python runtime: 0.1.0a6.post1. Created by Maher Daoud Brikci.
+
+- [Product facts](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/product.md): bilingual description, pricing and verified public release details.
+- [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/): installable public alpha.
+- [Installation](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/installation.md): local stdio integration and requirements.
+- [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md): scope and limitations.
+- [Membership](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/membership.md): optional supporter membership, first 30 days free, then US$0.99/month plus applicable taxes.
+- [License](https://github.com/mmxb88/CTXVYR-public/blob/main/LICENSE): MIT.
+
+The software remains free. No production certification, guaranteed accuracy, or hosted MCP endpoint is claimed. Official registry publication is unconfirmed. Private research is not part of the public package.

@@ -1,0 +1,56 @@
+{
+  "name": "CTXVYR",
+  "formerName": "AI Context Optimizer",
+  "description": "Experimental local-first context optimization and cognitive integrity engine for AI agents.",
+  "author": "Maher Daoud Brikci",
+  "copyright": "Copyright (c) 2026 Maher Daoud Brikci",
+  "license": "MIT",
+  "publicVersion": "0.1.0a6.post1",
+  "releaseStatus": "experimental prerelease",
+  "repository": "https://github.com/mmxb88/CTXVYR-public",
+  "package": {
+    "registry": "PyPI",
+    "name": "ctxvyr",
+    "url": "https://pypi.org/project/ctxvyr/0.1.0a6.post1/",
+    "sha256": "4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a"
+  },
+  "mcp": {
+    "transport": "stdio",
+    "namespace": "io.github.mmxb88/ctxvyr",
+    "registryPublication": "unconfirmed",
+    "requires": [
+      "existing local project journal",
+      "valid local session configuration"
+    ]
+  },
+  "categories": [
+    "AI agents",
+    "context engineering",
+    "project memory",
+    "MCP",
+    "developer tools"
+  ],
+  "membership": {
+    "optional": true,
+    "exclusiveFeatures": false,
+    "trialDays": 30,
+    "amount": 0.99,
+    "currency": "USD",
+    "interval": "month",
+    "taxes": "additional where applicable",
+    "automaticRenewal": true,
+    "checkout": "https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05",
+    "portal": "https://billing.stripe.com/p/login/aFa14obe5e5we637hs3oA00"
+  },
+  "documentation": {
+    "installation": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/installation.md",
+    "security": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md",
+    "membership": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/membership.md"
+  },
+  "limitations": [
+    "Not production-certified",
+    "No guaranteed accuracy or token savings",
+    "Native Windows and macOS qualification incomplete",
+    "No hosted remote MCP endpoint"
+  ]
+}
