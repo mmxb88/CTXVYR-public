@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mmxb88/ctxvyr",
+  "title": "CTXVYR",
+  "description": "Experimental local-first context and cognitive integrity engine for AI agents.",
+  "version": "0.1.0a6.post1",
+  "repository": {
+    "url": "https://github.com/mmxb88/CTXVYR-public",
+    "source": "github",
+    "id": "1482995540"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "ctxvyr",
+      "version": "0.1.0a6.post1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        },
+        {
+          "type": "named",
+          "name": "--config",
+          "description": "Absolute path to a prepared local session JSON for an existing project journal.",
+          "isRequired": true,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}

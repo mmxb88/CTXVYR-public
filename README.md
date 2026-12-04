@@ -29,6 +29,11 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 This first public package retains the distribution name `ai-context-optimizer` and command `aco` for compatibility. No PyPI release is claimed.
 
+## Registry preparation
+
+- [Registry publication status and draft metadata](docs/registry/README.md)
+- The proposed namespace is `io.github.mmxb88/ctxvyr`. This is not yet a published registry entry.
+
 ## Author and attribution
 
 Created by **Maher Daoud Brikci**.
