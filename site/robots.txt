@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ctxvyr-engine.maherdaoudbricki.workers.dev/sitemap.xml
