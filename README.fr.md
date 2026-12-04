@@ -1,0 +1,50 @@
+# CTXVYR
+
+[English](README.md) · Français
+
+**Optimisation locale du contexte et intégrité cognitive pour les agents IA.**
+
+CTXVYR (anciennement AI Context Optimizer) est un moteur expérimental conçu pour préserver la continuité des projets, organiser les preuves et reconstruire le contexte pertinent pour les assistants IA. Il complète les modèles de langage sans remplacer leur jugement.
+
+**[Télécharger gratuitement](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Soutenir le développement](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Partager CTXVYR](docs/launch.md)**
+
+## À quoi sert CTXVYR ?
+
+- Conserver les objectifs, contraintes, faits, hypothèses et décisions dans un journal transactionnel isolé par projet.
+- Sélectionner du contexte dans des limites explicites de ressources.
+- Suivre les révisions, la provenance, les expirations et les contradictions structurées.
+- Reprendre un projet depuis un point de contrôle validé.
+- Intégrer localement des outils MCP via stdio avec un journal existant et une configuration préparée.
+
+## Commencer
+
+Version publique expérimentale : **0.1.0a6.post1**, sous licence MIT.
+
+Dans un environnement Python isolé :
+
+```sh
+python -m pip install ctxvyr==0.1.0a6.post1
+ctxvyr --version
+```
+
+[Guide d'installation](docs/installation.md) · [Architecture](docs/architecture.md) · [Sécurité et limites](docs/security.md).
+
+L'interface MCP nécessite un journal local existant et une configuration de session valide. La qualification native Windows et macOS est incomplète. CTXVYR n'est pas certifié pour la production et ne garantit pas l'élimination des hallucinations ni un gain universel de tokens.
+
+## Soutenir le projet
+
+**Le logiciel public reste gratuit.** CTXVYR Premium est un abonnement facultatif de soutien au développement, sans fonctionnalité exclusive ni prestation de support garantie actuellement comprise.
+
+- 30 premiers jours gratuits.
+- Ensuite, 0,99 $ US par mois, plus taxes applicables, avec renouvellement automatique jusqu'à résiliation.
+- Moyen de paiement requis. Annulez avant la fin de l'essai pour éviter le premier prélèvement.
+
+**[Commencer l'essai gratuit](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05)** · [Gérer ou résilier](https://billing.stripe.com/p/login/aFa14obe5e5we637hs3oA00) · [Conditions de l'abonnement](docs/membership.md).
+
+## Auteur
+
+Maher Daoud Brikci.
+
+Copyright (c) 2026 Maher Daoud Brikci
+
+[Licence MIT](LICENSE). Les données de recherche, journaux et historique de développement privés ne sont pas diffusés.

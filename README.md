@@ -1,12 +1,14 @@
 # CTXVYR
 
+[English](README.md) · [Français](README.fr.md)
+
 **Local-first context optimization and cognitive integrity for AI agents.**
 
 CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining project continuity, preserving evidence and reconstructing relevant context for AI assistants. It complements language models rather than replacing their judgment.
 
 [![PyPI](https://img.shields.io/pypi/v/ctxvyr?include_prereleases)](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**[Download the free public alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md)**
+**[Download the free public alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
 
 ## What CTXVYR is designed to do
 
