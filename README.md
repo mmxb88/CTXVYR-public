@@ -24,6 +24,7 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 - [Architecture and scope](docs/architecture.md)
 - [Installation guide](docs/installation.md)
+- [Agent-assisted MCP installation](llms-install.md)
 - [Security and limitations](docs/security.md)
 - [MIT License](LICENSE)
 
