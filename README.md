@@ -8,7 +8,7 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 [![PyPI](https://img.shields.io/pypi/v/ctxvyr?include_prereleases)](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**[Download the free public alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
+**[Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Download the free public alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
 
 ## What CTXVYR is designed to do
 
@@ -52,7 +52,7 @@ The earlier GitHub wheel retains the distribution name `ai-context-optimizer` an
 
 ## Public website
 
-The [static website source](site/index.html) and [deployment guide](docs/website.md) are available. A hosted website URL is not yet announced.
+The [static website source](site/index.html) and [deployment guide](docs/website.md) are available. The official public showcase is [https://ctxvyr-engine.maherdaoudbricki.workers.dev](https://ctxvyr-engine.maherdaoudbricki.workers.dev). The maintainer has confirmed its mobile display; independent external availability and checkout navigation have not yet been verified.
 
 ## Support CTXVYR development
 

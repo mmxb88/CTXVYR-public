@@ -14,6 +14,8 @@ CTXVYR aide les développeurs et intégrateurs d'agents IA à préserver la cont
 
 ## Distribution and membership
 
+- [Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) — public product showcase.
+
 - [Public alpha on PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) — free MIT runtime.
 - [Public repository](https://github.com/mmxb88/CTXVYR-public) — documentation, downloadable runtime and attribution.
 - [Installation](installation.md) and [security limitations](security.md).

@@ -52,5 +52,6 @@
     "No guaranteed accuracy or token savings",
     "Native Windows and macOS qualification incomplete",
     "No hosted remote MCP endpoint"
-  ]
+  ],
+  "website": "https://ctxvyr-engine.maherdaoudbricki.workers.dev"
 }

@@ -6,7 +6,7 @@
 
 CTXVYR (anciennement AI Context Optimizer) est un moteur expérimental conçu pour préserver la continuité des projets, organiser les preuves et reconstruire le contexte pertinent pour les assistants IA. Il complète les modèles de langage sans remplacer leur jugement.
 
-**[Télécharger gratuitement](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Soutenir le développement](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Partager CTXVYR](docs/launch.md)**
+**[Site officiel](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Télécharger gratuitement](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Soutenir le développement](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Partager CTXVYR](docs/launch.md)**
 
 ## À quoi sert CTXVYR ?
 

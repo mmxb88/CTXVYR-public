@@ -8,6 +8,8 @@ Introducing CTXVYR, an experimental local-first context engineering engine for A
 
 Try the public alpha: https://pypi.org/project/ctxvyr/0.1.0a6.post1/
 
+Official website: https://ctxvyr-engine.maherdaoudbricki.workers.dev
+
 Documentation: https://github.com/mmxb88/CTXVYR-public
 
 Optional support: https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05 — first 30 days free, then US$0.99/month plus applicable taxes, automatically renewed until cancelled. Payment method required. Cancel before the trial ends to avoid the first charge. No exclusive premium features are currently included.
@@ -17,6 +19,8 @@ Optional support: https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05 — first 30 da
 Découvrez CTXVYR, un moteur expérimental d'ingénierie du contexte local pour les agents IA. Il vise à préserver la continuité des projets, récupérer le contexte sous limites explicites, conserver la provenance des preuves et reprendre depuis des points de contrôle validés. Le moteur Python public est gratuit sous licence MIT. Les retours des développeurs travaillant sur la mémoire des agents et les intégrations MCP locales sont bienvenus.
 
 Essayer l'alpha publique : https://pypi.org/project/ctxvyr/0.1.0a6.post1/
+
+Site officiel : https://ctxvyr-engine.maherdaoudbricki.workers.dev
 
 Documentation française : https://github.com/mmxb88/CTXVYR-public/blob/main/README.fr.md
 
