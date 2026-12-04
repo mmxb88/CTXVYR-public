@@ -43,6 +43,16 @@ The earlier GitHub wheel retains the distribution name `ai-context-optimizer` an
 - [Registry publication status and draft metadata](docs/registry/README.md)
 - The proposed namespace is `io.github.mmxb88/ctxvyr`. This is not yet a published registry entry.
 
+## Support CTXVYR development
+
+**CTXVYR Premium — optional supporter membership.** The first 30 days are free, followed by **US$0.99/month plus applicable taxes**, automatically renewed until cancelled. The public MIT-licensed software remains free; no exclusive premium functionality is currently included.
+
+- [Start a 30-day free trial](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) (Stripe-hosted checkout).
+- [Manage or cancel your membership](https://billing.stripe.com/p/login/aFa14obe5e5we637hs3oA00) (Stripe-hosted customer portal).
+- [Membership and billing details](docs/membership.md).
+
+Cancel before the free trial ends to avoid the first recurring charge.
+
 ## Author and attribution
 
 Created by **Maher Daoud Brikci**.
