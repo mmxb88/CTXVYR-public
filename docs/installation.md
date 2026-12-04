@@ -2,7 +2,7 @@
 
 ## Availability
 
-The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl](../dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) is available from this repository. Download it and verify the [SHA-256 checksum](../dist/SHA256SUMS.txt) before installation. This is an unsigned research release, not a production-certified package. No PyPI publication is claimed.
+The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl](../dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) is available from this repository. Download it and verify the [SHA-256 checksum](../dist/SHA256SUMS.txt) before installation. This is an unsigned research release, not a production-certified package. The renamed distribution is now publicly available on [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/).
 
 ## Requirements
 
@@ -12,7 +12,18 @@ The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.w
 
 The current research distribution has no runtime dependencies. Native Windows and macOS qualification remains incomplete. Strict trust mode is currently POSIX-only.
 
-## Install the public experimental wheel
+## Install from PyPI
+
+In an isolated Python environment:
+
+```sh
+python -m pip install ctxvyr==0.1.0a6.post1
+ctxvyr --version
+```
+
+The published wheel SHA-256 is `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`. For hash-enforced installation, see [requirements-pypi.txt](../requirements-pypi.txt). Use `python -m pip install --require-hashes --no-deps -r requirements-pypi.txt` from the directory containing that file.
+
+## Install the legacy GitHub wheel
 
 Create a virtual environment and activate it. On a POSIX shell:
 
@@ -35,14 +46,14 @@ python -m pip install --no-index --no-deps ai_context_optimizer-0.1.0a6.post1-py
 aco --version
 ```
 
-The existing research command is `aco`, inherited from AI Context Optimizer. A future `ctxvyr` package or command is not yet announced. No public PyPI installation command is provided.
+The legacy GitHub wheel uses `aco`; the PyPI distribution uses `ctxvyr`.
 
 ## Standard local MCP
 
-The current interface requires an existing project journal and valid local session configuration. It does not create the source journal. For an authorized installation with a prepared configuration:
+The current interface requires an existing project journal and valid local session configuration. It does not create the source journal. For the PyPI installation with a prepared configuration (use `aco` instead for the legacy wheel):
 
 ```sh
-aco mcp --config /absolute/session.json
+ctxvyr mcp --config /absolute/session.json
 ```
 
 ## Experimental strict mode

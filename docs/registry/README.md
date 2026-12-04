@@ -1,6 +1,6 @@
 # Registry publication preparation
 
-**Status: draft, not registered.** The existing public GitHub wheel remains the only announced distribution. The candidate distribution name is `ctxvyr` (availability and account ownership must be checked on PyPI). Do not run an unverified similarly named package.
+**Status: PyPI publication verified; MCP Registry publication not confirmed.** The [public PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) contains the expected author, MIT license, ownership marker and wheel checksum `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
 
 Proposed namespace: `io.github.mmxb88/ctxvyr`.
 
@@ -8,8 +8,8 @@ The [draft metadata](server.draft.json) follows the 2025-12-11 schema fields. Re
 
 ## Publication sequence (maintainer only)
 
-1. Verify PyPI name availability and owner account; verify the exact candidate wheel and its MIT copyright notice. Upload only the intended artifact using authenticated PyPI tooling. Do not send credentials in chat or commit them. No CI is required.
-2. Confirm that the PyPI release contains the exact distribution version and the description marker `mcp-name: io.github.mmxb88/ctxvyr`.
+1. Completed: the PyPI release and expected checksum have been verified. No additional upload is necessary.
+2. Completed: PyPI exposes the exact distribution version and description marker `mcp-name: io.github.mmxb88/ctxvyr`.
 3. Authenticate the official MCP publisher under the GitHub owner account and validate the metadata, then publish it only after verifying the package. Do not claim success until the registry confirms it.
 4. Verify subsequent directory listings and attribution. No paid placement is authorized.
 

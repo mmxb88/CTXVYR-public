@@ -21,13 +21,22 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 - [Security and limitations](docs/security.md)
 - [MIT License](LICENSE)
 
-## Download
+## Install from PyPI
+
+```sh
+python -m pip install ctxvyr==0.1.0a6.post1
+ctxvyr --version
+```
+
+[Official PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) — experimental prerelease, MIT. The published wheel SHA-256 is `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
+
+## Legacy GitHub download
 
 - [CTXVYR 0.1.0a6.post1 Python wheel](dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) — experimental, unsigned public packaging of the a6 runtime.
 - [SHA-256 checksum](dist/SHA256SUMS.txt)
 - [Installation guide](docs/installation.md)
 
-This first public package retains the distribution name `ai-context-optimizer` and command `aco` for compatibility. No PyPI release is claimed.
+The earlier GitHub wheel retains the distribution name `ai-context-optimizer` and command `aco`. For new installations use the verified PyPI distribution `ctxvyr` and command `ctxvyr`.
 
 ## Registry preparation
 
