@@ -1,0 +1,14 @@
+# CTXVYR public website
+
+Copyright (c) 2026 Maher Daoud Brikci. MIT License.
+
+The `site/` folder contains the self-contained static site (HTML, CSS, JavaScript and SVG). No framework, dependency installation, server-side component, tracking or private source code is needed. Open index.html locally or serve this folder from an HTTPS static host. Only the site folder should be served.
+
+- FR/EN language toggle.
+- Public PyPI alpha installation.
+- Stripe-hosted live checkout and customer portal.
+- Explicit 30-day trial, USD 0.99/month plus taxes, auto-renewal and cancellation terms.
+- No exclusive premium functionality claimed.
+- The public MIT runtime remains free.
+
+Deployment: not yet activated. For a static host, use the public repository, branch main, publish directory site, and no dependency installation or build step (use `true` if a host requires a command). Do not enable a paid plan or a GitHub Actions deployment without authorization. Check bandwidth/build allowances and spending policy before deployment. Once an actual HTTPS URL is verified, add a canonical URL and sitemap and test desktop and mobile navigation, language switching and checkout/portal links. Do not make a live payment merely to test the link.
