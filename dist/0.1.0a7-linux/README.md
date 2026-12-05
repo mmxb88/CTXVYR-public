@@ -15,6 +15,11 @@ The archive contains the unchanged runtime wheel, bilingual instructions, MIT li
 
 CTXVYR complements AI models; it does not guarantee accuracy, token savings, or elimination of hallucinations. The software is free under MIT; supporter membership remains optional and separate.
 
+
+Download [SHA256SUMS.txt](SHA256SUMS.txt) alongside the ZIP. Compare the digest with the maintainer-controlled notice above, then run `sha256sum -c SHA256SUMS.txt` from the download directory. The published archive was retrieved through GitHub and verified byte-for-byte against the authorized original; this is a distribution integrity check, not execution or security certification.
+
+Téléchargez aussi [SHA256SUMS.txt](SHA256SUMS.txt), comparez l'empreinte à celle de la notice, puis lancez `sha256sum -c SHA256SUMS.txt` dans le dossier de téléchargement. L'archive publiée a été relue via GitHub et comparée octet par octet à l'original autorisé ; ce contrôle d'intégrité ne constitue ni un test d'exécution ni une certification de sécurité.
+
 ## Français
 
 **Distribution publique autorisée par le mainteneur, en alpha expérimentale autonome Linux uniquement.** La version publique PyPI demeure 0.1.0a6.post1. Cette alpha autonome est destinée uniquement à l'évaluation locale sur Linux x86-64. Windows, macOS, l'évaluation a7 sur modèles IA réels et la sécurité en production ne sont pas qualifiés.
