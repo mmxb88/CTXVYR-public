@@ -6,7 +6,7 @@
 
 CTXVYR (anciennement AI Context Optimizer) est un moteur expérimental conçu pour préserver la continuité des projets, organiser les preuves et reconstruire le contexte pertinent pour les assistants IA. Il complète les modèles de langage sans remplacer leur jugement.
 
-**[Site officiel](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Télécharger gratuitement](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Soutenir le développement](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Partager CTXVYR](docs/launch.md)**
+**[Site officiel](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Essayer gratuitement le pilote Linux R19](docs/r19-quickstart.md) · [Alpha PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Soutenir le développement](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Partager CTXVYR](docs/launch.md)**
 
 ## À quoi sert CTXVYR ?
 
@@ -35,7 +35,7 @@ L'interface MCP nécessite un journal local existant et une configuration de ses
 
 ## Pilote Linux R19 expérimental (GitHub uniquement)
 
-**[Télécharger le ZIP du pilote R19](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Périmètre et SHA-256](dist/linux-pilot-r19/README.md) · [Évaluation et retours](docs/pilot.md). Pilote MIT gratuit, distinct de l’alpha autonome a7 et de PyPI. Démo MCP locale avec données fictives ; non qualifié pour la production.
+**[Télécharger le ZIP du pilote R19](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Périmètre et SHA-256](dist/linux-pilot-r19/README.md) · [Démarrage rapide et retours](docs/r19-quickstart.md). Pilote MIT gratuit, distinct de l’alpha autonome a7 et de PyPI. Démo MCP locale avec données fictives ; non qualifié pour la production.
 
 ## Alpha autonome Linux expérimentale (GitHub uniquement)
 
