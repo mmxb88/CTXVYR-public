@@ -1,23 +1,23 @@
 # CTXVYR 0.1.0a7 — Experimental Linux standalone alpha
 
-**Distribution status: authorized by the maintainer; archive upload pending.** The existing public PyPI release remains 0.1.0a6.post1. This alpha is intended for Linux x86-64 local development and evaluation only. Windows and macOS qualification, real-model a7 evaluation, and production security certification are not established.
+**Distribution status: published with maintainer authorization, as an experimental Linux-only standalone alpha.** The existing public PyPI release remains 0.1.0a6.post1. This alpha is intended for Linux x86-64 local development and evaluation only. Windows and macOS qualification, real-model a7 evaluation, and production security certification are not established.
 
 The MIT-licensed Python engine declares no mandatory third-party dependencies. Python metadata requires Python >=3.10; compatibility across all such versions is not established. The official MCP SDK is not included. The bundled demonstration uses synthetic data and a raw JSON-RPC client over stdio. No new successful execution of the distribution is claimed.
 
-## Expected distribution
+## Download and verify
 
-- Archive: `CTXVYR-0.1.0a7-Linux-alpha.zip`
+- Archive: [CTXVYR-0.1.0a7-Linux-alpha.zip](CTXVYR-0.1.0a7-Linux-alpha.zip)
 - Archive SHA-256: `98fc3ed55fe201655910f456f542bbaa7af5c21f52a8ecff0f60bc6251698a6e`
 - Wheel: `ctxvyr-0.1.0a7-py3-none-any.whl`
 - Wheel SHA-256: `0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419`
 
-The archive contains the unchanged runtime wheel, bilingual instructions, MIT license, checksum manifest and synthetic demonstration. Once the archive is available, verify the archive digest against this maintainer-controlled notice, extract into an isolated local workspace, and follow the included instructions. A checksum alone is not a signature. Do not use sensitive or production data.
+The archive contains the unchanged runtime wheel, bilingual instructions, MIT license, checksum manifest and synthetic demonstration. Before installation, verify the archive digest against this maintainer-controlled notice, extract into an isolated local workspace, and follow the included instructions. A checksum alone is not a signature. Do not use sensitive or production data.
 
 CTXVYR complements AI models; it does not guarantee accuracy, token savings, or elimination of hallucinations. The software is free under MIT; supporter membership remains optional and separate.
 
 ## Français
 
-**Distribution autorisée par le mainteneur ; transfert de l'archive en attente.** La version publique PyPI demeure 0.1.0a6.post1. Cette alpha autonome est destinée uniquement à l'évaluation locale sur Linux x86-64. Windows, macOS, l'évaluation a7 sur modèles IA réels et la sécurité en production ne sont pas qualifiés.
+**Distribution publique autorisée par le mainteneur, en alpha expérimentale autonome Linux uniquement.** La version publique PyPI demeure 0.1.0a6.post1. Cette alpha autonome est destinée uniquement à l'évaluation locale sur Linux x86-64. Windows, macOS, l'évaluation a7 sur modèles IA réels et la sécurité en production ne sont pas qualifiés.
 
 Le moteur Python sous licence MIT ne déclare aucune dépendance tierce obligatoire. Python >=3.10 est requis par les métadonnées, sans qualification de toutes les versions. Le SDK MCP officiel n'est pas inclus. La démonstration sur données fictives utilise JSON-RPC sur stdio ; aucune nouvelle exécution réussie n'est revendiquée.
 
