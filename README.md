@@ -37,6 +37,10 @@ ctxvyr --version
 
 [Official PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) — experimental prerelease, MIT. The published wheel SHA-256 is `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
 
+## Experimental Linux standalone alpha (GitHub only)
+
+**[CTXVYR 0.1.0a7 — Linux x86-64 alpha](dist/0.1.0a7-linux/README.md)** · [Download ZIP](dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip). Free MIT-licensed experimental distribution, separate from the PyPI release. Windows, macOS, real-model a7 evaluation and production security are not qualified. Read the release notice and verify the SHA-256 before installation. The official MCP SDK is not included.
+
 ## Legacy GitHub download
 
 - [CTXVYR 0.1.0a6.post1 Python wheel](dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) — experimental, unsigned public packaging of the a6 runtime.
