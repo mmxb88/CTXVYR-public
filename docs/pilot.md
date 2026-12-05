@@ -4,7 +4,7 @@
 
 ## R19 Linux pilot / Pilote Linux R19
 
-**[Download / Télécharger R19](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Scope and SHA-256 / Périmètre et SHA-256](../dist/linux-pilot-r19/README.md). For the experimental local MCP workflow, follow the README included in the ZIP. Utilisez uniquement des données fictives, dans un environnement isolé ; aucun abonnement requis.
+**[Download / Télécharger R19](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Scope and SHA-256 / Périmètre et SHA-256](../dist/linux-pilot-r19/README.md). For the experimental local MCP workflow, start with the [bilingual R19 quickstart](r19-quickstart.md) and the README included in the ZIP. / Consultez le [guide de démarrage R19](r19-quickstart.md). Utilisez uniquement des données fictives, dans un environnement isolé ; aucun abonnement requis.
 
 ## English — First evaluation
 
