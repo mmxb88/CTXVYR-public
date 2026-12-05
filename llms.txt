@@ -5,6 +5,8 @@
 - [Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev): public product showcase, not a remote MCP endpoint.
 - [Product facts](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/product.md): bilingual description, pricing and verified public release details.
 - [Linux a7 alpha](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux): free standalone experimental download for Linux x86-64 local evaluation; official MCP SDK not included; Windows, macOS, real-model a7 evaluation and production security not qualified.
+- [Linux R19 pilot](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/linux-pilot-r19): free experimental local MCP evaluation kit with the a7 engine, read-only router and configuration generator. Tested on Linux x86-64 with Python 3.13.5 and an official Go SDK reference client; no third-party AI agent or production certification.
+- [Pilot feedback](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md): public bilingual feedback form; synthetic, sanitized details only.
 - [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/): installable public alpha.
 - [Installation](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/installation.md): local stdio integration and requirements.
 - [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md): scope and limitations.
