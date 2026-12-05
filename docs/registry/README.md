@@ -1,6 +1,6 @@
 # Registry publication preparation
 
-**Status: PyPI publication verified; MCP Registry publication not confirmed.** The [public PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) contains the expected author, MIT license, ownership marker and wheel checksum `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
+**Status (2026-12-05): PyPI publication verified; external registry indexing observed. Direct official registry response still pending verification.** The [public PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) contains the expected author, MIT license, ownership marker and wheel checksum `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
 
 Proposed namespace: `io.github.mmxb88/ctxvyr`.
 
@@ -10,8 +10,18 @@ The [draft metadata](server.draft.json) follows the 2025-12-11 schema fields. Re
 
 1. Completed: the PyPI release and expected checksum have been verified. No additional upload is necessary.
 2. Completed: PyPI exposes the exact distribution version and description marker `mcp-name: io.github.mmxb88/ctxvyr`.
-3. Authenticate the official MCP publisher under the GitHub owner account and validate the metadata, then publish it only after verifying the package. Do not claim success until the registry confirms it.
+3. First verify the exact existing record via the [official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mmxb88%2Fctxvyr). Third-party indexes already report this version; do not initiate another publication merely to confirm it. If the exact record exists, no publication is needed. An unavailable API response is not evidence of absence.
 4. Verify subsequent directory listings and attribution. No paid placement is authorized.
+
+## External discovery observations (2026-12-05)
+
+- [ToolCenter MCP directory](https://www.toolcenter.ai/en/mcp): lists CTXVYR, io.github.mmxb88/ctxvyr, version 0.1.0a6.post1, from its daily official-registry synchronization.
+- [InnerVault library](https://innervault.aetherai.pro/library/?page=5&q=cog): indexes the same namespace and PyPI version, marked updated 2026-12-04, with the official registry named as source.
+- [AIDir3 related-server listing](https://aidir3.com/mcp/servers/io-github-atifjubaer--fastrmemory): includes the CTXVYR namespace and description among similar servers.
+- [PulseMCP submission page](https://www.pulsemcp.com/submit): direct submissions currently paused, with official-registry ingestion recommended.
+- Glama ownership metadata is already present in [glama.json](../../glama.json); this does not establish listing or account claim.
+
+These are public discovery signals, not endorsements, verified installs, active users or revenue. The official registry API itself was not accessible to the reviewing environment. The above records describe the PyPI alpha, not the separate R19 GitHub pilot. No new publication, package change or paid placement was performed.
 
 Reference: https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/quickstart.mdx
 
