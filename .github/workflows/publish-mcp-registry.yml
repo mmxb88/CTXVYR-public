@@ -1,0 +1,65 @@
+name: CTXVYR - Publish existing PyPI metadata to official MCP Registry
+'on':
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type PUBLISH-a6.post1 to publish registry metadata only"
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: ctxvyr-official-mcp-registry
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event.repository.private == false && github.repository == 'mmxb88/CTXVYR-public' && github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLISH-a6.post1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Install signature verifier
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify fixed metadata and publish once
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir ctxvyr-registry
+          cd ctxvyr-registry
+          get() { curl --fail --silent --show-error --location --proto '=https' --max-time 90 "$1" -o "$2"; }
+          get 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/025d9c3b506f4aad0246cae40197554f987cedfc/server.json' server.json
+          test "$(git hash-object server.json)" = 'ec48403336e2490dfbe446a82f8595e86c8c5a2e'
+          get 'https://pypi.org/pypi/ctxvyr/0.1.0a6.post1/json' pypi.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('server.json'))
+          p=json.load(open('pypi.json'))
+          assert d['name']=='io.github.mmxb88/ctxvyr' and d['version']=='0.1.0a6.post1'
+          assert len(d['packages'])==1 and d['packages'][0]['registryType']=='pypi'
+          assert d['packages'][0]['identifier']=='ctxvyr' and d['packages'][0]['version']==d['version']
+          assert p['info']['version']==d['version'] and p['info']['name']=='ctxvyr'
+          assert 'mcp-name: io.github.mmxb88/ctxvyr' in p['info']['description']
+          assert any(x['digests']['sha256']=='4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a' and not x['yanked'] for x in p['urls'])
+          PY
+          endpoint='https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mmxb88%2Fctxvyr'
+          get "$endpoint" before.json
+          jq -e '(.servers | type == "array") and ((.metadata.nextCursor // "") == "")' before.json >/dev/null
+          if jq -e '.servers[] | select(.server.name=="io.github.mmxb88/ctxvyr" and .server.version=="0.1.0a6.post1")' before.json >/dev/null; then
+            echo 'Exact version already listed; no mutation performed. Inspect existing record.'
+            jq '.servers[] | select(.server.name=="io.github.mmxb88/ctxvyr" and .server.version=="0.1.0a6.post1") | .server' before.json
+            exit 0
+          fi
+          base='https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21'
+          archive=mcp-publisher_linux_amd64.tar.gz
+          get "$base/$archive" "$archive"
+          get "$base/$archive.sigstore.json" "$archive.sigstore.json"
+          printf '%s  %s\n' 'ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59' "$archive" | sha256sum --strict -c -
+          cosign verify-blob --bundle "$archive.sigstore.json" --certificate-identity 'https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/v1.8.21' --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$archive"
+          tar xzf "$archive" mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+          get "$endpoint" after.json
+          jq -e '.servers[] | select(.server.name=="io.github.mmxb88/ctxvyr" and .server.version=="0.1.0a6.post1") | .server' after.json
