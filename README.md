@@ -8,7 +8,7 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 [![PyPI](https://img.shields.io/pypi/v/ctxvyr?include_prereleases)](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**[Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Download the free public alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
+**[Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Try the free Linux R19 pilot](docs/r19-quickstart.md) · [PyPI alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
 
 ## What CTXVYR is designed to do
 
@@ -45,7 +45,7 @@ ctxvyr --version
 
 ## Experimental Linux pilot R19 (GitHub only)
 
-**[Download the R19 pilot ZIP](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Scope and SHA-256](dist/linux-pilot-r19/README.md) · [Evaluation and feedback](docs/pilot.md). Free MIT pilot for local MCP evaluation with synthetic data. Separate from the standalone a7 Linux alpha and PyPI; not production-certified.
+**[Download the R19 pilot ZIP](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Scope and SHA-256](dist/linux-pilot-r19/README.md) · [Quickstart and feedback](docs/r19-quickstart.md). Free MIT pilot for local MCP evaluation with synthetic data. Separate from the standalone a7 Linux alpha and PyPI; not production-certified.
 
 ## Legacy GitHub download
 
