@@ -4,6 +4,10 @@
 
 The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl](../dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) is available from this repository. Download it and verify the [SHA-256 checksum](../dist/SHA256SUMS.txt) before installation. This is an unsigned research release, not a production-certified package. The renamed distribution is now publicly available on [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/).
 
+## Standalone Linux a7 (GitHub only)
+
+[Release notice and archive](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux). This experimental standalone distribution is intended for Linux x86-64 local evaluation, without the official MCP SDK. It does not replace the PyPI installation below. Download [the ZIP](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip), verify its SHA-256 against the release notice, extract locally and follow the bundled bilingual instructions. Use a fresh isolated Python environment and synthetic data only. Windows/macOS, real-model a7 evaluation and production security are not qualified. Do not substitute a7 into the pinned PyPI requirements.
+
 ## Requirements
 
 - Python 3.10 or later, subject to qualification of the particular release and platform.
