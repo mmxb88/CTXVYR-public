@@ -1,0 +1,55 @@
+name: Build independent MCP Tools R39
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Set up pinned Go toolchain
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.26.11'
+          cache: false
+          check-latest: false
+      - name: Retrieve exact upstream source and verify dependencies
+        shell: bash
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+          GOPRIVATE: ''
+          GONOSUMDB: ''
+          GONOPROXY: ''
+          CGO_ENABLED: '0'
+        run: |
+          set -euo pipefail
+          mkdir upstream output
+          git -C upstream init -q
+          git -C upstream remote add origin https://github.com/f/mcptools.git
+          git -C upstream fetch --depth=1 origin 6dbbc7ed94db36f4a540a5c8e04292eeecaee7dc
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 6dbbc7ed94db36f4a540a5c8e04292eeecaee7dc
+          cd upstream
+          go version
+          go mod download
+          go mod verify
+          go build -mod=readonly -trimpath -o ../output/mcptools ./cmd/mcptools
+          git diff --exit-code -- go.mod go.sum
+          go version -m ../output/mcptools > ../output/build-info.txt
+          git rev-parse HEAD > ../output/source-commit.txt
+          sha256sum go.mod go.sum > ../output/dependency-manifests.sha256
+          cd ../output
+          sha256sum mcptools build-info.txt source-commit.txt dependency-manifests.sha256 > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          printf '%s\n' 'Upstream f/mcptools v0.7.1, unmodified source, Linux x86-64.' 'Compilation only; no client execution and no CTXVYR qualification.' > provenance.txt
+      - name: Transfer compiled client and build metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-r39-mcptools-v0.7.1-linux-x64
+          path: output/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
