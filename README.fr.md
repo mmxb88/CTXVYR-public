@@ -31,6 +31,10 @@ ctxvyr --version
 
 L'interface MCP nécessite un journal local existant et une configuration de session valide. La qualification native Windows et macOS est incomplète. CTXVYR n'est pas certifié pour la production et ne garantit pas l'élimination des hallucinations ni un gain universel de tokens.
 
+## Alpha autonome Linux expérimentale (GitHub uniquement)
+
+**[CTXVYR 0.1.0a7 — Alpha Linux x86-64](dist/0.1.0a7-linux/README.md)** · [Télécharger le ZIP](dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip). Distribution gratuite sous licence MIT, distincte de la version PyPI. Windows, macOS, l'évaluation a7 sur modèles IA réels et la sécurité en production ne sont pas qualifiés. Consultez la notice et vérifiez le SHA-256 avant installation. Le SDK MCP officiel n'est pas inclus.
+
 ## Soutenir le projet
 
 **Le logiciel public reste gratuit.** CTXVYR Premium est un abonnement facultatif de soutien au développement, sans fonctionnalité exclusive ni prestation de support garantie actuellement comprise.
