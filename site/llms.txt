@@ -11,3 +11,5 @@
 - [License](https://github.com/mmxb88/CTXVYR-public/blob/main/LICENSE): MIT.
 
 The software remains free. No production certification, guaranteed accuracy, or hosted MCP endpoint is claimed. Official registry publication is unconfirmed. Private research is not part of the public package.
+
+- [Linux R19 pilot](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/linux-pilot-r19): free experimental MIT kit for Linux x86-64 and a local MCP evaluation with synthetic data. Separate from PyPI; not production-certified.

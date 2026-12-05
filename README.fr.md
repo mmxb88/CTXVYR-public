@@ -33,6 +33,10 @@ ctxvyr --version
 
 L'interface MCP nécessite un journal local existant et une configuration de session valide. La qualification native Windows et macOS est incomplète. CTXVYR n'est pas certifié pour la production et ne garantit pas l'élimination des hallucinations ni un gain universel de tokens.
 
+## Pilote Linux R19 expérimental (GitHub uniquement)
+
+**[Télécharger le ZIP du pilote R19](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Périmètre et SHA-256](dist/linux-pilot-r19/README.md) · [Évaluation et retours](docs/pilot.md). Pilote MIT gratuit, distinct de l’alpha autonome a7 et de PyPI. Démo MCP locale avec données fictives ; non qualifié pour la production.
+
 ## Alpha autonome Linux expérimentale (GitHub uniquement)
 
 **[CTXVYR 0.1.0a7 — Alpha Linux x86-64](dist/0.1.0a7-linux/README.md)** · [Télécharger le ZIP](dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip). Distribution gratuite sous licence MIT, distincte de la version PyPI. Windows, macOS, l'évaluation a7 sur modèles IA réels et la sécurité en production ne sont pas qualifiés. Consultez la notice et vérifiez le SHA-256 avant installation. Le SDK MCP officiel n'est pas inclus.

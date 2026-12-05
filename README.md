@@ -43,6 +43,10 @@ ctxvyr --version
 
 **[CTXVYR 0.1.0a7 — Linux x86-64 alpha](dist/0.1.0a7-linux/README.md)** · [Download ZIP](dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip). Free MIT-licensed experimental distribution, separate from the PyPI release. Windows, macOS, real-model a7 evaluation and production security are not qualified. Read the release notice and verify the SHA-256 before installation. The official MCP SDK is not included.
 
+## Experimental Linux pilot R19 (GitHub only)
+
+**[Download the R19 pilot ZIP](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Scope and SHA-256](dist/linux-pilot-r19/README.md) · [Evaluation and feedback](docs/pilot.md). Free MIT pilot for local MCP evaluation with synthetic data. Separate from the standalone a7 Linux alpha and PyPI; not production-certified.
+
 ## Legacy GitHub download
 
 - [CTXVYR 0.1.0a6.post1 Python wheel](dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) — experimental, unsigned public packaging of the a6 runtime.

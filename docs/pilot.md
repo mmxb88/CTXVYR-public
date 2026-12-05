@@ -1,6 +1,10 @@
 # CTXVYR — Early developer evaluation / Évaluation développeur
 
-**Status:** free experimental Linux evaluation, not a production release or a paid service. CTXVYR maintains versioned project context in a local journal and retrieves selected knowledge. The first evaluation uses the already published standalone Linux x86-64 alpha 0.1.0a7, not the unpublished companion SDK or a qualified third-party agent integration.
+**Status:** free experimental Linux evaluation, not a production release or a paid service. CTXVYR maintains versioned project context in a local journal and retrieves selected knowledge. Two experimental Linux downloads are available. The steps below apply to the standalone a7 alpha, not to the R19 kit.
+
+## R19 Linux pilot / Pilote Linux R19
+
+**[Download / Télécharger R19](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Scope and SHA-256 / Périmètre et SHA-256](../dist/linux-pilot-r19/README.md). For the experimental local MCP workflow, follow the README included in the ZIP. Utilisez uniquement des données fictives, dans un environnement isolé ; aucun abonnement requis.
 
 ## English — First evaluation
 
