@@ -1,8 +1,12 @@
 # CTXVYR — Agent-assisted installation
 
-Public experimental release: 0.1.0a6.post1. Copyright (c) 2026 Maher Daoud Brikci. MIT.
+Public PyPI experimental release: 0.1.0a6.post1. Copyright (c) 2026 Maher Daoud Brikci. MIT.
 
 This guide is intended for MCP-capable coding agents, including Cline. It describes the public package only; it is not a claim of completed Cline qualification or marketplace approval.
+
+## Separate GitHub Linux alpha
+
+[CTXVYR 0.1.0a7](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux) is a standalone experimental Linux x86-64 distribution, not a PyPI release. Obtain separate operator approval before installing it; follow its bundled instructions and checksum receipt. The official MCP SDK is not included. Do not substitute a7 into the pinned PyPI procedure or infer client, platform, real-model or production qualification from its availability.
 
 ## 1. Preconditions
 
