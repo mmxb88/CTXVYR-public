@@ -1,0 +1,62 @@
+name: Acquire official MCP Inspector CLI R44
+'on':
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ctxvyr-r44-inspector-acquisition
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Resolve and cache public pinned CLI without lifecycle scripts
+        shell: bash
+        env:
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+          NPM_CONFIG_IGNORE_SCRIPTS: 'true'
+          NPM_CONFIG_AUDIT: 'false'
+          NPM_CONFIG_FUND: 'false'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r44"
+          cd "$RUNNER_TEMP/r44"
+          export npm_config_cache="$PWD/npm-cache"
+          node --version > node-version.txt
+          npm --version > npm-version.txt
+          printf '%s\n' '{"name":"ctxvyr-r44-acquisition","version":"0.0.0","private":true,"dependencies":{"@modelcontextprotocol/inspector-cli":"1.0.8"}}' > package.json
+          npm view @modelcontextprotocol/inspector-cli@1.0.8 version dist.integrity dist.tarball --json > upstream.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          upstream=json.loads(Path("upstream.json").read_text())
+          lock=json.loads(Path("package-lock.json").read_text())
+          pkg=lock["packages"]["node_modules/@modelcontextprotocol/inspector-cli"]
+          assert upstream["version"]==pkg["version"]=="1.0.8"
+          assert upstream["dist.integrity"]==pkg["integrity"]
+          assert upstream["dist.tarball"]==pkg["resolved"]
+          for name, meta in lock["packages"].items():
+              if not name:
+                  continue
+              url=urlsplit(meta["resolved"])
+              assert url.scheme=="https" and url.netloc=="registry.npmjs.org"
+              assert meta["integrity"].startswith("sha512-")
+          PY
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm cache verify
+          rm -rf node_modules npm-cache/_logs
+          tar -czf npm-cache.tar.gz npm-cache
+          rm -rf npm-cache
+          printf '%s\n' 'Public upstream CLI 1.0.8; no client or server executed; no qualification.' 'https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.8' > provenance.txt
+          sha256sum package.json package-lock.json upstream.json node-version.txt npm-version.txt npm-cache.tar.gz provenance.txt > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Transfer acquisition bundle only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-r44-inspector-cli-1.0.8
+          path: ${{ runner.temp }}/r44/
+          if-no-files-found: error
+          retention-days: 1
