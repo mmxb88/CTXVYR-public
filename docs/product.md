@@ -2,7 +2,7 @@
 
 **Local-first context optimization and cognitive integrity for AI agents.**
 
-Official public release: **0.1.0a6.post1 (experimental alpha)**. Created by **Maher Daoud Brikci**. Copyright (c) 2026 Maher Daoud Brikci. MIT License.
+Official PyPI release: **0.1.0a6.post1 (experimental alpha)**. GitHub also distributes **0.1.0a7 (standalone experimental Linux x86-64 alpha)**. Created by **Maher Daoud Brikci**. Copyright (c) 2026 Maher Daoud Brikci. MIT License.
 
 ## English description
 
@@ -16,6 +16,7 @@ CTXVYR aide les développeurs et intégrateurs d'agents IA à préserver la cont
 
 - [Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) — public product showcase.
 
+- [Standalone Linux a7 alpha](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux) — free MIT runtime, GitHub-only; official MCP SDK not included. Native Windows/macOS, real-model a7 evaluation and production security are not qualified.
 - [Public alpha on PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) — free MIT runtime.
 - [Public repository](https://github.com/mmxb88/CTXVYR-public) — documentation, downloadable runtime and attribution.
 - [Installation](installation.md) and [security limitations](security.md).
