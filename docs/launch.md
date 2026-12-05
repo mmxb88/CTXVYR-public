@@ -2,6 +2,14 @@
 
 Official PyPI experimental release: 0.1.0a6.post1. GitHub standalone Linux experimental alpha: 0.1.0a7. Created by Maher Daoud Brikci.
 
+## R19 pilot announcement / Annonce du pilote R19
+
+**EN:** Building a local MCP integration? Try CTXVYR R19, a free MIT-licensed experimental Linux kit for versioned project context and exact read-only retrieval. A clean offline installation and five official Go MCP SDK reference-client checks passed in our tested environment. Use synthetic data and independent isolation; no subscription required. Third-party AI agents and production use are not yet qualified. Developer feedback welcome.
+
+**FR :** Vous développez une intégration MCP locale ? Essayez CTXVYR R19, un kit Linux expérimental gratuit sous licence MIT pour conserver le contexte versionné des projets et récupérer des informations précises en lecture seule. Une installation hors ligne et cinq contrôles avec un client de référence du SDK MCP Go officiel ont réussi dans notre environnement. Utilisez des données fictives et une isolation indépendante ; aucun abonnement requis. Les agents IA tiers et la production ne sont pas encore qualifiés.
+
+[Download / Télécharger](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/linux-pilot-r19) · [Feedback / Retours](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md)
+
 ## Public announcement — English
 
 Introducing CTXVYR, an experimental local-first context engineering engine for AI agents. It is designed to maintain project continuity, retrieve bounded context, preserve evidence provenance and resume from validated checkpoints. The public Python runtime is MIT-licensed and free. Feedback from developers working on agent memory and local MCP integration is welcome.
