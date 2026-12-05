@@ -10,6 +10,10 @@
 - [Membership](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/membership.md): optional supporter membership, first 30 days free, then US$0.99/month plus applicable taxes.
 - [License](https://github.com/mmxb88/CTXVYR-public/blob/main/LICENSE): MIT.
 
-The software remains free. No production certification, guaranteed accuracy, or hosted MCP endpoint is claimed. Official registry publication is unconfirmed. Private research is not part of the public package.
+The software remains free. No production certification, guaranteed accuracy, or hosted MCP endpoint is claimed. Third-party directories list the PyPI alpha under this namespace; direct confirmation from the official registry API is pending. Private research is not part of the public package.
 
 - [Linux R19 pilot](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/linux-pilot-r19): free experimental MIT kit for Linux x86-64 and a local MCP evaluation with synthetic data. Separate from PyPI; not production-certified.
+
+- [R19 quickstart](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r19-quickstart.md): verified distribution instructions, offline setup and synthetic demonstration.
+- [Call for independent testers](https://github.com/mmxb88/CTXVYR-public/issues/1): voluntary evaluation invitation, not evidence of adoption.
+- [Registry discovery status](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/registry/README.md): observed third-party listings and verification limits.
