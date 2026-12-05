@@ -16,7 +16,7 @@ CTXVYR (anciennement AI Context Optimizer) est un moteur expérimental conçu po
 - Reprendre un projet depuis un point de contrôle validé.
 - Intégrer localement des outils MCP via stdio avec un journal existant et une configuration préparée.
 
-**Vous découvrez CTXVYR ?** Suivez le [parcours gratuit d'évaluation Linux](docs/pilot.md) : téléchargement vérifié, installation isolée, démonstration fictive et retours. Aucun abonnement requis.
+**Vous découvrez CTXVYR ?** Suivez le [démarrage rapide gratuit R19](docs/r19-quickstart.md). Nous recherchons des [testeurs indépendants](https://github.com/mmxb88/CTXVYR-public/issues/1), y compris pour signaler des installations bloquées. Aucun abonnement requis.
 
 ## Commencer
 
@@ -57,4 +57,4 @@ Maher Daoud Brikci.
 
 Copyright (c) 2026 Maher Daoud Brikci
 
-[Licence MIT](LICENSE). Les données de recherche, journaux et historique de développement privés ne sont pas diffusés.
+[Licence MIT](LICENSE). Les données de recherche et journaux privés ne sont pas inclus dans les paquets publics.
