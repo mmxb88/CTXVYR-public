@@ -20,7 +20,7 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 ## Project status
 
-**Experimental research — not a production-certified release.** This repository publishes documentation and an experimental Python wheel. The development repository, private tests and research evidence remain private. The wheel contains the 46 Python runtime modules, licensed under MIT. Cognitive accuracy, token savings and platform compatibility depend on the workload and environment; no universal improvement or elimination of hallucinations is guaranteed.
+**Experimental research — not a production-certified release.** This repository publishes documentation, experimental Python distributions and the R19 Linux pilot under MIT. Separate research evidence is not included in the distribution. Cognitive accuracy, token savings and platform compatibility depend on the workload and environment; no universal improvement or elimination of hallucinations is guaranteed.
 
 - [Architecture and scope](docs/architecture.md)
 - [Installation guide](docs/installation.md)
@@ -28,7 +28,7 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 - [Security and limitations](docs/security.md)
 - [MIT License](LICENSE)
 
-**New to CTXVYR?** Start with the [free Linux developer evaluation](docs/pilot.md): verified download, isolated installation, synthetic demonstration and feedback. No subscription required.
+**New to CTXVYR?** Start with the [free R19 Linux quickstart](docs/r19-quickstart.md). We welcome [independent pilot testers](https://github.com/mmxb88/CTXVYR-public/issues/1), including reports of failed installations. No subscription required.
 
 ## Install from PyPI
 
@@ -58,7 +58,7 @@ The earlier GitHub wheel retains the distribution name `ai-context-optimizer` an
 ## Registry preparation
 
 - [Registry publication status and draft metadata](docs/registry/README.md)
-- The proposed namespace is `io.github.mmxb88/ctxvyr`. This is not yet a published registry entry.
+- Namespace: `io.github.mmxb88/ctxvyr`. Third-party directories list the PyPI alpha under this namespace; direct confirmation from the official registry API is pending.
 
 ## Public website
 
@@ -80,4 +80,4 @@ Created by **Maher Daoud Brikci**.
 
 Copyright (c) 2026 Maher Daoud Brikci
 
-The public materials in this repository are provided under the MIT License. Only the selected public runtime package is distributed here; the private development history and research data are not distributed.
+The public materials in this repository are provided under the MIT License. The distributed artifacts and their scope are listed above. Private research data are not included in the public packages.
