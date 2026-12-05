@@ -35,7 +35,7 @@ Voluntary feedback template (FR/EN accepted):
 - Intended use case, without project data / Usage envisagé, sans données de projet :
 - Main difficulty or suggested improvement / Difficulté principale ou amélioration :
 
-Use the maintainer's contact route in the [security policy](../SECURITY.md) for security concerns; ordinary feedback may be shared via the repository's available contact channels. Do not publish secrets, project journals, personal information, full environment dumps or unredacted logs. Feedback is optional; no telemetry or payment is required for this evaluation.
+Use the maintainer's contact route in the [security policy](../SECURITY.md) for security concerns; ordinary feedback may be shared using the [bilingual public pilot feedback form](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md). Public issues are visible to everyone. Do not publish secrets, project journals, personal information, full environment dumps or unredacted logs. Feedback is optional; no telemetry or payment is required for this evaluation.
 
 ## Scope / Périmètre
 
