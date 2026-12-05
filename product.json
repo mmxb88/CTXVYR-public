@@ -53,5 +53,21 @@
     "Native Windows and macOS qualification incomplete",
     "No hosted remote MCP endpoint"
   ],
-  "website": "https://ctxvyr-engine.maherdaoudbricki.workers.dev"
+  "website": "https://ctxvyr-engine.maherdaoudbricki.workers.dev",
+  "githubLinuxAlpha": {
+    "version": "0.1.0a7",
+    "distribution": "GitHub only",
+    "status": "experimental standalone alpha",
+    "target": "Linux x86-64 local evaluation",
+    "url": "https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux",
+    "downloadUrl": "https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip",
+    "archiveSha256": "98fc3ed55fe201655910f456f542bbaa7af5c21f52a8ecff0f60bc6251698a6e",
+    "wheelSha256": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+    "officialMcpSdkIncluded": false,
+    "windowsQualified": false,
+    "macosQualified": false,
+    "realModelEvaluationQualified": false,
+    "productionCertified": false
+  },
+  "publicVersionScope": "PyPI release"
 }
