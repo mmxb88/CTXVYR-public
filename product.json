@@ -69,5 +69,28 @@
     "realModelEvaluationQualified": false,
     "productionCertified": false
   },
-  "publicVersionScope": "PyPI release"
+  "publicVersionScope": "PyPI release",
+  "githubLinuxPilot": {
+    "release": "R19",
+    "engineVersion": "0.1.0a7",
+    "routerVersion": "0.1.0a1",
+    "status": "published experimental pilot",
+    "target": "Linux x86-64",
+    "testedPython": "3.13.5",
+    "downloadUrl": "https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip",
+    "noticeUrl": "https://github.com/mmxb88/CTXVYR-public/tree/main/dist/linux-pilot-r19",
+    "archiveBytes": 91121,
+    "archiveSha256": "6998727b1668549e765a110f6402b7b75cf7effce0b75950ee35124d05d3adfc",
+    "transport": "local stdio",
+    "officialGoSdkReferenceChecks": {
+      "passed": 5,
+      "total": 5,
+      "protocol": "2025-06-18"
+    },
+    "thirdPartyAgentQualified": false,
+    "productionCertified": false,
+    "syntheticDataOnly": true,
+    "subscriptionRequired": false,
+    "feedbackUrl": "https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md"
+  }
 }
