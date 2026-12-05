@@ -1,4 +1,4 @@
-name: Build experimental MCP Tools interoperability candidate R41
+name: Build experimental MCP Tools interoperability candidate R42
 on:
   workflow_dispatch:
 permissions:
@@ -39,7 +39,7 @@ jobs:
           old = "_, err := c.Initialize(context.Background(), mcp.InitializeRequest{})"
           new = """var request mcp.InitializeRequest
                   request.Params.ProtocolVersion = mcp.LATEST_PROTOCOL_VERSION
-                  request.Params.ClientInfo = mcp.Implementation{Name: "mcptools-ctxvyr-interop", Version: "0.7.1-r41"}
+                  request.Params.ClientInfo = mcp.Implementation{Name: "mcptools-ctxvyr-interop", Version: "0.7.1-r42"}
                   result, err := c.Initialize(context.Background(), request)
                   if err == nil && (result == nil || result.ProtocolVersion != request.Params.ProtocolVersion) {
                       err = fmt.Errorf("unsupported negotiated protocol version")
@@ -49,27 +49,37 @@ jobs:
               raise SystemExit("unexpected upstream source")
           p.write_text(text.replace(old, new))
           PY
-          gofmt -w cmd/mcptools/commands/utils.go
+          test "$(git hash-object cmd/mcptools/commands/test_helpers.go)" = 3115b9983d7efc4fe776d34fb1547e71a01712b6
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("cmd/mcptools/commands/test_helpers.go")
+          text = p.read_text()
+          anchor = "// setupMockClient creates a mock client"
+          if text.count(anchor) != 1 or "func (m *MockTransport) GetSessionId" in text:
+              raise SystemExit("unexpected mock transport source")
+          p.write_text(text.replace(anchor, '// GetSessionId returns no session ID for this in-memory mock.\nfunc (m *MockTransport) GetSessionId() string { return "" }\n\n' + anchor))
+          PY
+          gofmt -w cmd/mcptools/commands/utils.go cmd/mcptools/commands/test_helpers.go
           go get github.com/mark3labs/mcp-go@v0.35.0
           go mod download
           go mod verify
           test "$(go list -m -f '{{.Version}}' github.com/mark3labs/mcp-go)" = v0.35.0
           SDK_DIR="$(go list -m -f '{{.Dir}}' github.com/mark3labs/mcp-go)"
           grep -Fx 'const LATEST_PROTOCOL_VERSION = "2025-06-18"' "$SDK_DIR/mcp/types.go"
-          go build -mod=readonly -trimpath -ldflags '-X main.Version=0.7.1-r41' -o ../output/mcptools-r41 ./cmd/mcptools
-          git diff --exit-code -- . ':!cmd/mcptools/commands/utils.go' ':!go.mod' ':!go.sum'
-          git diff -- cmd/mcptools/commands/utils.go go.mod go.sum > ../output/client.patch
-          go version -m ../output/mcptools-r41 > ../output/build-info.txt
+          go build -mod=readonly -trimpath -ldflags '-X main.Version=0.7.1-r42' -o ../output/mcptools-r42 ./cmd/mcptools
+          git diff --exit-code -- . ':!cmd/mcptools/commands/utils.go' ':!cmd/mcptools/commands/test_helpers.go' ':!go.mod' ':!go.sum'
+          git diff -- cmd/mcptools/commands/utils.go cmd/mcptools/commands/test_helpers.go go.mod go.sum > ../output/client.patch
+          go version -m ../output/mcptools-r42 > ../output/build-info.txt
           git rev-parse HEAD > ../output/source-commit.txt
           cp LICENSE ../output/LICENSE.upstream
           cd ../output
           printf '%s\n' 'Separate modified experimental client, based on f/mcptools v0.7.1.' 'SDK: mark3labs/mcp-go v0.35.0. Not an official upstream release.' 'Build only. No CTXVYR server or guard changes; no interoperability qualification.' > provenance.txt
-          sha256sum mcptools-r41 client.patch build-info.txt source-commit.txt LICENSE.upstream provenance.txt > SHA256SUMS.txt
+          sha256sum mcptools-r42 client.patch build-info.txt source-commit.txt LICENSE.upstream provenance.txt > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
       - name: Transfer candidate binary and exact patch
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ctxvyr-r41-mcptools-interop-candidate
+          name: ctxvyr-r42-mcptools-interop-candidate
           path: output/
           if-no-files-found: error
           retention-days: 1
