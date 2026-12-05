@@ -17,6 +17,7 @@ CTXVYR aide les développeurs et intégrateurs d'agents IA à préserver la cont
 - [Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) — public product showcase.
 
 - [Standalone Linux a7 alpha](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux) — free MIT runtime, GitHub-only; official MCP SDK not included. Native Windows/macOS, real-model a7 evaluation and production security are not qualified.
+- [Linux R19 developer pilot](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/linux-pilot-r19) — free experimental kit with the a7 engine, read-only companion SDK, MCP stdio bridge and configuration generator. Clean installation tested on Linux x86-64 Python 3.13.5; five checks passed with a reference client built using the official Go MCP SDK. No third-party agent or production qualification. [Download](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip) · [Feedback](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md).
 - [Public alpha on PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) — free MIT runtime.
 - [Public repository](https://github.com/mmxb88/CTXVYR-public) — documentation, downloadable runtime and attribution.
 - [Installation](installation.md) and [security limitations](security.md).
