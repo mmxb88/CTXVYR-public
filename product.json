@@ -21,7 +21,13 @@
     "requires": [
       "existing local project journal",
       "valid local session configuration"
-    ]
+    ],
+    "externalIndexing": {
+      "observedOn": "2026-12-05",
+      "version": "0.1.0a6.post1",
+      "directRegistryConfirmation": false,
+      "evidenceUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/registry/README.md"
+    }
   },
   "categories": [
     "AI agents",
@@ -91,6 +97,8 @@
     "productionCertified": false,
     "syntheticDataOnly": true,
     "subscriptionRequired": false,
-    "feedbackUrl": "https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md"
+    "feedbackUrl": "https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md",
+    "quickstartUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r19-quickstart.md",
+    "testerInvitationUrl": "https://github.com/mmxb88/CTXVYR-public/issues/1"
   }
 }
