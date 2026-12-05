@@ -28,6 +28,8 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 - [Security and limitations](docs/security.md)
 - [MIT License](LICENSE)
 
+**New to CTXVYR?** Start with the [free Linux developer evaluation](docs/pilot.md): verified download, isolated installation, synthetic demonstration and feedback. No subscription required.
+
 ## Install from PyPI
 
 ```sh
