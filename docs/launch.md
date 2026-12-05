@@ -2,6 +2,14 @@
 
 Official PyPI experimental release: 0.1.0a6.post1. GitHub standalone Linux experimental alpha: 0.1.0a7. Created by Maher Daoud Brikci.
 
+## Product Hunt launch / Lancement Product Hunt
+
+The CTXVYR launch has been accepted and scheduled by Product Hunt for December 8, 2026, at 00:01 Pacific / 03:01 Quebec time. This is a scheduled launch, not a claim of current live ranking or adoption. No paid advertising is planned.
+
+[Independent developer testing invitation / Appel à testeurs indépendants](https://github.com/mmxb88/CTXVYR-public/issues/1) · [Bilingual R19 quickstart / Démarrage rapide](r19-quickstart.md)
+
+Share the public Product Hunt launch link only after verifying the launch is live. Invite genuine technical feedback; do not solicit coordinated votes, incentives or fabricated reviews.
+
 ## R19 pilot announcement / Annonce du pilote R19
 
 **EN:** Building a local MCP integration? Try CTXVYR R19, a free MIT-licensed experimental Linux kit for versioned project context and exact read-only retrieval. A clean offline installation and five official Go MCP SDK reference-client checks passed in our tested environment. Use synthetic data and independent isolation; no subscription required. Third-party AI agents and production use are not yet qualified. Developer feedback welcome.
