@@ -1,0 +1,76 @@
+name: Build experimental MCP Tools interoperability candidate R41
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.26.11'
+          cache: false
+          check-latest: false
+      - name: Prepare separate experimental client build
+        shell: bash
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+          GOPRIVATE: ''
+          GONOSUMDB: ''
+          GONOPROXY: ''
+          CGO_ENABLED: '0'
+        run: |
+          set -euo pipefail
+          mkdir upstream output
+          git -C upstream init -q
+          git -C upstream remote add origin https://github.com/f/mcptools.git
+          git -C upstream fetch --depth=1 origin 6dbbc7ed94db36f4a540a5c8e04292eeecaee7dc
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 6dbbc7ed94db36f4a540a5c8e04292eeecaee7dc
+          cd upstream
+          test "$(git hash-object cmd/mcptools/commands/utils.go)" = f3a9be0d38033e5eca22dd31d70e201144e4fd60
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("cmd/mcptools/commands/utils.go")
+          old = "_, err := c.Initialize(context.Background(), mcp.InitializeRequest{})"
+          new = """var request mcp.InitializeRequest
+                  request.Params.ProtocolVersion = mcp.LATEST_PROTOCOL_VERSION
+                  request.Params.ClientInfo = mcp.Implementation{Name: "mcptools-ctxvyr-interop", Version: "0.7.1-r41"}
+                  result, err := c.Initialize(context.Background(), request)
+                  if err == nil && (result == nil || result.ProtocolVersion != request.Params.ProtocolVersion) {
+                      err = fmt.Errorf("unsupported negotiated protocol version")
+                  }"""
+          text = p.read_text()
+          if text.count(old) != 1:
+              raise SystemExit("unexpected upstream source")
+          p.write_text(text.replace(old, new))
+          PY
+          gofmt -w cmd/mcptools/commands/utils.go
+          go get github.com/mark3labs/mcp-go@v0.35.0
+          go mod download
+          go mod verify
+          test "$(go list -m -f '{{.Version}}' github.com/mark3labs/mcp-go)" = v0.35.0
+          SDK_DIR="$(go list -m -f '{{.Dir}}' github.com/mark3labs/mcp-go)"
+          grep -Fx 'const LATEST_PROTOCOL_VERSION = "2025-06-18"' "$SDK_DIR/mcp/types.go"
+          go build -mod=readonly -trimpath -ldflags '-X main.Version=0.7.1-r41' -o ../output/mcptools-r41 ./cmd/mcptools
+          git diff --exit-code -- . ':!cmd/mcptools/commands/utils.go' ':!go.mod' ':!go.sum'
+          git diff -- cmd/mcptools/commands/utils.go go.mod go.sum > ../output/client.patch
+          go version -m ../output/mcptools-r41 > ../output/build-info.txt
+          git rev-parse HEAD > ../output/source-commit.txt
+          cp LICENSE ../output/LICENSE.upstream
+          cd ../output
+          printf '%s\n' 'Separate modified experimental client, based on f/mcptools v0.7.1.' 'SDK: mark3labs/mcp-go v0.35.0. Not an official upstream release.' 'Build only. No CTXVYR server or guard changes; no interoperability qualification.' > provenance.txt
+          sha256sum mcptools-r41 client.patch build-info.txt source-commit.txt LICENSE.upstream provenance.txt > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Transfer candidate binary and exact patch
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-r41-mcptools-interop-candidate
+          path: output/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
