@@ -25,6 +25,12 @@ Download and review the separate [preflight helper](../dist/r192-distribution/pr
 
 Eight local unit tests passed on CPython 3.13.5 using synthetic bytes and mocked readiness outcomes. No new real archive download or installation was performed for this helper.
 
+### Environment diagnostics / Diagnostic de l'environnement
+
+Review and run the separate [diagnostic helper](../dist/r192-distribution/diagnose_r192.py) with `python3.13 -B diagnose_r192.py`. It probes pip and Tcl with bounded subprocesses and reports platform and namespace hints in JSON. Save the report with shell redirection if desired. Exit 0 means basic preparation prerequisites and the pip probe passed; exit 3 means one or more are unmet. Tkinter/Tcl availability, display variables and namespace hints do not establish GUI operation or functional isolation. No download, extraction or installation is performed. The script does not prove that pip can retrieve wheels or that all operator requirements are met.
+
+L'outil fournit un diagnostic JSON sans installation. Il distingue les prérequis de préparation des preuves de fonctionnement graphique et d'isolation. Ne contournez aucun contrôle. [Local test evidence](../dist/r192-distribution/evidence/diagnose-r192-unit.json).
+
 ## 3. Reconstruct the kit / Reconstituer le kit
 
 Locate the extracted directory containing `prepare.py` and `DISTRIBUTION-SHA256SUMS.txt`. From that directory:

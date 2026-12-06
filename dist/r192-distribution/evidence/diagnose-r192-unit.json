@@ -1,0 +1,33 @@
+{
+  "scope": "10 local unit tests (mocked probes and synthetic hints); one real diagnostic in local execution environment, not R192 installation",
+  "python": "3.13.5",
+  "command": "python -B -m unittest -v test_diagnose_r192",
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.007,
+  "sha256": {
+    "diagnose_r192.py": "ba55e5b51fcc85aa83be6c066ae7b2baf2e75d41f2049061f296ceb8013d4238",
+    "test_diagnose_r192.py": "a8c55efe00f5d8340447aec8f7120a98ee5b566a96c4f4aecb016bc0d690b1a7"
+  },
+  "actual": {
+    "exit": 3,
+    "basic": {
+      "linux": true,
+      "x86_64": true,
+      "python_3_13": true,
+      "unprivileged": false
+    },
+    "pip": "available",
+    "tkinter_tcl": "available",
+    "display_hint": true,
+    "namespace_hints": {
+      "unprivileged_userns_clone": "unknown",
+      "user_namespace_count": "enabled_hint"
+    },
+    "preparation_prerequisites_met": false,
+    "gui_verified": false,
+    "isolation_verified": false,
+    "installation_verified": false
+  }
+}
