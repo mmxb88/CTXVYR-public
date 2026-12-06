@@ -49,6 +49,25 @@ For a client that accepts an `mcpServers` object, this is a **template**, not a 
 
 Replace both paths with verified absolute local paths before use. On Windows, when standard-mode qualification permits, use the environment's actual Scripts/ctxvyr.exe path and valid Windows JSON escaping. Confirm the client configuration format before editing. Ask the operator before editing client settings; preserve unrelated servers and existing trust controls. Do not enable automatic approval of tools.
 
+## 3a. Automated directory evaluators — synthetic sessions only
+
+The public alpha intentionally refuses to start a session without an operator-prepared `--config`. An evaluator must not treat an invocation lacking this required argument as a valid tool-discovery attempt. Do not remove the argument, disable trust checks or use a real project journal to make an automated scan pass.
+
+For a disposable Linux standard-mode evaluation, consult the [pinned synthetic fixture and recorded wire evidence](https://github.com/mmxb88/CTXVYR-public/tree/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6). The convenience fixture wrapper is provided for reproduction and was not independently rerun. The pinned evidence includes both the [original failed run](https://github.com/mmxb88/CTXVYR-public/actions/runs/47627927226) and the [successful follow-up](https://github.com/mmxb88/CTXVYR-public/actions/runs/47628327916).
+
+Expected discovery for the exact PyPI version 0.1.0a6.post1 in standard mode:
+
+| Tool | Input | Expected scope |
+| --- | --- | --- |
+| describe | empty object | Describe the advisory session |
+| lookup | keys array, 1–32 nonempty strings | Read exact knowledge keys |
+| audit | empty object | Report explicit rules and contradictions |
+| inspect | empty object | Report stability and logic diagnostics |
+
+Use initialization, initialized notification and tools/list in the negotiated MCP protocol; discovery is distinct from successful execution of each tool. A healthy synthetic fixture and an expired optional hypothesis permitted all four calls in the recorded follow-up. An expired critical constraint intentionally caused inspect to refuse; do not interpret that negative control as a general discovery failure. Strict mode is separate and advertises a narrower tool set.
+
+These records are maintainer-produced standard-mode Linux evidence, not independent certification, provenance attestation, or qualification of the separate R192 release.
+
 ## 4. Verify integration
 
 Using the actual selected MCP client, initialize the local server and request its tool list against a prepared non-sensitive test journal. Verify a documented read-only operation against known test data, and confirm the original journal is unchanged. Retain a sanitized record of package hash, client version, OS, negotiated protocol, observed result and limitations. A successful `--version` alone is not proof of interoperability.
