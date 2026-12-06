@@ -1,0 +1,110 @@
+name: FreeMCP review - exact PyPI alpha
+on:
+  push:
+    branches: [review/freemcp-a6-proof]
+    paths: ['.github/workflows/freemcp-a6-proof.yml']
+permissions: {}
+concurrency:
+  group: freemcp-a6-review
+  cancel-in-progress: false
+jobs:
+  proof:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Download, hash-check, install and exercise only the submitted PyPI release
+        shell: bash
+        env:
+          PIP_INDEX_URL: https://pypi.org/simple
+          PIP_DISABLE_PIP_VERSION_CHECK: '1'
+          PIP_CONFIG_FILE: /dev/null
+          PYTHONNOUSERSITE: '1'
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          mkdir freemcp-a6
+          cd freemcp-a6
+          python3 -m venv venv
+          P="$PWD/venv/bin/python"
+          printf '%s\n' 'ctxvyr==0.1.0a6.post1 --hash=sha256:4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a' > requirements.txt
+          "$P" -m pip download --require-hashes --no-deps --only-binary=:all: -r requirements.txt -d wheels
+          sha256sum wheels/*.whl
+          "$P" -m pip install --no-index --find-links=wheels --require-hashes --no-deps -r requirements.txt
+          "$P" -m pip check
+          "$PWD/venv/bin/ctxvyr" --version
+          "$P" - <<'PY'
+          import base64,csv,hashlib,importlib,importlib.metadata,inspect,io,json,os,platform,subprocess,sys,zipfile
+          from pathlib import Path
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def emit(label,data): print(label,json.dumps(data,sort_keys=True,ensure_ascii=True),flush=True)
+          wheel=next(Path("wheels").glob("*.whl"))
+          assert wheel.name=="ctxvyr-0.1.0a6.post1-py3-none-any.whl"
+          assert sha(wheel)=="4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a"
+          with zipfile.ZipFile(wheel) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))
+              rec=next(n for n in names if n.endswith(".dist-info/RECORD"))
+              rows=list(csv.reader(io.StringIO(z.read(rec).decode())))
+              assert {r[0] for r in rows}==set(names)
+              for name,h,size in rows:
+                  if name==rec:
+                      assert not h and not size
+                      continue
+                  data=z.read(name)
+                  assert size==str(len(data))
+                  assert h=="sha256="+base64.urlsafe_b64encode(hashlib.sha256(data).digest()).decode().rstrip("=")
+              emit("WHEEL_INVENTORY",{"file":wheel.name,"sha256":sha(wheel),"files":len(names),"record_verified":len(rows)-1,"python_source_files":[n for n in names if n.endswith(".py")],"license_files":[n for n in names if "LICENSE" in n],"metadata":z.read(next(n for n in names if n.endswith(".dist-info/METADATA"))).decode()})
+          d=importlib.metadata.distribution("ctxvyr")
+          assert d.version=="0.1.0a6.post1" and not d.requires
+          ep=next(e for e in d.entry_points if e.group=="console_scripts" and e.name=="ctxvyr")
+          pkg=ep.module.split(".")[0]
+          emit("ENVIRONMENT",{"os":platform.system(),"python":sys.version,"entrypoint":ep.value,"package":pkg})
+          journal=importlib.import_module(pkg+".journal")
+          mcp=importlib.import_module(pkg+".mcp_stdio")
+          for module in (journal,mcp,importlib.import_module(pkg+".cli"),importlib.import_module(pkg+".sdk")):
+              assert Path(module.__file__).is_relative_to(Path(sys.prefix))
+          emit("STRICT_SOURCE",{"filter": [line.strip() for line in inspect.getsource(mcp.StdioServer.__init__).splitlines() if "self.tools =" in line or "if trust_provider is not None" in line]})
+          root=(Path.cwd()/"synthetic-journal").resolve()
+          project="freemcp-demo"
+          at="2026-01-01T00:00:00.000000Z"
+          as_of="2026-01-03T00:00:00.000000Z"
+          def constraint(ident,key,value,expires=None):
+              return dict(id=ident,key=key,kind="constraint",version=1,at=at,source="synthetic-fixture",value=value,supersedes=None,expires=expires,evidence=[])
+          events=[constraint("c1","region","Quebec"),constraint("c2","lease","synthetic", "2026-01-02T00:00:00.000000Z")]
+          with journal.Journal(root,project) as j:
+              cursor=j.commit("fixture-1",events)
+          assert cursor==2
+          db=next(root.glob("*.sqlite3"))
+          before=sha(db)
+          cli=Path(sys.prefix)/"bin"/"ctxvyr"
+          config=Path.cwd()/"session.json"
+          out=subprocess.check_output([str(cli),"config","--root",str(root),"--project",project,"--source-epoch","synthetic-epoch-1","--as-of",as_of],timeout=10)
+          config.write_bytes(out)
+          emit("FIXTURE",{"events":events,"checkpoint":"fixture-1","config":json.loads(out),"before_sha256":before})
+          def rpc(i,method,params):
+              return dict(jsonrpc="2.0",id=i,method=method,params=params)
+          requests=[rpc(1,"initialize",dict(protocolVersion="2025-06-18",capabilities={},clientInfo=dict(name="freemcp-review",version="1"))),dict(jsonrpc="2.0",method="notifications/initialized"),rpc(2,"tools/list",{}),rpc(3,"tools/call",dict(name="describe",arguments={})),rpc(4,"tools/call",dict(name="lookup",arguments={"keys":["region","lease","missing"]})),rpc(5,"tools/call",dict(name="audit",arguments={})),rpc(6,"tools/call",dict(name="inspect",arguments={}))]
+          wire="".join(json.dumps(r,separators=(",",":"))+"\n" for r in requests)
+          p=subprocess.run([str(cli),"mcp","--config",str(config)],input=wire,text=True,capture_output=True,timeout=30)
+          emit("MCP_REQUESTS",requests)
+          print("MCP_STDOUT_BEGIN",flush=True)
+          print(p.stdout,end="",flush=True)
+          print("MCP_STDOUT_END",flush=True)
+          emit("PROCESS",{"returncode":p.returncode,"stderr":p.stderr,"before_sha256":before,"after_sha256":sha(db)})
+          assert p.returncode==0 and sha(db)==before
+          responses={r["id"]:r for r in map(json.loads,p.stdout.splitlines())}
+          assert set(responses)==set(range(1,7))
+          assert responses[1]["result"]["protocolVersion"]=="2025-06-18"
+          tools=responses[2]["result"]["tools"]
+          assert [t["name"] for t in tools]==["describe","lookup","audit","inspect"]
+          for t in tools:
+              assert t["annotations"]["readOnlyHint"] is True
+          for i in (3,4,5,6):
+              assert responses[i]["result"]["isError"] is False
+          lookup=json.loads(responses[4]["result"]["content"][0]["text"])
+          assert lookup["statuses"]==[{"key":"lease","status":"expired"},{"key":"missing","status":"missing"},{"key":"region","status":"available"}]
+          assert len(lookup["entries"])==1 and lookup["entries"][0]["value"]=="Quebec"
+          assert lookup["action_authorized"] is False
+          emit("REVIEW_RESULT",{"status":"PASS","protocol":"2025-06-18","tools":tools,"readonly_source_unchanged":True,"lookup":lookup,"model_calls":0,"strict_mode_executed":False})
+          PY
