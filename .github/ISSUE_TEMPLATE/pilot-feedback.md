@@ -4,11 +4,17 @@ about: Share a sanitized installation or demonstration result (FR/EN)
 title: "[Pilot] "
 ---
 
-**Version / Version :** (a7 standalone or other explicitly identified release)
+**Version / Version :** (R192 / R19 / a7 / other explicitly identified release)
 
 **Linux distribution and Python version / Distribution Linux et version Python :**
 
+**Archive SHA-256 verified / SHA-256 de l'archive vérifié :** yes / no / not attempted
+
+**R192 dependency preparation / Préparation des dépendances R192 :** PyPI download / exact local cache / blocked / not applicable
+
 **Installation / Installation :** completed / blocked / not attempted
+
+**R192 dashboard or CLI / Interface graphique ou CLI R192 :** completed / blocked / not applicable
 
 **Synthetic demonstration / Démonstration fictive :** completed / blocked / not attempted
 
