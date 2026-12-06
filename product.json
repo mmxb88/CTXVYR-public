@@ -117,5 +117,20 @@
     "feedbackUrl": "https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md",
     "quickstartUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r19-quickstart.md",
     "testerInvitationUrl": "https://github.com/mmxb88/CTXVYR-public/issues/1"
+  },
+  "developmentPreview": {
+    "release": "R192",
+    "status": "locally qualified experimental candidate; public archive upload pending",
+    "target": "Linux x86-64, CPython 3.13",
+    "archive": "CTXVYR-R192-distribution-preview.zip",
+    "archiveBytes": 372858,
+    "archiveSha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
+    "publicDownloadAvailable": false,
+    "consolidatedQualificationChecks": 204,
+    "localPreparationChecks": 7,
+    "liveDependencyAcquisitionQualified": false,
+    "productionCertified": false,
+    "noticeUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-release-notes.md",
+    "auditUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/dist/r192-distribution/release-audit.json"
   }
 }
