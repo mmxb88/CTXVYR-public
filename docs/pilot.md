@@ -1,6 +1,17 @@
 # CTXVYR — Early developer evaluation / Évaluation développeur
 
-**Status:** free experimental Linux evaluation, not a production release or a paid service. CTXVYR maintains versioned project context in a local journal and retrieves selected knowledge. Two experimental Linux downloads are available. The steps below apply to the standalone a7 alpha, not to the R19 kit.
+**Status:** free experimental Linux evaluation, not a production release or a paid service. CTXVYR maintains versioned project context in a local journal and retrieves selected knowledge. Three experimental Linux downloads are available. Choose the distribution matching your intended evaluation; do not mix their installation steps.
+
+## R192 — latest public Linux preview / Dernière préversion publique Linux
+
+**[Download R192 / Télécharger R192](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip)** · [Release and checksum / Publication et empreinte](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview) · [Qualification and limitations / Qualification et limites](r192-preview.md).
+
+- Linux x86-64, CPython 3.13; local dashboard, CLI and recovery evaluation. / Interface graphique locale, CLI et évaluation de la récupération.
+- Archive: 372858 bytes; SHA-256: `4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6`.
+- 29 third-party wheels must be acquired separately using the exact pinned manifest. Live PyPI acquisition is not yet qualified. Stop on any missing or mismatched artifact; do not use the a7 instructions below for R192. / Dépendances tierces à récupérer selon les empreintes imposées ; arrêter en cas d'écart. Ne pas appliquer les commandes a7 à R192.
+- Use synthetic data and isolated evaluation only; no production certification, payment or subscription required. / Données fictives et environnement isolé uniquement ; aucun abonnement requis.
+
+To report an installation blocker or a successful trial, use the [bilingual pilot feedback form](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md). Select R192 explicitly. / Pour tout retour, indiquez R192 explicitement.
 
 ## R19 Linux pilot / Pilote Linux R19
 
