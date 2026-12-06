@@ -38,7 +38,7 @@ Share the public Product Hunt launch link only after verifying the launch is liv
 
 Introducing CTXVYR, an experimental local-first context engineering engine for AI agents. It is designed to maintain project continuity, retrieve bounded context, preserve evidence provenance and resume from validated checkpoints. The public Python runtime is MIT-licensed and free. Feedback from developers working on agent memory and local MCP integration is welcome.
 
-Try the standalone Linux x86-64 a7 alpha (experimental local evaluation, no official MCP SDK): https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux
+Try the latest Linux x86-64 R192 preview: https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview — experimental local evaluation with GUI and CLI; requires pinned dependencies. The earlier a7 and R19 downloads remain available.
 
 PyPI alpha: https://pypi.org/project/ctxvyr/0.1.0a6.post1/
 
@@ -52,7 +52,7 @@ Optional support: https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05 — first 30 da
 
 Découvrez CTXVYR, un moteur expérimental d'ingénierie du contexte local pour les agents IA. Il vise à préserver la continuité des projets, récupérer le contexte sous limites explicites, conserver la provenance des preuves et reprendre depuis des points de contrôle validés. Le moteur Python public est gratuit sous licence MIT. Les retours des développeurs travaillant sur la mémoire des agents et les intégrations MCP locales sont bienvenus.
 
-Essayer l'alpha autonome Linux x86-64 a7 (évaluation locale expérimentale, sans SDK MCP officiel) : https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux
+Essayer la préversion Linux x86-64 R192 : https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview — évaluation locale expérimentale avec interface graphique et CLI ; dépendances épinglées à récupérer séparément.
 
 Alpha PyPI : https://pypi.org/project/ctxvyr/0.1.0a6.post1/
 
