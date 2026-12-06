@@ -4,7 +4,7 @@ Official PyPI experimental release: 0.1.0a6.post1. GitHub standalone Linux exper
 
 ## R192 — public Linux preview / Préversion Linux publique
 
-R192 is available as an experimental GitHub prerelease since December 6, 2026. Local dashboard, CLI, catalog administration and recovery. The original installed candidate passed 204 checks; the lightweight preparation passed 7 local tests. Linux x86-64, CPython 3.13; pinned dependency acquisition from PyPI is not yet qualified. Not a production-certified release or a new PyPI version.
+R192 is available as an experimental GitHub prerelease since December 6, 2026. Local dashboard, CLI, catalog administration and recovery. The original installed candidate passed 204 checks; the lightweight preparation passed 7 local tests. Linux x86-64, CPython 3.13; PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. Not a production-certified release or a new PyPI version.
 
 R192 est disponible gratuitement en préversion expérimentale Linux, avec interface graphique et CLI. Les dépendances tierces doivent être récupérées séparément selon les empreintes imposées.
 

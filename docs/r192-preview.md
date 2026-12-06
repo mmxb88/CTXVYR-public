@@ -36,9 +36,9 @@ A separate candidate preserves the exact 12 CTXVYR wheels and original applicati
 - Published archive: `CTXVYR-R192-distribution-preview.zip`, 372858 bytes.
 - SHA-256: `4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6`.
 - 7 local preparation tests passed, including reconstruction of all 114 original kit files with exact hashes using the retained original wheel cache. Missing, changed and extra files are refused.
-- Live PyPI acquisition is not yet qualified. Do not substitute newer dependencies or bypass the pinned manifest.
+- PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. [Evidence](https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64). Do not substitute newer dependencies or bypass the pinned manifest.
 - All 41 original wheels contain license files. This is a metadata and notice inventory, not a complete legal or native dependency review. The lightweight candidate excludes all 29 third-party SDK wheels; CTXVYR wheels retain their MIT notices.
 
 GitHub release metadata confirms the exact size and SHA-256; the maintainer's PC reported a successful anonymous download with matching bytes. Existing R192 qualification and public alpha downloads are unchanged. No production certification or new PyPI release.
 
-**FR :** une variante légère de 373 Ko a été construite et testée. Elle reconstitue les 114 fichiers originaux depuis un cache exact. La publication et le téléchargement anonyme ont été confirmés ; l'acquisition réseau des dépendances reste à qualifier.
+**FR :** une variante légère de 373 Ko a été construite et testée. Elle reconstitue les 114 fichiers originaux depuis un cache exact. La publication et le téléchargement anonyme ont été confirmés ; l'acquisition PyPI et l'installation neuve ont depuis été vérifiées sous Debian WSL2 x86-64 / CPython 3.13.5.

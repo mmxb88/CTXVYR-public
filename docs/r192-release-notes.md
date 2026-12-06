@@ -11,7 +11,7 @@
 - Includes administration CLI, local graphical dashboard, authenticated catalog renewal and the experimental broker and recovery components.
 - Original consolidated R192 qualification: 204 checks. Separate preparation variant: 7 local tests using the exact retained wheel cache.
 - [Static archive audit](../dist/r192-distribution/release-audit.json): 102 manifest entries, 12 pure-Python MIT CTXVYR wheels and 173 wheel RECORD entries verified. Targeted checks for private-key headers and common GitHub, Stripe and AWS access-token formats found no matches. This is not a comprehensive security, provenance or license audit.
-- 29 third-party wheels are omitted and must be acquired with the original pinned hashes. Live PyPI retrieval is not qualified.
+- 29 third-party wheels are omitted and must be acquired with the original pinned hashes. PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. [Evidence](https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64).
 
 ## Historical publication procedure (completed; do not repeat)
 
@@ -21,7 +21,7 @@
 4. Attach the exact ZIP and include its SHA-256 and the experimental status in the release notes. Keep the original PyPI alpha and R19 downloads available.
 5. Download the published asset independently, verify its exact hash and size, then update the public README, product.json, llms.txt and site with the confirmed link. This publication has now been completed; do not create a duplicate.
 
-No paid services, automatic PyPI publication, or claim of production certification are required. Do not upload the 10.1 MB bundled-SDK archive instead. Do not claim a successful network installation, external adoption or independent security certification.
+No paid services, automatic PyPI publication, or claim of production certification are required. Do not upload the 10.1 MB bundled-SDK archive instead. Do not generalize the verified acquisition and subsequent offline installation to other platforms, or claim external adoption or independent security certification.
 
 ## Tested transfer helper
 
@@ -29,6 +29,6 @@ No paid services, automatic PyPI publication, or claim of production certificati
 
 ## FR
 
-R192 est un aperçu Linux expérimental avec interface graphique locale et CLI. Le candidat léger préserve les composants CTXVYR et omet les dépendances tierces. Les vérifications statiques de l'archive ont réussi, le téléchargement public a été confirmé ; seule l'acquisition réseau des dépendances reste à qualifier. Le moteur MIT demeure gratuit ; aucun changement au soutien facultatif.
+R192 est un aperçu Linux expérimental avec interface graphique locale et CLI. Le candidat léger préserve les composants CTXVYR et omet les dépendances tierces. Les vérifications statiques de l'archive ont réussi, le téléchargement public a été confirmé ; Acquisition PyPI et installation neuve vérifiées sous Debian WSL2 x86-64 / CPython 3.13.5. Le moteur MIT demeure gratuit ; aucun changement au soutien facultatif.
 
 [Qualification et limitations](r192-preview.md) · [Préparation et tests](../dist/r192-distribution)

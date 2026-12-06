@@ -128,7 +128,7 @@
     "publicDownloadAvailable": true,
     "consolidatedQualificationChecks": 204,
     "localPreparationChecks": 7,
-    "liveDependencyAcquisitionQualified": false,
+    "liveDependencyAcquisitionQualified": true,
     "productionCertified": false,
     "noticeUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-release-notes.md",
     "auditUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/dist/r192-distribution/release-audit.json",
@@ -137,6 +137,16 @@
     "publishedAt": "2026-12-06T22:38:33Z",
     "githubAssetId": 842852951,
     "githubDigestVerified": true,
-    "anonymousDownloadVerification": "maintainer-reported matching SHA-256 and size"
+    "anonymousDownloadVerification": "maintainer-reported matching SHA-256 and size",
+    "liveDependencyQualification": {
+      "environment": "Debian WSL2 x86-64 / CPython 3.13.5",
+      "date": "2026-12-06",
+      "thirdPartyWheelsDownloaded": 29,
+      "originalFilesVerified": 114,
+      "installedDistributions": 41,
+      "pipCheckPassed": true,
+      "evidenceUrl": "https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64",
+      "independentCertification": false
+    }
   }
 }

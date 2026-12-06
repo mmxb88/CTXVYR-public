@@ -14,7 +14,7 @@ CTXVYR aide les développeurs et intégrateurs d'agents IA à préserver la cont
 
 ## Distribution and membership
 
-- [R192 public Linux preview](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) — local graphical dashboard, CLI, catalog administration and recovery. Original installed candidate: 204 checks passed; separate lightweight preparation: 7 local checks. Linux x86-64 / CPython 3.13. The 29 third-party wheels are acquired separately with pinned hashes; live acquisition is not yet qualified. [Scope and checksum](r192-preview.md) · [Feedback](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md). No subscription required.
+- [R192 public Linux preview](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) — local graphical dashboard, CLI, catalog administration and recovery. Original installed candidate: 204 checks passed; separate lightweight preparation: 7 local checks. Linux x86-64 / CPython 3.13. The 29 third-party wheels are acquired separately with pinned hashes; PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. [Scope and checksum](r192-preview.md) · [Feedback](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md). No subscription required.
 
 - [Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) — public product showcase.
 
