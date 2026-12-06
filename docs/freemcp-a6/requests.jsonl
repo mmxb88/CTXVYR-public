@@ -1,0 +1,7 @@
+{"id":1,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"freemcp-review","version":"1"},"protocolVersion":"2025-06-18"}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"id":2,"jsonrpc":"2.0","method":"tools/list","params":{}}
+{"id":3,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{},"name":"describe"}}
+{"id":4,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"keys":["region","lease","missing"]},"name":"lookup"}}
+{"id":5,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{},"name":"audit"}}
+{"id":6,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{},"name":"inspect"}}
