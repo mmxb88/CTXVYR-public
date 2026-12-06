@@ -6,6 +6,10 @@
 
 CTXVYR (anciennement AI Context Optimizer) est un moteur expérimental conçu pour préserver la continuité des projets, organiser les preuves et reconstruire le contexte pertinent pour les assistants IA. Il complète les modèles de langage sans remplacer leur jugement.
 
+[![Listed on FreeMCP](https://freemcp.in/badges/listed.svg)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
+
+**CTXVYR est référencé sur [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) depuis le 6 décembre 2026**, pour la version PyPI 0.1.0a6.post1 et ses quatre outils MCP en mode standard. Documentation examinée et preuves du mainteneur reconnues séparément. [Décision publique](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853) · [Preuves reproductibles](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md). Ce référencement ne constitue pas une certification indépendante de sécurité ou de production.
+
 **[Site officiel](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Essayer gratuitement le pilote Linux R19](docs/r19-quickstart.md) · [Alpha PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Soutenir le développement](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Partager CTXVYR](docs/launch.md)**
 
 ## À quoi sert CTXVYR ?
