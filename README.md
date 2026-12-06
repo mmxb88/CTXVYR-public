@@ -6,7 +6,7 @@
 
 CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining project continuity, preserving evidence and reconstructing relevant context for AI assistants. It complements language models rather than replacing their judgment.
 
-[![PyPI](https://img.shields.io/pypi/v/ctxvyr?include_prereleases)](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/ctxvyr?include_prereleases)](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Listed on FreeMCP](https://freemcp.in/badges/listed.svg)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
 
 **[Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Try the free Linux R19 pilot](docs/r19-quickstart.md) · [PyPI alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
 
@@ -55,8 +55,9 @@ ctxvyr --version
 
 The earlier GitHub wheel retains the distribution name `ai-context-optimizer` and command `aco`. For new installations use the verified PyPI distribution `ctxvyr` and command `ctxvyr`.
 
-## Registry preparation
+## Registry and directory status
 
+- [FreeMCP listing](https://freemcp.in/servers/mmxb88-ctxvyr-public) — approved and published on December 6, 2026, for PyPI 0.1.0a6.post1 and its four standard-mode MCP tools. Status: Documentation reviewed; maintainer-provided runtime evidence acknowledged separately. [Maintainer decision](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853) · [Reproducible evidence](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md). This is not independent security or production certification.
 - [Registry publication status and draft metadata](docs/registry/README.md)
 - Namespace: `io.github.mmxb88/ctxvyr`. Third-party directories list the PyPI alpha under this namespace; direct confirmation from the official registry API is pending.
 
