@@ -28,3 +28,17 @@ R192 regroupe les améliorations jusqu'à R191, incluant l'administration, le re
 Synthetic data, no real-model or new crash/reboot qualification on R192, no native Windows/macOS, no runtime systemd test, no production or independent security certification. Trusted installation, operator and dedicated Linux service UID required. Review third-party redistribution terms before public binary upload. No paid placement or new commercial promise.
 
 Created by Maher Daoud Brikci. CTXVYR application sources under MIT; third-party wheels retain their own terms.
+
+## Lightweight distribution candidate — 2026-12-06
+
+A separate candidate preserves the exact 12 CTXVYR wheels and original application files, omitting 29 third-party SDK wheels. The [preparation code and tests](../dist/r192-distribution) are publicly available; the archive itself is not yet uploaded.
+
+- Expected archive: `CTXVYR-R192-distribution-preview.zip`, 372858 bytes.
+- SHA-256: `4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6`.
+- 7 local preparation tests passed, including reconstruction of all 114 original kit files with exact hashes using the retained original wheel cache. Missing, changed and extra files are refused.
+- Live PyPI acquisition is not yet qualified. Do not substitute newer dependencies or bypass the pinned manifest.
+- All 41 original wheels contain license files. This is a metadata and notice inventory, not a complete legal or native dependency review. The lightweight candidate excludes all 29 third-party SDK wheels; CTXVYR wheels retain their MIT notices.
+
+Public archive upload remains pending. Existing R192 qualification and public alpha downloads are unchanged. No production certification or new PyPI release.
+
+**FR :** une variante légère de 373 Ko a été construite et testée. Elle reconstitue les 114 fichiers originaux depuis un cache exact. Les téléchargements réseau et la publication de l'archive restent à vérifier.
