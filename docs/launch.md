@@ -2,6 +2,14 @@
 
 Official PyPI experimental release: 0.1.0a6.post1. GitHub standalone Linux experimental alpha: 0.1.0a7. Created by Maher Daoud Brikci.
 
+## R192 — public Linux preview / Préversion Linux publique
+
+R192 is available as an experimental GitHub prerelease since December 6, 2026. Local dashboard, CLI, catalog administration and recovery. The original installed candidate passed 204 checks; the lightweight preparation passed 7 local tests. Linux x86-64, CPython 3.13; pinned dependency acquisition from PyPI is not yet qualified. Not a production-certified release or a new PyPI version.
+
+R192 est disponible gratuitement en préversion expérimentale Linux, avec interface graphique et CLI. Les dépendances tierces doivent être récupérées séparément selon les empreintes imposées.
+
+[Download / Télécharger](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [Release / Publication](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview) · [Scope / Périmètre](r192-preview.md)
+
 ## Product Hunt launch / Lancement Product Hunt
 
 The CTXVYR launch has been accepted and scheduled by Product Hunt for December 8, 2026, at 00:01 Pacific / 03:01 Quebec time. This is a scheduled launch, not a claim of current live ranking or adoption. No paid advertising is planned.
