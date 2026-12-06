@@ -9,6 +9,7 @@
 - [R19 quickstart](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r19-quickstart.md): checksum verification, offline installation and synthetic demonstration.
 - [Call for independent testers](https://github.com/mmxb88/CTXVYR-public/issues/1): voluntary evaluation invitation, not an adoption report.
 - [Pilot feedback](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md): public bilingual feedback form; synthetic, sanitized details only.
+- [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public): approved listing for PyPI 0.1.0a6.post1 and all four standard-mode MCP tools, December 6, 2026. Documentation reviewed; maintainer runtime evidence acknowledged separately, not independent security certification. [Decision](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853).
 - [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/): installable public alpha.
 - [Installation](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/installation.md): local stdio integration and requirements.
 - [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md): scope and limitations.
