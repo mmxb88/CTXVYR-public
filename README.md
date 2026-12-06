@@ -10,7 +10,7 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 **[Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Try the free Linux R19 pilot](docs/r19-quickstart.md) · [PyPI alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
 
-**Latest development preview (R192):** [qualification, features and public upload status](docs/r192-preview.md). The consolidated Linux candidate includes the native dashboard and administration CLI; its complete public download is pending. Existing downloads below remain the supported experimental public artifacts.
+**Latest Linux preview (R192):** [Download ZIP (373 kB)](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [GitHub prerelease](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview) · [Qualification and installation](docs/r192-preview.md). Includes the local graphical dashboard and administration CLI. Requires pinned third-party wheels; live dependency acquisition is not yet qualified. Separate from PyPI and not production-certified.
 
 ## What CTXVYR is designed to do
 
