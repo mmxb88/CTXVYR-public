@@ -23,6 +23,10 @@
 
 No paid services, automatic PyPI publication, or claim of production certification are required. Do not upload the 10.1 MB bundled-SDK archive instead. Do not claim a successful network installation, external adoption or independent security certification.
 
+## Tested transfer helper
+
+[Publication script](../dist/r192-distribution/publish_r192.py) · [Eight local tests](../dist/r192-distribution/test_publish_r192.py). The script pins the exact archive and documentation commit `f6ea54e403621f42a03cdad40a66383e8b8bb2e4`. It checks the release and tag inventory, creates a draft only, and verifies the downloaded bytes before an explicit separate publish operation. Both authenticated readbacks are required; independent anonymous download verification remains a separate step. The eight tests were rerun successfully on December 6, 2026 with simulated GitHub calls. The real upload has not run. No release or matching tag was present when checked. Use a trusted authenticated GitHub CLI environment; never place a token in the script.
+
 ## FR
 
 R192 est un aperçu Linux expérimental avec interface graphique locale et CLI. Le candidat léger préserve les composants CTXVYR et omet les dépendances tierces. Les vérifications statiques de l'archive ont réussi, mais le téléchargement public et l'acquisition réseau des dépendances restent à confirmer. Le moteur MIT demeure gratuit ; aucun changement au soutien facultatif.
