@@ -2,7 +2,7 @@
 
 **Local-first context optimization and cognitive integrity for AI agents.**
 
-Official PyPI release: **0.1.0a6.post1 (experimental alpha)**. GitHub also distributes **0.1.0a7 (standalone experimental Linux x86-64 alpha)**. Created by **Maher Daoud Brikci**. Copyright (c) 2026 Maher Daoud Brikci. MIT License.
+Official PyPI release: **0.1.0a6.post1 (experimental alpha)**. GitHub also distributes **0.1.0a7 (standalone experimental Linux x86-64 alpha)**. The latest public Linux preview is **[R192](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview)** (December 6, 2026). Created by **Maher Daoud Brikci**. Copyright (c) 2026 Maher Daoud Brikci. MIT License.
 
 ## English description
 
@@ -13,6 +13,8 @@ CTXVYR helps developers and AI agent integrators maintain project continuity thr
 CTXVYR aide les développeurs et intégrateurs d'agents IA à préserver la continuité des projets grâce à un journal transactionnel local, à la récupération bornée du contexte, à la traçabilité des preuves et aux points de reprise validés. Son interface MCP expérimentale fonctionne localement via stdio.
 
 ## Distribution and membership
+
+- [R192 public Linux preview](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) — local graphical dashboard, CLI, catalog administration and recovery. Original installed candidate: 204 checks passed; separate lightweight preparation: 7 local checks. Linux x86-64 / CPython 3.13. The 29 third-party wheels are acquired separately with pinned hashes; live acquisition is not yet qualified. [Scope and checksum](r192-preview.md) · [Feedback](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md). No subscription required.
 
 - [Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) — public product showcase.
 
@@ -34,7 +36,7 @@ FreeMCP a approuvé et publié CTXVYR le 6 décembre 2026 pour cette version PyP
 
 Name: CTXVYR. Category: AI developer tools / context engineering. Maintainer: mmxb88. Transport: local stdio (not a hosted remote endpoint). Installation: `python -m pip install ctxvyr==0.1.0a6.post1`. Runtime use requires an existing local journal and valid session JSON. Strict trust mode is experimental and POSIX-only. Official MCP registry publication is not confirmed.
 
-The public release is not certified for production. Native Windows/macOS qualification is incomplete. Do not infer universal cognitive accuracy, hallucination elimination or token savings. Private candidate releases and research data are not included.
+The public release is not certified for production. Native Windows/macOS qualification is incomplete. Do not infer universal cognitive accuracy, hallucination elimination or token savings. Unreleased research data are not included; R192 is a separate published GitHub prerelease.
 
 ## Machine-readable facts
 
