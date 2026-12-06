@@ -27,6 +27,23 @@
       "version": "0.1.0a6.post1",
       "directRegistryConfirmation": false,
       "evidenceUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/registry/README.md"
+    },
+    "freeMcpListing": {
+      "status": "approved and published",
+      "confirmedOn": "2026-12-06",
+      "version": "0.1.0a6.post1",
+      "url": "https://freemcp.in/servers/mmxb88-ctxvyr-public",
+      "decisionUrl": "https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853",
+      "reviewLabel": "Documentation reviewed",
+      "maintainerRuntimeEvidenceAcknowledged": true,
+      "independentSecurityCertification": false,
+      "standardModeTools": [
+        "describe",
+        "lookup",
+        "audit",
+        "inspect"
+      ],
+      "evidenceUrl": "https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md"
     }
   },
   "categories": [
