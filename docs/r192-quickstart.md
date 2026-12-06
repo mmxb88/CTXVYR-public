@@ -19,6 +19,12 @@ unzip CTXVYR-R192-distribution-preview.zip -d r192-extracted
 
 Stop if the checksum fails or extraction reports an error; do not execute files until verified. / Arrêtez en cas d'échec. Inspectez l'archive dans un environnement isolé.
 
+### Optional preflight / Prévalidation facultative
+
+Download and review the separate [preflight helper](../dist/r192-distribution/preflight_r192.py) from this repository before use. Run `python3.13 -B preflight_r192.py CTXVYR-R192-distribution-preview.zip` in a trusted workspace. Exit 0 means archive integrity and basic platform prerequisites passed; 2 means archive verification failed; 3 means platform prerequisites are not met. The helper does not extract, install, check pip availability, download dependencies or establish isolation. It does not replace the pinned manifest or operator review. / Cet outil ne fait qu'une vérification préalable, sans installation.
+
+Eight local unit tests passed on CPython 3.13.5 using synthetic bytes and mocked readiness outcomes. No new real archive download or installation was performed for this helper.
+
 ## 3. Reconstruct the kit / Reconstituer le kit
 
 Locate the extracted directory containing `prepare.py` and `DISTRIBUTION-SHA256SUMS.txt`. From that directory:

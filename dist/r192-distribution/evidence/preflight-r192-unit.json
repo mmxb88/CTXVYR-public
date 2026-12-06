@@ -1,0 +1,13 @@
+{
+  "scope": "local synthetic unit tests; no real archive, no install; readiness outcomes mocked",
+  "python": "3.13.5",
+  "command": "python -B -m unittest -v test_preflight_r192",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.009,
+  "sha256": {
+    "preflight_r192.py": "a2ebb820678f9bf3057aa176886f3a152a4d8fe5b7b5d731782a7a92d05270d1",
+    "test_preflight_r192.py": "a5e9111d98a832e70385566558ab14d388fb1ef25af6d84ce8709a7d20dc70e8"
+  }
+}
