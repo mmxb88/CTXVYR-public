@@ -1,0 +1,635 @@
+{
+  "source": {
+    "run": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47628327916",
+    "job": 146014810687,
+    "commit": "7b475d8fa987c8edceadfc5d5546a2de27acb83e",
+    "conclusion": "success"
+  },
+  "environment": {
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "wheel_sha256": "4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a"
+  },
+  "diagnostics": [
+    {
+      "case": "original-expired-critical",
+      "diagnostic": {
+        "exception": "Conflict",
+        "message": "critical entry unavailable: c2",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 35, in <module>\n  File \"/home/runner/work/_temp/ctxvyr-inspect/venv/lib/python3.12/site-packages/aco/sdk.py\", line 110, in inspect\n    stability = json.loads(self.assess(**stability_options))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/ctxvyr-inspect/venv/lib/python3.12/site-packages/aco/sdk.py\", line 91, in assess\n    return self._read(assess_stability, ('aco-stability-v1',),\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/ctxvyr-inspect/venv/lib/python3.12/site-packages/aco/sdk.py\", line 65, in _read\n    raw = operation(self.journal, as_of=self.as_of, **options)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/ctxvyr-inspect/venv/lib/python3.12/site-packages/aco/stability.py\", line 45, in assess_stability\n    context = json.loads(build_context(snapshot, as_of=as_of, budget_bytes=context_bytes))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/_temp/ctxvyr-inspect/venv/lib/python3.12/site-packages/aco/context.py\", line 38, in build_context\n    raise Conflict('critical entry unavailable: ' + e['id'])\naco.journal.Conflict: critical entry unavailable: c2\n"
+      }
+    },
+    {
+      "case": "healthy-critical",
+      "diagnostic": {
+        "status": "review_required"
+      }
+    },
+    {
+      "case": "expired-optional",
+      "diagnostic": {
+        "status": "review_required"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "after_sha256": "b4a38cf27b65cb5497e6b0272942ae198a69bb04d0c945e90494ee2f00940a7d",
+      "before_sha256": "b4a38cf27b65cb5497e6b0272942ae198a69bb04d0c945e90494ee2f00940a7d",
+      "case": "original-expired-critical",
+      "config": {
+        "as_of": "2026-01-03T00:00:00.000000Z",
+        "project": "freemcp-demo",
+        "root": "/home/runner/work/_temp/ctxvyr-inspect/original-expired-critical",
+        "schema": "aco-local-v1",
+        "source_epoch": "synthetic-epoch-1"
+      },
+      "events": [
+        {
+          "at": "2026-01-01T00:00:00.000000Z",
+          "evidence": [],
+          "expires": null,
+          "id": "c1",
+          "key": "region",
+          "kind": "constraint",
+          "source": "synthetic-fixture",
+          "supersedes": null,
+          "value": "Quebec",
+          "version": 1
+        },
+        {
+          "at": "2026-01-01T00:00:00.000000Z",
+          "evidence": [],
+          "expires": "2026-01-02T00:00:00.000000Z",
+          "id": "c2",
+          "key": "lease",
+          "kind": "constraint",
+          "source": "synthetic-fixture",
+          "supersedes": null,
+          "value": "synthetic",
+          "version": 1
+        }
+      ],
+      "responses": [
+        {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "capabilities": {
+              "tools": {}
+            },
+            "protocolVersion": "2025-06-18",
+            "serverInfo": {
+              "name": "ai-context-optimizer",
+              "version": "0.1"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "tools": [
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Describe the pinned advisory cognitive session.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "describe"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Retrieve exact knowledge keys and current evidence.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "keys": {
+                      "items": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "maxItems": 32,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "keys"
+                  ],
+                  "type": "object"
+                },
+                "name": "lookup"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Audit explicit rules and contradictions; not truth.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "audit"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Combine stability and logic diagnostics; not authorization.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "inspect"
+              }
+            ]
+          }
+        },
+        {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"project\":\"freemcp-demo\",\"resume_token\":\"9298da57f97e4acf5eab30ee6c82a70939e3080c7669bdfc101687c87698d9e6\",\"schema\":\"aco-sdk-session-v1\",\"truth_verified\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"complete_context\":false,\"cursor\":2,\"decoded_rows\":2,\"entries\":[{\"at\":\"2026-01-01T00:00:00.000000Z\",\"evidence\":[],\"expires\":null,\"id\":\"c1\",\"key\":\"region\",\"kind\":\"constraint\",\"source\":\"synthetic-fixture\",\"supersedes\":null,\"value\":\"Quebec\",\"version\":1}],\"input_bytes\":542,\"project\":\"freemcp-demo\",\"schema\":\"aco-retrieval-v1\",\"statuses\":[{\"key\":\"lease\",\"status\":\"expired\"},{\"key\":\"missing\",\"status\":\"missing\"},{\"key\":\"region\",\"status\":\"available\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 5,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"conflict_reviews\":[],\"cursor\":2,\"disagreements\":[],\"issues\":[{\"id\":\"c2\",\"reason\":\"critical_unavailable\"}],\"matched_rules\":[],\"project\":\"freemcp-demo\",\"quarantined\":[],\"review_receipts_persisted\":false,\"schema\":\"aco-logic-audit-v2\",\"status\":\"review_required\",\"syntactic_matches\":[],\"truth_verified\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 6,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"error\":\"cognitive_read_refused\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "after_sha256": "28768eddd9b2b9ec9988e9a06e7a961c65e57461693aa2ac52ba7791772ff9bf",
+      "before_sha256": "28768eddd9b2b9ec9988e9a06e7a961c65e57461693aa2ac52ba7791772ff9bf",
+      "case": "healthy-critical",
+      "config": {
+        "as_of": "2026-01-03T00:00:00.000000Z",
+        "project": "freemcp-demo",
+        "root": "/home/runner/work/_temp/ctxvyr-inspect/healthy-critical",
+        "schema": "aco-local-v1",
+        "source_epoch": "synthetic-epoch-1"
+      },
+      "events": [
+        {
+          "at": "2026-01-01T00:00:00.000000Z",
+          "evidence": [],
+          "expires": null,
+          "id": "c1",
+          "key": "region",
+          "kind": "constraint",
+          "source": "synthetic-fixture",
+          "supersedes": null,
+          "value": "Quebec",
+          "version": 1
+        },
+        {
+          "at": "2026-01-01T00:00:00.000000Z",
+          "evidence": [],
+          "expires": null,
+          "id": "c2",
+          "key": "lease",
+          "kind": "constraint",
+          "source": "synthetic-fixture",
+          "supersedes": null,
+          "value": "synthetic",
+          "version": 1
+        }
+      ],
+      "responses": [
+        {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "capabilities": {
+              "tools": {}
+            },
+            "protocolVersion": "2025-06-18",
+            "serverInfo": {
+              "name": "ai-context-optimizer",
+              "version": "0.1"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "tools": [
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Describe the pinned advisory cognitive session.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "describe"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Retrieve exact knowledge keys and current evidence.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "keys": {
+                      "items": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "maxItems": 32,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "keys"
+                  ],
+                  "type": "object"
+                },
+                "name": "lookup"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Audit explicit rules and contradictions; not truth.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "audit"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Combine stability and logic diagnostics; not authorization.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "inspect"
+              }
+            ]
+          }
+        },
+        {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"project\":\"freemcp-demo\",\"resume_token\":\"812b68b9426b8fc77c3f0ad2c39a8a11eb5eee371162ff3f3856cf2c08fdd4b7\",\"schema\":\"aco-sdk-session-v1\",\"truth_verified\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"complete_context\":false,\"cursor\":2,\"decoded_rows\":2,\"entries\":[{\"at\":\"2026-01-01T00:00:00.000000Z\",\"evidence\":[],\"expires\":null,\"id\":\"c2\",\"key\":\"lease\",\"kind\":\"constraint\",\"source\":\"synthetic-fixture\",\"supersedes\":null,\"value\":\"synthetic\",\"version\":1},{\"at\":\"2026-01-01T00:00:00.000000Z\",\"evidence\":[],\"expires\":null,\"id\":\"c1\",\"key\":\"region\",\"kind\":\"constraint\",\"source\":\"synthetic-fixture\",\"supersedes\":null,\"value\":\"Quebec\",\"version\":1}],\"input_bytes\":517,\"project\":\"freemcp-demo\",\"schema\":\"aco-retrieval-v1\",\"statuses\":[{\"key\":\"lease\",\"status\":\"available\"},{\"key\":\"missing\",\"status\":\"missing\"},{\"key\":\"region\",\"status\":\"available\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 5,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"conflict_reviews\":[],\"cursor\":2,\"disagreements\":[],\"issues\":[],\"matched_rules\":[],\"project\":\"freemcp-demo\",\"quarantined\":[],\"review_receipts_persisted\":false,\"schema\":\"aco-logic-audit-v2\",\"status\":\"no_detected_issue\",\"syntactic_matches\":[],\"truth_verified\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 6,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"logic\":{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"conflict_reviews\":[],\"cursor\":2,\"disagreements\":[],\"issues\":[],\"matched_rules\":[],\"project\":\"freemcp-demo\",\"quarantined\":[],\"review_receipts_persisted\":false,\"schema\":\"aco-logic-audit-v2\",\"status\":\"no_detected_issue\",\"syntactic_matches\":[],\"truth_verified\":false},\"project\":\"freemcp-demo\",\"resume_token\":\"812b68b9426b8fc77c3f0ad2c39a8a11eb5eee371162ff3f3856cf2c08fdd4b7\",\"schema\":\"aco-sdk-inspection-v1\",\"stability\":{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"context\":{\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"entries\":[{\"at\":\"2026-01-01T00:00:00.000000Z\",\"evidence\":[],\"expires\":null,\"id\":\"c2\",\"key\":\"lease\",\"kind\":\"constraint\",\"source\":\"synthetic-fixture\",\"supersedes\":null,\"value\":\"synthetic\",\"version\":1},{\"at\":\"2026-01-01T00:00:00.000000Z\",\"evidence\":[],\"expires\":null,\"id\":\"c1\",\"key\":\"region\",\"kind\":\"constraint\",\"source\":\"synthetic-fixture\",\"supersedes\":null,\"value\":\"Quebec\",\"version\":1}],\"omitted_count\":0,\"project\":\"freemcp-demo\",\"schema\":\"aco-context-v1\",\"unsupported_count\":0},\"contradictions\":{\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"disagreements\":[],\"excluded\":[],\"project\":\"freemcp-demo\",\"schema\":\"aco-contradictions-v1\"},\"cursor\":2,\"history_digest\":\"e46a94b839b3700e7f4da1ddc212fb91d7e358106bce07e02fceeb172fc65dcf\",\"loops\":{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"items\":[],\"limits\":{\"max_attempts\":10,\"max_cycle_period\":3,\"max_receipts\":64,\"max_stagnant\":3},\"project\":\"freemcp-demo\",\"schema\":\"aco-anti-loop-v1\"},\"progress\":{\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"critical_ids\":[\"c1\",\"c2\"],\"cursor\":2,\"project\":\"freemcp-demo\",\"schema\":\"aco-progress-v1\",\"tasks\":[]},\"project\":\"freemcp-demo\",\"reasons\":[\"no_active_objective\",\"no_tasks\"],\"reflection\":{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"excluded\":[],\"items\":[],\"max_attempts_per_issue\":3,\"max_proposals\":8,\"project\":\"freemcp-demo\",\"proposals\":0,\"schema\":\"aco-reflection-v1\"},\"schema\":\"aco-stability-v1\",\"status\":\"review_required\",\"truth_verified\":false},\"status\":\"review_required\",\"truth_verified\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "after_sha256": "aa564953c601be7a993a2bdbd643e370d223f5a7f2ac0ccdb94a36ccb9e0e2a4",
+      "before_sha256": "aa564953c601be7a993a2bdbd643e370d223f5a7f2ac0ccdb94a36ccb9e0e2a4",
+      "case": "expired-optional",
+      "config": {
+        "as_of": "2026-01-03T00:00:00.000000Z",
+        "project": "freemcp-demo",
+        "root": "/home/runner/work/_temp/ctxvyr-inspect/expired-optional",
+        "schema": "aco-local-v1",
+        "source_epoch": "synthetic-epoch-1"
+      },
+      "events": [
+        {
+          "at": "2026-01-01T00:00:00.000000Z",
+          "evidence": [],
+          "expires": null,
+          "id": "c1",
+          "key": "region",
+          "kind": "constraint",
+          "source": "synthetic-fixture",
+          "supersedes": null,
+          "value": "Quebec",
+          "version": 1
+        },
+        {
+          "at": "2026-01-01T00:00:00.000000Z",
+          "evidence": [],
+          "expires": "2026-01-02T00:00:00.000000Z",
+          "id": "c2",
+          "key": "lease",
+          "kind": "hypothesis",
+          "source": "synthetic-fixture",
+          "supersedes": null,
+          "value": "synthetic",
+          "version": 1
+        }
+      ],
+      "responses": [
+        {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "capabilities": {
+              "tools": {}
+            },
+            "protocolVersion": "2025-06-18",
+            "serverInfo": {
+              "name": "ai-context-optimizer",
+              "version": "0.1"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "tools": [
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Describe the pinned advisory cognitive session.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "describe"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Retrieve exact knowledge keys and current evidence.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "keys": {
+                      "items": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "maxItems": 32,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "keys"
+                  ],
+                  "type": "object"
+                },
+                "name": "lookup"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Audit explicit rules and contradictions; not truth.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "audit"
+              },
+              {
+                "annotations": {
+                  "destructiveHint": false,
+                  "openWorldHint": false,
+                  "readOnlyHint": true
+                },
+                "description": "Combine stability and logic diagnostics; not authorization.",
+                "inputSchema": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "inspect"
+              }
+            ]
+          }
+        },
+        {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"project\":\"freemcp-demo\",\"resume_token\":\"24335ddb884777341701405207977a7de6399fc08b2c3df7403917bfcec95883\",\"schema\":\"aco-sdk-session-v1\",\"truth_verified\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"complete_context\":false,\"cursor\":2,\"decoded_rows\":2,\"entries\":[{\"at\":\"2026-01-01T00:00:00.000000Z\",\"evidence\":[],\"expires\":null,\"id\":\"c1\",\"key\":\"region\",\"kind\":\"constraint\",\"source\":\"synthetic-fixture\",\"supersedes\":null,\"value\":\"Quebec\",\"version\":1}],\"input_bytes\":542,\"project\":\"freemcp-demo\",\"schema\":\"aco-retrieval-v1\",\"statuses\":[{\"key\":\"lease\",\"status\":\"expired\"},{\"key\":\"missing\",\"status\":\"missing\"},{\"key\":\"region\",\"status\":\"available\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 5,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"conflict_reviews\":[],\"cursor\":2,\"disagreements\":[],\"issues\":[],\"matched_rules\":[],\"project\":\"freemcp-demo\",\"quarantined\":[],\"review_receipts_persisted\":false,\"schema\":\"aco-logic-audit-v2\",\"status\":\"no_detected_issue\",\"syntactic_matches\":[],\"truth_verified\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "id": 6,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"logic\":{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"conflict_reviews\":[],\"cursor\":2,\"disagreements\":[],\"issues\":[],\"matched_rules\":[],\"project\":\"freemcp-demo\",\"quarantined\":[],\"review_receipts_persisted\":false,\"schema\":\"aco-logic-audit-v2\",\"status\":\"no_detected_issue\",\"syntactic_matches\":[],\"truth_verified\":false},\"project\":\"freemcp-demo\",\"resume_token\":\"24335ddb884777341701405207977a7de6399fc08b2c3df7403917bfcec95883\",\"schema\":\"aco-sdk-inspection-v1\",\"stability\":{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"context\":{\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"entries\":[{\"at\":\"2026-01-01T00:00:00.000000Z\",\"evidence\":[],\"expires\":null,\"id\":\"c1\",\"key\":\"region\",\"kind\":\"constraint\",\"source\":\"synthetic-fixture\",\"supersedes\":null,\"value\":\"Quebec\",\"version\":1}],\"omitted_count\":0,\"project\":\"freemcp-demo\",\"schema\":\"aco-context-v1\",\"unsupported_count\":0},\"contradictions\":{\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"disagreements\":[],\"excluded\":[],\"project\":\"freemcp-demo\",\"schema\":\"aco-contradictions-v1\"},\"cursor\":2,\"history_digest\":\"19492570f1947d3edfc15ecf3ce719623149ed7653593051ba74964d2f901163\",\"loops\":{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"items\":[],\"limits\":{\"max_attempts\":10,\"max_cycle_period\":3,\"max_receipts\":64,\"max_stagnant\":3},\"project\":\"freemcp-demo\",\"schema\":\"aco-anti-loop-v1\"},\"progress\":{\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"critical_ids\":[\"c1\"],\"cursor\":2,\"project\":\"freemcp-demo\",\"schema\":\"aco-progress-v1\",\"tasks\":[]},\"project\":\"freemcp-demo\",\"reasons\":[\"no_active_objective\",\"no_tasks\"],\"reflection\":{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"excluded\":[],\"items\":[],\"max_attempts_per_issue\":3,\"max_proposals\":8,\"project\":\"freemcp-demo\",\"proposals\":0,\"schema\":\"aco-reflection-v1\"},\"schema\":\"aco-stability-v1\",\"status\":\"review_required\",\"truth_verified\":false},\"status\":\"review_required\",\"truth_verified\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "result": {
+    "cases": [
+      {
+        "case": "original-expired-critical",
+        "inspect_refused": true,
+        "lookup": {
+          "lease": "expired",
+          "missing": "missing",
+          "region": "available"
+        },
+        "source_unchanged": true
+      },
+      {
+        "case": "healthy-critical",
+        "inspect_refused": false,
+        "lookup": {
+          "lease": "available",
+          "missing": "missing",
+          "region": "available"
+        },
+        "source_unchanged": true
+      },
+      {
+        "case": "expired-optional",
+        "inspect_refused": false,
+        "lookup": {
+          "lease": "expired",
+          "missing": "missing",
+          "region": "available"
+        },
+        "source_unchanged": true
+      }
+    ],
+    "model_calls": 0,
+    "status": "PASS",
+    "strict_mode_executed": false
+  }
+}
