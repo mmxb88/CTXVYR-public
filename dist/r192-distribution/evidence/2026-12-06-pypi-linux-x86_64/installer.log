@@ -1,0 +1,60 @@
+uid_namespace=0 architecture=x86_64 root_owner=0
+         0       1000          1
+R140 guard: IP socket creation denied; Unix pathname sockets permitted
+Looking in links: /tmp/tmpd0e8kti9
+Processing /tmp/tmpd0e8kti9/pip-25.1.1-py3-none-any.whl
+Installing collected packages: pip
+Successfully installed pip-25.1.1
+R140 guard: IP socket creation denied; Unix pathname sockets permitted
+Looking in links: /kit/wheels, /kit/sdk-wheels
+Processing /kit/wheels/ctxvyr-0.1.0a7-py3-none-any.whl (from -r /kit/requirements.lock (line 1))
+Processing /kit/wheels/ctxvyr_adaptive_mcp-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 2))
+Processing /kit/wheels/ctxvyr_adaptive_sdk-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 3))
+Processing /kit/wheels/ctxvyr_local_mcp-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 4))
+Processing /kit/wheels/ctxvyr_router-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 5))
+Processing /kit/wheels/ctxvyr_segmented_mcp-0.1.0a4-py3-none-any.whl (from -r /kit/requirements.lock (line 6))
+Processing /kit/wheels/ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 7))
+Processing /kit/wheels/ctxvyr_watchdog-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 8))
+Processing /kit/wheels/ctxvyr_watchdog_mcp-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 9))
+Processing /kit/wheels/ctxvyr_service-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 10))
+Processing /kit/wheels/ctxvyr_cognitive-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 11))
+Processing /kit/wheels/ctxvyr_broker-0.1.0a1-py3-none-any.whl (from -r /kit/requirements.lock (line 13))
+Processing /kit/sdk-wheels/annotated_types-0.8.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 1))
+Processing /kit/sdk-wheels/anyio-4.16.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 2))
+Processing /kit/sdk-wheels/attrs-26.1.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 3))
+Processing /kit/sdk-wheels/certifi-2026.11.20-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 4))
+Processing /kit/sdk-wheels/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r /kit/sdk-requirements.lock (line 5))
+Processing /kit/sdk-wheels/click-8.5.1-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 6))
+Processing /kit/sdk-wheels/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (from -r /kit/sdk-requirements.lock (line 7))
+Processing /kit/sdk-wheels/h11-0.16.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 8))
+Processing /kit/sdk-wheels/httpcore-1.0.9-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 9))
+Processing /kit/sdk-wheels/httpx-0.29.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 10))
+Processing /kit/sdk-wheels/httpx_sse-0.4.3-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 11))
+Processing /kit/sdk-wheels/idna-3.21-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 12))
+Processing /kit/sdk-wheels/jsonschema-4.26.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 13))
+Processing /kit/sdk-wheels/jsonschema_specifications-2025.9.1-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 14))
+Processing /kit/sdk-wheels/mcp-1.30.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 15))
+Processing /kit/sdk-wheels/pycparser-3.12-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 16))
+Processing /kit/sdk-wheels/pydantic-2.14.4-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 17))
+Processing /kit/sdk-wheels/pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r /kit/sdk-requirements.lock (line 18))
+Processing /kit/sdk-wheels/pydantic_settings-2.16.4-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 19))
+Processing /kit/sdk-wheels/pyjwt-2.15.1-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 20))
+Processing /kit/sdk-wheels/python_dotenv-1.2.4-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 21))
+Processing /kit/sdk-wheels/python_multipart-0.0.34-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 22))
+Processing /kit/sdk-wheels/referencing-0.37.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 23))
+Processing /kit/sdk-wheels/rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /kit/sdk-requirements.lock (line 24))
+Processing /kit/sdk-wheels/sse_starlette-3.7.1-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 25))
+Processing /kit/sdk-wheels/starlette-1.10.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 26))
+Processing /kit/sdk-wheels/typing_extensions-4.16.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 27))
+Processing /kit/sdk-wheels/typing_inspection-0.4.5-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 28))
+Processing /kit/sdk-wheels/uvicorn-0.55.0-py3-none-any.whl (from -r /kit/sdk-requirements.lock (line 29))
+Installing collected packages: typing-extensions, rpds-py, python-multipart, python-dotenv, pyjwt, pycparser, idna, httpx-sse, h11, ctxvyr, click, certifi, attrs, annotated-types, uvicorn, typing-inspection, referencing, pydantic-core, httpcore, ctxvyr-router, cffi, anyio, starlette, pydantic, jsonschema-specifications, httpx, ctxvyr-adaptive-sdk, cryptography, sse-starlette, pydantic-settings, jsonschema, ctxvyr-adaptive-mcp, mcp, ctxvyr-local-mcp, ctxvyr-segmented-mcp, ctxvyr-merkle-mcp, ctxvyr-watchdog, ctxvyr-watchdog-mcp, ctxvyr-service, ctxvyr-cognitive, ctxvyr-broker
+
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 cryptography-51.0.1 ctxvyr-0.1.0a7 ctxvyr-adaptive-mcp-0.1.0a1 ctxvyr-adaptive-sdk-0.1.0a1 ctxvyr-broker-0.1.0a1 ctxvyr-cognitive-0.1.0a1 ctxvyr-local-mcp-0.1.0a1 ctxvyr-merkle-mcp-0.1.0a1 ctxvyr-router-0.1.0a1 ctxvyr-segmented-mcp-0.1.0a4 ctxvyr-service-0.1.0a1 ctxvyr-watchdog-0.1.0a1 ctxvyr-watchdog-mcp-0.1.0a1 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 httpx-sse-0.4.3 idna-3.21 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 mcp-1.30.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pyjwt-2.15.1 python-dotenv-1.2.4 python-multipart-0.0.34 referencing-0.37.0 rpds-py-2026.9.1 sse-starlette-3.7.1 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+No broken requirements found.
+R192 installed: /install-r192 verified kit files: 114
+R192 experimental offline install
+verified kit files=114
+watchdog original=1a9e553c0df3b1f1bb38b79e22e002c406139607351f32a64cc7c405928ca90b
+watchdog overlay=feabdcd59e8d6c20c25dc142825328c06cbb0f155722c0d89885400c93cbfaa8
+Python: 3.13.5 Wheels: 41
