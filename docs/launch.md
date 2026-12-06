@@ -10,6 +10,14 @@ The CTXVYR launch has been accepted and scheduled by Product Hunt for December 8
 
 Share the public Product Hunt launch link only after verifying the launch is live. Invite genuine technical feedback; do not solicit coordinated votes, incentives or fabricated reviews.
 
+## FreeMCP — approved listing / Référencement approuvé
+
+**EN:** CTXVYR is listed on [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) as of December 6, 2026. The listing covers PyPI 0.1.0a6.post1 and all four standard-mode MCP tools. Documentation reviewed; maintainer-provided runtime evidence acknowledged separately. Not independent security certification.
+
+**FR :** CTXVYR est référencé sur [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) depuis le 6 décembre 2026 pour la version PyPI 0.1.0a6.post1 et ses quatre outils MCP standard. Documentation examinée, preuves du mainteneur reconnues séparément. Ce référencement n'est pas une certification indépendante de sécurité.
+
+[Public decision / Décision publique](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853) · [Reproducible tests / Tests reproductibles](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md)
+
 ## R19 pilot announcement / Annonce du pilote R19
 
 **EN:** Building a local MCP integration? Try CTXVYR R19, a free MIT-licensed experimental Linux kit for versioned project context and exact read-only retrieval. A clean offline installation and five official Go MCP SDK reference-client checks passed in our tested environment. Use synthetic data and independent isolation; no subscription required. Third-party AI agents and production use are not yet qualified. Developer feedback welcome.
