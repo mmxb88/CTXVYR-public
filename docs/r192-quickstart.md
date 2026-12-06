@@ -19,6 +19,12 @@ unzip CTXVYR-R192-distribution-preview.zip -d r192-extracted
 
 Stop if the checksum fails or extraction reports an error; do not execute files until verified. / Arrêtez en cas d'échec. Inspectez l'archive dans un environnement isolé.
 
+### Optional bounded extraction / Extraction contrôlée facultative
+
+Review the separate [experimental extraction helper](../dist/r192-distribution/extract_r192.py). As an unprivileged Linux user, run `python3.13 -B extract_r192.py CTXVYR-R192-distribution-preview.zip /absolute/new/extracted` instead of the unzip step above, using a fresh destination under a trusted parent directory that is not concurrently modified. The helper verifies the pinned size and SHA-256 before opening the same bytes, checks member paths and types, rejects collisions, limits expansion to 32 MiB and 512 members, and writes files without inherited executable permissions. Exit 0 indicates extraction only, 2 failure, and 3 unsupported or privileged environment. A failure may leave partial output; inspect and discard it manually, and never use incomplete output. Verify DISTRIBUTION-SHA256SUMS.txt afterwards as before.
+
+L'outil reste expérimental : douze tests locaux sur des ZIP synthétiques ont réussi ; l'archive R192 réelle n'a pas été extraite avec cet outil dans cette qualification. Aucun téléchargement ni installation n'est effectué. Utiliser un répertoire privé de confiance. [Evidence](../dist/r192-distribution/evidence/extract-r192-unit.json).
+
 ### Optional preflight / Prévalidation facultative
 
 Download and review the separate [preflight helper](../dist/r192-distribution/preflight_r192.py) from this repository before use. Run `python3.13 -B preflight_r192.py CTXVYR-R192-distribution-preview.zip` in a trusted workspace. Exit 0 means archive integrity and basic platform prerequisites passed; 2 means archive verification failed; 3 means platform prerequisites are not met. The helper does not extract, install, check pip availability, download dependencies or establish isolation. It does not replace the pinned manifest or operator review. / Cet outil ne fait qu'une vérification préalable, sans installation.

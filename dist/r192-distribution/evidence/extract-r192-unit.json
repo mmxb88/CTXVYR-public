@@ -1,0 +1,14 @@
+{
+  "scope": "synthetic ZIP unit tests, no live R192 extraction or installation; synthetic fixtures patch digest and size pins only",
+  "python": "3.13.5",
+  "command": "python -B -m unittest -v test_extract_r192",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.011,
+  "sha256": {
+    "extract_r192.py": "2cfda5b486ef6a3739db7f2176d83936abf6291ddac703299553c6f0f821d5ae",
+    "test_extract_r192.py": "17091d6b42f31773c369777ab1aa518b2b29320a4db613654642a45f024d3812",
+    "tests.log": "eadd2506496e2c412271199de319cdd4cf1d899877be8d3c9c539596114b3b07"
+  }
+}

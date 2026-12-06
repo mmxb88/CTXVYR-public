@@ -1,0 +1,17 @@
+test_absolute (test_extract_r192.ExtractionTests.test_absolute) ... ok
+test_backslash (test_extract_r192.ExtractionTests.test_backslash) ... ok
+test_collision (test_extract_r192.ExtractionTests.test_collision) ... ok
+test_digest_mismatch (test_extract_r192.ExtractionTests.test_digest_mismatch) ... ok
+test_duplicate (test_extract_r192.ExtractionTests.test_duplicate) ... ok
+test_existing_destination (test_extract_r192.ExtractionTests.test_existing_destination) ... ok
+test_expansion_limit (test_extract_r192.ExtractionTests.test_expansion_limit) ... ok
+test_member_limit (test_extract_r192.ExtractionTests.test_member_limit) ... ok
+test_symlink (test_extract_r192.ExtractionTests.test_symlink) ... ok
+test_symlink_archive (test_extract_r192.ExtractionTests.test_symlink_archive) ... ok
+test_traversal (test_extract_r192.ExtractionTests.test_traversal) ... ok
+test_valid (test_extract_r192.ExtractionTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.011s
+
+OK
