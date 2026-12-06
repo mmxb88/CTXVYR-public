@@ -1,0 +1,97 @@
+name: FreeMCP - inspect positive and negative controls
+on:
+  push:
+    branches: [review/freemcp-a6-proof]
+    paths: ['.github/workflows/freemcp-a6-inspect.yml']
+permissions: {}
+jobs:
+  inspect:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact PyPI release and diagnostic behavior
+        env:
+          PIP_INDEX_URL: https://pypi.org/simple
+          PIP_CONFIG_FILE: /dev/null
+          PIP_DISABLE_PIP_VERSION_CHECK: '1'
+          PYTHONNOUSERSITE: '1'
+        shell: bash
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          mkdir ctxvyr-inspect
+          cd ctxvyr-inspect
+          python3 -m venv venv
+          P="$PWD/venv/bin/python"
+          printf '%s\n' 'ctxvyr==0.1.0a6.post1 --hash=sha256:4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a' > requirements.txt
+          "$P" -m pip download --require-hashes --no-deps --only-binary=:all: -r requirements.txt -d wheels
+          sha256sum wheels/*.whl
+          "$P" -m pip install --no-index --find-links=wheels --require-hashes --no-deps -r requirements.txt
+          "$P" -m pip check
+          "$P" - <<'PY'
+          import hashlib,importlib.metadata,inspect,json,platform,subprocess,sys,traceback
+          from pathlib import Path
+          from aco.journal import Journal,Conflict
+          from aco.sdk import CognitiveSession
+          from aco.context import build_context
+          from aco.logic import LogicCaps
+          assert importlib.metadata.version("ctxvyr")=="0.1.0a6.post1"
+          pin="4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a"
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          assert sha(next(Path("wheels").glob("*.whl")))==pin
+          def emit(label,obj):print(label,json.dumps(obj,sort_keys=True),flush=True)
+          emit("ENVIRONMENT",dict(os=platform.platform(),python=sys.version,wheel_sha256=pin))
+          print("SOURCE_BUILD_CONTEXT",flush=True)
+          print(inspect.getsource(build_context),flush=True)
+          at="2026-01-01T00:00:00.000000Z"
+          as_of="2026-01-03T00:00:00.000000Z"
+          expired="2026-01-02T00:00:00.000000Z"
+          options=dict(context_bytes=131072,report_bytes=131072,loop_limits=dict(page_size=32,max_rows=2048,max_row_bytes=65536,max_total_bytes=4194304,max_replay_visits=20000,max_projection_entries=4096,max_attempts=10,max_stagnant=3,max_cycle_period=3,max_receipts=64),max_attempts_per_issue=3,max_proposals=8)
+          logic=LogicCaps(2048,65536,4194304,20000,131072)
+          cli=Path(sys.prefix)/"bin"/"ctxvyr"
+          def event(i,k,v,kind,expires=None):return dict(id=i,key=k,kind=kind,version=1,at=at,source="synthetic-fixture",value=v,supersedes=None,expires=expires,evidence=[])
+          def rpc(i,method,params):return dict(jsonrpc="2.0",id=i,method=method,params=params)
+          requests=[rpc(1,"initialize",dict(protocolVersion="2025-06-18",capabilities={},clientInfo=dict(name="freemcp-inspect-review",version="1"))),dict(jsonrpc="2.0",method="notifications/initialized"),rpc(2,"tools/list",{})]+[rpc(i,"tools/call",dict(name=n,arguments={"keys":["region","lease","missing"]} if n=="lookup" else {})) for i,n in enumerate(("describe","lookup","audit","inspect"),3)]
+          emit("REQUESTS",requests)
+          results=[]
+          for case,kind,expiry,refused in [("original-expired-critical","constraint",expired,True),("healthy-critical","constraint",None,False),("expired-optional","hypothesis",expired,False)]:
+              root=(Path.cwd()/case).resolve()
+              events=[event("c1","region","Quebec","constraint"),event("c2","lease","synthetic",kind,expiry)]
+              with Journal(root,"freemcp-demo") as j:assert j.commit("fixture-1",events)==2
+              db=next(root.glob("*.sqlite3")); before=sha(db)
+              direct=None
+              with Journal.open_readonly(root,"freemcp-demo") as j:
+                  session=CognitiveSession(j,"synthetic-epoch-1",as_of)
+                  try:
+                      report=json.loads(session.inspect(stability_options=options,logic_caps=logic,output_bytes=131072))
+                      assert report["action_authorized"] is False and report["truth_verified"] is False
+                      direct={"status":report["status"]}
+                  except Conflict as exc:
+                      direct={"exception":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()}
+              emit("DIRECT",dict(case=case,diagnostic=direct))
+              if refused:assert direct["message"]=="critical entry unavailable: c2"
+              else:assert "status" in direct
+              cfg=root/"session.json"
+              cfg.write_bytes(subprocess.check_output([str(cli),"config","--root",str(root),"--project","freemcp-demo","--source-epoch","synthetic-epoch-1","--as-of",as_of],timeout=10))
+              p=subprocess.run([str(cli),"mcp","--config",str(cfg)],input="".join(json.dumps(r)+"\n" for r in requests),text=True,capture_output=True,timeout=30)
+              rows=list(map(json.loads,p.stdout.splitlines()))
+              emit("CASE",dict(case=case,events=events,config=json.loads(cfg.read_text()),responses=rows,returncode=p.returncode,stderr=p.stderr,before_sha256=before,after_sha256=sha(db)))
+              assert p.returncode==0 and not p.stderr and sha(db)==before
+              r={row["id"]:row["result"] for row in rows}
+              assert set(r)==set(range(1,7)) and r[1]["protocolVersion"]=="2025-06-18"
+              assert [t["name"] for t in r[2]["tools"]]==["describe","lookup","audit","inspect"]
+              for i in (3,4,5):assert r[i]["isError"] is False
+              lookup=json.loads(r[4]["content"][0]["text"])
+              status={s["key"]:s["status"] for s in lookup["statuses"]}
+              assert status=={"region":"available","missing":"missing","lease":"available" if expiry is None else "expired"}
+              assert any(e["key"]=="region" and e["value"]=="Quebec" for e in lookup["entries"]) and lookup["action_authorized"] is False
+              assert r[6]["isError"] is refused
+              payload=json.loads(r[6]["content"][0]["text"])
+              if refused:
+                  assert payload=={"error":"cognitive_read_refused"}
+                  assert any(i["id"]=="c2" and i["reason"]=="critical_unavailable" for i in json.loads(r[5]["content"][0]["text"])["issues"])
+              else:assert payload["schema"]=="aco-sdk-inspection-v1" and payload["action_authorized"] is False and payload["truth_verified"] is False
+              results.append(dict(case=case,inspect_refused=refused,source_unchanged=True,lookup=status))
+          emit("REVIEW_RESULT",dict(status="PASS",cases=results,model_calls=0,strict_mode_executed=False))
+          PY
