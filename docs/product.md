@@ -24,6 +24,12 @@ CTXVYR aide les développeurs et intégrateurs d'agents IA à préserver la cont
 - [Optional CTXVYR Premium membership](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) — first 30 days free, then US$0.99/month plus applicable taxes, automatically renewed until cancelled. A payment method is required. Cancel before the trial ends to avoid the first recurring charge. No exclusive premium features or guaranteed support service currently included.
 - [Manage or cancel](https://billing.stripe.com/p/login/aFa14obe5e5we637hs3oA00); [membership details](membership.md).
 
+## FreeMCP listing / Référencement FreeMCP
+
+[FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) approved and published CTXVYR on December 6, 2026, for the pinned PyPI alpha 0.1.0a6.post1 and its four standard-mode tools. Documentation reviewed; maintainer runtime evidence acknowledged separately. [Public decision](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853) · [Evidence](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md). Not independent security certification.
+
+FreeMCP a approuvé et publié CTXVYR le 6 décembre 2026 pour cette version PyPI. Documentation examinée ; preuves du mainteneur reconnues séparément. Ce référencement n'est pas une certification de sécurité.
+
 ## Directory submission facts
 
 Name: CTXVYR. Category: AI developer tools / context engineering. Maintainer: mmxb88. Transport: local stdio (not a hosted remote endpoint). Installation: `python -m pip install ctxvyr==0.1.0a6.post1`. Runtime use requires an existing local journal and valid session JSON. Strict trust mode is experimental and POSIX-only. Official MCP registry publication is not confirmed.
