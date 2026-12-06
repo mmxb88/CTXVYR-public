@@ -1,0 +1,30 @@
+# CTXVYR R192 — Linux distribution preview
+
+**Release status:** candidate verified locally, public archive upload pending. This note is not a GitHub Release or a download URL.
+
+## Candidate
+
+- File: `CTXVYR-R192-distribution-preview.zip`
+- Size: 372858 bytes
+- SHA-256: `4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6`
+- Target: Linux x86-64, CPython 3.13.
+- Includes administration CLI, local graphical dashboard, authenticated catalog renewal and the experimental broker and recovery components.
+- Original consolidated R192 qualification: 204 checks. Separate preparation variant: 7 local tests using the exact retained wheel cache.
+- [Static archive audit](../dist/r192-distribution/release-audit.json): 102 manifest entries, 12 pure-Python MIT CTXVYR wheels and 173 wheel RECORD entries verified. Targeted checks for private-key headers and common GitHub, Stripe and AWS access-token formats found no matches. This is not a comprehensive security, provenance or license audit.
+- 29 third-party wheels are omitted and must be acquired with the original pinned hashes. Live PyPI retrieval is not qualified.
+
+## Publish the exact candidate (maintainer only)
+
+1. Use a trusted copy of the archive above. Verify its size and SHA-256 before upload.
+2. Review redistribution rights and the stated limitations. Preserve the archive unchanged.
+3. In [GitHub Releases](https://github.com/mmxb88/CTXVYR-public/releases/new), create a new **pre-release**, suggested tag `r192-linux-preview` (check that the tag does not already exist). Target the public documentation repository commit containing this release notice and audit. This tag identifies the distribution notice, not a reproducible source build of all twelve wheels.
+4. Attach the exact ZIP and include its SHA-256 and the experimental status in the release notes. Keep the original PyPI alpha and R19 downloads available.
+5. Download the published asset independently, verify its exact hash and size, then update the public README, product.json, llms.txt and site with the confirmed link. Until then, keep the status as upload pending.
+
+No paid services, automatic PyPI publication, or claim of production certification are required. Do not upload the 10.1 MB bundled-SDK archive instead. Do not claim a successful network installation, external adoption or independent security certification.
+
+## FR
+
+R192 est un aperçu Linux expérimental avec interface graphique locale et CLI. Le candidat léger préserve les composants CTXVYR et omet les dépendances tierces. Les vérifications statiques de l'archive ont réussi, mais le téléchargement public et l'acquisition réseau des dépendances restent à confirmer. Le moteur MIT demeure gratuit ; aucun changement au soutien facultatif.
+
+[Qualification et limitations](r192-preview.md) · [Préparation et tests](../dist/r192-distribution)
