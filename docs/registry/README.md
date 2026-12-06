@@ -14,6 +14,10 @@ The [draft metadata](server.draft.json) follows the 2025-12-11 schema fields. Re
 
 The listing is separate from the official Model Context Protocol registry, whose direct API confirmation remains pending. It is not independent security certification, verified adoption or a claim about the separate Linux distributions.
 
+## VerifyMCP observation (2026-12-06)
+
+[External automated evaluation](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) covers the existing PyPI 0.1.0a6.post1 release only. The reported score is 25/100; six checks could not complete, and no known CVEs were reported by the evaluator. No provenance attestation was found. Its generated launch example omits the required operator-provided `--config` value, so it is incomplete, not a ready-to-run server invocation. The reason for the failed tool capture has not been established independently. Use the [pinned synthetic setup and recorded MCP exchanges](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md) to prepare a real local session and distinguish expected fail-closed behavior from integration failure. No new scan, score improvement or independent security certification is claimed. Direct official registry API confirmation remains pending; no duplicate submission.
+
 ## Publication sequence (maintainer only)
 
 1. Completed: the PyPI release and expected checksum have been verified. No additional upload is necessary.
