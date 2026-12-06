@@ -6,6 +6,14 @@ Proposed namespace: `io.github.mmxb88/ctxvyr`.
 
 The [draft metadata](server.draft.json) follows the 2025-12-11 schema fields. Registry acceptance has not been tested. The candidate requires an existing local journal and a prepared session JSON; it is not a remote hosted endpoint. No production or official SDK certification is claimed. The runtime handshake retains the historical server identity for compatibility.
 
+## FreeMCP — approved listing (2026-12-06)
+
+- [Published listing](https://freemcp.in/servers/mmxb88-ctxvyr-public) — PyPI 0.1.0a6.post1; describe, lookup, audit and inspect in standard mode.
+- [Approval and publication confirmation](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853) — issue #71 closed after maintainer review.
+- Review label: Documentation reviewed; maintainer-provided runtime evidence acknowledged separately. [Reproducible evidence](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md).
+
+The listing is separate from the official Model Context Protocol registry, whose direct API confirmation remains pending. It is not independent security certification, verified adoption or a claim about the separate Linux distributions.
+
 ## Publication sequence (maintainer only)
 
 1. Completed: the PyPI release and expected checksum have been verified. No additional upload is necessary.
