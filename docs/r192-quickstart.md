@@ -1,0 +1,47 @@
+# CTXVYR R192 — preparation / préparation
+
+Free experimental preview, MIT CTXVYR components. No account or subscription required. / Préversion expérimentale gratuite, composants CTXVYR sous MIT. Aucun abonnement nécessaire.
+
+## 1. Scope / Périmètre
+
+Tested acquisition and fresh installation: Debian under WSL2, x86-64, CPython 3.13.5. The preparation script requires unprivileged Linux x86-64 Python 3.13, with a trusted pip installation. Native Windows/macOS, production and systemd operation are not qualified.
+
+Environnement testé : Debian sous WSL2 x86-64, CPython 3.13.5. Utilisez un Python et pip de confiance et un environnement isolé, sans données réelles. Ne pas utiliser directement sous Windows natif.
+
+## 2. Download and verify / Télécharger et vérifier
+
+Download [the unchanged R192 ZIP](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) into a fresh trusted workspace. Compare the archive with the [published receipt](r192-release-notes.md) before extracting. Run from that workspace:
+
+```sh
+printf '%s  %s\n' '4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6' 'CTXVYR-R192-distribution-preview.zip' | sha256sum -c -
+unzip CTXVYR-R192-distribution-preview.zip -d r192-extracted
+```
+
+Stop if the checksum fails or extraction reports an error; do not execute files until verified. / Arrêtez en cas d'échec. Inspectez l'archive dans un environnement isolé.
+
+## 3. Reconstruct the kit / Reconstituer le kit
+
+Locate the extracted directory containing `prepare.py` and `DISTRIBUTION-SHA256SUMS.txt`. From that directory:
+
+```sh
+sha256sum -c DISTRIBUTION-SHA256SUMS.txt
+python3.13 -B prepare.py /absolute/new/kit --download
+```
+
+Replace the example destination with a fresh, canonical absolute path under your trusted workspace; it must not already exist. Run as an unprivileged user, never as root. This downloads only the pinned binary wheels from official PyPI and checks the resulting exact inventory. Expected success: `Verified original R192 kit files: 114`. Failed output must be discarded manually. No substitution or bypass.
+
+Le script télécharge les 29 dépendances tierces épinglées et refuse les fichiers manquants, ajoutés ou modifiés. Le répertoire de destination doit être nouveau. Arrêtez si un contrôle échoue.
+
+## 4. Operator-controlled installation / Installation contrôlée
+
+This is not a one-command installer for a personal host. The original installer requires a trusted operator, a root-controlled kit directory and the dedicated Linux identities described in the reconstructed kit's `R192-README.md`. Verify the complete original manifest before handing off. Follow that guide in a disposable isolated Linux environment; do not run privileged installation from a mutable user directory. Do not disable ownership or isolation checks.
+
+L'installation requiert un opérateur de confiance et les identités Linux dédiées indiquées dans la notice incluse. Ne contournez pas les contrôles de sécurité. L'installation réussie publiée a utilisé un environnement temporaire isolé, pas une installation privilégiée sur l'hôte utilisateur.
+
+## 5. Evidence and feedback / Preuves et retours
+
+[Recorded PyPI acquisition and installation](https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64): 29 third-party wheels, 114 files, 41 installed distributions, clean pip check. This guide is a documentation of the verified preparation procedure; the exact commands as assembled here have not been rerun as a new end-to-end test.
+
+[Report success or failure / Signaler un succès ou un blocage](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md). Share synthetic sanitized data only. For a vulnerability use [SECURITY.md](../SECURITY.md).
+
+Copyright (c) 2026 Maher Daoud Brikci. MIT.

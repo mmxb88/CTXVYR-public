@@ -4,6 +4,12 @@
 
 The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl](../dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) is available from this repository. Download it and verify the [SHA-256 checksum](../dist/SHA256SUMS.txt) before installation. This is an unsigned research release, not a production-certified package. The renamed distribution is now publicly available on [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/).
 
+## R192 — latest Linux preview (GitHub only)
+
+[Download R192](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [Bilingual preparation guide](r192-quickstart.md) · [Qualification and limitations](r192-preview.md).
+
+R192 is a separate multi-component distribution, not the single PyPI wheel below. The pinned 29 third-party wheels were retrieved from PyPI and the 114-file kit reconstructed and installed on Debian WSL2 x86-64 with CPython 3.13.5. Do not install R192 with the single-package commands below.
+
 ## Standalone Linux a7 (GitHub only)
 
 [Release notice and archive](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux). This experimental standalone distribution is intended for Linux x86-64 local evaluation, without the official MCP SDK. It does not replace the PyPI installation below. Download [the ZIP](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip), verify its SHA-256 against the release notice, extract locally and follow the bundled bilingual instructions. Use a fresh isolated Python environment and synthetic data only. Windows/macOS, real-model a7 evaluation and production security are not qualified. Do not substitute a7 into the pinned PyPI requirements.
@@ -14,7 +20,7 @@ The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.w
 - A locally available, authenticated distribution and its independently obtained SHA-256 receipt.
 - An isolated Python environment.
 
-The current research distribution has no runtime dependencies. Native Windows and macOS qualification remains incomplete. Strict trust mode is currently POSIX-only.
+The public PyPI a6.post1 wheel has no runtime package dependencies; R192 has its separate pinned dependency set. Native Windows and macOS qualification remains incomplete. Strict trust mode is currently POSIX-only.
 
 ## Install from PyPI
 

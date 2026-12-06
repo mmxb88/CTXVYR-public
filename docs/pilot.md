@@ -11,6 +11,8 @@
 - 29 third-party wheels must be acquired separately using the exact pinned manifest. PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. [Evidence](https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64). Stop on any missing or mismatched artifact; do not use the a7 instructions below for R192. / Dépendances tierces à récupérer selon les empreintes imposées ; arrêter en cas d'écart. Ne pas appliquer les commandes a7 à R192.
 - Use synthetic data and isolated evaluation only; no production certification, payment or subscription required. / Données fictives et environnement isolé uniquement ; aucun abonnement requis.
 
+Start with the [bilingual R192 preparation guide](r192-quickstart.md). / Commencez par le [guide bilingue de préparation R192](r192-quickstart.md).
+
 To report an installation blocker or a successful trial, use the [bilingual pilot feedback form](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md). Select R192 explicitly. / Pour tout retour, indiquez R192 explicitement.
 
 ## R19 Linux pilot / Pilote Linux R19
