@@ -120,17 +120,23 @@
   },
   "developmentPreview": {
     "release": "R192",
-    "status": "locally qualified experimental candidate; public archive upload pending",
+    "status": "published experimental Linux prerelease",
     "target": "Linux x86-64, CPython 3.13",
     "archive": "CTXVYR-R192-distribution-preview.zip",
     "archiveBytes": 372858,
     "archiveSha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
-    "publicDownloadAvailable": false,
+    "publicDownloadAvailable": true,
     "consolidatedQualificationChecks": 204,
     "localPreparationChecks": 7,
     "liveDependencyAcquisitionQualified": false,
     "productionCertified": false,
     "noticeUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-release-notes.md",
-    "auditUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/dist/r192-distribution/release-audit.json"
+    "auditUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/dist/r192-distribution/release-audit.json",
+    "downloadUrl": "https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip",
+    "releaseUrl": "https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview",
+    "publishedAt": "2026-12-06T22:38:33Z",
+    "githubAssetId": 842852951,
+    "githubDigestVerified": true,
+    "anonymousDownloadVerification": "maintainer-reported matching SHA-256 and size"
   }
 }
