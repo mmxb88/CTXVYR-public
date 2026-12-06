@@ -4,6 +4,7 @@
 
 - [Product facts](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/product.md): bilingual description, pricing and verified public release details.
 - [Linux a7 alpha](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux): free standalone experimental download for Linux x86-64 local evaluation; official MCP SDK not included; Windows, macOS, real-model a7 evaluation and production security not qualified.
+- [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public): approved listing for PyPI 0.1.0a6.post1 and all four standard-mode MCP tools, December 6, 2026. Documentation reviewed; maintainer runtime evidence acknowledged separately, not independent security certification. [Decision](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853).
 - [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/): installable public alpha.
 - [Installation](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/installation.md): local stdio integration and requirements.
 - [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md): scope and limitations.
