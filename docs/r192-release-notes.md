@@ -1,6 +1,6 @@
 # CTXVYR R192 — Linux distribution preview
 
-**Release status:** candidate verified locally, public archive upload pending. This note is not a GitHub Release or a download URL.
+**Release status:** published on 2026-12-06 at 22:38:33 UTC as a public prerelease. [Release](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview) · [Download ZIP](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip). GitHub asset ID 842852951 reports 372858 bytes and the exact SHA-256 below. The maintainer's PC reported an anonymous HTTP 200 download with matching size and hash.
 
 ## Candidate
 
@@ -13,22 +13,22 @@
 - [Static archive audit](../dist/r192-distribution/release-audit.json): 102 manifest entries, 12 pure-Python MIT CTXVYR wheels and 173 wheel RECORD entries verified. Targeted checks for private-key headers and common GitHub, Stripe and AWS access-token formats found no matches. This is not a comprehensive security, provenance or license audit.
 - 29 third-party wheels are omitted and must be acquired with the original pinned hashes. Live PyPI retrieval is not qualified.
 
-## Publish the exact candidate (maintainer only)
+## Historical publication procedure (completed; do not repeat)
 
 1. Use a trusted copy of the archive above. Verify its size and SHA-256 before upload.
 2. Review redistribution rights and the stated limitations. Preserve the archive unchanged.
 3. In [GitHub Releases](https://github.com/mmxb88/CTXVYR-public/releases/new), create a new **pre-release**, suggested tag `r192-linux-preview` (check that the tag does not already exist). Target the public documentation repository commit containing this release notice and audit. This tag identifies the distribution notice, not a reproducible source build of all twelve wheels.
 4. Attach the exact ZIP and include its SHA-256 and the experimental status in the release notes. Keep the original PyPI alpha and R19 downloads available.
-5. Download the published asset independently, verify its exact hash and size, then update the public README, product.json, llms.txt and site with the confirmed link. Until then, keep the status as upload pending.
+5. Download the published asset independently, verify its exact hash and size, then update the public README, product.json, llms.txt and site with the confirmed link. This publication has now been completed; do not create a duplicate.
 
 No paid services, automatic PyPI publication, or claim of production certification are required. Do not upload the 10.1 MB bundled-SDK archive instead. Do not claim a successful network installation, external adoption or independent security certification.
 
 ## Tested transfer helper
 
-[Publication script](../dist/r192-distribution/publish_r192.py) · [Eight local tests](../dist/r192-distribution/test_publish_r192.py). The script pins the exact archive and documentation commit `f6ea54e403621f42a03cdad40a66383e8b8bb2e4`. It checks the release and tag inventory, creates a draft only, and verifies the downloaded bytes before an explicit separate publish operation. Both authenticated readbacks are required; independent anonymous download verification remains a separate step. The eight tests were rerun successfully on December 6, 2026 with simulated GitHub calls. The real upload has not run. No release or matching tag was present when checked. Use a trusted authenticated GitHub CLI environment; never place a token in the script.
+[Publication script](../dist/r192-distribution/publish_r192.py) · [Eight local tests](../dist/r192-distribution/test_publish_r192.py). The script pins the exact archive and documentation commit `f6ea54e403621f42a03cdad40a66383e8b8bb2e4`. It checks the release and tag inventory, creates a draft only, and verifies the downloaded bytes before an explicit separate publish operation. Both authenticated readbacks are required; independent anonymous download verification remains a separate step. The eight tests were rerun successfully on December 6, 2026 with simulated GitHub calls. The real upload has since been completed from the maintainer's PC. Do not rerun stage or publish for the existing release. Use a trusted authenticated GitHub CLI environment; never place a token in the script.
 
 ## FR
 
-R192 est un aperçu Linux expérimental avec interface graphique locale et CLI. Le candidat léger préserve les composants CTXVYR et omet les dépendances tierces. Les vérifications statiques de l'archive ont réussi, mais le téléchargement public et l'acquisition réseau des dépendances restent à confirmer. Le moteur MIT demeure gratuit ; aucun changement au soutien facultatif.
+R192 est un aperçu Linux expérimental avec interface graphique locale et CLI. Le candidat léger préserve les composants CTXVYR et omet les dépendances tierces. Les vérifications statiques de l'archive ont réussi, le téléchargement public a été confirmé ; seule l'acquisition réseau des dépendances reste à qualifier. Le moteur MIT demeure gratuit ; aucun changement au soutien facultatif.
 
 [Qualification et limitations](r192-preview.md) · [Préparation et tests](../dist/r192-distribution)
