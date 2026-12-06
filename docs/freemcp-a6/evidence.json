@@ -1,0 +1,338 @@
+{
+  "source": {
+    "run": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47627927226",
+    "job": 146013553043,
+    "commit": "5e2002723e1acf2c45d793580f9c5d878f5c770e",
+    "conclusion": "failure",
+    "reason": "The harness required all four calls to succeed; inspect returned isError:true (cognitive_read_refused). The original run is preserved."
+  },
+  "wheel": {
+    "file": "ctxvyr-0.1.0a6.post1-py3-none-any.whl",
+    "files": 52,
+    "license_files": [
+      "ctxvyr-0.1.0a6.post1.dist-info/licenses/LICENSE"
+    ],
+    "metadata": "Metadata-Version: 2.4\nName: ctxvyr\nVersion: 0.1.0a6.post1\nSummary: Local-first context optimization and cognitive integrity for AI agents\nAuthor: Maher Daoud Brikci\nRequires-Python: >=3.10\nLicense-Expression: MIT\nLicense-File: LICENSE\nProject-URL: Homepage, https://github.com/mmxb88/CTXVYR-public\nProject-URL: Documentation, https://github.com/mmxb88/CTXVYR-public/tree/main/docs\nDescription-Content-Type: text/markdown\n\n# CTXVYR\n\nExperimental local-first context optimization and cognitive integrity engine for AI agents.\n\nMaintains versioned project knowledge and evidence using a local SQLite journal, with a bounded stdio MCP interface. Requires a prepared local project journal and session configuration. Not a production-certified release. No guarantee of elimination of hallucinations. Native Windows/macOS and official SDK qualification remain incomplete.\n\nPublic repository: https://github.com/mmxb88/CTXVYR-public\n\nCopyright (c) 2026 Maher Daoud Brikci. MIT License.\n\nmcp-name: io.github.mmxb88/ctxvyr\n",
+    "python_source_files": [
+      "aco/__init__.py",
+      "aco/anti_loop.py",
+      "aco/bounded.py",
+      "aco/cache_checks.py",
+      "aco/chunked.py",
+      "aco/chunked_loops.py",
+      "aco/chunked_unified.py",
+      "aco/claim_quarantine.py",
+      "aco/claim_support.py",
+      "aco/cli.py",
+      "aco/compact_diagnostics.py",
+      "aco/config.py",
+      "aco/context.py",
+      "aco/contradictions.py",
+      "aco/disk_index.py",
+      "aco/exchange_trust.py",
+      "aco/graph_checks.py",
+      "aco/hierarchy.py",
+      "aco/host_trust.py",
+      "aco/incremental.py",
+      "aco/incremental_loops.py",
+      "aco/journal.py",
+      "aco/logic.py",
+      "aco/logic_reviews.py",
+      "aco/mcp_stdio.py",
+      "aco/model_adapter.py",
+      "aco/monitored.py",
+      "aco/persistent_index.py",
+      "aco/pressure.py",
+      "aco/private_policy_file.py",
+      "aco/private_trust.py",
+      "aco/progress.py",
+      "aco/projection_audit.py",
+      "aco/provider_formats.py",
+      "aco/reflection.py",
+      "aco/relevance.py",
+      "aco/resources.py",
+      "aco/resume.py",
+      "aco/retrieval.py",
+      "aco/sdk.py",
+      "aco/shared_decode.py",
+      "aco/single_scan.py",
+      "aco/source_trust.py",
+      "aco/stability.py",
+      "aco/trust_guard.py",
+      "aco/unified.py"
+    ],
+    "record_verified": 51,
+    "sha256": "4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a"
+  },
+  "environment": {
+    "entrypoint": "aco.cli:main",
+    "os": "Linux",
+    "package": "aco",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "strict_source": {
+    "filter": [
+      "if trust_provider is not None and not callable(trust_provider):",
+      "self.tools = [dict(name=name, description=description,",
+      "if trust_provider is not None:",
+      "self.tools = [t for t in self.tools if t['name'] in ('describe','lookup')]"
+    ]
+  },
+  "fixture": {
+    "before_sha256": "b4a38cf27b65cb5497e6b0272942ae198a69bb04d0c945e90494ee2f00940a7d",
+    "checkpoint": "fixture-1",
+    "config": {
+      "as_of": "2026-01-03T00:00:00.000000Z",
+      "project": "freemcp-demo",
+      "root": "/home/runner/work/_temp/freemcp-a6/synthetic-journal",
+      "schema": "aco-local-v1",
+      "source_epoch": "synthetic-epoch-1"
+    },
+    "events": [
+      {
+        "at": "2026-01-01T00:00:00.000000Z",
+        "evidence": [],
+        "expires": null,
+        "id": "c1",
+        "key": "region",
+        "kind": "constraint",
+        "source": "synthetic-fixture",
+        "supersedes": null,
+        "value": "Quebec",
+        "version": 1
+      },
+      {
+        "at": "2026-01-01T00:00:00.000000Z",
+        "evidence": [],
+        "expires": "2026-01-02T00:00:00.000000Z",
+        "id": "c2",
+        "key": "lease",
+        "kind": "constraint",
+        "source": "synthetic-fixture",
+        "supersedes": null,
+        "value": "synthetic",
+        "version": 1
+      }
+    ]
+  },
+  "requests": [
+    {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "method": "initialize",
+      "params": {
+        "capabilities": {},
+        "clientInfo": {
+          "name": "freemcp-review",
+          "version": "1"
+        },
+        "protocolVersion": "2025-06-18"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    },
+    {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "method": "tools/list",
+      "params": {}
+    },
+    {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "method": "tools/call",
+      "params": {
+        "arguments": {},
+        "name": "describe"
+      }
+    },
+    {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "method": "tools/call",
+      "params": {
+        "arguments": {
+          "keys": [
+            "region",
+            "lease",
+            "missing"
+          ]
+        },
+        "name": "lookup"
+      }
+    },
+    {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "method": "tools/call",
+      "params": {
+        "arguments": {},
+        "name": "audit"
+      }
+    },
+    {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "method": "tools/call",
+      "params": {
+        "arguments": {},
+        "name": "inspect"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {}
+        },
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "ai-context-optimizer",
+          "version": "0.1"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "tools": [
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Describe the pinned advisory cognitive session.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "name": "describe"
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Retrieve exact knowledge keys and current evidence.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "keys": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "keys"
+              ],
+              "type": "object"
+            },
+            "name": "lookup"
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Audit explicit rules and contradictions; not truth.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "name": "audit"
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Combine stability and logic diagnostics; not authorization.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "name": "inspect"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"cursor\":2,\"project\":\"freemcp-demo\",\"resume_token\":\"61ad17006f2ec34b5a6527ca9b92cd2b6b8462203f40fe4e6376f7b3594d9199\",\"schema\":\"aco-sdk-session-v1\",\"truth_verified\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"complete_context\":false,\"cursor\":2,\"decoded_rows\":2,\"entries\":[{\"at\":\"2026-01-01T00:00:00.000000Z\",\"evidence\":[],\"expires\":null,\"id\":\"c1\",\"key\":\"region\",\"kind\":\"constraint\",\"source\":\"synthetic-fixture\",\"supersedes\":null,\"value\":\"Quebec\",\"version\":1}],\"input_bytes\":542,\"project\":\"freemcp-demo\",\"schema\":\"aco-retrieval-v1\",\"statuses\":[{\"key\":\"lease\",\"status\":\"expired\"},{\"key\":\"missing\",\"status\":\"missing\"},{\"key\":\"region\",\"status\":\"available\"}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"action_authorized\":false,\"as_of\":\"2026-01-03T00:00:00.000000Z\",\"checkpoint\":\"fixture-1\",\"conflict_reviews\":[],\"cursor\":2,\"disagreements\":[],\"issues\":[{\"id\":\"c2\",\"reason\":\"critical_unavailable\"}],\"matched_rules\":[],\"project\":\"freemcp-demo\",\"quarantined\":[],\"review_receipts_persisted\":false,\"schema\":\"aco-logic-audit-v2\",\"status\":\"review_required\",\"syntactic_matches\":[],\"truth_verified\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\":\"cognitive_read_refused\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ],
+  "process": {
+    "after_sha256": "b4a38cf27b65cb5497e6b0272942ae198a69bb04d0c945e90494ee2f00940a7d",
+    "before_sha256": "b4a38cf27b65cb5497e6b0272942ae198a69bb04d0c945e90494ee2f00940a7d",
+    "returncode": 0,
+    "stderr": ""
+  }
+}
