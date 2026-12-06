@@ -1,0 +1,97 @@
+{
+  "archive": "CTXVYR-R192-distribution-preview.zip",
+  "sha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
+  "bytes": 372858,
+  "manifest_verified": 102,
+  "wheels_verified": 12,
+  "wheel_record_entries_verified": 173,
+  "wheel_entries": 185,
+  "targeted_secret_pattern_matches": [],
+  "wheels": [
+    {
+      "wheel": "ctxvyr-0.1.0a7-py3-none-any.whl",
+      "sha256": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+      "record_entries_verified": 52,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_adaptive_mcp-0.1.0a1-py3-none-any.whl",
+      "sha256": "e1bec0a2a7727878d7c10ce06dd528c6095575fa3c401f944f147e9198522d48",
+      "record_entries_verified": 8,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_adaptive_sdk-0.1.0a1-py3-none-any.whl",
+      "sha256": "bdac2c9451a9121085f3bf2899332f0976ccb1519d07fe5ca0ba3a50e88010b1",
+      "record_entries_verified": 10,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_broker-0.1.0a1-py3-none-any.whl",
+      "sha256": "c5a63acbdaa5167f320b3618b2da1c65a3a99a2589b8b83829530b7ca2d00edd",
+      "record_entries_verified": 8,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_cognitive-0.1.0a1-py3-none-any.whl",
+      "sha256": "1e4974c5956e75117ae21296e19b7a91b30af0549da9a5a769b0549aedb9b452",
+      "record_entries_verified": 12,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_local_mcp-0.1.0a1-py3-none-any.whl",
+      "sha256": "5d373937154a1cd20c7219717ee336df973d4d6870e49dad981708b57d93041e",
+      "record_entries_verified": 11,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl",
+      "sha256": "b0d8fcfa44021a059aece6e718e4bd28a4aaa9952818f3c61d1859c55b364701",
+      "record_entries_verified": 17,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_router-0.1.0a1-py3-none-any.whl",
+      "sha256": "3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149",
+      "record_entries_verified": 7,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_segmented_mcp-0.1.0a4-py3-none-any.whl",
+      "sha256": "a6c4f41abbed7b1b5f240354215f70b9941143456f2a3dfcc454b20cc851124e",
+      "record_entries_verified": 17,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_service-0.1.0a1-py3-none-any.whl",
+      "sha256": "f0a669eee2d8c983e819b4189c5283057f580033db30250b25ab15cc351d111a",
+      "record_entries_verified": 12,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_watchdog-0.1.0a1-py3-none-any.whl",
+      "sha256": "28680ebcdb95045c5f546f35d7a78cbe6786656294378bbdac4391c9427c363d",
+      "record_entries_verified": 12,
+      "license": "MIT",
+      "pure_python": true
+    },
+    {
+      "wheel": "ctxvyr_watchdog_mcp-0.1.0a1-py3-none-any.whl",
+      "sha256": "dc0b1cb6ab55d13935a88176ea9c52a249001e056ed8f68d645643d5ac345f6d",
+      "record_entries_verified": 7,
+      "license": "MIT",
+      "pure_python": true
+    }
+  ],
+  "limitations": "Static checks only; not a full source audit, legal review, or proof of absence of secrets."
+}
