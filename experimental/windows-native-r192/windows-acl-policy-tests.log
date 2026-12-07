@@ -1,0 +1,21 @@
+2026-12-07T02:01:09.8975858Z windows_path_policy.py B267F86EAB2CCC6D9C52F19A46EEA7BAA49B1373364422B6026C1D97AF6AAA25
+2026-12-07T02:01:10.0679068Z windows_handle_probe.py A8312D89CCD1D94ED20B4A38B8289FA69B104C8E4631FF88DA182388219EDE5E
+2026-12-07T02:01:10.2273777Z windows_acl_probe.py CB4259A924E6ABDEC67BA7D9F2481D8E8E64CC71D13C06B40017200EA55FD215
+2026-12-07T02:01:10.3627427Z windows_acl_policy.py D4680C23255A5856B3099F1948AD05443DF33A301D7CBD42CBA15651966D6539
+2026-12-07T02:01:10.5234523Z test_windows_acl_policy.py A2C4694FC76D85758A4D5B6D498018E1D15F17F24BB701758F6020A89DF5307C
+2026-12-07T02:01:12.7852582Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T02:01:14.0129665Z test_actual_file (test_windows_acl_policy.Policy.test_actual_file) ... ok
+2026-12-07T02:01:14.0131346Z test_authenticated_write (test_windows_acl_policy.Policy.test_authenticated_write) ... ok
+2026-12-07T02:01:14.0132236Z test_broad_owner_refused (test_windows_acl_policy.Policy.test_broad_owner_refused) ... ok
+2026-12-07T02:01:14.0133089Z test_deny_refused (test_windows_acl_policy.Policy.test_deny_refused) ... ok
+2026-12-07T02:01:14.0134670Z test_empty_dacl (test_windows_acl_policy.Policy.test_empty_dacl) ... ok
+2026-12-07T02:01:14.0136295Z test_everyone_write (test_windows_acl_policy.Policy.test_everyone_write) ... ok
+2026-12-07T02:01:14.0137817Z test_inherited (test_windows_acl_policy.Policy.test_inherited) ... ok
+2026-12-07T02:01:14.0139347Z test_no_owner_ace (test_windows_acl_policy.Policy.test_no_owner_ace) ... ok
+2026-12-07T02:01:14.0173090Z test_other_account_delete (test_windows_acl_policy.Policy.test_other_account_delete) ... ok
+2026-12-07T02:01:14.0173996Z test_owner_mismatch (test_windows_acl_policy.Policy.test_owner_mismatch) ... ok
+2026-12-07T02:01:14.0177592Z test_restrictive (test_windows_acl_policy.Policy.test_restrictive) ... ok
+2026-12-07T02:01:14.0178461Z test_unprotected (test_windows_acl_policy.Policy.test_unprotected) ... ok
+2026-12-07T02:01:14.0179328Z test_users_write_dacl (test_windows_acl_policy.Policy.test_users_write_dacl) ... ok
+2026-12-07T02:01:14.0180677Z Ran 13 tests in 0.021s
+2026-12-07T02:01:14.0180995Z OK

@@ -1,0 +1,31 @@
+{
+  "scope": "Conservative policy on native-parsed DACL snapshots; actual disposable NTFS file modified only by tests. Rejects non-read ACEs for principals other than explicitly configured account-like owner SID and SYSTEM.",
+  "status": "passed",
+  "run_id": 47732729287,
+  "job_id": 146345585778,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47732729287",
+  "test_commit": "d12fb9fb939a04e1e110b7ecce5101299f9f3651",
+  "earlier_failed_run": 47732627647,
+  "earlier_failure": "12/13 tests passed; Windows PowerShell security module could not load while preparing disposable test file owner. Replaced fixture preparation with native token query and owner assignment without enabling additional privileges. Policy source unchanged.",
+  "runner": "Windows Server 2025 10.0.26100 x64",
+  "python": "CPython 3.13.17 AMD64",
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.021,
+  "sha256": {
+    "windows_path_policy_py": "b267f86eab2ccc6d9c52f19a46eea7baa49b1373364422b6026c1d97af6aaa25",
+    "windows_handle_probe_py": "a8312d89ccd1d94ed20b4a38b8289fa69b104c8e4631ff88da182388219ede5e",
+    "windows_acl_probe_py": "cb4259a924e6abdec67ba7d9f2481d8e8e64cc71d13c06b40017200ea55fd215",
+    "windows_acl_policy_py": "d4680c23255a5856b3099f1948ad05443df33a301d7cbd42cba15651966d6539",
+    "test_windows_acl_policy_py": "a2c4694fc76d85758a4d5b6d498018e1d15f17f24bb701758f6020a89df5307c"
+  },
+  "actual_ntfs_positive_and_negative_test": true,
+  "native_descriptor_parsing_tested": true,
+  "effective_access_verified": false,
+  "trusted_principal_verified": false,
+  "filesystem_trust_verified": false,
+  "race_free_open_verified": false,
+  "installation_verified": false,
+  "limitations": "Restrictive allow-only policy on a single-file snapshot, not a general Windows access evaluator. Account-like SID syntax cannot prove individual identity or group membership. Caller must independently establish trusted principal. No proof of effective access, privilege constraints, ancestor ACLs, directory delete-child permissions, concurrent mutation resistance, atomic traversal or Windows 10 compatibility. SDDL round-trip parser tested within narrow supported subset. No integration into engine."
+}
