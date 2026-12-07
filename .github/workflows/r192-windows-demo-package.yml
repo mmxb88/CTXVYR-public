@@ -62,3 +62,4 @@ jobs:
             Write-Output ("PACKAGE_CHUNK {0:D4} {1}" -f ($i/900),$encoded.Substring($i,[Math]::Min(900,$encoded.Length-$i)))
           }
           Write-Output 'PACKAGE_COMPLETE'
+          exit 0
