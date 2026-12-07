@@ -1,88 +1,80 @@
-# CTXVYR
+<p align="center"><img src="assets/readme/hero.svg" alt="CTXVYR — local-first context engineering" width="100%"></p>
 
-[English](README.md) · [Français](README.fr.md)
+<p align="center"><b>Keep project context consistent across AI sessions.</b></p>
+<p align="center"><a href="README.fr.md">Français</a> · <a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Website</a> · <a href="docs/r192-quickstart.md">Quickstart</a> · <a href="docs/architecture.md">Architecture</a> · <a href="LICENSE">MIT License</a></p>
 
-**Local-first context optimization and cognitive integrity for AI agents.**
+CTXVYR is an experimental, local-first context engineering engine for AI agents. It maintains a versioned project journal, retrieves bounded context, tracks evidence and verifies structured responses against recorded knowledge. It complements language models rather than replacing them.
 
-CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining project continuity, preserving evidence and reconstructing relevant context for AI assistants. It complements language models rather than replacing their judgment.
+## 01 — The problem
 
-[![PyPI](https://img.shields.io/pypi/v/ctxvyr?include_prereleases)](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Listed on FreeMCP](https://freemcp.in/badges/listed.svg)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
+Long-running AI workflows lose constraints, confuse assumptions with facts and repeat unconfirmed operations. CTXVYR is designed to preserve a reproducible project state, rather than relying on an ever-growing conversation.
 
-**[Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Start with the free R192 Linux preview](docs/r192-quickstart.md) · [PyPI alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
+## 02 — Architecture and context continuity
 
-**Latest Linux preview (R192):** [Download ZIP (373 kB)](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [GitHub prerelease](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview) · [Qualification and installation](docs/r192-preview.md). Includes the local graphical dashboard and administration CLI. Requires pinned third-party wheels; PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. Separate from PyPI and not production-certified.
+<img src="assets/readme/architecture.svg" alt="Project journal, bounded retrieval, read-only verification, structured result" width="100%">
 
-## What CTXVYR is designed to do
+<p align="center"><img src="assets/readme/context-continuity.gif" alt="Illustrated sequence: record a project fact, retrieve bounded context, resume from a validated checkpoint" width="720"></p>
 
-- Maintain a transactional, project-isolated journal of goals, constraints, facts, hypotheses, evidence and decisions.
-- Retrieve relevant context within explicit resource limits while preserving critical information or reporting that the limits cannot be met.
-- Track provenance, revisions, expiration and structured contradictions.
-- Resume from validated checkpoints without silently replaying unconfirmed operations.
-- Support local Model Context Protocol (MCP) integrations over standard input/output, including an experimental strict trust mode on supported POSIX hosts.
+*Illustration of the intended context lifecycle; not a recording of a live execution.*
 
-## Project status
+| Capability | Design |
+| --- | --- |
+| Project continuity | Versioned goals, constraints, facts, hypotheses and decisions in a transactional journal. |
+| Bounded retrieval | Select relevant context within explicit resource limits; report insufficient capacity. |
+| Evidence | Track provenance, revisions, expiration and structured contradictions. |
+| Recovery | Reconstruct the last validated state; leave unconfirmed actions pending. |
+| Integration | Local MCP over stdio; existing journal and valid session configuration required. |
 
-**Experimental research — not a production-certified release.** This repository publishes documentation, experimental Python distributions, the R192 Linux preview and the earlier R19 MCP pilot under MIT. Separate research evidence is not included in the distribution. Cognitive accuracy, token savings and platform compatibility depend on the workload and environment; no universal improvement or elimination of hallucinations is guaranteed.
+## 03 — Verification, not blind trust
 
-- [Architecture and scope](docs/architecture.md)
-- [Installation guide](docs/installation.md)
-- [Agent-assisted MCP installation](llms-install.md)
-- [Security and limitations](docs/security.md)
-- [MIT License](LICENSE)
+<p align="center"><img src="assets/readme/response-verification.gif" alt="Illustrated synthetic example: Quebec matches the recorded region; an invented value is refused" width="720"></p>
 
-**New graphical preparation assistant:** [Download and verify the separate 33.8 kB FR/EN helper](dist/r192-distribution/assistant/README.md). The earlier English GUI successfully prepared the actual R192 kit under Ubuntu 24.04 (29 pinned wheels; 114 files verified). French widgets tested locally. Linux x86-64, Python 3.13, pip and Tk required; no automatic privileged installation.
+*Illustration based on the [native Windows synthetic router tests](experimental/windows-native-r192/windows-real-router-evidence.json). The actual test suite verifies available and missing values, rejects a fabricated value and refuses action-authority injection. Context is data, not authorization.*
 
-**New to CTXVYR?** Choose the [R192 preparation guide](docs/r192-quickstart.md) for the latest Linux preview, or the [free R19 Linux quickstart](docs/r19-quickstart.md) for a focused local MCP pilot. We welcome [independent pilot testers](https://github.com/mmxb88/CTXVYR-public/issues/1), including reports of failed installations. No subscription required.
+## 04 — Choose a distribution
 
-## Install from PyPI
+| Distribution | Scope | Start |
+| --- | --- | --- |
+| **R192 Linux preview** | Local dashboard, CLI and recovery; Linux x86-64 / Python 3.13 | [Download](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [Guide](docs/r192-quickstart.md) |
+| **Windows router demo** | Synthetic read-only original engine, authenticated supervised worker; separate GUI | [Demo and GUI](dist/windows-router-preview/README.md) |
+| **PyPI alpha** | 0.1.0a6.post1; separate experimental runtime | [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Install](docs/installation.md) |
+| **R19 Linux MCP pilot** | Focused synthetic local MCP evaluation | [Quickstart](docs/r19-quickstart.md) |
+| **a7 Linux standalone alpha** | Earlier GitHub-only experimental package | [Download and scope](dist/0.1.0a7-linux/README.md) |
+
+The public software is free under MIT. The Linux preview requires separately acquired pinned dependencies. The Windows demo requires Python 3.13 x64, the original R192 ZIP and the separate demo ZIP; it is not a full Windows installation.
+
+For the older PyPI alpha, in an isolated Python environment:
 
 ```sh
 python -m pip install ctxvyr==0.1.0a6.post1
 ctxvyr --version
 ```
 
-[Official PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) — experimental prerelease, MIT. The published wheel SHA-256 is `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
+## 05 — Reproducible evidence
 
-## Experimental Linux standalone alpha (GitHub only)
+| Qualification | Observed result | Evidence |
+| --- | --- | --- |
+| Original bundled R192 Linux candidate | 204 checks passed | [Scope](docs/r192-preview.md) |
+| Lightweight Linux dependency acquisition | 114 files verified; 41 wheels installed | [Fresh-install evidence](dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64) |
+| Windows original router integration | 8/8 synthetic native tests | [Receipt](experimental/windows-native-r192/windows-integrated-router-evidence.json) |
+| Windows graphical demo | 8/8 automated tests; 3 real worker modes | [Receipt](dist/windows-router-preview/windows-gui-evidence.json) |
 
-**[CTXVYR 0.1.0a7 — Linux x86-64 alpha](dist/0.1.0a7-linux/README.md)** · [Download ZIP](dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip). Free MIT-licensed experimental distribution, separate from the PyPI release. Windows, macOS, real-model a7 evaluation and production security are not qualified. Read the release notice and verify the SHA-256 before installation. The official MCP SDK is not included.
+These are separate, scoped evaluations, not an aggregate score or independent certification. No universal token savings or hallucination-elimination claim. Windows 10/11 desktop, full Windows/macOS distribution, production isolation and actual user-journal access in the Windows demo remain unqualified.
 
-## Experimental Linux pilot R19 (GitHub only)
+## 06 — Documentation and participation
 
-**[Download the R19 pilot ZIP](https://github.com/mmxb88/CTXVYR-public/raw/refs/heads/main/dist/linux-pilot-r19/CTXVYR-R19-Linux-Pilot-CANDIDAT.zip)** · [Scope and SHA-256](dist/linux-pilot-r19/README.md) · [Quickstart and feedback](docs/r19-quickstart.md). Free MIT pilot for local MCP evaluation with synthetic data. Separate from the standalone a7 Linux alpha and PyPI; not production-certified.
+[Architecture](docs/architecture.md) · [Security and limits](docs/security.md) · [MCP setup](llms-install.md) · [Linux preparation assistant](dist/r192-distribution/assistant/README.md) · [Release notes](docs/r192-release-notes.md) · [Registry status](docs/registry/README.md) · [Product facts](docs/product.md)
 
-## Legacy GitHub download
+[FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) lists the pinned PyPI alpha and four standard-mode tools. This is a documentation review, not independent security certification. [Registry decision](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853).
 
-- [CTXVYR 0.1.0a6.post1 Python wheel](dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) — experimental, unsigned public packaging of the a6 runtime.
-- [SHA-256 checksum](dist/SHA256SUMS.txt)
-- [Installation guide](docs/installation.md)
+Independent pilot feedback is welcome: [report a result or installation issue](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md). [Optional supporter membership](docs/membership.md) is not required to use the software.
 
-The earlier GitHub wheel retains the distribution name `ai-context-optimizer` and command `aco`. For new installations use the verified PyPI distribution `ctxvyr` and command `ctxvyr`.
+<details>
+<summary>Historical distributions and previous README</summary>
 
-## Registry and directory status
+[Preserved English README](docs/readme-history/README-en-2026-12-06.md) · [Preserved French README](docs/readme-history/README-fr-2026-12-06.md). These snapshots retain older links and historical status; the current sections above take precedence.
+</details>
 
-- [FreeMCP listing](https://freemcp.in/servers/mmxb88-ctxvyr-public) — approved and published on December 6, 2026, for PyPI 0.1.0a6.post1 and its four standard-mode MCP tools. Status: Documentation reviewed; maintainer-provided runtime evidence acknowledged separately. [Maintainer decision](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853) · [Reproducible evidence](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md). This is not independent security or production certification.
-- [Registry publication status and draft metadata](docs/registry/README.md)
-- Namespace: `io.github.mmxb88/ctxvyr`. Third-party directories list the PyPI alpha under this namespace; direct confirmation from the official registry API is pending.
+---
 
-## Public website
-
-The [static website source](site/index.html) and [deployment guide](docs/website.md) are available. The official public showcase is [https://ctxvyr-engine.maherdaoudbricki.workers.dev](https://ctxvyr-engine.maherdaoudbricki.workers.dev). The maintainer has confirmed its mobile display; independent external availability and checkout navigation have not yet been verified.
-
-## Support CTXVYR development
-
-**CTXVYR Premium — optional supporter membership.** The first 30 days are free, followed by **US$0.99/month plus applicable taxes**, automatically renewed until cancelled. The public MIT-licensed software remains free; no exclusive premium functionality is currently included.
-
-- [Start a 30-day free trial](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) (Stripe-hosted checkout).
-- [Manage or cancel your membership](https://billing.stripe.com/p/login/aFa14obe5e5we637hs3oA00) (Stripe-hosted customer portal).
-- [Membership and billing details](docs/membership.md).
-
-Cancel before the free trial ends to avoid the first recurring charge.
-
-## Author and attribution
-
-Created by **Maher Daoud Brikci**.
-
-Copyright (c) 2026 Maher Daoud Brikci
-
-The public materials in this repository are provided under the MIT License. The distributed artifacts and their scope are listed above. Private research data are not included in the public packages.
+Created by **Maher Daoud Brikci** · Copyright (c) 2026 · [MIT License](LICENSE)
