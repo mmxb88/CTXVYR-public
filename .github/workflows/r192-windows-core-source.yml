@@ -1,0 +1,21 @@
+name: R192 exact core and router source inspection
+'on':
+  push:
+    branches: [review/r192-windows-core-source]
+    paths: ['.github/workflows/r192-windows-core-source.yml']
+permissions: {}
+jobs:
+  inspect:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect exact released wheel sources without executing them
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          curl --fail --silent --show-error --location --max-time 60 'https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip' -o R192.zip
+          curl --fail --silent --show-error --location --max-time 60 "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/windows-native-r192/inspect_core_r192.py" -o inspect_core_r192.py
+          python3 -I -B inspect_core_r192.py R192.zip
