@@ -1,0 +1,23 @@
+{
+  "status": "passed_synthetic_identity_real_engine_mcp_contract",
+  "test_commit": "13b6e4776d9cd24dfa08050f81e7d0b89f87b96e",
+  "run_id": 47772856935,
+  "job_id": 146473125644,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47772856935",
+  "previous_failed_run": 47772765186,
+  "previous_failure": "Test harness entered/exited AnyIO lifespan in different tasks; corrected in test_engine.py.",
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "seconds": 0.752,
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "bridge.py": "b646e056023de40b38fda0f450e2c736fd703438c0601250f9373aa17102b2b3",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "external_oauth.py": "5a8651aea3189a2c6ab1575f445ebceb048a55818ae87ce5d4da02eb778d1109",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "test_engine.py": "d4e1fc9efca6bbf8a122f884a74f05a61354ce72acc73eec1b4411409ec20e3b",
+    "tool_contract.py": "db79e2f1f043881917128b3e02cd836b902ecc5e0ccf8d147c65787a99f57e22",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Synthetic tokens, actual locked engine and SQLite journals, in-process ASGI transport. No live TLS, Auth0 enrollment, management UI, encrypted storage, ingestion, external verifier or directory approval."
+}
