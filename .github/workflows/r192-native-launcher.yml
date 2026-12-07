@@ -1,0 +1,39 @@
+name: R192 native Windows graphical bootstrap
+'on':
+  push:
+    branches: [review/r192-native-launcher]
+    paths: ['.github/workflows/r192-native-launcher.yml']
+permissions: {}
+jobs:
+  native:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - name: Compile WinForms launcher and test real first launch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $ProgressPreference='SilentlyContinue'
+          $work=Join-Path $env:RUNNER_TEMP ('ctxvyr native '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          foreach ($name in @('Launcher.cs','Tests.cs')) {
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/experimental/windows-portable-runtime/native-launcher/$name" -OutFile $name
+            Write-Output "$name $((Get-FileHash -Algorithm SHA256 $name).Hash)"
+          }
+          $csc=Join-Path $env:SystemRoot 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          & $csc /nologo /target:winexe /platform:x64 /optimize+ /out:CTXVYR.exe /r:System.Net.Http.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll Launcher.cs
+          if ($LASTEXITCODE -ne 0) {throw 'launcher compile failed'}
+          & $csc /nologo /target:exe /platform:x64 /out:Tests.exe /r:CTXVYR.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll Tests.cs
+          if ($LASTEXITCODE -ne 0) {throw 'test compile failed'}
+          $env:PATH="$env:SystemRoot\System32;$env:SystemRoot"
+          & .\Tests.exe
+          if ($LASTEXITCODE -ne 0) {throw 'native tests failed'}
+          Write-Output "EXE_SHA256 $((Get-FileHash -Algorithm SHA256 CTXVYR.exe).Hash) bytes $((Get-Item CTXVYR.exe).Length)"
+          $encoded=[Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $work 'CTXVYR.exe')))
+          for ($i=0; $i -lt $encoded.Length; $i+=900) {
+            Write-Output ("EXE_CHUNK {0:D4} {1}" -f ($i/900),$encoded.Substring($i,[Math]::Min(900,$encoded.Length-$i)))
+          }
+          Write-Output 'EXE_COMPLETE'
+          exit 0
