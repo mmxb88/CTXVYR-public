@@ -1,0 +1,15 @@
+{
+  "status": "passed_12_tool_qualification_client",
+  "test_commit": "aceccc4236247d43d6d73f4b7f20c4c49bb8a240",
+  "run_id": 47885367402,
+  "job_id": 146860928310,
+  "tests_passed": 2,
+  "tests_failed": 0,
+  "source_sha256": {
+    "prepare.py": "6422f8ead07a49937f84048513e76226025118bf72c43734e2c43c2a83bad389",
+    "manifest.json": "13913f6c8b775651b1eddfbd7164ca465a390fbe173070902f5aaed926afed74",
+    "qualify.py": "c0cb2c5657de92b0e5d65b7b90e22ed9b75dbdb168d1e7d5d2ae2c0334a3c42b",
+    "test_qualify.py": "f0eaa5d0fd75b27210a61618aaca135a167087471fa7f253bcca79d5810f16eb"
+  },
+  "limitations": "Actual local HTTPS, synthetic signed identities; no real public endpoint, provider login, Stripe API, platform integration or external certification."
+}
