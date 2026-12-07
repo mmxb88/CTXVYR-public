@@ -56,3 +56,5 @@ jobs:
           assert a['installation_verified'] is False and b['installation_verified'] is False
           print('R192 real preparation and handoff integrity verified; no installation performed.')
           PY
+
+# Single targeted qualification of the published preparation helpers.
