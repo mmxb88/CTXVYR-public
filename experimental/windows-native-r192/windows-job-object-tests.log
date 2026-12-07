@@ -1,0 +1,12 @@
+2026-12-07T02:38:08.5129136Z windows_job_object.py 6523798E14769B1DA2ECAC3DC708A1CC7D648E44479E4126362A6ADE99552528
+2026-12-07T02:38:08.6526847Z test_windows_job_object.py F27A5006616750E2DB16E676AD20697B7B2B2CD03D224D61D88FC672BB014D91
+2026-12-07T02:38:09.4414801Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T02:38:09.7530780Z test_invalid_limits (test_windows_job_object.Bounds.test_invalid_limits) ... ok
+2026-12-07T02:38:09.8313669Z test_child_allowed_with_two_slots (test_windows_job_object.NativeJob.test_child_allowed_with_two_slots) ... ok
+2026-12-07T02:38:09.8733406Z test_child_process_limit (test_windows_job_object.NativeJob.test_child_process_limit) ... ok
+2026-12-07T02:38:09.8752033Z test_exception_cleanup (test_windows_job_object.NativeJob.test_exception_cleanup) ... ok
+2026-12-07T02:38:09.9041569Z test_exit_code (test_windows_job_object.NativeJob.test_exit_code) ... ok
+2026-12-07T02:38:09.9061263Z test_limits_readback (test_windows_job_object.NativeJob.test_limits_readback) ... ok
+2026-12-07T02:38:10.0161494Z test_timeout_and_kill_on_close (test_windows_job_object.NativeJob.test_timeout_and_kill_on_close) ... ok
+2026-12-07T02:38:10.0162910Z Ran 7 tests in 0.263s
+2026-12-07T02:38:10.0163294Z OK

@@ -1,0 +1,26 @@
+{
+  "scope": "Native Windows Job Object lifecycle tests for synthetic Python workers, suspended launch, job assignment before resume, process count limit, configured memory cap readback, kill on close and bounded waits.",
+  "status": "passed",
+  "run_id": 47736920677,
+  "job_id": 146359012773,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47736920677",
+  "test_commit": "e2f8763e73654eb734dc749da181c318bbf2656b",
+  "runner": "Windows Server 2025 10.0.26100 x64",
+  "python": "CPython 3.13.17 AMD64",
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.263,
+  "sha256": {
+    "windows_job_object.py": "6523798e14769b1da2ecac3dc708a1cc7d648e44479e4126362a6ade99552528",
+    "test_windows_job_object.py": "f27a5006616750e2db16e676ad20697b7b2b2cd03d224d61d88fc672bb014d91"
+  },
+  "active_process_limit_tested": true,
+  "memory_limit_configuration_readback_tested": true,
+  "memory_pressure_enforcement_tested": false,
+  "kill_on_close_worker_tested": true,
+  "descendant_kill_on_close_tested": false,
+  "sandbox_verified": false,
+  "installation_verified": false,
+  "limitations": "Synthetic trusted test scripts only. Process count test observes successful child exit with two slots and no successful child exit with one slot; no adversarial escape or breakaway test. Memory cap readback only, not allocation pressure. Kill-on-close tested for primary worker, not live descendants. No token restriction, filesystem/network isolation, CPU quota, restricted environment, hostile-code sandbox, product integration or Windows 10 qualification."
+}
