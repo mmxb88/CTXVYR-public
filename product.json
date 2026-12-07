@@ -147,6 +147,44 @@
       "pipCheckPassed": true,
       "evidenceUrl": "https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64",
       "independentCertification": false
+    },
+    "preparationAssistant": {
+      "status": "published experimental helper bundle",
+      "archiveBytes": 33806,
+      "archiveSha256": "25c310c3265ae902fa520cad8769f48b9b9ad8093312b42ba648a9f739b59574",
+      "sourceCommit": "62f2763df9494418554c0c92b16da95dc9450cf4",
+      "downloadUrl": "https://github.com/mmxb88/CTXVYR-public/raw/6023ad9a01202a7e815cc966668fe701f8589282/dist/r192-distribution/assistant/CTXVYR-R192-preparation-assistant.zip",
+      "checksumUrl": "https://github.com/mmxb88/CTXVYR-public/blob/6023ad9a01202a7e815cc966668fe701f8589282/dist/r192-distribution/assistant/SHA256SUMS.txt",
+      "quickstartUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-quickstart.md",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "requiresSeparateEngine": true,
+      "requires": [
+        "Linux x86-64",
+        "CPython 3.13",
+        "pip",
+        "Tk"
+      ],
+      "realGuiQualification": {
+        "scope": "earlier English GUI revision",
+        "environment": "Ubuntu 24.04 / CPython 3.13.18 / Tk 8.6 under Xvfb",
+        "stagesPassed": 7,
+        "thirdPartyWheels": 29,
+        "filesVerified": 114,
+        "evidenceUrl": "https://github.com/mmxb88/CTXVYR-public/blob/main/dist/r192-distribution/evidence/real-gui-2026-12-07.json"
+      },
+      "localizedWidgetTests": {
+        "passed": 16,
+        "total": 16,
+        "runner": "simulated",
+        "realDownloadRepeated": false
+      },
+      "archiveIntegrityVerified": true,
+      "automaticPrivilegedInstall": false,
+      "productionCertified": false,
+      "subscriptionRequired": false
     }
   }
 }
