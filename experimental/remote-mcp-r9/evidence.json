@@ -1,0 +1,24 @@
+{
+  "status": "passed_structured_outputs_encrypted_offline_backup",
+  "test_commit": "799b1d13d1414f65833e8b67c0d6304c28ee2246",
+  "run_id": 47773364747,
+  "job_id": 146474758745,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47773364747",
+  "tests_passed": 3,
+  "tests_failed": 0,
+  "seconds": 0.686,
+  "structured_tools": 5,
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "backup.py": "23d0d43eb2803535a4279f41e204c0cc704b5c175f837dc99e962922ea1d98d6",
+    "bridge.py": "2bb84de418c66c3acfef9be1f26b44a0c31357fc1bf538ae7fd82ec596cee887",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "external_oauth.py": "5a8651aea3189a2c6ab1575f445ebceb048a55818ae87ce5d4da02eb778d1109",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "test_engine.py": "d4e1fc9efca6bbf8a122f884a74f05a61354ce72acc73eec1b4411409ec20e3b",
+    "test_r9.py": "9ac66523aa6cb0fffcb2f5a747424647d36cf36e7a60088019b65eecb2abcc70",
+    "tool_contract.py": "7c87234618218177e6d5f6ee2d6968987d9c02580acfa9805a55086bb00afadc",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Synthetic identities, real original engine and local SQLite, in-process HTTP. Offline encrypted snapshots only; no live database encryption, real provider, public HTTPS or external verification. Service must be stopped for backup. Common output schema fields validated; engine-specific extensions retained."
+}
