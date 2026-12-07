@@ -83,8 +83,8 @@ def main():
                 r=scan_zip(wheel,name)
                 r.update(sha256=entry['sha256'],distribution=msg['Name'],version=msg['Version'],requires_dist=msg.get_all('Requires-Dist',[]))
                 reports.append(r)
-        app=[n for n in names if '/kit/app/' in n and n.endswith('.py')]
-        extra=[n for n in names if n.endswith('/kit/install.py') or n.endswith('/kit/watchdog-r178.py')]
+        app=[n for n in names if '/kit/app/' in ('/'+n) and n.endswith('.py')]
+        extra=[n for n in names if ('/'+n).endswith('/kit/install.py') or ('/'+n).endswith('/kit/watchdog-r178.py')]
         assert app and len(extra)==2
         external=[]
         for n in sorted(app+extra):
