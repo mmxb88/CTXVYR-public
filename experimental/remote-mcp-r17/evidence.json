@@ -1,0 +1,28 @@
+{
+  "status": "passed_structured_answer_verification",
+  "test_commit": "8d5c52e6cf2d38711c4e9322a2d9e2045bca5308",
+  "run_id": 47789333884,
+  "job_id": 146527388533,
+  "tests_passed": 3,
+  "tests_failed": 0,
+  "seconds": 2.422,
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "anchored_vault.py": "d80a3e965e83f7890769a81500c6dbc393a84dcb8fa0f6f5b77f8e2a4d82e7f6",
+    "answer_gate.py": "4aaf72cb2072ead81ec04eb45255a55e46c8c5caee74494f329009f44b2e5f01",
+    "backup.py": "84c3c04c7c39a2fe4a2e770fde988536c6e95539ab56955ec2a0cc4e0599d017",
+    "bridge.py": "829e89b98974b74e90bf765b900298a248351434b35e0efe45588f47532f0569",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "context_worker.py": "355f62ba1eca931c031755989c91d05f620420ed063bc660f378abd8fbe63d2f",
+    "edge.py": "931fc27c5877d3fdfce4b2d1585d8776e0a81f28073746842e310a06f8546306",
+    "external_oauth.py": "0428392a2942ca4101dc845fc687807c235acb3bea55406451d1fec044a5be01",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "provider_probe.py": "f25e5195a19fddc9cc4a3743ac1f918be6c987669832b1adb94cc6eac01b8b73",
+    "staging.py": "72f1d91b72a0d4e1cbcfbdf280f691536c33a5aa3afc1cae4f50435c0bcd6eda",
+    "test_verify_http.py": "caf79006e046a41e960c33e3534e6e39b15ee2dc7fd01a1faca4fd2e9cfbb8a8",
+    "tool_contract.py": "d6bf29f58a584e3fee6314110bee11575be499139469570dbfac2b2bdc048856",
+    "vault.py": "4c782aeca543112ac995f45b41ee8b813b8a9c46226772a3c3286fc73f7643b3",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Actual loopback TLS, signed synthetic JWTs, original engine lookup, synthetic journal data. No actual model call, external OAuth, public endpoint or production validation."
+}
