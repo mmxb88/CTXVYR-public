@@ -1,0 +1,28 @@
+{
+  "schema": "ctxvyr-registry-observation-v1",
+  "observed_at": "2026-12-07T19:46:55Z",
+  "source": "https://registry.modelcontextprotocol.io/v0.1/servers",
+  "test_commit": "e6aef0d6a60840572bb3444ab1c08357a8a15d2a",
+  "run_id": 47903312995,
+  "job_id": 146921623804,
+  "observations": [
+    {
+      "name": "io.github.mmxb88/ctxvyr",
+      "complete_page": true,
+      "matches": [
+        {
+          "version": "0.1.0a6.post1",
+          "package_count": 1,
+          "remote_count": 0
+        }
+      ]
+    },
+    {
+      "name": "io.github.mmxb88/ctxvyr-cloud",
+      "complete_page": true,
+      "matches": []
+    }
+  ],
+  "registry_mutation": false,
+  "limitations": "Point-in-time public exact-name lookup; no remote endpoint verified, no directory or client approval inferred."
+}
