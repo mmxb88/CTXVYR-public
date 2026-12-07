@@ -1,0 +1,19 @@
+{
+  "status": "passed_synthetic_oauth_account_catalog",
+  "test_commit": "57af71e647838d304bcd686c42b58adce1870fee",
+  "run_id": 47772200549,
+  "job_id": 146471044878,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47772200549",
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "seconds": 0.103,
+  "dependency_check": "No broken requirements found.",
+  "source_sha256": {
+    "account_api.py": "29000e750564b553361f4183b5613f5ff45300be08ecbbc1232e5498444235ed",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "external_oauth.py": "5a8651aea3189a2c6ab1575f445ebceb048a55818ae87ce5d4da02eb778d1109",
+    "test_account_api.py": "ad9d854dea6712957123e4f03ad4922f38d8c5f8c15b8872c610f47715cb041f",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Synthetic tokens; real SQLite catalog reopen, not subprocess restart; project metadata only; no engine journals, public deployment, provider enrollment, encryption, live client connection or directory approval. Concurrent requests tested within one ASGI process, not multi-process concurrency."
+}
