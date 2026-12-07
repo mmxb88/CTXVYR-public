@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "run_id": 47724552377,
+  "job_id": 146319653340,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47724552377",
+  "workflow_commit": "da0ef8494e0ad9aebac8d6f94dd9cbdd54330a13",
+  "helper_commit": "69c5b72bb841a714193c322f68dea4d214a4caf6",
+  "runner": "ubuntu-24.04 x86-64",
+  "python": "3.13.18",
+  "archive_bytes": 372858,
+  "archive_sha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
+  "assistant": {
+    "completed": [
+      "diagnostics",
+      "paths",
+      "archive_verification",
+      "extraction",
+      "layout",
+      "dependency_preparation",
+      "final_inventory"
+    ],
+    "failed_stage": null,
+    "installation_verified": false,
+    "mode": "download",
+    "preparation_verified": true,
+    "verified_files": 114
+  },
+  "handoff": {
+    "verified_files": 114,
+    "manifest_sha256": "ceb05efcf94d87d51ac0accc7f11da81b596befca2b2ad55968cd4a92d1ef1e4",
+    "integrity_verified": true,
+    "operator_ownership_checked": false,
+    "operator_review_required": true,
+    "isolation_verified": false,
+    "installation_verified": false
+  },
+  "limitations": "Real preparation and unprivileged read-only integrity only; no GUI integration, operator snapshot, installation, service startup or production certification. Summary transcribed from successful job log."
+}

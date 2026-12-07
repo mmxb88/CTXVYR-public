@@ -23,7 +23,7 @@ Stop if the checksum fails or extraction reports an error; do not execute files 
 
 Review the separate [experimental extraction helper](../dist/r192-distribution/extract_r192.py). As an unprivileged Linux user, run `python3.13 -B extract_r192.py CTXVYR-R192-distribution-preview.zip /absolute/new/extracted` instead of the unzip step above, using a fresh destination under a trusted parent directory that is not concurrently modified. The helper verifies the pinned size and SHA-256 before opening the same bytes, checks member paths and types, rejects collisions, limits expansion to 32 MiB and 512 members, and writes files without inherited executable permissions. Exit 0 indicates extraction only, 2 failure, and 3 unsupported or privileged environment. A failure may leave partial output; inspect and discard it manually, and never use incomplete output. Verify DISTRIBUTION-SHA256SUMS.txt afterwards as before.
 
-L'outil reste expérimental : douze tests locaux sur des ZIP synthétiques ont réussi ; l'archive R192 réelle n'a pas été extraite avec cet outil dans cette qualification. Aucun téléchargement ni installation n'est effectué. Utiliser un répertoire privé de confiance. [Evidence](../dist/r192-distribution/evidence/extract-r192-unit.json).
+L'outil reste expérimental : douze tests locaux sur des ZIP synthétiques ont réussi ; l'extraction de l'archive R192 réelle a ensuite réussi dans le parcours CLI intégré. Aucun téléchargement ni installation n'est effectué. Utiliser un répertoire privé de confiance. [Evidence](../dist/r192-distribution/evidence/extract-r192-unit.json).
 
 ### Optional preflight / Prévalidation facultative
 
@@ -58,9 +58,9 @@ A separate [preparation assistant](../dist/r192-distribution/prepare_assistant_r
 python3.13 -B prepare_assistant_r192.py /absolute/R192.zip /absolute/new-workspace --download
 ```
 
-Use --cache /absolute/trusted-cache instead of --download for the exact offline cache. The command requires canonical paths and a fresh workspace. It reports the completed stages and final inventory; dependency output may appear on stdout and the JSON summary on stderr. Exit 0 means preparation verified only, 2 a failed stage, 3 unmet prerequisites. Never reuse incomplete output. No privileged installation, service startup, or production qualification is performed. The twelve local unit tests used mocked helper calls; real end-to-end execution of this assistant with R192 has not been qualified.
+Use --cache /absolute/trusted-cache instead of --download for the exact offline cache. The command requires canonical paths and a fresh workspace. It reports the completed stages and final inventory; dependency output may appear on stdout and the JSON summary on stderr. Exit 0 means preparation verified only, 2 a failed stage, 3 unmet prerequisites. Never reuse incomplete output. No privileged installation, service startup, or production qualification is performed. The twelve local unit tests used mocked helper calls; a subsequent real CLI preparation passed on Ubuntu 24.04 x86-64, Python 3.13.18: seven stages, 29 pinned downloads, 114 verified files. [Run](https://github.com/mmxb88/CTXVYR-public/actions/runs/47724552377). No installation was performed.
 
-Douze tests locaux d'orchestration avec composants simulés ont réussi. L'exécution intégrale sur l'archive réelle reste à valider. L'assistant ne procède pas à une installation privilégiée. [Evidence](../dist/r192-distribution/evidence/prepare-assistant-r192-tests.log).
+Douze tests locaux d'orchestration avec composants simulés ont réussi. La préparation CLI sur l'archive réelle a depuis réussi sur Ubuntu 24.04, Python 3.13.18 ; l'interface graphique avec le moteur réel reste à qualifier. L'assistant ne procède pas à une installation privilégiée. [Evidence](../dist/r192-distribution/evidence/prepare-assistant-r192-tests.log).
 
 ### Experimental graphical preparation / Préparation graphique expérimentale
 
@@ -86,7 +86,7 @@ The verifier checks the pinned original manifest and all 114 listed files (plus 
 
 After the trusted operator has independently staged the kit in a root-controlled, quiescent location according to the original instructions, the same verifier can be run with `--operator-snapshot` to additionally check root ownership and absence of group/other write bits on the kit, its files, subdirectories and ancestors. This mode neither changes ownership nor elevates privileges. It is a point-in-time check, not protection against concurrent changes, and does not assess ACLs, mounts, namespaces, service identity or installer admission. The operator must still follow the original R192-README.md and preserve all safeguards.
 
-L'outil vérifie le kit avant sa remise à l'opérateur. Il ne copie ni n'installe le moteur et ne modifie pas les permissions. Douze tests synthétiques locaux ont réussi ; la vérification du kit R192 réel et le cas positif d'un emplacement opérateur n'ont pas été rejoués. [Journal des tests](../dist/r192-distribution/evidence/verify-handoff-r192-tests.log).
+L'outil vérifie le kit avant sa remise à l'opérateur. Il ne copie ni n'installe le moteur et ne modifie pas les permissions. Douze tests synthétiques locaux ont réussi ; la vérification du kit réel a ensuite réussi dans le parcours CLI intégré ; le cas positif d'un emplacement opérateur reste à qualifier. [Journal des tests](../dist/r192-distribution/evidence/verify-handoff-r192-tests.log).
 
 ## 5. Evidence and feedback / Preuves et retours
 
