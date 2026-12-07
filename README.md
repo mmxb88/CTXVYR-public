@@ -5,6 +5,12 @@
 
 CTXVYR is an experimental, local-first context engineering engine for AI agents. It maintains a versioned project journal, retrieves bounded context, tracks evidence and verifies structured responses against recorded knowledge. It complements language models rather than replacing them.
 
+## Product priority: agent-native plugin
+
+CTXVYR now targets a hosted MCP connector for ChatGPT, Claude and compatible agents, with no Windows installer or end-user ZIP. The existing local MCP implementation is the technical baseline; remote hosting, client qualification and directory publication remain pending. Windows executable development is suspended and existing demonstrations are retained.
+
+[Roadmap and release gates](docs/agent-plugin-roadmap.md)
+
 ## Start here
 
 **Choose one path based on your goal.** All public distributions are free and experimental.
