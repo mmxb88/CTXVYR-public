@@ -1,0 +1,19 @@
+name: CTXVYR R39 dependency release gate
+'on':
+  push:
+    branches: [review/remote-mcp-r39-deployment-handoff]
+    paths: ['.github/workflows/remote-mcp-r39.yml','experimental/remote-mcp-r39/dependency_audit.py']
+permissions: {}
+jobs:
+  audit:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Query known advisories for exact locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r39/dependency_audit.py" -o audit.py
+          sha256sum audit.py
+          python3 -B audit.py
