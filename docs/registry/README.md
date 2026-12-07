@@ -1,10 +1,10 @@
 # Registry publication preparation
 
-**Status (2026-12-05): PyPI publication verified; external registry indexing observed. Direct official registry response still pending verification.** The [public PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) contains the expected author, MIT license, ownership marker and wheel checksum `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
+**Status (2026-12-07): official MCP Registry entry confirmed for the local PyPI version.** The [public PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) contains the expected author, MIT license, ownership marker and wheel checksum `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
 
 Proposed namespace: `io.github.mmxb88/ctxvyr`.
 
-The [draft metadata](server.draft.json) follows the 2025-12-11 schema fields. Registry acceptance has not been tested. The candidate requires an existing local journal and a prepared session JSON; it is not a remote hosted endpoint. No production or official SDK certification is claimed. The runtime handshake retains the historical server identity for compatibility.
+The [draft metadata](server.draft.json) follows the 2025-12-11 schema fields. The exact local record is confirmed by the official public API. The candidate requires an existing local journal and a prepared session JSON; it is not a remote hosted endpoint. No production or official SDK certification is claimed. The runtime handshake retains the historical server identity for compatibility.
 
 ## FreeMCP — approved listing (2026-12-06)
 
@@ -12,17 +12,21 @@ The [draft metadata](server.draft.json) follows the 2025-12-11 schema fields. Re
 - [Approval and publication confirmation](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853) — issue #71 closed after maintainer review.
 - Review label: Documentation reviewed; maintainer-provided runtime evidence acknowledged separately. [Reproducible evidence](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md).
 
-The listing is separate from the official Model Context Protocol registry, whose direct API confirmation remains pending. It is not independent security certification, verified adoption or a claim about the separate Linux distributions.
+The listing is separate from the official Model Context Protocol registry, whose local record has now been confirmed directly. It is not independent security certification, verified adoption or a claim about the separate Linux distributions.
 
 ## VerifyMCP observation (2026-12-06)
 
-[External automated evaluation](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) covers the existing PyPI 0.1.0a6.post1 release only. The reported score is 25/100; six checks could not complete, and no known CVEs were reported by the evaluator. No provenance attestation was found. Its generated launch example omits the required operator-provided `--config` value, so it is incomplete, not a ready-to-run server invocation. The reason for the failed tool capture has not been established independently. Use the [pinned synthetic setup and recorded MCP exchanges](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md) to prepare a real local session and distinguish expected fail-closed behavior from integration failure. No new scan, score improvement or independent security certification is claimed. Direct official registry API confirmation remains pending; no duplicate submission.
+[External automated evaluation](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) covers the existing PyPI 0.1.0a6.post1 release only. The reported score is 25/100; six checks could not complete, and no known CVEs were reported by the evaluator. No provenance attestation was found. Its generated launch example omits the required operator-provided `--config` value, so it is incomplete, not a ready-to-run server invocation. The reason for the failed tool capture has not been established independently. Use the [pinned synthetic setup and recorded MCP exchanges](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md) to prepare a real local session and distinguish expected fail-closed behavior from integration failure. No new scan, score improvement or independent security certification is claimed. The official local record is confirmed; no duplicate submission.
+
+## Direct official registry observation (2026-12-07)
+
+[Read-only official API result](https://github.com/mmxb88/CTXVYR-public/actions/runs/47903312995) and [recorded evidence](https://github.com/mmxb88/CTXVYR-public/blob/70dbaf8f7fcf92ef87bb93bb549b807192c69b1d/experimental/remote-mcp-r38/evidence.json): exact namespace `io.github.mmxb88/ctxvyr`, version `0.1.0a6.post1`, one package, zero remotes, complete returned page. The proposed `io.github.mmxb88/ctxvyr-cloud` returned no exact match. No registry mutation performed. This confirms local registration, not remote availability or marketplace approval.
 
 ## Publication sequence (maintainer only)
 
 1. Completed: the PyPI release and expected checksum have been verified. No additional upload is necessary.
 2. Completed: PyPI exposes the exact distribution version and description marker `mcp-name: io.github.mmxb88/ctxvyr`.
-3. First verify the exact existing record via the [official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mmxb88%2Fctxvyr). Third-party indexes already report this version; do not initiate another publication merely to confirm it. If the exact record exists, no publication is needed. An unavailable API response is not evidence of absence.
+3. Completed: verify the exact existing record via the [official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mmxb88%2Fctxvyr). Third-party indexes already report this version; do not initiate another publication merely to confirm it. If the exact record exists, no publication is needed. An unavailable API response is not evidence of absence.
 4. Verify subsequent directory listings and attribution. No paid placement is authorized.
 
 ## External discovery observations (2026-12-05)
@@ -33,7 +37,7 @@ The listing is separate from the official Model Context Protocol registry, whose
 - [PulseMCP submission page](https://www.pulsemcp.com/submit): direct submissions currently paused, with official-registry ingestion recommended.
 - Glama ownership metadata is already present in [glama.json](../../glama.json); this does not establish listing or account claim.
 
-These are public discovery signals, not endorsements, verified installs, active users or revenue. The official registry API itself was not accessible to the reviewing environment. The above records describe the PyPI alpha, not the separate R19 GitHub pilot. No new publication, package change or paid placement was performed.
+These are public discovery signals, not endorsements, verified installs, active users or revenue. The official registry API was subsequently queried successfully on 2026-12-07. The above records describe the PyPI alpha, not the separate R19 GitHub pilot. No new publication, package change or paid placement was performed.
 
 Reference: https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/quickstart.mdx
 
