@@ -1,0 +1,72 @@
+"""Operator-controlled loopback staging launcher. No public binding or fixture login."""
+import argparse
+import asyncio
+import json
+import os
+from pathlib import Path
+import resource
+import sys
+import uvicorn
+from external_oauth import Settings, Verifier
+from vault import Vault, read_private
+from bridge import build_app
+
+def load(path):
+    config=json.loads(read_private(path,8192))
+    fields={"issuer","resource","vault","runtime","key_file","approved_clients"}
+    if type(config) is not dict or set(config)!=fields:
+        raise ValueError("unexpected configuration")
+    clients=config["approved_clients"]
+    if type(clients) is not list or not 1<=len(clients)<=32 or any(type(x) is not str or not 1<=len(x)<=512 or not x.strip() for x in clients):
+        raise ValueError("explicit client allowlist required")
+    settings=Settings(config["issuer"],config["resource"])
+    vault=Vault(Path(config["vault"]),Path(config["runtime"]),Path(config["key_file"]))
+    return settings,vault,clients
+
+def admit(vault,identity,clients,project):
+    if identity.client_id not in clients or "ctxvyr:read" not in identity.scopes:
+        raise ValueError("identity not admitted")
+    with vault.session(write=True) as catalog:
+        catalog.register(identity.account)
+        existing=[x["slug"] for x in catalog.list(identity.account)]
+        if project not in existing: catalog.create(identity.account,project)
+    return identity.account
+
+def main():
+    os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    p=argparse.ArgumentParser()
+    p.add_argument("config",type=Path)
+    sub=p.add_subparsers(dest="command",required=True)
+    sub.add_parser("init")
+    run=sub.add_parser("serve")
+    run.add_argument("--port",type=int,default=8765)
+    add=sub.add_parser("admit")
+    add.add_argument("token_file",type=Path)
+    add.add_argument("project")
+    revoke=sub.add_parser("disable")
+    revoke.add_argument("account")
+    args=p.parse_args()
+    settings,vault,clients=load(args.config)
+    if args.command=="init":
+        vault.initialize()
+    elif args.command=="admit":
+        token=read_private(args.token_file,8192).decode("ascii").strip()
+        identity=asyncio.run(Verifier(settings).verify(token))
+        print(admit(vault,identity,clients,args.project))
+    elif args.command=="disable":
+        with vault.session(write=True) as catalog: catalog.disable(args.account)
+    else:
+        if not 1024<=args.port<=65535: raise ValueError("invalid port")
+        # Fail before opening a socket if ciphertext or runtime fails validation.
+        with vault.session(): pass
+        app=build_app(Verifier(settings),vault,clients,loopback=True)
+        uvicorn.run(app,host="127.0.0.1",port=args.port,workers=1,
+                    proxy_headers=False,access_log=False,limit_concurrency=16,
+                    timeout_keep_alive=5,log_level="warning")
+
+if __name__=="__main__":
+    try: main()
+    except Exception:
+        print("CTXVYR staging operation refused; inspect private configuration and runtime.",file=sys.stderr)
+        raise SystemExit(1)
