@@ -8,7 +8,7 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 [![PyPI](https://img.shields.io/pypi/v/ctxvyr?include_prereleases)](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Listed on FreeMCP](https://freemcp.in/badges/listed.svg)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
 
-**[Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Try the free Linux R19 pilot](docs/r19-quickstart.md) · [PyPI alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
+**[Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev) · [Start with the free R192 Linux preview](docs/r192-quickstart.md) · [PyPI alpha](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Support development](https://buy.stripe.com/fZu4gAfulgdE2nl6do3oA05) · [Product facts and media kit](docs/product.md) · [Share CTXVYR](docs/launch.md)**
 
 **Latest Linux preview (R192):** [Download ZIP (373 kB)](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [GitHub prerelease](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview) · [Qualification and installation](docs/r192-preview.md). Includes the local graphical dashboard and administration CLI. Requires pinned third-party wheels; PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. Separate from PyPI and not production-certified.
 
@@ -22,7 +22,7 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 
 ## Project status
 
-**Experimental research — not a production-certified release.** This repository publishes documentation, experimental Python distributions and the R19 Linux pilot under MIT. Separate research evidence is not included in the distribution. Cognitive accuracy, token savings and platform compatibility depend on the workload and environment; no universal improvement or elimination of hallucinations is guaranteed.
+**Experimental research — not a production-certified release.** This repository publishes documentation, experimental Python distributions, the R192 Linux preview and the earlier R19 MCP pilot under MIT. Separate research evidence is not included in the distribution. Cognitive accuracy, token savings and platform compatibility depend on the workload and environment; no universal improvement or elimination of hallucinations is guaranteed.
 
 - [Architecture and scope](docs/architecture.md)
 - [Installation guide](docs/installation.md)
