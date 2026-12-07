@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "scope": "Transport-independent frame codec tested locally in Linux CPython 3.13.5, no Windows API calls.",
+  "command": "python -B -m unittest -v test_windows_ipc_frame",
+  "tests": 13,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.002,
+  "sha256": {
+    "windows_ipc_frame.py": "6ed22616770af56f06f34b40451a3ffba23f4126ee6a238bf26827669ead1f9f",
+    "test_windows_ipc_frame.py": "a452cbafe98f9ea0a46305835b5c892e7ef481ee130d50484694287a033af1e1",
+    "windows-ipc-frame-tests.log": "9bf60968f88d6d6f56fb44f76d7c450c95c1364f6860e0e253f212f4dfcc70fe"
+  },
+  "maximum_payload_bytes": 4096,
+  "frame_overhead_bytes": 48,
+  "native_transport_tested": false,
+  "product_integration": false,
+  "encryption": false,
+  "limitations": "Single caller per endpoint. Assumes fresh session nonces and prior successful mutual authentication; no key provisioning, key erasure guarantee, OS handle closure, application schema, transport failure handling or Windows-native IPC evidence. Endpoint closes logically on invalid frame. Reinstantiation with identical session transcript is prohibited by caller contract, not globally tracked."
+}

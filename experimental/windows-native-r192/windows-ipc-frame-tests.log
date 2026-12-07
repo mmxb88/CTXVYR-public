@@ -1,0 +1,18 @@
+test_authenticated_invalid_header (test_windows_ipc_frame.Frames.test_authenticated_invalid_header) ... ok
+test_bidirectional_sequence (test_windows_ipc_frame.Frames.test_bidirectional_sequence) ... ok
+test_boundaries (test_windows_ipc_frame.Frames.test_boundaries) ... ok
+test_direction (test_windows_ipc_frame.Frames.test_direction) ... ok
+test_explicit_close (test_windows_ipc_frame.Frames.test_explicit_close) ... ok
+test_invalid_parameters (test_windows_ipc_frame.Frames.test_invalid_parameters) ... ok
+test_invalid_payload (test_windows_ipc_frame.Frames.test_invalid_payload) ... ok
+test_reorder (test_windows_ipc_frame.Frames.test_reorder) ... ok
+test_replay (test_windows_ipc_frame.Frames.test_replay) ... ok
+test_sequence_exhaustion (test_windows_ipc_frame.Frames.test_sequence_exhaustion) ... ok
+test_session_binding (test_windows_ipc_frame.Frames.test_session_binding) ... ok
+test_size_and_type (test_windows_ipc_frame.Frames.test_size_and_type) ... ok
+test_tampering (test_windows_ipc_frame.Frames.test_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+OK
