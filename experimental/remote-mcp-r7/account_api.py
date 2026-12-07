@@ -6,7 +6,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route, Mount
 from external_oauth import Gate, MANAGE, SCOPE, metadata_response
-from catalog import Refused, Conflict
+from catalog import Refused, Conflict, slug
 
 def respond(value, status=200):
     return JSONResponse(value,status_code=status,headers={"Cache-Control":"no-store"})
@@ -43,17 +43,17 @@ def build_app(verifier, catalog, approved_clients):
         if method!="GET" and MANAGE not in identity.scopes:
             return respond({"error":"insufficient_scope"},403)
         try:
-            if request.url.path.endswith("/account") and method=="POST":
+            if "slug" not in request.path_params and request.url.path.endswith("/account") and method=="POST":
                 await payload(request,set())
                 return respond(catalog.register(account),201)
-            if request.url.path.endswith("/projects"):
+            if "slug" not in request.path_params:
                 if method=="GET": return respond({"projects":catalog.list(account)})
                 data=await payload(request,{"slug"})
                 return respond(catalog.create(account,data["slug"]),201)
             name=request.path_params["slug"]
             if method=="PATCH":
                 data=await payload(request,{"slug","version"})
-                return respond(catalog.change(account,name,data["version"],data["slug"]))
+                return respond(catalog.change(account,name,data["version"],slug(data["slug"])))
             data=await payload(request,{"version"})
             return respond(catalog.change(account,name,data["version"]))
         except Refused: return respond({"error":"unavailable"},404)

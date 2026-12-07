@@ -8,7 +8,7 @@ import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
 from httpx import AsyncClient, ASGITransport
 from external_oauth import Settings, Verifier
-from catalog import Catalog
+from catalog import Catalog, Refused
 from account_api import build_app
 
 S=Settings("https://tenant.example.com/","https://ctxvyr.example.com/mcp/")
@@ -73,7 +73,7 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.req("GET","projects")).status_code,404)
         self.assertEqual((await self.req("POST","account",{})).status_code,404)
         reopened=Catalog(self.root)
-        with self.assertRaises(Exception):
+        with self.assertRaises(Refused):
             reopened.list(identity.account)
     async def test_persistence_reopen(self):
         await self.register(); a=await self.create()
@@ -88,6 +88,12 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         self.root.chmod(0o755)
         self.assertEqual((await self.req("GET","projects")).status_code,400)
         self.root.chmod(0o700)
+    async def test_reserved_slug_and_null_rename(self):
+        await self.register(); a=await self.create("projects")
+        self.assertEqual((await self.req("PATCH","projects/projects",{"slug":None,"version":1})).status_code,400)
+        self.assertEqual((await self.req("GET","projects")).json()["projects"],[a])
+        self.assertEqual((await self.req("PATCH","projects/projects",{"slug":"account","version":1})).status_code,200)
+        self.assertEqual((await self.req("DELETE","projects/account",{"version":2})).status_code,200)
     async def test_conflicts(self):
         await self.register(); await self.create("a"); await self.create("b")
         self.assertEqual((await self.req("PATCH","projects/a",{"slug":"b","version":1})).status_code,409)
