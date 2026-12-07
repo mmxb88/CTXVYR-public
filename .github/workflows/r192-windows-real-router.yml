@@ -1,0 +1,29 @@
+name: R192 original engine router native Windows probe
+'on':
+  push:
+    branches: [review/r192-windows-real-router]
+    paths: ['.github/workflows/r192-windows-real-router.yml']
+permissions: {}
+jobs:
+  native:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Original wheel read-only router on native Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $p = Get-ChildItem (Join-Path $env:RUNNER_TOOL_CACHE 'Python') -Directory | Where-Object { $_.Name -match '^3\.13\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64\python.exe')) } | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (!$p) { throw 'Native CPython 3.13 x64 not preinstalled' }
+          $python = Join-Path $p.FullName 'x64\python.exe'
+          $work = Join-Path $env:RUNNER_TEMP ('r192-real-router-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          Invoke-WebRequest -Uri "https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip" -OutFile R192.zip
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/experimental/windows-native-r192/test_real_router_r192.py" -OutFile test_real_router_r192.py
+          Write-Output "test_real_router_r192.py $((Get-FileHash -Algorithm SHA256 test_real_router_r192.py).Hash)"
+          & $python -I -B -c 'import platform,sys; print(platform.platform(),sys.version)'
+          & $python -I -B test_real_router_r192.py R192.zip
+          if ($LASTEXITCODE -ne 0) { throw 'native real router test failed' }
