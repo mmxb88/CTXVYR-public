@@ -1,0 +1,3 @@
+# R19 — evidence-aware project progress
+
+Ninth read-only MCP tool: project_progress(project), delegates to the original installed a6.post1 engine. Distinguishes declared and effective state based on current evidence, critical revisions and exact prerequisite pins. Invalid task graphs fail closed. Owner scope, vault, journal hash before/after and strict result schema. Worker 4 CPU seconds, 256 MiB address space, 8-second wall limit and 32 KiB output. Adds explicit action_authorized=false at bridge. No new ingestion, automatic task execution, certification of work actually performed or LLM calls. Real loopback TLS with synthetic credentials only. Not public deployment. R15 kit remains pinned to R14.
