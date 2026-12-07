@@ -1,0 +1,17 @@
+test_cli_reports_failure (test_verify_handoff_r192.HandoffTests.test_cli_reports_failure) ... ok
+test_exact (test_verify_handoff_r192.HandoffTests.test_exact) ... ok
+test_extra (test_verify_handoff_r192.HandoffTests.test_extra) ... ok
+test_fifo (test_verify_handoff_r192.HandoffTests.test_fifo) ... ok
+test_hardlink (test_verify_handoff_r192.HandoffTests.test_hardlink) ... ok
+test_manifest_tamper (test_verify_handoff_r192.HandoffTests.test_manifest_tamper) ... ok
+test_manifest_traversal (test_verify_handoff_r192.HandoffTests.test_manifest_traversal) ... ok
+test_missing (test_verify_handoff_r192.HandoffTests.test_missing) ... ok
+test_modified (test_verify_handoff_r192.HandoffTests.test_modified) ... ok
+test_operator_snapshot_refusal (test_verify_handoff_r192.HandoffTests.test_operator_snapshot_refusal) ... ok
+test_symlink_dir (test_verify_handoff_r192.HandoffTests.test_symlink_dir) ... ok
+test_symlink_file (test_verify_handoff_r192.HandoffTests.test_symlink_file) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.114s
+
+OK

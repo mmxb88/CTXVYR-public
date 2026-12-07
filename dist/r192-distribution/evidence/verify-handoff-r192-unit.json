@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic 114-file fixtures with test manifest pin; read-only verification, no actual R192 kit or installation. Operator permission refusal tested; positive root-controlled snapshot not tested.",
+  "python": "3.13.5",
+  "command": "python -B -m unittest -v test_verify_handoff_r192",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.114,
+  "sha256": {
+    "verify_handoff_r192.py": "8221302b0c7bc7f704a2a464b377edc2ce70dd82734e8b96043ff1c5294a65b0",
+    "test_verify_handoff_r192.py": "a44b67ee68373bf0c8ae4fdb86897798885343af31fc815ad14e5b92db92b08f",
+    "verify-handoff-r192-tests.log": "60175109ffbeb5ec4f313052eb1ff89a0d2690bd280ad4138828fba080a4d3ad"
+  }
+}

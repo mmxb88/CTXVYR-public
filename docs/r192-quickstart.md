@@ -74,6 +74,20 @@ This is not a one-command installer for a personal host. The original installer 
 
 L'installation requiert un opérateur de confiance et les identités Linux dédiées indiquées dans la notice incluse. Ne contournez pas les contrôles de sécurité. L'installation réussie publiée a utilisé un environnement temporaire isolé, pas une installation privilégiée sur l'hôte utilisateur.
 
+### Guided integrity handoff / Remise contrôlée à l'opérateur
+
+Review the [read-only handoff verifier](../dist/r192-distribution/verify_handoff_r192.py) from the trusted repository revision. Use a trusted, quiescent filesystem without concurrent writers. Run:
+
+```sh
+python3.13 -B verify_handoff_r192.py /absolute/prepared/kit
+```
+
+The verifier checks the pinned original manifest and all 114 listed files (plus the manifest itself), rejects unexpected files, symlinks, hardlinked files and nonregular files, and reports the result in JSON. Exit 0 means integrity verified only; exit 2 means refused, exit 3 means unsupported platform. Empty directories are not part of the file inventory. Do not interpret the result as an installation, isolation or production approval.
+
+After the trusted operator has independently staged the kit in a root-controlled, quiescent location according to the original instructions, the same verifier can be run with `--operator-snapshot` to additionally check root ownership and absence of group/other write bits on the kit, its files, subdirectories and ancestors. This mode neither changes ownership nor elevates privileges. It is a point-in-time check, not protection against concurrent changes, and does not assess ACLs, mounts, namespaces, service identity or installer admission. The operator must still follow the original R192-README.md and preserve all safeguards.
+
+L'outil vérifie le kit avant sa remise à l'opérateur. Il ne copie ni n'installe le moteur et ne modifie pas les permissions. Douze tests synthétiques locaux ont réussi ; la vérification du kit R192 réel et le cas positif d'un emplacement opérateur n'ont pas été rejoués. [Journal des tests](../dist/r192-distribution/evidence/verify-handoff-r192-tests.log).
+
 ## 5. Evidence and feedback / Preuves et retours
 
 [Recorded PyPI acquisition and installation](https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64): 29 third-party wheels, 114 files, 41 installed distributions, clean pip check. This guide is a documentation of the verified preparation procedure; the exact commands as assembled here have not been rerun as a new end-to-end test.
