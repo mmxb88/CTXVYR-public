@@ -32,3 +32,5 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'wrong target' }
           & $python -E -s -B -m unittest -v test_windows_acl_policy
           if ($LASTEXITCODE -ne 0) { throw 'native test failed' }
+
+# Native token-based disposable fixture setup.

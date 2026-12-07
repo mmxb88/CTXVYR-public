@@ -76,16 +76,6 @@ class Policy(unittest.TestCase):
             path=pathlib.Path(tmp).resolve()/'sample.txt'
             path.write_bytes(b'fixture')
             owner=probe.inspect_file(str(path))['owner_sid']
-            # Hosted runners can use a group as the default owner. Set the
-            # fixture owner to the process token user with PowerShell if needed.
-            if not policy.OWNER_PATTERN.fullmatch(owner):
-                import subprocess
-                r=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',
-                    "$p=$env:R192_FIXTURE; $a=Get-Acl -LiteralPath $p; $a.SetOwner([System.Security.Principal.WindowsIdentity]::GetCurrent().User); Set-Acl -LiteralPath $p -AclObject $a"],
-                    env={**os.environ,'R192_FIXTURE':str(path)},capture_output=True,text=True,timeout=15)
-                self.assertEqual(r.returncode,0,r.stderr)
-                owner=probe.inspect_file(str(path))['owner_sid']
-            self.assertRegex(owner,policy.OWNER_PATTERN)
             a,k=probe.security_api()
             convert=a.ConvertStringSecurityDescriptorToSecurityDescriptorW
             convert.argtypes=[w.LPCWSTR,w.DWORD,c.POINTER(c.c_void_p),c.POINTER(w.DWORD)]
@@ -93,6 +83,43 @@ class Policy(unittest.TestCase):
             set_sd=a.SetFileSecurityW
             set_sd.argtypes=[w.LPCWSTR,w.DWORD,c.c_void_p]
             set_sd.restype=w.BOOL
+            if not policy.OWNER_PATTERN.fullmatch(owner):
+                # Read process-user SID and set only this disposable fixture's
+                # owner via native APIs; never enable any additional privilege.
+                k.GetCurrentProcess.argtypes=[]
+                k.GetCurrentProcess.restype=w.HANDLE
+                k.CloseHandle.argtypes=[w.HANDLE]
+                k.CloseHandle.restype=w.BOOL
+                a.OpenProcessToken.argtypes=[w.HANDLE,w.DWORD,c.POINTER(w.HANDLE)]
+                a.OpenProcessToken.restype=w.BOOL
+                a.GetTokenInformation.argtypes=[w.HANDLE,w.DWORD,w.LPVOID,w.DWORD,c.POINTER(w.DWORD)]
+                a.GetTokenInformation.restype=w.BOOL
+                token=w.HANDLE()
+                self.assertTrue(a.OpenProcessToken(k.GetCurrentProcess(),8,c.byref(token)))
+                try:
+                    length=w.DWORD()
+                    a.GetTokenInformation(token,1,None,0,c.byref(length))
+                    self.assertGreater(length.value,0)
+                    buf=c.create_string_buffer(length.value)
+                    self.assertTrue(a.GetTokenInformation(token,1,buf,length.value,c.byref(length)))
+                    sid=c.cast(buf,c.POINTER(c.c_void_p))[0]
+                    text=c.c_void_p()
+                    self.assertTrue(a.ConvertSidToStringSidW(sid,c.byref(text)))
+                    try:
+                        owner=c.wstring_at(text)
+                    finally:
+                        k.LocalFree(text)
+                finally:
+                    k.CloseHandle(token)
+                self.assertRegex(owner,policy.OWNER_PATTERN)
+                sd=c.c_void_p()
+                self.assertTrue(convert('O:'+owner,1,c.byref(sd),None))
+                try:
+                    self.assertTrue(set_sd(str(path),1,sd),c.get_last_error())
+                finally:
+                    k.LocalFree(sd)
+                self.assertEqual(probe.inspect_file(str(path))['owner_sid'],owner)
+            self.assertRegex(owner,policy.OWNER_PATTERN)
             def change(ace):
                 sd=c.c_void_p()
                 self.assertTrue(convert('D:P(A;;FA;;;'+owner+')(A;;FA;;;SY)'+ace,1,c.byref(sd),None))
