@@ -1,0 +1,1679 @@
+{
+  "run_id": 47746466507,
+  "archive_sha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
+  "wheel_sha256": {
+    "ctxvyr-0.1.0a7-py3-none-any.whl": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+    "ctxvyr_router-0.1.0a1-py3-none-any.whl": "3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149"
+  },
+  "modules": [
+    {
+      "file": "aco/__init__.py",
+      "sha256": "676d567e5c4208918f6172830ad06032a2a1b1a5303bb57fd3ef3fbf6c1442bf",
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "file": "aco/anti_loop.py",
+      "sha256": "cd66885cdf16e46ca00c03fc8290627ef0c60761fc7a7b245935408e41b1d16b",
+      "imports": [
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .journal import Conflict, digest, instant",
+        "from .progress import project_progress"
+      ],
+      "symbols": [
+        {
+          "name": "_Snapshot",
+          "kind": "ClassDef",
+          "line": 10
+        },
+        {
+          "name": "_prefix",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "_receipt",
+          "kind": "FunctionDef",
+          "line": 43
+        },
+        {
+          "name": "_scope",
+          "kind": "FunctionDef",
+          "line": 56
+        },
+        {
+          "name": "_cycle",
+          "kind": "FunctionDef",
+          "line": 69
+        },
+        {
+          "name": "diagnose_loops",
+          "kind": "FunctionDef",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "file": "aco/bounded.py",
+      "sha256": "b6cad012f4e01a89bf7d3ebd9a1fa3c8911fd4c5074c413fe7c2fdb499b307eb",
+      "imports": [
+        "import heapq",
+        "from .journal import Conflict, instant",
+        "from .progress import project_progress",
+        "from .anti_loop import PREFIX, _Snapshot, _prefix, _receipt, _scope, _cycle"
+      ],
+      "symbols": [
+        {
+          "name": "LimitExceeded",
+          "kind": "ClassDef",
+          "line": 12
+        },
+        {
+          "name": "_positive",
+          "kind": "FunctionDef",
+          "line": 16
+        },
+        {
+          "name": "_read",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "_Meter",
+          "kind": "ClassDef",
+          "line": 70
+        },
+        {
+          "name": "_Replay",
+          "kind": "ClassDef",
+          "line": 85
+        },
+        {
+          "name": "diagnose_bounded",
+          "kind": "FunctionDef",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "file": "aco/cache_checks.py",
+      "sha256": "a7ce8aa241ed6d1f9a39d2a7e70ab6cda5a65432dc8fc3c38f14c5510a2e0a4f",
+      "imports": [
+        "import json",
+        "from .journal import Conflict, canonical, _digest_body"
+      ],
+      "symbols": [
+        {
+          "name": "checked_object",
+          "kind": "FunctionDef",
+          "line": 7
+        },
+        {
+          "name": "checked_pin",
+          "kind": "FunctionDef",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "aco/chunked.py",
+      "sha256": "070b4eac4dbe7c36ec749773c7ca1416e6fca4320efbc7d14cdba329d9391833",
+      "imports": [
+        "import json",
+        "import sqlite3",
+        "from dataclasses import dataclass",
+        "from .anti_loop import _prefix",
+        "from .bounded import LimitExceeded, _positive",
+        "from .incremental import _source",
+        "from .cache_checks import checked_pin",
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .journal import Conflict, canonical, _decode_body, instant, nonempty"
+      ],
+      "symbols": [
+        {
+          "name": "SliceCaps",
+          "kind": "ClassDef",
+          "line": 24
+        },
+        {
+          "name": "ChunkedProjection",
+          "kind": "ClassDef",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "aco/chunked_loops.py",
+      "sha256": "e017d85b2c404ac8df0467219d91c8f434408ff76739fa6ed463f3265a66f434",
+      "imports": [
+        "import json",
+        "import sqlite3",
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .anti_loop import PREFIX, _prefix",
+        "from .bounded import LimitExceeded, _positive",
+        "from .chunked import SliceCaps, ChunkedProjection",
+        "from .incremental import _source",
+        "from .incremental_loops import _check_entries, _record, _report",
+        "from .journal import Conflict, canonical, digest, instant, nonempty"
+      ],
+      "symbols": [
+        {
+          "name": "ChunkedLoops",
+          "kind": "ClassDef",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "aco/chunked_unified.py",
+      "sha256": "5ba223f1adf91ac8a31d15f357c32afdc4a851e62833a076f4a52bf0eb0f8ab3",
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .anti_loop import _prefix, _Snapshot",
+        "from .bounded import LimitExceeded, _positive",
+        "from .chunked import ChunkedProjection, SliceCaps",
+        "from .chunked_loops import ChunkedLoops",
+        "from .context import build_context",
+        "from .contradictions import project_contradictions",
+        "from .incremental import _source",
+        "from .journal import Conflict, canonical, instant, nonempty",
+        "from .progress import project_progress",
+        "from .reflection import PREFIX, _review, plan_reflection",
+        "from .single_scan import SingleScanLoops",
+        "from .unified import _combine"
+      ],
+      "symbols": [
+        {
+          "name": "_CheckedSource",
+          "kind": "ClassDef",
+          "line": 20
+        },
+        {
+          "name": "ChunkedUnified",
+          "kind": "ClassDef",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "file": "aco/claim_quarantine.py",
+      "sha256": "e2ebf928dd0b1b88769e91cd9e2867bc5042b9db0421cf8fca9aacff1f6c9031",
+      "imports": [
+        "import json",
+        "from .anti_loop import _prefix",
+        "from .bounded import LimitExceeded, _read",
+        "from .claim_support import SupportCaps, audit_claim_support, _audit_claim_support",
+        "from .graph_checks import checkpoint",
+        "from .journal import Conflict, canonical",
+        "from .sdk import CognitiveSession",
+        "from .source_trust import TrustPolicy, audit_source_trust, _audit_source_trust"
+      ],
+      "symbols": [
+        {
+          "name": "audit_quarantine",
+          "kind": "FunctionDef",
+          "line": 13
+        },
+        {
+          "name": "_audit_quarantine",
+          "kind": "FunctionDef",
+          "line": 24
+        },
+        {
+          "name": "audit_transitive_quarantine",
+          "kind": "FunctionDef",
+          "line": 96
+        },
+        {
+          "name": "_audit_transitive_quarantine",
+          "kind": "FunctionDef",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "file": "aco/claim_support.py",
+      "sha256": "5a3f8b0fe32b36b9e1d1ad224df7e921d546fcaa4e68454cb3a703b4773b2e94",
+      "imports": [
+        "from dataclasses import dataclass",
+        "from .anti_loop import _prefix",
+        "from .bounded import LimitExceeded, _positive, _read",
+        "from .contradictions import PREFIX, _claim",
+        "from .graph_checks import checkpoint",
+        "from .journal import Conflict, canonical",
+        "from .sdk import CognitiveSession"
+      ],
+      "symbols": [
+        {
+          "name": "SupportCaps",
+          "kind": "ClassDef",
+          "line": 13
+        },
+        {
+          "name": "_coordinate",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "_declaration",
+          "kind": "FunctionDef",
+          "line": 29
+        },
+        {
+          "name": "audit_claim_support",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "_audit_claim_support",
+          "kind": "FunctionDef",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "aco/cli.py",
+      "sha256": "e46607c76380d75f1e62c133da2ddec86f5c88f5e765ac5187b62a6c437e002a",
+      "imports": [
+        "import argparse",
+        "import sqlite3",
+        "import sys",
+        "from importlib.metadata import version",
+        "from pathlib import Path",
+        "from .config import FIELDS, MAX_CONFIG_BYTES, checked, load",
+        "from .host_trust import HostTrust",
+        "from .journal import Journal, canonical, instant",
+        "from .logic import LogicCaps",
+        "from .mcp_stdio import StdioServer, WireCaps",
+        "from .retrieval import RetrievalCaps",
+        "from .sdk import CognitiveSession"
+      ],
+      "symbols": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "aco/compact_diagnostics.py",
+      "sha256": "4aaff61ed1d39b18772234b906e54cef2ba2bd5f596e1525c402e877f46cbde0",
+      "imports": [
+        "import json",
+        "from .anti_loop import _prefix, _Snapshot",
+        "from .bounded import LimitExceeded, _positive",
+        "from .context import build_context",
+        "from .contradictions import project_contradictions",
+        "from .incremental import _source",
+        "from .journal import Conflict, canonical, digest, instant",
+        "from .progress import project_progress",
+        "from .reflection import plan_reflection"
+      ],
+      "symbols": [
+        {
+          "name": "assess_compact",
+          "kind": "FunctionDef",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "aco/config.py",
+      "sha256": "dc022093cd8a2f7c80ad09f8f3c4cc6d3b3ad00fc4f231363adcd8aaf0dfb7ef",
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "from .journal import instant"
+      ],
+      "symbols": [
+        {
+          "name": "checked",
+          "kind": "FunctionDef",
+          "line": 11
+        },
+        {
+          "name": "unique",
+          "kind": "FunctionDef",
+          "line": 27
+        },
+        {
+          "name": "load",
+          "kind": "FunctionDef",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "aco/context.py",
+      "sha256": "27d0e77067d558a2595862ad4ac4b45f37b5e0437521de553d76d54629b96886",
+      "imports": [
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .journal import Conflict, canonical, instant"
+      ],
+      "symbols": [
+        {
+          "name": "BudgetExceeded",
+          "kind": "ClassDef",
+          "line": 6
+        },
+        {
+          "name": "build_context",
+          "kind": "FunctionDef",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "aco/contradictions.py",
+      "sha256": "74aad7a6d98baa9a89ed91c12ce18758bf559f56de08abf6c900d8860627c9f3",
+      "imports": [
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .journal import Conflict, canonical, instant"
+      ],
+      "symbols": [
+        {
+          "name": "_claim",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "project_contradictions",
+          "kind": "FunctionDef",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "aco/disk_index.py",
+      "sha256": "259e9bd29e7237fc1066f4306f59cdaee5c986ef13daebf18604c43da27dee31",
+      "imports": [
+        "import json",
+        "import sqlite3",
+        "from pathlib import Path",
+        "from .bounded import LimitExceeded, _positive",
+        "from .cache_checks import checked_object, checked_pin",
+        "from .graph_checks import checkpoint",
+        "from .incremental import _source",
+        "from .journal import Conflict, canonical, digest, instant",
+        "from .relevance import IndexCaps, LexicalIndex, _pin, _terms, search"
+      ],
+      "symbols": [
+        {
+          "name": "_connect",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "_state",
+          "kind": "FunctionDef",
+          "line": 34
+        },
+        {
+          "name": "advance",
+          "kind": "FunctionDef",
+          "line": 52
+        },
+        {
+          "name": "_DiskPostings",
+          "kind": "ClassDef",
+          "line": 127
+        },
+        {
+          "name": "find",
+          "kind": "FunctionDef",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "file": "aco/exchange_trust.py",
+      "sha256": "ea1d2e03e292bb1f1ff1d4b588302b2c11517f742487cdff331e050cbd74e1f9",
+      "imports": [
+        "from dataclasses import dataclass, field",
+        "from .bounded import LimitExceeded",
+        "from .claim_quarantine import _audit_transitive_quarantine",
+        "from .claim_support import SupportCaps",
+        "from .graph_checks import checkpoint",
+        "from .journal import Conflict, instant",
+        "from .source_trust import TrustPolicy"
+      ],
+      "symbols": [
+        {
+          "name": "ExchangeTrust",
+          "kind": "ClassDef",
+          "line": 13
+        },
+        {
+          "name": "admit",
+          "kind": "FunctionDef",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "aco/graph_checks.py",
+      "sha256": "3bbbe68d6f052e67114ce67114ca02f72e6f77e715395373a7c2ad932d23037e",
+      "imports": [
+        "from contextlib import contextmanager",
+        "from contextvars import ContextVar"
+      ],
+      "symbols": [
+        {
+          "name": "graph_scope",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "checkpoint",
+          "kind": "FunctionDef",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "file": "aco/hierarchy.py",
+      "sha256": "1e28bb9edaf191adf2b8e3ab6a81dfedcb59f5b049df7703bb33debc215ee42d",
+      "imports": [
+        "import json",
+        "from .bounded import _positive",
+        "from .chunked import SliceCaps",
+        "from .chunked_unified import ChunkedUnified",
+        "from .context import BudgetExceeded, CRITICAL",
+        "from .disk_index import find",
+        "from .graph_checks import checkpoint",
+        "from .incremental import _source",
+        "from .journal import Conflict, canonical, instant, nonempty",
+        "from .progress import project_progress",
+        "from .anti_loop import _Snapshot",
+        "from .relevance import _pin"
+      ],
+      "symbols": [
+        {
+          "name": "compose",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "_budgeted_selection",
+          "kind": "FunctionDef",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "file": "aco/host_trust.py",
+      "sha256": "ae2685f7f178e97c91cdb0be4c1d2dfb7bd1984059bc133268ac4c772a9d6aa9",
+      "imports": [
+        "from datetime import datetime, timezone",
+        "from pathlib import Path",
+        "from .claim_support import SupportCaps",
+        "from .journal import instant",
+        "from .private_policy_file import PolicyFileError",
+        "from .private_trust import load_exchange_trust",
+        "from .trust_guard import TrustGuard"
+      ],
+      "symbols": [
+        {
+          "name": "_utc_now",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "HostTrust",
+          "kind": "ClassDef",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "aco/incremental.py",
+      "sha256": "c17b0837dce9ee401225e5d91512c90adc9962a160f8cbba513aaddc6e29b508",
+      "imports": [
+        "import json",
+        "import sqlite3",
+        "from pathlib import Path",
+        "from .bounded import LimitExceeded, _positive",
+        "from .journal import Conflict, canonical, digest, instant, nonempty",
+        "from .anti_loop import _prefix"
+      ],
+      "symbols": [
+        {
+          "name": "_source",
+          "kind": "FunctionDef",
+          "line": 11
+        },
+        {
+          "name": "IncrementalProjection",
+          "kind": "ClassDef",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "aco/incremental_loops.py",
+      "sha256": "69eea16d5b63fd1dbdeb472a6a3e8cb624903739410de30e41fce9cbb79fc08a",
+      "imports": [
+        "import json",
+        "import sqlite3",
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .anti_loop import PREFIX, _Snapshot, _cycle, _prefix, _receipt, _scope",
+        "from .bounded import LimitExceeded, _Meter, _Replay, _positive",
+        "from .incremental import _source",
+        "from .journal import Conflict, canonical, digest, instant",
+        "from .progress import project_progress"
+      ],
+      "symbols": [
+        {
+          "name": "ReplayRequired",
+          "kind": "ClassDef",
+          "line": 13
+        },
+        {
+          "name": "_record",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "_report",
+          "kind": "FunctionDef",
+          "line": 51
+        },
+        {
+          "name": "_check_entries",
+          "kind": "FunctionDef",
+          "line": 79
+        },
+        {
+          "name": "_compact",
+          "kind": "FunctionDef",
+          "line": 88
+        },
+        {
+          "name": "_activate",
+          "kind": "FunctionDef",
+          "line": 94
+        },
+        {
+          "name": "_advance_time",
+          "kind": "FunctionDef",
+          "line": 100
+        },
+        {
+          "name": "IncrementalLoops",
+          "kind": "ClassDef",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "file": "aco/journal.py",
+      "sha256": "d60acd0662b2935305e22ad86e20b7a26e30efccc9d8cf535d67b810862b8fa1",
+      "imports": [
+        "import hashlib",
+        "import json",
+        "import sqlite3",
+        "from datetime import datetime, timezone",
+        "from pathlib import Path"
+      ],
+      "symbols": [
+        {
+          "name": "Conflict",
+          "kind": "ClassDef",
+          "line": 9
+        },
+        {
+          "name": "canonical",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "digest",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "_digest_body",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "instant",
+          "kind": "FunctionDef",
+          "line": 30
+        },
+        {
+          "name": "nonempty",
+          "kind": "FunctionDef",
+          "line": 39
+        },
+        {
+          "name": "normalize",
+          "kind": "FunctionDef",
+          "line": 45
+        },
+        {
+          "name": "_validate_event",
+          "kind": "FunctionDef",
+          "line": 51
+        },
+        {
+          "name": "_decode_body",
+          "kind": "FunctionDef",
+          "line": 75
+        },
+        {
+          "name": "Journal",
+          "kind": "ClassDef",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "file": "aco/logic.py",
+      "sha256": "1055a120cd55d7dcec4a44e42b8f56b595f217eec06d3b25a96d92b718fe9107",
+      "imports": [
+        "from collections import defaultdict, deque",
+        "from dataclasses import dataclass",
+        "from .anti_loop import _prefix",
+        "from .bounded import LimitExceeded, _positive, _read",
+        "from .contradictions import _claim",
+        "from .graph_checks import checkpoint",
+        "from .journal import Conflict, canonical, digest, instant",
+        "from .logic_reviews import ReviewPolicy, plan_reviews"
+      ],
+      "symbols": [
+        {
+          "name": "LogicCaps",
+          "kind": "ClassDef",
+          "line": 17
+        },
+        {
+          "name": "_literal",
+          "kind": "FunctionDef",
+          "line": 29
+        },
+        {
+          "name": "audit_logic",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "_propagate",
+          "kind": "FunctionDef",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "file": "aco/logic_reviews.py",
+      "sha256": "5c9893669119012b0628368f605464f8755405644cb09ee3cb369891303e1dfe",
+      "imports": [
+        "from dataclasses import dataclass",
+        "from .bounded import _positive",
+        "from .journal import Conflict, digest, instant, nonempty, normalize"
+      ],
+      "symbols": [
+        {
+          "name": "ReviewPolicy",
+          "kind": "ClassDef",
+          "line": 11
+        },
+        {
+          "name": "_coordinate",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "_key",
+          "kind": "FunctionDef",
+          "line": 29
+        },
+        {
+          "name": "make_receipt",
+          "kind": "FunctionDef",
+          "line": 36
+        },
+        {
+          "name": "_receipt",
+          "kind": "FunctionDef",
+          "line": 54
+        },
+        {
+          "name": "plan_reviews",
+          "kind": "FunctionDef",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "aco/mcp_stdio.py",
+      "sha256": "4c89662b97510098ef86817c728e67722b00a3b5543c463903fd813b4e717cbb",
+      "imports": [
+        "import json",
+        "import math",
+        "import sqlite3",
+        "from copy import deepcopy",
+        "from dataclasses import dataclass",
+        "from .bounded import LimitExceeded, _positive",
+        "from .journal import Conflict, canonical, instant",
+        "from .exchange_trust import ExchangeTrust, admit",
+        "from .logic import LogicCaps",
+        "from .logic_reviews import ReviewPolicy",
+        "from .retrieval import RetrievalCaps",
+        "from .sdk import CognitiveSession"
+      ],
+      "symbols": [
+        {
+          "name": "WireCaps",
+          "kind": "ClassDef",
+          "line": 20
+        },
+        {
+          "name": "_unique",
+          "kind": "FunctionDef",
+          "line": 32
+        },
+        {
+          "name": "_bad_constant",
+          "kind": "FunctionDef",
+          "line": 41
+        },
+        {
+          "name": "_valid_json_values",
+          "kind": "FunctionDef",
+          "line": 45
+        },
+        {
+          "name": "_error",
+          "kind": "FunctionDef",
+          "line": 61
+        },
+        {
+          "name": "_result",
+          "kind": "FunctionDef",
+          "line": 65
+        },
+        {
+          "name": "_tool_result",
+          "kind": "FunctionDef",
+          "line": 69
+        },
+        {
+          "name": "StdioServer",
+          "kind": "ClassDef",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "file": "aco/model_adapter.py",
+      "sha256": "1873ff9691c57db078dbe2f77e9390907de4c4856d2590b02ca2663b2d71f100",
+      "imports": [
+        "import json",
+        "from dataclasses import dataclass",
+        "from .bounded import LimitExceeded, _positive",
+        "from .journal import Conflict, canonical, digest, nonempty",
+        "from .sdk import CognitiveSession",
+        "from .exchange_trust import admit",
+        "from .journal import instant"
+      ],
+      "symbols": [
+        {
+          "name": "ExchangeCaps",
+          "kind": "ClassDef",
+          "line": 13
+        },
+        {
+          "name": "ModelRequest",
+          "kind": "ClassDef",
+          "line": 26
+        },
+        {
+          "name": "prepare",
+          "kind": "FunctionDef",
+          "line": 39
+        },
+        {
+          "name": "_unique",
+          "kind": "FunctionDef",
+          "line": 62
+        },
+        {
+          "name": "_bad_constant",
+          "kind": "FunctionDef",
+          "line": 71
+        },
+        {
+          "name": "_request_data",
+          "kind": "FunctionDef",
+          "line": 75
+        },
+        {
+          "name": "validate",
+          "kind": "FunctionDef",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "file": "aco/monitored.py",
+      "sha256": "544ac054b838a1c2ca37552d23ca161257ea28ee38422d0cd7d72f1ed20f90b7",
+      "imports": [
+        "from dataclasses import replace",
+        "from threading import Lock",
+        "from .bounded import _positive",
+        "from .chunked import SliceCaps",
+        "from .chunked_unified import ChunkedUnified",
+        "from .graph_checks import graph_scope",
+        "from .journal import Conflict",
+        "from .pressure import PressureGate"
+      ],
+      "symbols": [
+        {
+          "name": "_Suspend",
+          "kind": "ClassDef",
+          "line": 13
+        },
+        {
+          "name": "_Monitor",
+          "kind": "ClassDef",
+          "line": 17
+        },
+        {
+          "name": "_GuardedJournal",
+          "kind": "ClassDef",
+          "line": 35
+        },
+        {
+          "name": "_Child",
+          "kind": "ClassDef",
+          "line": 47
+        },
+        {
+          "name": "MonitoredUnified",
+          "kind": "ClassDef",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "file": "aco/persistent_index.py",
+      "sha256": "345399e8c66e7a203495dffdc1041fa91a90e193445338b9c0ebffd99a092ab2",
+      "imports": [
+        "import sqlite3",
+        "from pathlib import Path",
+        "from types import MappingProxyType",
+        "from .bounded import LimitExceeded, _positive",
+        "from .cache_checks import checked_object, checked_pin",
+        "from .graph_checks import checkpoint",
+        "from .incremental import _source",
+        "from .journal import Conflict, canonical, digest, instant",
+        "from .relevance import LexicalIndex, _pin, _terms"
+      ],
+      "symbols": [
+        {
+          "name": "_identity",
+          "kind": "FunctionDef",
+          "line": 14
+        },
+        {
+          "name": "_open",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "_encode",
+          "kind": "FunctionDef",
+          "line": 36
+        },
+        {
+          "name": "save_index",
+          "kind": "FunctionDef",
+          "line": 63
+        },
+        {
+          "name": "load_index",
+          "kind": "FunctionDef",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "file": "aco/pressure.py",
+      "sha256": "a70176a3ae0ad44f456cc35b0c34b2468574082515114b4f2753e6ac420d531f",
+      "imports": [
+        "import re",
+        "import time",
+        "from dataclasses import dataclass, replace",
+        "from pathlib import Path",
+        "from .bounded import _positive",
+        "from .chunked import SliceCaps"
+      ],
+      "symbols": [
+        {
+          "name": "boot_ns",
+          "kind": "FunctionDef",
+          "line": 11
+        },
+        {
+          "name": "_some",
+          "kind": "FunctionDef",
+          "line": 15
+        },
+        {
+          "name": "Sample",
+          "kind": "ClassDef",
+          "line": 33
+        },
+        {
+          "name": "sample_psi",
+          "kind": "FunctionDef",
+          "line": 40
+        },
+        {
+          "name": "PressurePolicy",
+          "kind": "ClassDef",
+          "line": 50
+        },
+        {
+          "name": "PressureGate",
+          "kind": "ClassDef",
+          "line": 65
+        },
+        {
+          "name": "adaptive_step",
+          "kind": "FunctionDef",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "file": "aco/private_policy_file.py",
+      "sha256": "b681ff62c6897d1ecde21003a2c41219a7ae0ab2f018e3fd6702cda922d0efcb",
+      "imports": [
+        "import json",
+        "import os",
+        "import stat"
+      ],
+      "symbols": [
+        {
+          "name": "PolicyFileError",
+          "kind": "ClassDef",
+          "line": 11
+        },
+        {
+          "name": "_reject",
+          "kind": "FunctionDef",
+          "line": 15
+        },
+        {
+          "name": "_unique",
+          "kind": "FunctionDef",
+          "line": 19
+        },
+        {
+          "name": "_snapshot",
+          "kind": "FunctionDef",
+          "line": 28
+        },
+        {
+          "name": "_private",
+          "kind": "FunctionDef",
+          "line": 33
+        },
+        {
+          "name": "read_private_json",
+          "kind": "FunctionDef",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "aco/private_trust.py",
+      "sha256": "529539733b5c684bef4c5a1829e3e4a1bad74247cc2d1cb2ab85a0890e9df4e2",
+      "imports": [
+        "import re",
+        "from .claim_support import SupportCaps",
+        "from .exchange_trust import ExchangeTrust",
+        "from .private_policy_file import PolicyFileError, read_private_json",
+        "from .source_trust import Attestation, SourceKey, TrustPolicy"
+      ],
+      "symbols": [
+        {
+          "name": "_fields",
+          "kind": "FunctionDef",
+          "line": 14
+        },
+        {
+          "name": "_secret",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "load_exchange_trust",
+          "kind": "FunctionDef",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "aco/progress.py",
+      "sha256": "b0114b5195fa8463c171a7c21b8d376ea2d2bc07a45fb963c16bfe24afc1ff24",
+      "imports": [
+        "import heapq",
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .journal import Conflict, instant"
+      ],
+      "symbols": [
+        {
+          "name": "_strings",
+          "kind": "FunctionDef",
+          "line": 12
+        },
+        {
+          "name": "_task",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "project_progress",
+          "kind": "FunctionDef",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "aco/projection_audit.py",
+      "sha256": "03966a4a0c8e7d17b990d847eadbe6825aa037d616942542955a61455e4e1c58",
+      "imports": [
+        "from dataclasses import dataclass",
+        "from .bounded import LimitExceeded, _positive",
+        "from .chunked import ChunkedProjection, SliceCaps",
+        "from .graph_checks import checkpoint",
+        "from .incremental import _source",
+        "from .journal import Conflict, canonical"
+      ],
+      "symbols": [
+        {
+          "name": "AuditCaps",
+          "kind": "ClassDef",
+          "line": 12
+        },
+        {
+          "name": "audit_projection",
+          "kind": "FunctionDef",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "aco/provider_formats.py",
+      "sha256": "421504138fbca3cf4a6519df7824b989855cf04f52625a9bb953a314828d5dd2",
+      "imports": [
+        "import json",
+        "from .bounded import LimitExceeded, _positive",
+        "from .journal import Conflict, canonical",
+        "from .model_adapter import _bad_constant, _request_data, _unique, validate"
+      ],
+      "symbols": [
+        {
+          "name": "_parse",
+          "kind": "FunctionDef",
+          "line": 11
+        },
+        {
+          "name": "_request",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "encode_request",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "_one",
+          "kind": "FunctionDef",
+          "line": 53
+        },
+        {
+          "name": "decode_response",
+          "kind": "FunctionDef",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "file": "aco/reflection.py",
+      "sha256": "214e1318e869e44980dd59a173f3acaafc60f5c4031581da4be4ca1fa267c02a",
+      "imports": [
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .contradictions import project_contradictions",
+        "from .journal import Conflict, digest, instant"
+      ],
+      "symbols": [
+        {
+          "name": "_Snapshot",
+          "kind": "ClassDef",
+          "line": 12
+        },
+        {
+          "name": "_hex_digest",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "_review",
+          "kind": "FunctionDef",
+          "line": 28
+        },
+        {
+          "name": "plan_reflection",
+          "kind": "FunctionDef",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "aco/relevance.py",
+      "sha256": "02b25d8bd2af4ed1d11b1ffd286226ddeec2b517ec5a9f2dfbbb7bc345eb6a9b",
+      "imports": [
+        "import json",
+        "import re",
+        "import unicodedata",
+        "from dataclasses import dataclass",
+        "from types import MappingProxyType",
+        "from .bounded import LimitExceeded, _positive",
+        "from .graph_checks import checkpoint",
+        "from .incremental import _source",
+        "from .journal import Conflict, canonical, instant, nonempty",
+        "from .retrieval import RetrievalCaps, retrieve"
+      ],
+      "symbols": [
+        {
+          "name": "IndexCaps",
+          "kind": "ClassDef",
+          "line": 16
+        },
+        {
+          "name": "SearchCaps",
+          "kind": "ClassDef",
+          "line": 28
+        },
+        {
+          "name": "_terms",
+          "kind": "FunctionDef",
+          "line": 40
+        },
+        {
+          "name": "_pin",
+          "kind": "FunctionDef",
+          "line": 44
+        },
+        {
+          "name": "LexicalIndex",
+          "kind": "ClassDef",
+          "line": 55
+        },
+        {
+          "name": "build_index",
+          "kind": "FunctionDef",
+          "line": 65
+        },
+        {
+          "name": "search",
+          "kind": "FunctionDef",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "file": "aco/resources.py",
+      "sha256": "0c958966421be894273ac8c8feceee2a42ff440326d575d19cf51ee925678e9d",
+      "imports": [
+        "from dataclasses import dataclass, fields",
+        "from .bounded import LimitExceeded, _positive",
+        "from .unified import PROJECTION_KEYS, LOOP_EXTRA"
+      ],
+      "symbols": [
+        {
+          "name": "Caps",
+          "kind": "ClassDef",
+          "line": 13
+        },
+        {
+          "name": "Policy",
+          "kind": "ClassDef",
+          "line": 32
+        },
+        {
+          "name": "_MeteredJournal",
+          "kind": "ClassDef",
+          "line": 53
+        },
+        {
+          "name": "ResourceResult",
+          "kind": "ClassDef",
+          "line": 74
+        },
+        {
+          "name": "advance_with_resources",
+          "kind": "FunctionDef",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "file": "aco/resume.py",
+      "sha256": "7ff46d18e4a817913eddc408eb86ee3e36962d9bf78d0f5d7216fc3d2e905d50",
+      "imports": [
+        "import json",
+        "import sqlite3",
+        "from .journal import canonical, digest, instant, Conflict",
+        "from .bounded import _positive, LimitExceeded",
+        "from .stability import assess_stability"
+      ],
+      "symbols": [
+        {
+          "name": "identity",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "ResumeCache",
+          "kind": "ClassDef",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "aco/retrieval.py",
+      "sha256": "e8e99bb999ff4143ad7f3e1c2f24de03d7e18f7c9487826293819253d6e5a044",
+      "imports": [
+        "from dataclasses import dataclass",
+        "from io import BytesIO",
+        "from .journal import Conflict, canonical, instant, nonempty",
+        "from .bounded import LimitExceeded, _positive",
+        "from .graph_checks import checkpoint"
+      ],
+      "symbols": [
+        {
+          "name": "RetrievalCaps",
+          "kind": "ClassDef",
+          "line": 11
+        },
+        {
+          "name": "_encode_payload",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "_encode_adaptive",
+          "kind": "FunctionDef",
+          "line": 54
+        },
+        {
+          "name": "retrieve",
+          "kind": "FunctionDef",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "file": "aco/sdk.py",
+      "sha256": "c2b06f831972fb362c89e356b70f24421b007d9c9540ed524bbab1f37638cbdf",
+      "imports": [
+        "import json",
+        "from dataclasses import dataclass, field",
+        "from .bounded import LimitExceeded, _positive",
+        "from .graph_checks import checkpoint",
+        "from .hierarchy import compose",
+        "from .incremental import _source",
+        "from .journal import Conflict, Journal, canonical, digest, instant",
+        "from .logic import audit_logic",
+        "from .relevance import _pin",
+        "from .retrieval import retrieve",
+        "from .stability import assess_stability",
+        "from .temporal_audit import audit_temporal"
+      ],
+      "symbols": [
+        {
+          "name": "CognitiveSession",
+          "kind": "ClassDef",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "aco/shared_decode.py",
+      "sha256": "f18b8dac22ce056b29cffe62c3b34be761409f049a8a6641c50a3e8e944d0b12",
+      "imports": [
+        "from copy import deepcopy",
+        "from dataclasses import dataclass",
+        "from .bounded import LimitExceeded, _positive",
+        "from .journal import Conflict",
+        "from .resources import advance_with_resources"
+      ],
+      "symbols": [
+        {
+          "name": "MemoCaps",
+          "kind": "ClassDef",
+          "line": 11
+        },
+        {
+          "name": "_SharedJournal",
+          "kind": "ClassDef",
+          "line": 20
+        },
+        {
+          "name": "SharedDecodeResult",
+          "kind": "ClassDef",
+          "line": 56
+        },
+        {
+          "name": "advance_shared",
+          "kind": "FunctionDef",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "file": "aco/single_scan.py",
+      "sha256": "55ec442a344a48e2c80fb2bc32ac1052b6e7c39547724237679b313df5089f20",
+      "imports": [
+        "import json",
+        "import sqlite3",
+        "from .graph_checks import checkpoint as _graph_checkpoint",
+        "from .anti_loop import PREFIX, _prefix",
+        "from .bounded import LimitExceeded, _positive",
+        "from .chunked import SliceCaps, ChunkedProjection",
+        "from .incremental import _source",
+        "from .incremental_loops import ReplayRequired, _activate, _check_entries, _record, _report",
+        "from .journal import Conflict, canonical, digest, instant, nonempty"
+      ],
+      "symbols": [
+        {
+          "name": "SingleScanLoops",
+          "kind": "ClassDef",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "aco/source_trust.py",
+      "sha256": "e8eeec9daee59ec0fde7a29d4e913fa0f10339779a81ee17946bc2ca8b1a8a21",
+      "imports": [
+        "import hmac",
+        "import re",
+        "from dataclasses import dataclass, field",
+        "from .anti_loop import _prefix",
+        "from .bounded import LimitExceeded, _read",
+        "from .claim_support import SupportCaps",
+        "from .graph_checks import checkpoint",
+        "from .journal import Conflict, canonical, instant",
+        "from .sdk import CognitiveSession"
+      ],
+      "symbols": [
+        {
+          "name": "_label",
+          "kind": "FunctionDef",
+          "line": 14
+        },
+        {
+          "name": "SourceKey",
+          "kind": "ClassDef",
+          "line": 21
+        },
+        {
+          "name": "TrustPolicy",
+          "kind": "ClassDef",
+          "line": 38
+        },
+        {
+          "name": "Attestation",
+          "kind": "ClassDef",
+          "line": 54
+        },
+        {
+          "name": "_message",
+          "kind": "FunctionDef",
+          "line": 67
+        },
+        {
+          "name": "audit_source_trust",
+          "kind": "FunctionDef",
+          "line": 72
+        },
+        {
+          "name": "_audit_source_trust",
+          "kind": "FunctionDef",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "file": "aco/stability.py",
+      "sha256": "a9ae0c91fd716a569d4c431547c7429cfc668ebe2be024f618b78487616b6365",
+      "imports": [
+        "import json",
+        "from .anti_loop import _Snapshot, _prefix",
+        "from .bounded import _positive, _read, diagnose_bounded, LimitExceeded",
+        "from .context import build_context",
+        "from .contradictions import project_contradictions",
+        "from .journal import Conflict, canonical, digest, instant",
+        "from .progress import project_progress",
+        "from .reflection import plan_reflection"
+      ],
+      "symbols": [
+        {
+          "name": "_identity",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "assess_stability",
+          "kind": "FunctionDef",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "aco/temporal_audit.py",
+      "sha256": "f45e7318f829acc8efaf5693bfacd18606e306a21ea8855b6a13959d748f029f",
+      "imports": [
+        "from collections import defaultdict, deque",
+        "from dataclasses import dataclass",
+        "from .bounded import _read, _positive, LimitExceeded",
+        "from .contradictions import _claim",
+        "from .graph_checks import checkpoint",
+        "from .journal import canonical, Conflict, instant",
+        "from .logic import DERIVE, RULE, _literal"
+      ],
+      "symbols": [
+        {
+          "name": "TemporalCaps",
+          "kind": "ClassDef",
+          "line": 13
+        },
+        {
+          "name": "_derivation",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "audit_temporal",
+          "kind": "FunctionDef",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "aco/trust_guard.py",
+      "sha256": "b51bf98cb804f32346ce53ad9195ae9045dbcbded3749a1bfcbfeb9d93b618ec",
+      "imports": [
+        "import hashlib",
+        "import os",
+        "import re",
+        "import stat",
+        "import tempfile",
+        "from contextlib import contextmanager",
+        "from pathlib import Path",
+        "from .exchange_trust import ExchangeTrust",
+        "from .journal import canonical, digest, instant",
+        "from .private_policy_file import PolicyFileError, read_private_json",
+        "from .source_trust import _label"
+      ],
+      "symbols": [
+        {
+          "name": "_refuse",
+          "kind": "FunctionDef",
+          "line": 25
+        },
+        {
+          "name": "_revision",
+          "kind": "FunctionDef",
+          "line": 29
+        },
+        {
+          "name": "_hex",
+          "kind": "FunctionDef",
+          "line": 35
+        },
+        {
+          "name": "_key_record",
+          "kind": "FunctionDef",
+          "line": 39
+        },
+        {
+          "name": "TrustGuard",
+          "kind": "ClassDef",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "file": "aco/unified.py",
+      "sha256": "d812f37228893af3ecf097b0ca22873b1d7e3790cbd0c17dcfe7ffa9a13c755f",
+      "imports": [
+        "import json",
+        "import sqlite3",
+        "from pathlib import Path",
+        "from .bounded import LimitExceeded, _positive",
+        "from .compact_diagnostics import assess_compact",
+        "from .incremental import IncrementalProjection, _source",
+        "from .incremental_loops import IncrementalLoops",
+        "from .journal import Conflict, canonical, digest, instant",
+        "from .stability import _identity"
+      ],
+      "symbols": [
+        {
+          "name": "_combine",
+          "kind": "FunctionDef",
+          "line": 19
+        },
+        {
+          "name": "UnifiedDiagnostics",
+          "kind": "ClassDef",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "ctxvyr_router/__init__.py",
+      "sha256": "74a873bd95fdcb21c0892329aed99c5c3444900399cb019aff7dd2dab57e8ac3",
+      "imports": [
+        "from .host_sdk import ReadOnlyClient, PreparedRequest"
+      ],
+      "symbols": []
+    },
+    {
+      "file": "ctxvyr_router/abstention.py",
+      "sha256": "e196de0d6364a0f45cdada316c08f7a6cb57b6fda942d2da2a347a7a6ab80ae1",
+      "imports": [
+        "import json",
+        "from aco.sdk import CognitiveSession",
+        "from aco.retrieval import RetrievalCaps",
+        "from aco.journal import Journal"
+      ],
+      "symbols": [
+        {
+          "name": "Rejected",
+          "kind": "ClassDef",
+          "line": 7
+        },
+        {
+          "name": "unique",
+          "kind": "FunctionDef",
+          "line": 9
+        },
+        {
+          "name": "canon",
+          "kind": "FunctionDef",
+          "line": 16
+        },
+        {
+          "name": "reject_constant",
+          "kind": "FunctionDef",
+          "line": 19
+        },
+        {
+          "name": "parse",
+          "kind": "FunctionDef",
+          "line": 21
+        },
+        {
+          "name": "check_report",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "verify",
+          "kind": "FunctionDef",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "file": "ctxvyr_router/host_sdk.py",
+      "sha256": "f5c28f0bb89f88116823fd0d4858153dca41782749baf50cb753c3a647b8cf61",
+      "imports": [
+        "from dataclasses import dataclass, field",
+        "from pathlib import Path",
+        "from .router import route"
+      ],
+      "symbols": [
+        {
+          "name": "PreparedRequest",
+          "kind": "ClassDef",
+          "line": 8
+        },
+        {
+          "name": "ReadOnlyClient",
+          "kind": "ClassDef",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "ctxvyr_router/router.py",
+      "sha256": "e8082b510b3b8bed6343232c713baf5554e128c2c023adbf4c4c22777a4cd2df",
+      "imports": [
+        "from aco.journal import Journal",
+        "from aco.sdk import CognitiveSession",
+        "from aco.retrieval import RetrievalCaps",
+        "from .abstention import canon, parse, check_report"
+      ],
+      "symbols": [
+        {
+          "name": "route",
+          "kind": "FunctionDef",
+          "line": 11
+        }
+      ]
+    }
+  ],
+  "static_only": true
+}

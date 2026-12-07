@@ -1,0 +1,39 @@
+{
+  "scope": "Original R192 CTXVYR a7 core and router wheels imported directly on native Windows from SHA-256-verified bytes. Six synthetic SQLite journal and read-only router tests; no changes to original engine code.",
+  "status": "passed",
+  "run_id": 47746616521,
+  "job_id": 146389764782,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47746616521",
+  "test_commit": "97a7daed2e8ddd4834ff2ff47bb530eb8443cd96",
+  "source_inspection": {
+    "run_id": 47746466507,
+    "job_id": 146389295701,
+    "commit": "25e605e64594b37f726cfe096ce7d53ee20ae65c",
+    "modules": 51,
+    "status": "passed; static only"
+  },
+  "runner": "Windows Server 2025 10.0.26100 x64",
+  "python": "CPython 3.13.17 AMD64",
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.597,
+  "archive_sha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
+  "wheel_sha256": {
+    "ctxvyr-0.1.0a7-py3-none-any.whl": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+    "ctxvyr_router-0.1.0a1-py3-none-any.whl": "3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149"
+  },
+  "test_sha256": "5632a8dd4c449e63d895685b1d165a16cd8a1d7f67d3e18f61e0b630f9c804f5",
+  "original_wheel_imports_verified": true,
+  "actual_journal_commit_tested": true,
+  "read_only_router_tested": true,
+  "main_sqlite_file_hash_preserved": true,
+  "hallucinated_fixture_value_rejected": true,
+  "action_authorization_injection_rejected": true,
+  "prepared_request_scope_mismatch_rejected": true,
+  "model_called": false,
+  "product_installation": false,
+  "windows_supervisor_integration": false,
+  "full_windows_qualification": false,
+  "limitations": "Direct imports from two verified wheels, not installed packages; synthetic local journal only; original route API is not an authorization boundary. Scope check covers mismatched prepared handle and invalid keys, not broad multi-tenant isolation. Main SQLite database byte hash unchanged per fixture; no claim concerning all transient files. No expired critical constraint, Windows 10, complete distribution, native trust guard replacement, IPC integration, model quality benchmark, token savings or production qualification. Two Actions runs: source inspection required because direct archive download in local environment failed DNS and development main did not expose wheel source; native run verifies actual Windows execution."
+}

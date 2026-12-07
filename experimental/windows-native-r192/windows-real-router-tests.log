@@ -1,0 +1,16 @@
+2026-12-07T04:04:15.7138824Z test_real_router_r192.py 5632A8DD4C449E63D895685B1D165A16CD8A1D7F67D3E18F61E0B630F9C804F5
+2026-12-07T04:04:16.7389226Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T04:04:17.6482123Z WHEEL ctxvyr-0.1.0a7-py3-none-any.whl 0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419
+2026-12-07T04:04:17.6489896Z WHEEL ctxvyr_router-0.1.0a1-py3-none-any.whl 3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149
+2026-12-07T04:04:17.8929069Z ORIGIN aco.journal C:\Users\RUNNER~1\AppData\Local\Temp\r192wheels-i8kjwm84\ctxvyr-0.1.0a7-py3-none-any.whl\aco\journal.py
+2026-12-07T04:04:17.8931433Z ORIGIN aco.sdk C:\Users\RUNNER~1\AppData\Local\Temp\r192wheels-i8kjwm84\ctxvyr-0.1.0a7-py3-none-any.whl\aco\sdk.py
+2026-12-07T04:04:17.8933440Z ORIGIN ctxvyr_router.router C:\Users\RUNNER~1\AppData\Local\Temp\r192wheels-i8kjwm84\ctxvyr_router-0.1.0a1-py3-none-any.whl\ctxvyr_router\router.py
+2026-12-07T04:04:18.1233763Z test_authorization_injection_rejected (__main__.Router.test_authorization_injection_rejected) ... ok
+2026-12-07T04:04:18.1956058Z test_direct (__main__.Router.test_direct) ... ok
+2026-12-07T04:04:18.2676828Z test_hallucinated_value_rejected (__main__.Router.test_hallucinated_value_rejected) ... ok
+2026-12-07T04:04:18.3429835Z test_missing (__main__.Router.test_missing) ... ok
+2026-12-07T04:04:18.4168982Z test_prepare_and_verify (__main__.Router.test_prepare_and_verify) ... ok
+2026-12-07T04:04:18.4904521Z test_scope_and_invalid_keys (__main__.Router.test_scope_and_invalid_keys) ... ok
+2026-12-07T04:04:18.4908346Z Ran 6 tests in 0.597s
+2026-12-07T04:04:18.4909850Z OK
+2026-12-07T04:04:18.5014771Z CORE_ROUTER_NATIVE exact original wheels; synthetic journal; read-only database hashes unchanged
