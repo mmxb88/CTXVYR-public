@@ -1,0 +1,31 @@
+name: R192 native Job Object lifecycle
+'on':
+  push:
+    branches: [review/r192-windows-job-object]
+    paths: ['.github/workflows/r192-windows-job-object.yml']
+permissions: {}
+jobs:
+  native:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Synthetic workers and native Job Object tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $p = Get-ChildItem (Join-Path $env:RUNNER_TOOL_CACHE 'Python') -Directory | Where-Object { $_.Name -match '^3\.13\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64\python.exe')) } | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (!$p) { throw 'Native CPython 3.13 x64 not preinstalled' }
+          $python = Join-Path $p.FullName 'x64\python.exe'
+          $work = Join-Path $env:RUNNER_TEMP ('r192-job-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          foreach ($name in @('windows_job_object.py','test_windows_job_object.py')) {
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/experimental/windows-native-r192/$name" -OutFile $name
+            Write-Output "$name $((Get-FileHash -Algorithm SHA256 $name).Hash)"
+          }
+          & $python -E -s -B -c 'import platform,sys; assert sys.platform=="win32" and sys.version_info[:2]==(3,13) and sys.maxsize>2**32; print(platform.platform(),sys.version)'
+          if ($LASTEXITCODE -ne 0) { throw 'wrong target' }
+          & $python -E -s -B -m unittest -v test_windows_job_object
+          if ($LASTEXITCODE -ne 0) { throw 'native test failed' }
