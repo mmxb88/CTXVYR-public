@@ -7,9 +7,9 @@ CTXVYR est un moteur expérimental d'ingénierie locale du contexte pour les age
 
 ## Priorité produit : plugiciel IA
 
-CTXVYR est désormais orienté vers un connecteur MCP distant pour ChatGPT, Claude et les agents compatibles, sans installation Windows ni ZIP côté utilisateur. Le serveur MCP local existant est la base technique ; le connecteur distant et les publications dans les répertoires restent à réaliser et à valider. Le développement de l'exécutable Windows est suspendu ; les démonstrations existantes sont conservées.
+CTXVYR est désormais orienté vers un connecteur MCP distant pour ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM, ERNIE et les agents compatibles, sans installation Windows ni ZIP côté utilisateur. Le serveur MCP local existant est la base technique ; le connecteur distant et les publications dans les répertoires restent à réaliser et à valider. Le développement de l'exécutable Windows est suspendu ; les démonstrations existantes sont conservées.
 
-[Feuille de route et critères de publication](docs/agent-plugin-roadmap.md)
+[Feuille de route et critères de publication](docs/agent-plugin-roadmap.md) · [Plateformes ciblées](docs/agent-platform-matrix.md)
 
 ## Commencer
 

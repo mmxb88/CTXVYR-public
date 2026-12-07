@@ -1,6 +1,6 @@
 # CTXVYR — Agent-native plugin roadmap
 
-Decision (2026-12-07): prioritize a hosted MCP connector usable from AI assistants, including ChatGPT and Claude. Windows executable development is suspended; existing local distributions, research artifacts and evidence are retained. No new executable is required for the intended user experience.
+Decision (2026-12-07): prioritize a hosted MCP connector usable from AI assistants, including ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM and ERNIE. Windows executable development is suspended; existing local distributions, research artifacts and evidence are retained. No new executable is required for the intended user experience.
 
 ## Current verified baseline
 
@@ -12,12 +12,16 @@ The existing public MCP alpha 0.1.0a6.post1 uses local stdio and requires an ope
 2. Establish protocol interoperability using initialize, tools/list and tools/call, real engine evidence and bounded inputs, cancellation, resource limits and refusal tests. No public access to real project data.
 3. Establish authenticated user and project isolation. Use standards-based OAuth with audience, issuer, expiry and scope validation, consent, revocation, per-user storage, explicit project selection, secure defaults, deletion/export procedures, and tests for cross-account access and malicious input. Never expose the existing local configuration or shared personal journals through a public endpoint. Keep writes disabled until separately reviewed and tested.
 4. Select a stable public HTTPS hosting endpoint on an existing free service if technically suitable; no paid service or plan change without authorization. Static showcase hosting is not proof of a working MCP backend. Deploy only after security admission; preserve rollback and validate the actual deployed version.
-5. Verify actual connections and real tool calls in ChatGPT and Claude, with explicit test consent and synthetic data. Prepare privacy policy, support, developer identity, logo, descriptions, scopes, test prompts, review evidence and domain ownership as required. Submit through each platform's official review workflow. A custom connection is distinct from directory approval.
+5. Verify actual connections and real tool calls in ChatGPT, Claude, Gemini and other qualified clients, with explicit test consent and synthetic data. Prepare privacy policy, support, developer identity, logo, descriptions, scopes, test prompts, review evidence and domain ownership as required. Submit through each platform's official review workflow. A custom connection is distinct from directory approval.
 6. Publish only after the corresponding platform approves. Test installation and connection from the directory separately. Retain truthful limitations; no promise of automatic capture of all conversations, global memory access, autonomous continuous invocation, universal token savings, or hallucination elimination.
 
 ## Product experience
 
 Connect CTXVYR inside the assistant, select a project, retrieve recorded context, inspect constraints and verify structured responses. Future controlled writes require user consent, provenance and isolation. The assistant decides when it calls available tools subject to its platform rules; CTXVYR is not a transparent interceptor of every message. No local installer or user-facing ZIP in the target hosted experience. The service will process only data explicitly submitted through authorized calls.
+
+## Cross-platform coverage
+
+See the [integration matrix](agent-platform-matrix.md) for Google Gemini and Chinese model ecosystems (Qwen, DeepSeek, Kimi, GLM and ERNIE). Use the same MCP core; qualify each client and distinguish consumer app listings from developer API adapters.
 
 ## Platform documentation
 
