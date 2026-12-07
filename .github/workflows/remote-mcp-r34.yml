@@ -17,10 +17,10 @@ jobs:
           work=$(mktemp -d)
           cd "$work"
           umask 077
-          for name in prepare.py preflight.py manifest.json test_prepare.py; do
+          for name in prepare.py preflight.py manifest.json test_prepare.py test_preflight.py; do
             curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r34/$name" -o "$name"
           done
-          sha256sum prepare.py preflight.py manifest.json test_prepare.py
+          sha256sum prepare.py preflight.py manifest.json test_prepare.py test_preflight.py
           python3 -m py_compile prepare.py preflight.py test_prepare.py
           python3 -B test_prepare.py
           python3 prepare.py "$work/candidate"
@@ -28,7 +28,7 @@ jobs:
           cd "$work/candidate"
           sha256sum *.py *.js *.mjs *.html *.css requirements.lock
           python3 -m venv venv
-          P="$work/venv/bin/python"
+          P="$work/candidate/venv/bin/python"
           "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock
           "$P" -m pip check
           "$P" -m py_compile *.py
@@ -37,6 +37,7 @@ jobs:
           sudo mount -t tmpfs -o "size=64m,noswap,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$runtime"
           trap 'sudo umount "$runtime"' EXIT
           export CTXVYR_TEST_RUNTIME="$runtime"
+          "$P" -B "$work/test_preflight.py"
           node --input-type=module --check < review.js
           node test_review_core.mjs
           "$P" -B test_proposal_http.py

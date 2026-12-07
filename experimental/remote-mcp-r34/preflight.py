@@ -44,7 +44,7 @@ def inspect(source,config,approval_config,browser_config,billing_config,tls_pair
     with vault.session():pass
     count=len(bindings(vault,billing))
     # No secrets, account IDs, cert paths or provider responses in receipt.
-    return {"schema":"ctxvyr-cloud-preflight-v1","local_configuration_verified":True,"vault_readable":True,"distinct_service_hosts":True,"sandbox_price_consistent":True,"bound_sandbox_accounts":count,"ports":ports,"external_oauth_verified":False,"stripe_sandbox_verified":False,"public_https_verified":False,"production_ready":False}
+    return {"schema":"ctxvyr-cloud-preflight-v1","local_configuration_verified":True,"vault_readable":True,"distinct_service_hosts":True,"sandbox_price_configured":billing.price,"access_gate_configuration_verified":False,"bound_sandbox_accounts":count,"ports":ports,"external_oauth_verified":False,"stripe_sandbox_verified":False,"public_https_verified":False,"production_ready":False}
 
 def main():
     p=argparse.ArgumentParser()

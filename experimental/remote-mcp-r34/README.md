@@ -10,3 +10,6 @@ From prepared source use locked venv Python with staging.py CONFIG serve --port 
 
 ## External release gates (all open)
 Actual issuer discovery/JWKS and authorization-code PKCE for MCP clients and approval browser; account isolation; stable HTTPS ingress with trusted CA and exact Host; real Stripe sandbox product/price/customer binding, Checkout, signed events, cancellation/refund; restart and recovery; platform compatibility and independent VerifyMCP assessment. The payment subsystem is test-only; no live keys allowed, no public commercial release, no score claimed. The service is a bounded pilot, not production scale. R34 CI downloads exact pinned R33 source then reruns consolidated available suites (necessary integration gate after successive candidate changes). No new fees or deployment.
+
+## R34.1 correction
+The first run verified all 49 files and both prepare tests, then stopped on a wrong virtual environment path before integration tests. Corrected path, added actual local preflight tests against a synthetic private configuration and real encrypted vault, and distinguished a configured sandbox price from verified running access-gate configuration. External services remain unverified.
