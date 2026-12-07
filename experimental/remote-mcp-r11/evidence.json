@@ -1,0 +1,25 @@
+{
+  "status": "passed_closed_tcp_mcp_vault_staging",
+  "test_commit": "699911cac79429c9594f4ff9e9081d70818e3721",
+  "run_id": 47775301607,
+  "job_id": 146481028384,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47775301607",
+  "tests_passed": 3,
+  "tests_failed": 0,
+  "seconds": 2.072,
+  "dependency_check": "No broken requirements found.",
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "backup.py": "23d0d43eb2803535a4279f41e204c0cc704b5c175f837dc99e962922ea1d98d6",
+    "bridge.py": "6d07ef43815ac27b670f431b370a61354093f3410f664fa0db3cb3f256a2f772",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "external_oauth.py": "5a8651aea3189a2c6ab1575f445ebceb048a55818ae87ce5d4da02eb778d1109",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "staging.py": "0721261bfdea9f7fba7b0fad292711289bfd4dce408a9d84f58b6ef95007252c",
+    "test_socket.py": "bf7ec45312d48b74853b1e81e51e1feb3f6815a8d2e2e5493165997d25b7758d",
+    "tool_contract.py": "7c87234618218177e6d5f6ee2d6968987d9c02580acfa9805a55086bb00afadc",
+    "vault.py": "4c782aeca543112ac995f45b41ee8b813b8a9c46226772a3c3286fc73f7643b3",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Real TCP loopback HTTP and uvicorn, original engine, actual noswap tmpfs; synthetic signed JWTs, injected JWKS, server thread restart only. No external OAuth, TLS, WSL or process restart, public exposure or independent VerifyMCP score. No key rotation or rollback protection yet. Previous workflow misconfigured and did not execute; fixed in tested commit."
+}
