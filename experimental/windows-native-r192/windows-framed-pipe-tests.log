@@ -1,0 +1,33 @@
+2026-12-07T03:16:29.6238745Z windows_path_policy.py B267F86EAB2CCC6D9C52F19A46EEA7BAA49B1373364422B6026C1D97AF6AAA25
+2026-12-07T03:16:29.7528324Z windows_handle_probe.py A8312D89CCD1D94ED20B4A38B8289FA69B104C8E4631FF88DA182388219EDE5E
+2026-12-07T03:16:29.9131796Z windows_acl_probe.py CB4259A924E6ABDEC67BA7D9F2481D8E8E64CC71D13C06B40017200EA55FD215
+2026-12-07T03:16:30.0892002Z windows_acl_policy.py D4680C23255A5856B3099F1948AD05443DF33A301D7CBD42CBA15651966D6539
+2026-12-07T03:16:30.2384798Z windows_identity.py CF969073F948416DCE1A49556BBCEC00C1EA77DF2BBD00808C6C9CA72962083F
+2026-12-07T03:16:30.3738851Z windows_named_pipe.py EA9D04A96369B9543CDB52AB391B26C27E1B19E4EF8AB7C2E9176E53E46A53EF
+2026-12-07T03:16:30.5161292Z windows_ipc_frame.py 6ED22616770AF56F06F34B40451A3FFBA23F4126EE6A238BF26827669EAD1F9F
+2026-12-07T03:16:30.6566971Z test_windows_ipc_frame.py A452CBAFE98F9EA0A46305835B5C892E7EF481EE130D50484694287A033AF1E1
+2026-12-07T03:16:30.7963623Z windows_framed_pipe.py B448584A43FB1F4C8360D58904E6C109B5F27B3F96B11000310C04A30E9A1D05
+2026-12-07T03:16:30.9519318Z test_windows_framed_pipe.py B89B749CFE07191318630BB439711064C56CA956BC7CB52E0F5619F8C93EEF58
+2026-12-07T03:16:31.7545213Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T03:16:32.5274756Z test_authenticated_invalid_header (test_windows_ipc_frame.Frames.test_authenticated_invalid_header) ... ok
+2026-12-07T03:16:32.5276985Z test_bidirectional_sequence (test_windows_ipc_frame.Frames.test_bidirectional_sequence) ... ok
+2026-12-07T03:16:32.5278373Z test_boundaries (test_windows_ipc_frame.Frames.test_boundaries) ... ok
+2026-12-07T03:16:32.5283255Z test_direction (test_windows_ipc_frame.Frames.test_direction) ... ok
+2026-12-07T03:16:32.5285159Z test_explicit_close (test_windows_ipc_frame.Frames.test_explicit_close) ... ok
+2026-12-07T03:16:32.5286275Z test_invalid_parameters (test_windows_ipc_frame.Frames.test_invalid_parameters) ... ok
+2026-12-07T03:16:32.5288976Z test_invalid_payload (test_windows_ipc_frame.Frames.test_invalid_payload) ... ok
+2026-12-07T03:16:32.5290078Z test_reorder (test_windows_ipc_frame.Frames.test_reorder) ... ok
+2026-12-07T03:16:32.5290791Z test_replay (test_windows_ipc_frame.Frames.test_replay) ... ok
+2026-12-07T03:16:32.5291566Z test_sequence_exhaustion (test_windows_ipc_frame.Frames.test_sequence_exhaustion) ... ok
+2026-12-07T03:16:32.5292519Z test_session_binding (test_windows_ipc_frame.Frames.test_session_binding) ... ok
+2026-12-07T03:16:32.5293281Z test_size_and_type (test_windows_ipc_frame.Frames.test_size_and_type) ... ok
+2026-12-07T03:16:32.5293985Z test_tampering (test_windows_ipc_frame.Frames.test_tampering) ... ok
+2026-12-07T03:16:32.5640918Z test_oversized (test_windows_framed_pipe.NativeFrames.test_oversized) ... ok
+2026-12-07T03:16:32.5879731Z test_peer_disconnect (test_windows_framed_pipe.NativeFrames.test_peer_disconnect) ... ok
+2026-12-07T03:16:33.6017685Z test_receive_timeout (test_windows_framed_pipe.NativeFrames.test_receive_timeout) ... ok
+2026-12-07T03:16:33.6368550Z test_replay (test_windows_framed_pipe.NativeFrames.test_replay) ... ok
+2026-12-07T03:16:33.7541038Z test_subprocess_roundtrip (test_windows_framed_pipe.NativeFrames.test_subprocess_roundtrip) ... ok
+2026-12-07T03:16:33.7777928Z test_tampering (test_windows_framed_pipe.NativeFrames.test_tampering) ... ok
+2026-12-07T03:16:33.7962460Z test_wrong_key (test_windows_framed_pipe.NativeFrames.test_wrong_key) ... ok
+2026-12-07T03:16:33.7966213Z Ran 20 tests in 1.289s
+2026-12-07T03:16:33.7966747Z OK
