@@ -1,0 +1,16 @@
+2026-12-07T04:37:10.4877561Z gui_windows_demo.py 0A97EC4A171F7D1F3EA3505DE0A88FDD375473A26127136B9022880242EEDA47
+2026-12-07T04:37:10.5961475Z test_gui_windows_demo.py 4B843BED01D135AB729C2A09ECD2DB0A9ED11F4F4A08E0462B220CBDD25103CD
+2026-12-07T04:37:11.8329320Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)] Tk 8.6
+2026-12-07T04:37:13.4984783Z test_bilingual_labels (test_gui_windows_demo.Contract.test_bilingual_labels) ... ok
+2026-12-07T04:37:13.4986703Z test_output_rejects_boolean_substitution (test_gui_windows_demo.Contract.test_output_rejects_boolean_substitution) ... ok
+2026-12-07T04:37:13.4987531Z test_output_rejects_wrong_mode (test_gui_windows_demo.Contract.test_output_rejects_wrong_mode) ... ok
+2026-12-07T04:37:13.5427182Z test_missing_selection (test_gui_windows_demo.GUI.test_missing_selection) ... ok
+2026-12-07T04:37:13.6962415Z test_modified_archive_refused_before_launch (test_gui_windows_demo.GUI.test_modified_archive_refused_before_launch) ... ok
+2026-12-07T04:37:14.4156721Z GUI_REAL verify-correct accepted
+2026-12-07T04:37:14.4168750Z test_real_correct (test_gui_windows_demo.GUI.test_real_correct) ... ok
+2026-12-07T04:37:14.8789929Z GUI_REAL verify-incorrect expected refusal
+2026-12-07T04:37:14.8802527Z test_real_incorrect (test_gui_windows_demo.GUI.test_real_incorrect) ... ok
+2026-12-07T04:37:15.3395474Z GUI_REAL lookup accepted
+2026-12-07T04:37:15.3414075Z test_real_lookup (test_gui_windows_demo.GUI.test_real_lookup) ... ok
+2026-12-07T04:37:15.3428948Z Ran 8 tests in 2.534s
+2026-12-07T04:37:15.3429319Z OK

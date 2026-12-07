@@ -27,3 +27,11 @@ Experimental research demonstration, NOT a Windows product, installer, sandbox o
 ## Scope / Limites
 
 Eight original integration tests passed on Windows Server 2025 x64 / CPython 3.13.17: https://github.com/mmxb88/CTXVYR-public/actions/runs/47748460754. Package-specific evidence is separate. Desktop Windows 10/11 compatibility, full installation, filesystem/network isolation, production key protection and actual user-journal access remain unqualified. Same-account worker uses authenticated but unencrypted IPC. A digest manifest detects inconsistent bytes, not hostile replacement of both manifest and files. Trusted directory, interpreter and operator required; no race-free filesystem or hostile-code guarantee. Do not use for confidential or production data. Original Linux archive unchanged.
+
+## Optional graphical launcher / Lanceur graphique facultatif
+
+[Download GUI source](gui_windows_demo.py) · [Evidence](windows-gui-evidence.json) · [Native tests](https://github.com/mmxb88/CTXVYR-public/actions/runs/47750534127).
+
+Save `gui_windows_demo.py` in a trusted directory **outside** the extracted CLI kit. Keep both original ZIPs unextracted. With native CPython 3.13 x64 and Tk installed, run `py -3.13 -I -B gui_windows_demo.py --lang fr` (or `--lang en`). Select the two ZIPs and choose one of the three demonstration buttons. Both archive digests are pinned in the GUI; the unchanged CLI demo runs from a new temporary directory. No downloads or installation are performed by the GUI. Do not add this script to the strict CLI kit directory. An ordinary account and trusted TEMP directory are required. Eight automated tests passed on Windows Server 2025; three real Tk button invocations executed the original router worker. The GUI uses synthetic data only and is not a product installer or sandbox. Desktop Windows 10/11, human usability, double-click launch and native file dialogs remain untested.
+
+FR : enregistrer le script dans un dossier de confiance distinct du kit CLI, conserver les deux ZIP sans les extraire, lancer la commande ci-dessus, sélectionner les deux archives et utiliser les boutons. Les résultats attendus sont affichés en français et le détail technique en JSON. Aucun journal personnel, téléchargement automatique ou installation. La compatibilité Windows 10/11 n'est pas encore qualifiée.

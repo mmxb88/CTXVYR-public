@@ -1,0 +1,28 @@
+{
+  "scope": "Separate bilingual Tk GUI invoking the unchanged SHA-pinned Windows CLI demonstration ZIP and original R192 ZIP in a fresh temporary directory. Three real widget-driven worker executions, native archive refusal before process launch, missing selection, bilingual label and two result-contract tests.",
+  "status": "passed",
+  "run_id": 47750534127,
+  "job_id": 146402089455,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47750534127",
+  "test_commit": "a69cc8c6ca8e06ae9eeafff72612051f7d68d651",
+  "runner": "Windows Server 2025 10.0.26100 x64",
+  "python": "CPython 3.13.17 AMD64",
+  "tk": "8.6",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 2.534,
+  "sha256": {
+    "gui_windows_demo.py": "0a97ec4a171f7d1f3ea3505de0a88fdd375473a26127136b9022880242eeda47",
+    "test_gui_windows_demo.py": "4b843bed01d135ab729c2a09ecd2db0a9ed11f4f4a08e0462b220cbdd25103cd"
+  },
+  "unchanged_demo_zip_sha256": "8c2e1fb2382112e3cef7b8aa705b43965ee533eb547f43886bf5aca9b2b4ad11",
+  "original_r192_zip_sha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
+  "real_tk_widgets_tested": true,
+  "real_worker_modes": 3,
+  "archive_mutation_refused_before_launch": true,
+  "synthetic_only": true,
+  "product_installation": false,
+  "full_windows_qualification": false,
+  "limitations": "Automated Tk widget tests with withdrawn windows, not human usability or visual layout review. File picker dialogs and double-click association not exercised. French and English labels tested; native file dialogs depend on OS. Trusted interpreter and local TEMP directory required. No user data, installer, sandbox, production key protection, Windows 10/11 desktop qualification or network isolation guarantee. No graphical executable bundled. Uses existing two archives, not a replacement CLI kit."
+}
