@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "cpython": true,
+    "native_windows": false,
+    "pip_available": true,
+    "python_3_13": true,
+    "python_64_bit": true,
+    "x86_64": true
+  },
+  "dependency_lock_qualified": false,
+  "installation_verified": false,
+  "linux_isolation_equivalent_verified": false,
+  "native_windows_qualified": false,
+  "next_step": "resolve_target_prerequisites",
+  "pip": "available",
+  "python_version": "3.13.5",
+  "target_probe_passed": false,
+  "tkinter_module_present": true,
+  "wsl_hint": false
+}

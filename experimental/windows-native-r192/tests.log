@@ -1,0 +1,17 @@
+test_32bit (test_windows_probe_r192.WindowsProbeTests.test_32bit) ... ok
+test_arm (test_windows_probe_r192.WindowsProbeTests.test_arm) ... ok
+test_cli_refusal (test_windows_probe_r192.WindowsProbeTests.test_cli_refusal) ... ok
+test_cli_success_is_probe_only (test_windows_probe_r192.WindowsProbeTests.test_cli_success_is_probe_only) ... ok
+test_linux (test_windows_probe_r192.WindowsProbeTests.test_linux) ... ok
+test_macos (test_windows_probe_r192.WindowsProbeTests.test_macos) ... ok
+test_no_overclaim (test_windows_probe_r192.WindowsProbeTests.test_no_overclaim) ... ok
+test_non_cpython (test_windows_probe_r192.WindowsProbeTests.test_non_cpython) ... ok
+test_old_python (test_windows_probe_r192.WindowsProbeTests.test_old_python) ... ok
+test_pip_failure (test_windows_probe_r192.WindowsProbeTests.test_pip_failure) ... ok
+test_target (test_windows_probe_r192.WindowsProbeTests.test_target) ... ok
+test_x86_alias (test_windows_probe_r192.WindowsProbeTests.test_x86_alias) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
