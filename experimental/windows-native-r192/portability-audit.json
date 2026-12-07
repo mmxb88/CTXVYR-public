@@ -1,0 +1,331 @@
+{
+  "status": "static audit passed",
+  "run_id": 47730037347,
+  "job_id": 146337050478,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47730037347",
+  "workflow_commit": "655d595f93de564c65ff9d2be6accca5f688f24e",
+  "earlier_failed_run": 47729961104,
+  "earlier_failure": "Root-relative kit path matcher incorrectly assumed prefix slash; corrected before successful run.",
+  "archive_sha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
+  "external_counts": {
+    "linux_literal": 23,
+    "platform_api": 123,
+    "posix_import": 15,
+    "semantics_review": 139
+  },
+  "external_python_files": 67,
+  "wheels": [
+    {
+      "counts": {
+        "linux_literal": 2,
+        "platform_api": 6,
+        "posix_import": 1,
+        "semantics_review": 9
+      },
+      "distribution": "ctxvyr",
+      "name": "ctxvyr-0.1.0a7-py3-none-any.whl",
+      "python_files": 47,
+      "requires_dist": [],
+      "sha256": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+      "version": "0.1.0a7"
+    },
+    {
+      "counts": {
+        "platform_api": 2,
+        "posix_import": 1,
+        "semantics_review": 1
+      },
+      "distribution": "ctxvyr-adaptive-mcp",
+      "name": "ctxvyr_adaptive_mcp-0.1.0a1-py3-none-any.whl",
+      "python_files": 4,
+      "requires_dist": [
+        "ctxvyr==0.1.0a7",
+        "ctxvyr-router==0.1.0a1",
+        "ctxvyr-adaptive-sdk==0.1.0a1"
+      ],
+      "sha256": "e1bec0a2a7727878d7c10ce06dd528c6095575fa3c401f944f147e9198522d48",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {
+        "platform_api": 2,
+        "posix_import": 1,
+        "semantics_review": 1
+      },
+      "distribution": "ctxvyr-adaptive-sdk",
+      "name": "ctxvyr_adaptive_sdk-0.1.0a1-py3-none-any.whl",
+      "python_files": 6,
+      "requires_dist": [
+        "ctxvyr==0.1.0a7",
+        "ctxvyr-router==0.1.0a1"
+      ],
+      "sha256": "bdac2c9451a9121085f3bf2899332f0976ccb1519d07fe5ca0ba3a50e88010b1",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {
+        "platform_api": 13,
+        "posix_import": 1,
+        "semantics_review": 9
+      },
+      "distribution": "ctxvyr-broker",
+      "name": "ctxvyr_broker-0.1.0a1-py3-none-any.whl",
+      "python_files": 3,
+      "requires_dist": [
+        "ctxvyr-cognitive==0.1.0a1"
+      ],
+      "sha256": "c5a63acbdaa5167f320b3618b2da1c65a3a99a2589b8b83829530b7ca2d00edd",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {
+        "platform_api": 11,
+        "posix_import": 1,
+        "semantics_review": 8
+      },
+      "distribution": "ctxvyr-cognitive",
+      "name": "ctxvyr_cognitive-0.1.0a1-py3-none-any.whl",
+      "python_files": 7,
+      "requires_dist": [
+        "ctxvyr-service==0.1.0a1",
+        "mcp==1.30.0"
+      ],
+      "sha256": "1e4974c5956e75117ae21296e19b7a91b30af0549da9a5a769b0549aedb9b452",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {},
+      "distribution": "ctxvyr-local-mcp",
+      "name": "ctxvyr_local_mcp-0.1.0a1-py3-none-any.whl",
+      "python_files": 6,
+      "requires_dist": [
+        "ctxvyr==0.1.0a7",
+        "ctxvyr-router==0.1.0a1",
+        "ctxvyr-adaptive-sdk==0.1.0a1",
+        "ctxvyr-adaptive-mcp==0.1.0a1"
+      ],
+      "sha256": "5d373937154a1cd20c7219717ee336df973d4d6870e49dad981708b57d93041e",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {
+        "linux_literal": 1,
+        "platform_api": 8,
+        "posix_import": 4,
+        "semantics_review": 8
+      },
+      "distribution": "ctxvyr-merkle-mcp",
+      "name": "ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl",
+      "python_files": 12,
+      "requires_dist": [
+        "ctxvyr-segmented-mcp==0.1.0a4"
+      ],
+      "sha256": "b0d8fcfa44021a059aece6e718e4bd28a4aaa9952818f3c61d1859c55b364701",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {},
+      "distribution": "ctxvyr-router",
+      "name": "ctxvyr_router-0.1.0a1-py3-none-any.whl",
+      "python_files": 4,
+      "requires_dist": [
+        "ctxvyr==0.1.0a7"
+      ],
+      "sha256": "3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {
+        "platform_api": 8,
+        "posix_import": 1,
+        "semantics_review": 8
+      },
+      "distribution": "ctxvyr-segmented-mcp",
+      "name": "ctxvyr_segmented_mcp-0.1.0a4-py3-none-any.whl",
+      "python_files": 12,
+      "requires_dist": [
+        "ctxvyr==0.1.0a7",
+        "ctxvyr-router==0.1.0a1",
+        "ctxvyr-adaptive-sdk==0.1.0a1",
+        "ctxvyr-adaptive-mcp==0.1.0a1",
+        "ctxvyr-local-mcp==0.1.0a1"
+      ],
+      "sha256": "a6c4f41abbed7b1b5f240354215f70b9941143456f2a3dfcc454b20cc851124e",
+      "version": "0.1.0a4"
+    },
+    {
+      "counts": {
+        "linux_literal": 1,
+        "platform_api": 19,
+        "posix_import": 3,
+        "semantics_review": 18
+      },
+      "distribution": "ctxvyr-service",
+      "name": "ctxvyr_service-0.1.0a1-py3-none-any.whl",
+      "python_files": 7,
+      "requires_dist": [
+        "ctxvyr-watchdog==0.1.0a1",
+        "ctxvyr-watchdog-mcp==0.1.0a1"
+      ],
+      "sha256": "f0a669eee2d8c983e819b4189c5283057f580033db30250b25ab15cc351d111a",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {
+        "linux_literal": 1,
+        "platform_api": 9,
+        "posix_import": 4,
+        "semantics_review": 13
+      },
+      "distribution": "ctxvyr-watchdog",
+      "name": "ctxvyr_watchdog-0.1.0a1-py3-none-any.whl",
+      "python_files": 7,
+      "requires_dist": [
+        "ctxvyr-merkle-mcp==0.1.0a1"
+      ],
+      "sha256": "28680ebcdb95045c5f546f35d7a78cbe6786656294378bbdac4391c9427c363d",
+      "version": "0.1.0a1"
+    },
+    {
+      "counts": {
+        "semantics_review": 1
+      },
+      "distribution": "ctxvyr-watchdog-mcp",
+      "name": "ctxvyr_watchdog_mcp-0.1.0a1-py3-none-any.whl",
+      "python_files": 2,
+      "requires_dist": [
+        "ctxvyr-watchdog==0.1.0a1",
+        "ctxvyr-local-mcp==0.1.0a1"
+      ],
+      "sha256": "dc0b1cb6ab55d13935a88176ea9c52a249001e056ed8f68d645643d5ac345f6d",
+      "version": "0.1.0a1"
+    }
+  ],
+  "project_metadata_dependency_edges": [
+    {
+      "from": "ctxvyr-adaptive-mcp",
+      "requirement": "ctxvyr==0.1.0a7",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-adaptive-mcp",
+      "requirement": "ctxvyr-router==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-adaptive-mcp",
+      "requirement": "ctxvyr-adaptive-sdk==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-adaptive-sdk",
+      "requirement": "ctxvyr==0.1.0a7",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-adaptive-sdk",
+      "requirement": "ctxvyr-router==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-broker",
+      "requirement": "ctxvyr-cognitive==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-cognitive",
+      "requirement": "ctxvyr-service==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-cognitive",
+      "requirement": "mcp==1.30.0",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-local-mcp",
+      "requirement": "ctxvyr==0.1.0a7",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-local-mcp",
+      "requirement": "ctxvyr-router==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-local-mcp",
+      "requirement": "ctxvyr-adaptive-sdk==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-local-mcp",
+      "requirement": "ctxvyr-adaptive-mcp==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-merkle-mcp",
+      "requirement": "ctxvyr-segmented-mcp==0.1.0a4",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-router",
+      "requirement": "ctxvyr==0.1.0a7",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-segmented-mcp",
+      "requirement": "ctxvyr==0.1.0a7",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-segmented-mcp",
+      "requirement": "ctxvyr-router==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-segmented-mcp",
+      "requirement": "ctxvyr-adaptive-sdk==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-segmented-mcp",
+      "requirement": "ctxvyr-adaptive-mcp==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-segmented-mcp",
+      "requirement": "ctxvyr-local-mcp==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-service",
+      "requirement": "ctxvyr-watchdog==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-service",
+      "requirement": "ctxvyr-watchdog-mcp==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-watchdog",
+      "requirement": "ctxvyr-merkle-mcp==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-watchdog-mcp",
+      "requirement": "ctxvyr-watchdog==0.1.0a1",
+      "exactVersionPresent": true
+    },
+    {
+      "from": "ctxvyr-watchdog-mcp",
+      "requirement": "ctxvyr-local-mcp==0.1.0a1",
+      "exactVersionPresent": true
+    }
+  ],
+  "project_metadata_exact_requirements_present": true,
+  "files_with_findings": 76,
+  "installed": false,
+  "executed_product": false,
+  "scope": "Static AST heuristic only; includes tests and conditional/dead code; aliases are approximated and absence of a match is not portability proof. No native runtime, Windows ACL/IPC or production qualification."
+}

@@ -1,0 +1,2838 @@
+[
+  {
+    "component": "ctxvyr-0.1.0a7-py3-none-any.whl",
+    "file": "aco/pressure.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 41,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 44,
+        "symbol": "/proc/"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr-0.1.0a7-py3-none-any.whl",
+    "file": "aco/private_policy_file.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 56,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 56,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 56,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 58,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 62,
+        "symbol": "os.stat"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr-0.1.0a7-py3-none-any.whl",
+    "file": "aco/trust_guard.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 15,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 72,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 72,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 72,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 74,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 78,
+        "symbol": "os.stat"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 150,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 151,
+        "symbol": "os.replace"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 152,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 163,
+        "symbol": "os.stat"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 180,
+        "symbol": "os.fsync"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_adaptive_mcp-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_adaptive_mcp/cancellation.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 6,
+        "symbol": "resource"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 57,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 69,
+        "symbol": "os.killpg"
+      },
+      {
+        "kind": "platform_api",
+        "line": 69,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_adaptive_sdk-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_adaptive/supervisor.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "resource"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 55,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 59,
+        "symbol": "os.killpg"
+      },
+      {
+        "kind": "platform_api",
+        "line": 59,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_broker-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_broker/broker.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 6,
+        "symbol": "socket.SO_PEERCRED"
+      },
+      {
+        "kind": "platform_api",
+        "line": 23,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 25,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 26,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 26,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 31,
+        "symbol": "signal.SIGTERM"
+      },
+      {
+        "kind": "platform_api",
+        "line": 34,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 34,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 48,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 61,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 64,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 64,
+        "symbol": "socket.socket"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_broker-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_broker/provision.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 14,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 16,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 20,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 20,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 20,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 21,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 25,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 25,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 26,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 29,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_cognitive-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_cognitive/admission.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 27,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 31,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 31,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 31,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 36,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 36,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 36,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 47,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 48,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 48,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 48,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 48,
+        "symbol": "os.replace"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 49,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 75,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 75,
+        "symbol": "os.open"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_cognitive-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_cognitive/gateway.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 15,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 15,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 15,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_merkle_mcp/autonomous.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 18,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 18,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 18,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 98,
+        "symbol": "signal.SIGTERM"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_merkle_mcp/build_index.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "resource"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_merkle_mcp/process_gate.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 18,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 37,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 37,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 37,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 51,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 52,
+        "symbol": "os.replace"
+      },
+      {
+        "kind": "platform_api",
+        "line": 53,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 53,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 53,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 54,
+        "symbol": "os.fsync"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_merkle_mcp/waiting_reader.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 17,
+        "symbol": "os.open"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_segmented_mcp-0.1.0a4-py3-none-any.whl",
+    "file": "ctxvyr_segmented_mcp/maintenance.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 3,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 15,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 15,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 15,
+        "symbol": "os.open"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_segmented_mcp-0.1.0a4-py3-none-any.whl",
+    "file": "ctxvyr_segmented_mcp/recovery.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 17,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 20,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 43,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 43,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 43,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 62,
+        "symbol": "os.fsync"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_segmented_mcp-0.1.0a4-py3-none-any.whl",
+    "file": "ctxvyr_segmented_mcp/seal_snapshot.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 32,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 33,
+        "symbol": "os.link"
+      },
+      {
+        "kind": "platform_api",
+        "line": 36,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 36,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 38,
+        "symbol": "os.fsync"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_service-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_service/cli.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 26,
+        "symbol": "signal.SIGTERM"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 32,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 44,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 62,
+        "symbol": "signal.SIGTERM"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_service-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_service/gateway.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 54,
+        "symbol": "signal.SIGTERM"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_service-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_service/multi.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 44,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 44,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 52,
+        "symbol": "os.chmod"
+      },
+      {
+        "kind": "platform_api",
+        "line": 59,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 82,
+        "symbol": "signal.SIGTERM"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_service-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_service/persistent.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 21,
+        "symbol": "socket.SO_PEERCRED"
+      },
+      {
+        "kind": "platform_api",
+        "line": 27,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 34,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 34,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 40,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 40,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 41,
+        "symbol": "os.chmod"
+      },
+      {
+        "kind": "platform_api",
+        "line": 48,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 58,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 59,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 59,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "platform_api",
+        "line": 61,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 82,
+        "symbol": "signal.SIGTERM"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_service-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_service/stale_socket.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 10,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 12,
+        "symbol": "os.stat"
+      },
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 17,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 20,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 22,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 22,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 22,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 34,
+        "symbol": "os.stat"
+      },
+      {
+        "kind": "platform_api",
+        "line": 36,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 39,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 39,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 44,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 50,
+        "symbol": "os.stat"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_watchdog-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_watchdog/budget.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 12,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 15,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 15,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 15,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 18,
+        "symbol": "os.getuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 28,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 29,
+        "symbol": "os.link"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 30,
+        "symbol": "os.replace"
+      },
+      {
+        "kind": "platform_api",
+        "line": 31,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 31,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 32,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 39,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 39,
+        "symbol": "os.open"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_watchdog-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_watchdog/child_guard.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 4,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_watchdog-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_watchdog/cli.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 28,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 28,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 42,
+        "symbol": "signal.SIGTERM"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_watchdog-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_watchdog/endurance.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 7,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_watchdog-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_watchdog/supervisor.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 18,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 18,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 35,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_watchdog-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_watchdog/watchdog.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 117,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 117,
+        "symbol": "os.open"
+      }
+    ]
+  },
+  {
+    "component": "ctxvyr_watchdog_mcp-0.1.0a1-py3-none-any.whl",
+    "file": "ctxvyr_watchdog_mcp/cli.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 53,
+        "symbol": "signal.SIGTERM"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/access_policy.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 10,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 10,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 10,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 14,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 14,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 14,
+        "symbol": "os.open"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/broker_r179.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 15,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 19,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 20,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 20,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 25,
+        "symbol": "signal.SIGTERM"
+      },
+      {
+        "kind": "platform_api",
+        "line": 28,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 28,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 45,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/broker_r180.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 22,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 23,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 23,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 36,
+        "symbol": "signal.SIGTERM"
+      },
+      {
+        "kind": "platform_api",
+        "line": 39,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 39,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 54,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/clean_restart.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 86,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 86,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 88,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 89,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 89,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 89,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 90,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 102,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/crash_restart.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 21,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 28,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 29,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 29,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "platform_api",
+        "line": 31,
+        "symbol": "socket.SO_PEERCRED"
+      },
+      {
+        "kind": "platform_api",
+        "line": 38,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 38,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 38,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 41,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 50,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 50,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 52,
+        "symbol": "/proc/"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/ctxvyr_admin.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 17,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/dashboard.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 13,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 17,
+        "symbol": "subprocess.run"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/fault_restart.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 26,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/generation_lease.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 16,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 16,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 16,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 41,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 56,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 58,
+        "symbol": "signal.SIGTERM"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r179.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 19,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 26,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 39,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 42,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 51,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "platform_api",
+        "line": 67,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 71,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 75,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 76,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 93,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 97,
+        "symbol": "/usr/bin/"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r180.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 19,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 26,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 39,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 43,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 54,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "platform_api",
+        "line": 70,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 74,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 78,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 79,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 102,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 109,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 128,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 132,
+        "symbol": "/usr/bin/"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r181.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 43,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 56,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 60,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 71,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 84,
+        "symbol": "/usr/bin/"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r183.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 37,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 42,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 52,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 52,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 59,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 63,
+        "symbol": "subprocess.run"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r184.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 20,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 22,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 32,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 34,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 34,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 41,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 43,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 49,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r185.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 21,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 23,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 33,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 36,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 36,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 42,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 44,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 50,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 54,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 56,
+        "symbol": "subprocess.run"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r186.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 20,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 22,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 32,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 50,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 57,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r187.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 22,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 24,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 34,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 41,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 42,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 44,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 53,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 59,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 63,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 65,
+        "symbol": "subprocess.run"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r188.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 12,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 20,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 21,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 27,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 28,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r189.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 14,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 22,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 23,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 29,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 35,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 36,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 37,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 60,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 68,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 70,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/integration_r190.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 14,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 22,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 23,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 30,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 38,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 40,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 65,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 73,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 80,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/launch_project.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 18,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 23,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 47,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 47,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "platform_api",
+        "line": 49,
+        "symbol": "socket.SO_PEERCRED"
+      },
+      {
+        "kind": "platform_api",
+        "line": 50,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 68,
+        "symbol": "signal.SIGTERM"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 91,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 99,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/onboard.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 58,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 64,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 73,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/peer_route.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 26,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 27,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 30,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 31,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 36,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 41,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 41,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "platform_api",
+        "line": 44,
+        "symbol": "socket.SO_PEERCRED"
+      },
+      {
+        "kind": "platform_api",
+        "line": 45,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/project_layout.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 28,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 44,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 44,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 46,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 47,
+        "symbol": "os.fchown"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 47,
+        "symbol": "os.fchmod"
+      },
+      {
+        "kind": "platform_api",
+        "line": 48,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "platform_api",
+        "line": 49,
+        "symbol": "os.chown"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/promotion.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 77,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/promotion_integration.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 52,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/recovery.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 25,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "platform_api",
+        "line": 46,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 46,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 48,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 49,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 49,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 49,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 54,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/recovery_policy.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 39,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/renew.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 33,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/supervisor.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 23,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/supervisor_integration.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 50,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 67,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/supervisor_state.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 23,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 26,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 27,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 48,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 48,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 48,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 104,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 104,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 106,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 107,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 107,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 107,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 108,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 117,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/test_access_policy.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 8,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 10,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "platform_api",
+        "line": 14,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "platform_api",
+        "line": 14,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 27,
+        "symbol": "os.link"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/test_cutover.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 65,
+        "symbol": "os.fork"
+      },
+      {
+        "kind": "platform_api",
+        "line": 69,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 69,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "platform_api",
+        "line": 74,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "platform_api",
+        "line": 84,
+        "symbol": "os.fork"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/test_dashboard.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 35,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 56,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 57,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 57,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 59,
+        "symbol": "os.chown"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 60,
+        "symbol": "/usr/bin/"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/test_generation_lease.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 1,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 38,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 40,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 45,
+        "symbol": "os.fchmod"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 55,
+        "symbol": "os.link"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/test_peer_route.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 6,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 6,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "platform_api",
+        "line": 16,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 21,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 21,
+        "symbol": "socket.socket"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/test_project_layout.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 12,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 21,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "platform_api",
+        "line": 25,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/test_supervisor_state.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 36,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/tests/integration.py",
+    "findings": [
+      {
+        "kind": "semantics_review",
+        "line": 24,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 25,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 26,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/tests/official.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 36,
+        "symbol": "/usr/bin/"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 38,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 46,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 56,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 56,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "platform_api",
+        "line": 65,
+        "symbol": "signal.SIGSTOP"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 65,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 73,
+        "symbol": "os.kill"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/tests/test_lifecycle.py",
+    "findings": [
+      {
+        "kind": "linux_literal",
+        "line": 18,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "platform_api",
+        "line": 22,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 22,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 35,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 56,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 59,
+        "symbol": "subprocess.run"
+      },
+      {
+        "kind": "platform_api",
+        "line": 61,
+        "symbol": "signal.SIGSTOP"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 61,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "platform_api",
+        "line": 62,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 62,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 65,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "platform_api",
+        "line": 67,
+        "symbol": "signal.SIGSTOP"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 67,
+        "symbol": "os.kill"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 70,
+        "symbol": "os.kill"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/unified.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 46,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 46,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 48,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "platform_api",
+        "line": 49,
+        "symbol": "os.O_DIRECTORY"
+      },
+      {
+        "kind": "platform_api",
+        "line": 49,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 49,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 50,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 59,
+        "symbol": "subprocess.Popen"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/unified_integration.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 34,
+        "symbol": "signal.SIGKILL"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 60,
+        "symbol": "subprocess.Popen"
+      },
+      {
+        "kind": "platform_api",
+        "line": 84,
+        "symbol": "signal.SIGKILL"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/unix_guard.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 5,
+        "symbol": "resource"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 8,
+        "symbol": "/proc/"
+      },
+      {
+        "kind": "linux_literal",
+        "line": 15,
+        "symbol": "seccomp"
+      },
+      {
+        "kind": "platform_api",
+        "line": 37,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 48,
+        "symbol": "socket.socket"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 50,
+        "symbol": "socket.socketpair"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 51,
+        "symbol": "socket.socketpair"
+      },
+      {
+        "kind": "platform_api",
+        "line": 57,
+        "symbol": "socket.AF_UNIX"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 57,
+        "symbol": "socket.socketpair"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/app/update_catalog.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 4,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 19,
+        "symbol": "os.fsync"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 20,
+        "symbol": "os.replace"
+      },
+      {
+        "kind": "platform_api",
+        "line": 33,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "platform_api",
+        "line": 33,
+        "symbol": "os.O_NONBLOCK"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 33,
+        "symbol": "os.open"
+      },
+      {
+        "kind": "platform_api",
+        "line": 83,
+        "symbol": "os.geteuid"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/install.py",
+    "findings": [
+      {
+        "kind": "platform_api",
+        "line": 37,
+        "symbol": "os.geteuid"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 41,
+        "symbol": "subprocess.run"
+      }
+    ]
+  },
+  {
+    "component": "external-app-and-installer",
+    "file": "kit/watchdog-r178.py",
+    "findings": [
+      {
+        "kind": "posix_import",
+        "line": 2,
+        "symbol": "fcntl"
+      },
+      {
+        "kind": "platform_api",
+        "line": 141,
+        "symbol": "os.O_NOFOLLOW"
+      },
+      {
+        "kind": "semantics_review",
+        "line": 141,
+        "symbol": "os.open"
+      }
+    ]
+  }
+]
