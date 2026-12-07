@@ -1,0 +1,24 @@
+{
+  "status": "passed_encrypted_persistent_vault_real_tmpfs",
+  "test_commit": "e2898b3383af5b76a0e7d5a678a8ba22d7246a9b",
+  "run_id": 47773771122,
+  "job_id": 146476060471,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47773771122",
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "seconds": 0.186,
+  "dependency_check": "No broken requirements found.",
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "backup.py": "23d0d43eb2803535a4279f41e204c0cc704b5c175f837dc99e962922ea1d98d6",
+    "bridge.py": "c06e241dc8aa2affa642618e4cb138268bf2f16a5392a110b918e6c4b0593734",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "external_oauth.py": "5a8651aea3189a2c6ab1575f445ebceb048a55818ae87ce5d4da02eb778d1109",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "test_vault.py": "93d5245acc54eed2e1063746b4ceac7fe434f8da33ee57b52c1137747ffc193b",
+    "tool_contract.py": "7c87234618218177e6d5f6ee2d6968987d9c02580acfa9805a55086bb00afadc",
+    "vault.py": "4c782aeca543112ac995f45b41ee8b813b8a9c46226772a3c3286fc73f7643b3",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Real locked engine and noswap tmpfs, actual invoke path, synthetic data. No live HTTP vault test, key rotation, antirollback, crash qualification, live provider, public HTTPS or external verifier. Single operation and 32 MiB encoded snapshot limit; plaintext remains in volatile workspace while open."
+}
