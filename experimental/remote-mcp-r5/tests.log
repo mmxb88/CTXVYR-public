@@ -1,0 +1,21 @@
+2026-12-07T07:07:49.2944911Z 2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c  admission.py
+2026-12-07T07:07:49.2946000Z 85bc9f1a8bf417b66777c46cd694ab5f2b4e245084f928271eae2066cba08026  bridge.py
+2026-12-07T07:07:49.2946533Z 15a2ee996a299b0945e238cc308489a21c18ce849e2d0e2aa45ca2329cb99b2c  oauth_fixture.py
+2026-12-07T07:07:49.2947090Z dc99e5547df96aab86a611cb5e22df4864a2b0e8a0007d40345073614f7cff57  store.py
+2026-12-07T07:07:49.2947589Z 9e608665d0ad1f8e9d141b05a9c4ffe2a3279b4ab2acbdcaa0e779752f1a0920  test_storage_http.py
+2026-12-07T07:07:49.2948151Z fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3  requirements.lock
+2026-12-07T07:07:57.1442792Z No broken requirements found.
+2026-12-07T07:07:58.0019570Z INFO:     Started server process [2109]
+2026-12-07T07:07:58.5187866Z test_01_persistent_and_isolated (__main__.OAuthHTTP.test_01_persistent_and_isolated) ... WARNING:mcp.server.lowlevel.server:Tool 'write' not listed, no validation will be performed
+2026-12-07T07:07:58.5200328Z PERSISTENT_ISOLATED_READS 3 projects
+2026-12-07T07:07:58.6134113Z test_02_restart (__main__.OAuthHTTP.test_02_restart) ... INFO:     Shutting down
+2026-12-07T07:07:58.7142687Z INFO:     Finished server process [2109]
+2026-12-07T07:07:59.0482246Z INFO:     Started server process [2117]
+2026-12-07T07:07:59.3473352Z RESTART_PERSISTENCE_OK
+2026-12-07T07:07:59.4509779Z test_03_live_acl_revocation (__main__.OAuthHTTP.test_03_live_acl_revocation) ... ok
+2026-12-07T07:07:59.4510276Z LIVE_ACL_REVOCATION_OK
+2026-12-07T07:07:59.4756330Z test_04_storage_refusal (__main__.OAuthHTTP.test_04_storage_refusal) ... ok
+2026-12-07T07:07:59.4756745Z UNSAFE_STORAGE_REFUSED
+2026-12-07T07:07:59.6593832Z INFO:     Finished server process [2117]
+2026-12-07T07:07:59.6913577Z Ran 4 tests in 2.009s
+2026-12-07T07:07:59.6913870Z OK

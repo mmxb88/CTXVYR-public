@@ -43,3 +43,7 @@ Current work: [R1 loopback Streamable HTTP proof](../experimental/remote-mcp-r1/
 ### R4 qualification (2026-12-07)
 
 [OAuth protocol fixture](../experimental/remote-mcp-r4/README.md): eight tests passed with SDK discovery, authorization-code/PKCE, simulated consent, refresh rotation, revocation and real engine reads by two synthetic identities. This remains loopback-only; production identity integration and durable per-user project authorization are required before hosting.
+
+### R5 qualification (2026-12-07)
+
+[Persistent project authorization](../experimental/remote-mcp-r5/README.md): four tests passed, three persistent synthetic projects, two subjects, five MCP tools, actual process restart and live ACL disablement. Real identity provider, secure account provisioning and deployment remain pending.

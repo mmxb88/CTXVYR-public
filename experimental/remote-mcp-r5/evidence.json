@@ -1,0 +1,31 @@
+{
+  "status": "passed_synthetic_persistent_storage_loopback",
+  "run_id": 47769310716,
+  "job_id": 146461701439,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47769310716",
+  "test_commit": "2c9bb2b8c2f7ea16abcfae60760aa87de9f0f9ff",
+  "engine": "0.1.0a6.post1",
+  "mcp_sdk": "1.30.0",
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "seconds": 2.009,
+  "synthetic_subjects": 2,
+  "persistent_projects": 3,
+  "tool_count": 5,
+  "actual_process_restart": true,
+  "old_in_memory_access_token_refused_after_restart": true,
+  "project_values_preserved": true,
+  "read_hashes_unchanged": true,
+  "live_acl_update_refuses_subsequent_reads": true,
+  "cross_subject_and_path_injection_refused": true,
+  "unsafe_directory_permissions_refused": true,
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "bridge.py": "85bc9f1a8bf417b66777c46cd694ab5f2b4e245084f928271eae2066cba08026",
+    "oauth_fixture.py": "15a2ee996a299b0945e238cc308489a21c18ce849e2d0e2aa45ca2329cb99b2c",
+    "store.py": "dc99e5547df96aab86a611cb5e22df4864a2b0e8a0007d40345073614f7cff57",
+    "test_storage_http.py": "9e608665d0ad1f8e9d141b05a9c4ffe2a3279b4ab2acbdcaa0e779752f1a0920",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Loopback synthetic data only; projects provisioned by operator offline, no public create/update/delete endpoints or real accounts. SQLite plaintext at rest, local POSIX owner and mode checks, trusted filesystem and operator assumed; no TOCTOU resistance or malicious concurrent filesystem mutation assurance. ACL rechecked on each admission; revocation does not guarantee cancellation of an already admitted read. Hash check covers main SQLite files during tested reads, not all filesystem artifacts. OAuth remains R4 test-only, tokens in memory. No real identity provider, public HTTPS, provider clients or directory approval."
+}
