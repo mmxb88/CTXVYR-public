@@ -1,0 +1,39 @@
+name: CTXVYR R33 payment integrity
+'on':
+  push:
+    branches: [review/remote-mcp-r33-payment-integrity]
+    paths: ['.github/workflows/remote-mcp-r33.yml','experimental/remote-mcp-r33/**']
+permissions: {}
+jobs:
+  test:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Locked context tool qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          umask 077
+          for name in admission.py anchored_vault.py answer_gate.py approval.py approval_client.py backup.py billing_service.py browser_oauth.py catalog.py context_worker.py edge.py entitlement.py external_oauth.py ingest.py journal_catalog.py loop_worker.py planner.py progress_worker.py proposal_worker.py provider_probe.py resource_plan.py review-core.mjs review.css review.html review.js review_assets.py self_service.py session_policy.py staging.py test_approval_http.py test_billing.py test_billing_reconcile.py test_billing_service.py test_browser_oauth.py test_proposal_http.py test_review_core.mjs test_review_http.py test_self_service.py test_session_lifecycle.py tool_contract.py unified_worker.py vault.py payment_integrity.py billing.py billing_reconcile.py bridge.py test_payment_integrity.py test_entitlement.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r33/$name" -o "$name"
+          done
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/dcd06732ac3cee4173ca60fbacc80e2cbe028e27/experimental/remote-mcp-r3/requirements-linux-cp312.lock" -o requirements.lock
+          sha256sum *.py *.js *.mjs *.html *.css requirements.lock
+          python3 -m venv venv
+          P="$work/venv/bin/python"
+          "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock
+          "$P" -m pip check
+          "$P" -m py_compile *.py
+          runtime="$work/runtime"
+          mkdir -m 700 "$runtime"
+          sudo mount -t tmpfs -o "size=64m,noswap,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$runtime"
+          trap 'sudo umount "$runtime"' EXIT
+          export CTXVYR_TEST_RUNTIME="$runtime"
+          node --input-type=module --check < review.js
+          node test_review_core.mjs
+          "$P" -B test_entitlement.py
+          "$P" -B test_billing_service.py
+          "$P" -B test_payment_integrity.py
