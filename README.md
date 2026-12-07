@@ -9,7 +9,7 @@ CTXVYR is an experimental, local-first context engineering engine for AI agents.
 
 **Choose one path based on your goal.** All public distributions are free and experimental.
 
-- **Windows:** [Try the graphical demo](docs/start-here.md#windows-graphical-demonstration) — three synthetic scenarios, not a full installation.
+- **Windows:** [Try the graphical demo](docs/start-here.md#windows-graphical-demonstration) — one ZIP, three synthetic scenarios, not a full installation.
 - **Linux:** [Prepare R192](docs/start-here.md#linux-r192-preview) — the consolidated local preview.
 - **MCP:** [Integrate a local pilot](docs/start-here.md#mcp-developer-pilot).
 - **Python:** [Install the earlier PyPI alpha](docs/start-here.md#pypi-alpha).
@@ -47,12 +47,12 @@ Long-running AI workflows lose constraints, confuse assumptions with facts and r
 | Distribution | Scope | Start |
 | --- | --- | --- |
 | **R192 Linux preview** | Local dashboard, CLI and recovery; Linux x86-64 / Python 3.13 | [Download](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [Guide](docs/r192-quickstart.md) |
-| **Windows router demo** | Synthetic read-only original engine, authenticated supervised worker; separate GUI | [Demo and GUI](dist/windows-router-preview/README.md) |
+| **Windows router demo** | Synthetic read-only original engine, authenticated supervised worker; separate GUI | [Single ZIP](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/windows-quick-demo/CTXVYR-R192-Windows-Quick-Demo.zip) · [Guide](docs/start-here.md#windows-graphical-demonstration) |
 | **PyPI alpha** | 0.1.0a6.post1; separate experimental runtime | [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Install](docs/installation.md) |
 | **R19 Linux MCP pilot** | Focused synthetic local MCP evaluation | [Quickstart](docs/r19-quickstart.md) |
 | **a7 Linux standalone alpha** | Earlier GitHub-only experimental package | [Download and scope](dist/0.1.0a7-linux/README.md) |
 
-The public software is free under MIT. The Linux preview requires separately acquired pinned dependencies. The Windows demo requires Python 3.13 x64, the original R192 ZIP and the separate demo ZIP; it is not a full Windows installation.
+The public software is free under MIT. The Linux preview requires separately acquired pinned dependencies. The Windows quick demo includes both original ZIPs and the GUI; Python 3.13 x64 with Tk is still required. It is not a full Windows installation.
 
 For the older PyPI alpha, in an isolated Python environment:
 

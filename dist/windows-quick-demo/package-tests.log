@@ -1,0 +1,17 @@
+2026-12-07T05:02:23.9957228Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)] Tk 8.6
+2026-12-07T05:02:24.4959883Z PACKAGE_BUILD {"sha256": "b61dfa34a7126fb18a569b1eab0cf038163848071fdb007421ba4235271a5a07", "bytes": 399458, "members": 9, "component_sha256": {"gui_windows_demo.py": "0a97ec4a171f7d1f3ea3505de0a88fdd375473a26127136b9022880242eeda47", "Windows-Demo.zip": "8c2e1fb2382112e3cef7b8aa705b43965ee533eb547f43886bf5aca9b2b4ad11", "R192.zip": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6"}}
+2026-12-07T05:02:24.8713768Z CTXVYR: prerequisites and 3 pinned components verified.
+2026-12-07T05:02:25.9930489Z test_english_prefilled (__main__.QuickDemo.test_english_prefilled) ... ok
+2026-12-07T05:02:25.9963478Z test_modified_archive (__main__.QuickDemo.test_modified_archive) ... ok
+2026-12-07T05:02:25.9980783Z test_modified_gui (__main__.QuickDemo.test_modified_gui) ... ok
+2026-12-07T05:02:25.9985182Z test_preflight (__main__.QuickDemo.test_preflight) ... ok
+2026-12-07T05:02:26.7108242Z QUICK_REAL lookup
+2026-12-07T05:02:27.1821517Z QUICK_REAL verify-correct
+2026-12-07T05:02:27.6535995Z QUICK_REAL verify-incorrect
+2026-12-07T05:02:27.6616387Z test_real_prefilled_gui (__main__.QuickDemo.test_real_prefilled_gui) ... ok
+2026-12-07T05:02:27.6618461Z Ran 5 tests in 2.355s
+2026-12-07T05:02:27.6618739Z OK
+2026-12-07T05:02:27.9314797Z CTXVYR: prerequisites and 3 pinned components verified.
+2026-12-07T05:02:28.0505977Z CTXVYR: prerequisites and 3 pinned components verified.
+2026-12-07T05:02:28.0679021Z CMD_CHECK both passed
+2026-12-07T05:02:28.3635986Z PACKAGE_COMPLETE

@@ -2,6 +2,10 @@
 
 Experimental research demonstration, NOT a Windows product, installer, sandbox or production release. MIT license. Uses original R192 a7 core and router via a fixed authenticated Job Object worker. Synthetic region/budget/missing keys only; no user journal, model call or general command interface.
 
+## Recommended: one ZIP / Recommandé : un ZIP
+
+[Download the complete Quick Demo](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/windows-quick-demo/CTXVYR-R192-Windows-Quick-Demo.zip) · [Published checksum](../windows-quick-demo/SHA256SUMS.txt) · [Guide](../../docs/start-here.fr.md#démonstration-graphique-windows). The separate archives and launcher below remain available as an alternative.
+
 ## Start with the graphical demo / Commencer par l'interface graphique
 
 [English step-by-step guide](../../docs/start-here.md#windows-graphical-demonstration) · [Guide français](../../docs/start-here.fr.md#démonstration-graphique-windows).

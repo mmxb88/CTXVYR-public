@@ -17,6 +17,25 @@ CTXVYR est gratuit et expérimental. Choisissez un seul parcours : les distribut
 
 **Périmètre :** trois démonstrations synthétiques fixes, pas une installation Windows complète. Tests sous Windows Server 2025 x64, CPython 3.13.17 et Tk 8.6. Windows 10/11 de bureau reste non qualifié.
 
+### Parcours recommandé : un seul téléchargement
+
+1. Vérifiez que CPython 3.13 x64 avec Tk et le lanceur `py` sont installés et de confiance. Aucun droit administrateur nécessaire.
+2. [Téléchargez le kit Windows Quick Demo](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/windows-quick-demo/CTXVYR-R192-Windows-Quick-Demo.zip) (399 458 octets).
+3. Avant extraction, vérifiez le SHA-256 du ZIP dans PowerShell :
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\CTXVYR-R192-Windows-Quick-Demo.zip
+```
+
+Empreinte attendue : `b61dfa34a7126fb18a569b1eab0cf038163848071fdb007421ba4235271a5a07`. [Reçu publié](../dist/windows-quick-demo/package-receipt.json). Arrêtez si elle diffère.
+4. Extrayez tout le ZIP dans un nouveau dossier local de confiance non partagé. Double-cliquez sur `Demarrer-CTXVYR.cmd`. Les deux archives incluses sont vérifiées et présélectionnées.
+5. Cliquez sur une démonstration : récupérer le contexte, vérifier une réponse correcte ou refuser une valeur inventée. Le refus attendu compte comme une réussite.
+
+Aucun téléchargement CTXVYR supplémentaire, aucune installation pip. Si le lanceur `py` manque, utilisez votre interpréteur Python 3.13 x64 de confiance avec `-I -B launch.py --lang fr`. Python n'est pas inclus. Les deux fichiers CMD ont été testés en mode de prévalidation ; le double-clic interactif et Windows 10/11 restent à qualifier. [Preuves](../dist/windows-quick-demo/package-tests.log).
+
+<details>
+<summary>Alternative : utiliser les trois fichiers séparés</summary>
+
 1. Utilisez CPython 3.13 x64 natif avec Tk, installé depuis une source de confiance, et un compte ordinaire. Créez un nouveau dossier local de confiance, non partagé.
 2. Enregistrez les trois fichiers ci-dessous dans ce dossier. **Ne décompressez pas les ZIP.**
 
@@ -49,6 +68,8 @@ Si le lanceur Python est absent, remplacez `py -3.13` par le chemin complet de v
 Chaque mode utilise des données synthétiques temporaires. Aucune action n'est autorisée. Arrêtez en cas d'empreinte incorrecte, de résultat inattendu ou d'erreur de plateforme. Ne contournez pas les vérifications. Le dossier TEMP doit être de confiance. Aucun accès administrateur ni installation pip nécessaire pour cette démo.
 
 [Alternative en ligne de commande et limites](../dist/windows-router-preview/README.md) · [Preuves graphiques](../dist/windows-router-preview/windows-gui-evidence.json).
+
+</details>
 
 ## Préversion Linux R192
 

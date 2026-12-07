@@ -17,6 +17,25 @@ CTXVYR is free experimental software. Choose one path; the packages are separate
 
 **Scope:** three fixed synthetic demonstrations, not a full Windows installation. Verified on Windows Server 2025 x64, CPython 3.13.17 and Tk 8.6. Desktop Windows 10/11 remains unqualified.
 
+### Recommended: one download
+
+1. Ensure trusted native CPython 3.13 x64 with Tk and the `py` launcher are installed. No administrator rights needed.
+2. [Download Windows Quick Demo](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/windows-quick-demo/CTXVYR-R192-Windows-Quick-Demo.zip) (399,458 bytes).
+3. Before extracting, verify its SHA-256 in PowerShell:
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\CTXVYR-R192-Windows-Quick-Demo.zip
+```
+
+Expected: `b61dfa34a7126fb18a569b1eab0cf038163848071fdb007421ba4235271a5a07`. [Published receipt](../dist/windows-quick-demo/package-receipt.json). Stop on mismatch.
+4. Extract the complete ZIP into a new trusted, non-shared local directory. Double-click `Start-CTXVYR.cmd`. Both bundled archives are verified and preselected.
+5. Choose a demonstration: retrieve context, verify a correct answer or reject an invented value. The intended rejection counts as a successful demo.
+
+No additional CTXVYR download or pip installation. If `py` is missing, use the full path to your trusted Python 3.13 x64 interpreter with `-I -B launch.py --lang en`. Python is not bundled. Both CMD scripts were tested in preflight mode; interactive double-click and Windows 10/11 remain unqualified. [Evidence](../dist/windows-quick-demo/package-tests.log).
+
+<details>
+<summary>Alternative: use three separate files</summary>
+
 1. Use a trusted native CPython 3.13 x64 with Tk and an ordinary user account. Create a new trusted, non-shared folder.
 2. Save these three files in that folder. Keep both ZIPs unextracted.
 
@@ -49,6 +68,8 @@ If the Python launcher is unavailable, substitute the full path to your trusted 
 All modes use temporary synthetic data. No action is authorized. A failed checksum, unexpected result or platform error is a reason to stop, not bypass the check. Use a trusted local TEMP directory. No administrator access or pip installation is needed for the demonstration.
 
 [Command-line alternative and limitations](../dist/windows-router-preview/README.md) · [GUI evidence](../dist/windows-router-preview/windows-gui-evidence.json).
+
+</details>
 
 ## Linux R192 preview
 

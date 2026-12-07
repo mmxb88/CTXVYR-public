@@ -9,7 +9,7 @@ CTXVYR est un moteur expérimental d'ingénierie locale du contexte pour les age
 
 **Choisissez un parcours selon votre objectif.** Toutes les distributions publiques sont gratuites et expérimentales.
 
-- **Windows :** [essayer la démo graphique](docs/start-here.fr.md#démonstration-graphique-windows) — trois scénarios synthétiques, sans installation complète.
+- **Windows :** [essayer la démo graphique](docs/start-here.fr.md#démonstration-graphique-windows) — un seul ZIP, trois scénarios synthétiques, sans installation complète.
 - **Linux :** [préparer R192](docs/start-here.fr.md#préversion-linux-r192) — la préversion locale consolidée.
 - **MCP :** [intégrer le pilote local](docs/start-here.fr.md#pilote-mcp).
 - **Python :** [installer l'ancienne alpha PyPI](docs/start-here.fr.md#alpha-pypi).
@@ -47,12 +47,12 @@ Les projets de longue durée perdent des contraintes, confondent faits et hypoth
 | Distribution | Périmètre | Accès |
 | --- | --- | --- |
 | **R192 Linux** | Tableau de bord local, CLI et reprise ; Linux x86-64 / Python 3.13 | [ZIP](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [Guide](docs/r192-quickstart.md) |
-| **Démo Windows** | Routeur original supervisé, lecture seule et données synthétiques ; interface graphique séparée | [Kit et interface](dist/windows-router-preview/README.md) |
+| **Démo Windows** | Routeur original supervisé, lecture seule et données synthétiques ; interface graphique séparée | [ZIP unique](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/windows-quick-demo/CTXVYR-R192-Windows-Quick-Demo.zip) · [Guide](docs/start-here.fr.md#démonstration-graphique-windows) |
 | **Alpha PyPI** | 0.1.0a6.post1, moteur expérimental distinct | [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Installation](docs/installation.md) |
 | **Pilote MCP R19** | Évaluation MCP locale synthétique | [Guide](docs/r19-quickstart.md) |
 | **Alpha Linux a7** | Ancienne distribution GitHub expérimentale | [Téléchargement](dist/0.1.0a7-linux/README.md) |
 
-Logiciel public gratuit sous MIT. R192 Linux nécessite les dépendances épinglées séparées. La démo Windows nécessite Python 3.13 x64 et les deux ZIP originaux ; ce n'est pas un installateur complet.
+Logiciel public gratuit sous MIT. R192 Linux nécessite les dépendances épinglées séparées. Le kit Windows regroupe les deux ZIP et l'interface ; Python 3.13 x64 avec Tk reste nécessaire. Ce n'est pas un installateur complet.
 
 Pour l'ancienne alpha PyPI, dans un environnement Python isolé :
 
