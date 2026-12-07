@@ -1,0 +1,67 @@
+{
+  "archive": "CTXVYR-R192-preparation-assistant.zip",
+  "bytes": 33806,
+  "sha256": "25c310c3265ae902fa520cad8769f48b9b9ad8093312b42ba648a9f739b59574",
+  "source_commit": "62f2763df9494418554c0c92b16da95dc9450cf4",
+  "git_blob": "b97a19d6f796a1bd4f5308e633c3fa297f6c19d7",
+  "archive_members": 10,
+  "source_files": [
+    {
+      "name": "preflight_r192.py",
+      "source_path": "dist/r192-distribution/preflight_r192.py",
+      "git_blob": "fe641852d238e458a27d86a7d7c6f8e5fe0edb58",
+      "sha256": "a2ebb820678f9bf3057aa176886f3a152a4d8fe5b7b5d731782a7a92d05270d1",
+      "bytes": 1508
+    },
+    {
+      "name": "diagnose_r192.py",
+      "source_path": "dist/r192-distribution/diagnose_r192.py",
+      "git_blob": "1734ba155cead8fd2532d25e8a653770f908edd6",
+      "sha256": "ba55e5b51fcc85aa83be6c066ae7b2baf2e75d41f2049061f296ceb8013d4238",
+      "bytes": 2237
+    },
+    {
+      "name": "extract_r192.py",
+      "source_path": "dist/r192-distribution/extract_r192.py",
+      "git_blob": "bbd7a35fcd02c7bef05629e9f795f7cb763c79a4",
+      "sha256": "2cfda5b486ef6a3739db7f2176d83936abf6291ddac703299553c6f0f821d5ae",
+      "bytes": 4241
+    },
+    {
+      "name": "prepare.py",
+      "source_path": "dist/r192-distribution/prepare.py",
+      "git_blob": "e3f366d28a3e099004ea6a2156a0d225f7a54881",
+      "sha256": "06c2b84917acaff103064c10469752d2993158c86f451b833693af166becabf1",
+      "bytes": 3469
+    },
+    {
+      "name": "prepare_assistant_r192.py",
+      "source_path": "dist/r192-distribution/prepare_assistant_r192.py",
+      "git_blob": "cc112c85785ae860649bf78a1f1ed53acfdf23f3",
+      "sha256": "69fedbebf119f360693fb773e4bb106994488b7aa709836d3ef57660ecf99534",
+      "bytes": 4323
+    },
+    {
+      "name": "gui_prepare_r192.py",
+      "source_path": "dist/r192-distribution/gui_prepare_r192.py",
+      "git_blob": "82c7872d95ddfac373e0af5a4092fb6cef63f06d",
+      "sha256": "f689623311e2b6586e95ac7b9f520bbfb8af72175e66399ee995a28fb2f224fa",
+      "bytes": 8637
+    },
+    {
+      "name": "verify_handoff_r192.py",
+      "source_path": "dist/r192-distribution/verify_handoff_r192.py",
+      "git_blob": "d9cd02e635270f87402b4e21acd3e30d6cf97dcc",
+      "sha256": "8221302b0c7bc7f704a2a464b377edc2ce70dd82734e8b96043ff1c5294a65b0",
+      "bytes": 4286
+    },
+    {
+      "name": "LICENSE",
+      "source_path": "LICENSE",
+      "git_blob": "10d43bbf0a9251faccc322811505495a1a0a87de",
+      "sha256": "9c8666544b1a3f176a0fad684da274e730aa0aa63aecd4adb3e2e415dd1d26e3",
+      "bytes": 1075
+    }
+  ],
+  "verification": "ZIP local and central headers, member names, CRC32 and SHA-256 checked against input bytes; readback verified separately; no new runtime test or signature."
+}
