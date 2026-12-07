@@ -1,0 +1,81 @@
+{
+  "status": "official_runtime_probe_passed",
+  "scope": "Official complete CPython Windows x64 archive (not minimal embeddable ZIP); no redistributed binaries.",
+  "run_id": 47761486412,
+  "job_id": 146436729985,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47761486412",
+  "test_commit": "a7de0abe1279e7c4f9226233732f6cf71c7ea8db",
+  "initial_run_id": 47761393477,
+  "initial_run_status": "failed_closed_before_extraction_due_to_transcription_error_in_expected_release_manifest_sha256; corrected from publisher without weakening check",
+  "runner": "Windows Server 2025 x64 10.0.26100",
+  "python": "CPython 3.13.17 AMD64",
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "seconds": 5.027,
+  "official_release_page": "https://www.python.org/downloads/release/python-31317/",
+  "official_manifest_url": "https://www.python.org/ftp/python/3.13.17/windows-3.13.17.json",
+  "official_archive_url": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-amd64.zip",
+  "archive_sha256": "b26ca4b4ee51e157836049934d2b8eabd55939be296f3130254251b6df96ec2f",
+  "manifest_sha256": "dda9bc720d8d1aaa612f6ae5b8b7da925b86dd8f8b20ef0560e3550ca8d003db",
+  "archive_bytes": 31162518,
+  "count": 3161,
+  "bytes": 114598411,
+  "runtime_inventory_sha256": "43bc7c0aaef029aed078ae7da831426757226d9fcfbbf0d76622c68aefc425c3",
+  "source_sha256": {
+    "stage_official_runtime.py": "6136277ab1180d6411a5b6fcb28f51425624f2d2702741c3183da799eadfd905",
+    "test_official_runtime.py": "0c58151dc0caf2b1114cad45d8e744ff6072f3dbdf6b4a26f46ad56aa32f9d16"
+  },
+  "python_exe_authenticode": "Valid",
+  "signer_subject": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US",
+  "notice_file_candidates": 46,
+  "selected_binary_inventory": [
+    {
+      "name": "python.exe",
+      "bytes": 105696,
+      "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+    },
+    {
+      "name": "python313.dll",
+      "bytes": 6142688,
+      "sha256": "26026530507a7389e7892ce130e7c1753b32a2df03ec3721d45ad8c1705d40eb"
+    },
+    {
+      "name": "vcruntime140.dll",
+      "bytes": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    {
+      "name": "vcruntime140_1.dll",
+      "bytes": 50112,
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    },
+    {
+      "name": "DLLs/tcl86t.dll",
+      "bytes": 1841888,
+      "sha256": "88101bdecd72380803465cd68547f9f25e9b536fc9c13d9ea721f545b76236e6"
+    },
+    {
+      "name": "DLLs/tk86t.dll",
+      "bytes": 1591520,
+      "sha256": "36b0808e10abcf1d81403ac35d49b4899fd719061bbd11e2526c143e389b9d37"
+    },
+    {
+      "name": "DLLs/sqlite3.dll",
+      "bytes": 1584864,
+      "sha256": "9044e1dea980cd0514dc2e266e039320e35b00c6326fd2c2d14c6b3301c8518d"
+    }
+  ],
+  "local_interpreter_prefix_verified": true,
+  "six_module_origins_verified": true,
+  "python_tcl_tk_sqlite_dll_origins_verified": true,
+  "all_runtime_files_rehashed": true,
+  "real_gui_modes": 3,
+  "original_quick_demo_unchanged": true,
+  "host_without_python_verified": false,
+  "all_binary_signatures_verified": false,
+  "sigstore_verified": false,
+  "third_party_redistribution_review_complete": false,
+  "redistributable_archive_published": false,
+  "windows_10_11_qualified": false,
+  "limitations": "The runner has an existing host Python; only selected DLL/module origins verified. Official ZIP contains pip and associated notices; inventory of candidate notice filenames is not a complete legal review or SBOM. Full runtime inventory digest retained, not all file entries. No public binary distribution. Prefer direct retrieval from python.org with explicit user consent and pinned digest rather than rehosting third-party binaries pending rights review. Version pinned to previously tested 3.13.17, not a claim of latest patch or security status."
+}
