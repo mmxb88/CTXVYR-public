@@ -1,97 +1,116 @@
-<p align="center"><img src="assets/readme/hero.svg" alt="CTXVYR — ingénierie locale du contexte" width="100%"></p>
+<p align="center"><img src="assets/readme/v2/hero.svg" width="100%" alt="CTXVYR — Context infrastructure for AI"></p>
 
-<p align="center"><b>Préserver la continuité du contexte entre les sessions d'IA.</b></p>
-<p align="center"><a href="README.md">English</a> · <a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Site officiel</a> · <a href="docs/start-here.fr.md">Commencer</a> · <a href="docs/architecture.md">Architecture</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><strong>La continuité du contexte, au-delà des conversations.</strong></p>
 
-CTXVYR est un moteur expérimental d'ingénierie locale du contexte pour les agents IA. Il conserve un journal versionné, récupère un contexte borné, suit les preuves et vérifie les réponses structurées par rapport aux connaissances enregistrées. Il complète les modèles de langage sans remplacer leur jugement.
+<p align="center">
+<a href="README.md">English</a> ·
+<a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Vitrine</a> ·
+<a href="docs/cloud-qualification.md">Preuves techniques</a> ·
+<a href="https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview">Versions</a> ·
+<a href="LICENSE">MIT</a>
+</p>
 
-## Priorité produit : plugiciel IA
+<p align="center">
+<img alt="Local engine: alpha" src="https://img.shields.io/badge/Local_engine-alpha-364952?style=flat-square">
+<img alt="Cloud MCP: staging" src="https://img.shields.io/badge/Cloud_MCP-staging-527a7d?style=flat-square">
+<img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-364952?style=flat-square">
+</p>
 
-CTXVYR est désormais orienté vers un connecteur MCP distant pour ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM, ERNIE et les agents compatibles, sans installation Windows ni ZIP côté utilisateur. Le serveur MCP local existant est la base technique ; le connecteur distant et les publications dans les répertoires restent à réaliser et à valider. Le développement de l'exécutable Windows est suspendu ; les démonstrations existantes sont conservées.
+**CTXVYR est un moteur d'ingénierie du contexte pour assistants et agents IA.** Il conserve les connaissances d'un projet dans un journal versionné, récupère le contexte pertinent dans des limites explicites et expose des diagnostics de cohérence et de provenance. L'objectif : reprendre, inspecter et vérifier un travail de longue durée sans dépendre d'un historique de conversation sans cesse croissant.
 
-[Feuille de route et critères de publication](docs/agent-plugin-roadmap.md) · [Plateformes ciblées](docs/agent-platform-matrix.md)
+> **Disponible aujourd'hui :** moteur local expérimental et pilote MCP local. **En développement :** connecteur MCP distant authentifié. Aucun serveur Cloud MCP public ni intégration approuvée dans les assistants n'est encore disponible.
 
-## Commencer
+## 01 / Le problème du contexte
 
-**Choisissez un parcours selon votre objectif.** Toutes les distributions publiques sont gratuites et expérimentales.
+Une conversation n'est pas un état de projet fiable. Les contraintes disparaissent, les hypothèses se confondent avec les faits et des opérations non confirmées peuvent être considérées comme terminées. CTXVYR sépare les connaissances enregistrées des inférences du modèle.
 
-- **Windows :** [essayer la démo graphique](docs/start-here.fr.md#démonstration-graphique-windows) — un seul ZIP, trois scénarios synthétiques, sans installation complète.
-- **Linux :** [préparer R192](docs/start-here.fr.md#préversion-linux-r192) — la préversion locale consolidée.
-- **MCP :** [intégrer le pilote local](docs/start-here.fr.md#pilote-mcp).
-- **Python :** [installer l'ancienne alpha PyPI](docs/start-here.fr.md#alpha-pypi).
+| Préserver | Récupérer | Vérifier |
+| :--- | :--- | :--- |
+| Faits, contraintes, décisions et provenance versionnés | Contexte borné et propre au projet plutôt que l'historique intégral | Comparaison aux preuves, contradictions et reprise des états validés |
 
-[Guide pas à pas complet](docs/start-here.fr.md) · [English](docs/start-here.md)
+<p align="center"><img src="assets/readme/v2/cloud-context.gif" width="100%" alt="Animation conceptuelle : requête de l'assistant, autorisation OAuth, récupération du journal et résultat structuré"></p>
 
-## 01 — Le problème
+*Illustration de l'expérience cloud visée, pas une capture réelle. Le moteur local est disponible séparément.*
 
-Les projets de longue durée perdent des contraintes, confondent faits et hypothèses et risquent de répéter des opérations non confirmées. CTXVYR vise à préserver un état de projet reproductible.
+## 02 / Une couche de contexte commune aux IA
 
-## 02 — Architecture et continuité du contexte
+L'expérience visée est un connecteur MCP sécurisé utilisable depuis les assistants compatibles, sans Python, exécutable ni ZIP pour l'utilisateur final. L'assistant appelle explicitement les outils CTXVYR ; le service n'intercepte pas automatiquement les conversations.
 
-<img src="assets/readme/architecture.svg" alt="Journal, récupération bornée, vérification en lecture seule et résultat structuré" width="100%">
+<img src="assets/readme/v2/architecture.svg" width="100%" alt="Architecture expérimentale : assistant, autorisation, moteur original et coffre chiffré">
 
-<p align="center"><img src="assets/readme/context-continuity.gif" alt="Illustration : enregistrer un fait, récupérer le contexte, reprendre un état validé" width="720"></p>
-
-*Illustration pédagogique du cycle de contexte, pas une capture d'exécution.*
-
-| Fonction | Principe |
+| Outil MCP distant | Fonction |
 | --- | --- |
-| Continuité | Objectifs, contraintes, faits, hypothèses et décisions versionnés dans un journal transactionnel. |
-| Récupération bornée | Respect des limites explicites de ressources ; signalement d'un budget insuffisant. |
-| Preuves | Provenance, révisions, expiration et contradictions structurées. |
-| Reprise | Reconstruction du dernier état validé ; opérations non confirmées laissées en attente. |
-| Intégration | MCP local via stdio, avec journal existant et configuration valide. |
+| `list_projects` | Lister les projets actifs autorisés. |
+| `describe` | Examiner le contexte et l'état du journal. |
+| `lookup` | Retrouver les entrées à partir de leurs clés exactes. |
+| `audit` | Examiner les règles et contradictions potentielles. |
+| `inspect` | Analyser la stabilité et la cohérence logique. |
 
-## 03 — Vérification des réponses
+Le candidat distant fonctionne en lecture seule et retourne des données structurées avec une représentation textuelle. Le contexte ne constitue pas une autorisation d'agir. L'ancienne alpha locale expose quatre outils standards, et non les cinq outils du candidat distant.
 
-<p align="center"><img src="assets/readme/response-verification.gif" alt="Exemple synthétique : Québec correspond au journal ; une valeur inventée est refusée" width="720"></p>
+**Écosystèmes visés :** ChatGPT · Claude · Gemini · Qwen · DeepSeek · Kimi · GLM · ERNIE.
 
-*Illustration fondée sur les [tests natifs du routeur Windows](experimental/windows-native-r192/windows-real-router-evidence.json). Les tests réels vérifient les valeurs disponibles et manquantes, refusent une valeur inventée et une injection d'autorisation. Le contexte ne constitue jamais une permission d'exécution.*
+Chaque client doit être qualifié indépendamment. Une intégration via API ne constitue pas une approbation dans un répertoire grand public. [Matrice des plateformes](docs/agent-platform-matrix.md) · [Qualification Cloud](docs/cloud-qualification.md).
 
-## 04 — Essayer CTXVYR
+## 03 / Architecture de sécurité
 
-| Distribution | Périmètre | Accès |
-| --- | --- | --- |
-| **R192 Linux** | Tableau de bord local, CLI et reprise ; Linux x86-64 / Python 3.13 | [ZIP](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [Guide](docs/r192-quickstart.md) |
-| **Démo Windows** | Routeur original supervisé, lecture seule et données synthétiques ; interface graphique séparée | [ZIP unique](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/windows-quick-demo/CTXVYR-R192-Windows-Quick-Demo.zip) · [Guide](docs/start-here.fr.md#démonstration-graphique-windows) |
-| **Alpha PyPI** | 0.1.0a6.post1, moteur expérimental distinct | [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Installation](docs/installation.md) |
-| **Pilote MCP R19** | Évaluation MCP locale synthétique | [Guide](docs/r19-quickstart.md) |
-| **Alpha Linux a7** | Ancienne distribution GitHub expérimentale | [Téléchargement](dist/0.1.0a7-linux/README.md) |
+<p align="center"><img src="assets/readme/v2/vault-security.gif" width="100%" alt="Animation : validation du jeton, isolation des projets, lecture SQLite volatile et protection AES-256-GCM"></p>
 
-Logiciel public gratuit sous MIT. R192 Linux nécessite les dépendances épinglées séparées. Le kit Windows regroupe les deux ZIP et l'interface ; Python 3.13 x64 avec Tk reste nécessaire. Ce n'est pas un installateur complet.
+*Illustration de l'architecture R12–R13, et non certification de sécurité.*
 
-Pour l'ancienne alpha PyPI, dans un environnement Python isolé :
+Le candidat distant expérimental utilise la validation de jetons signés, l'isolation des comptes et projets, un coffre persistant AES-256-GCM, des limites d'admission, TLS/HSTS en environnement local, et la rotation des clés et la récupération contrôlées par l'opérateur. SQLite est temporairement déchiffré dans un espace mémoire privé. La protection contre les retours en arrière suppose une référence de confiance séparée ; elle ne résiste pas à une restauration complète du système. OAuth réel, HTTPS public, exploitation en production et évaluation indépendante restent à qualifier.
+
+[Limites de sécurité](docs/security.md) · [Preuves et critères Cloud](docs/cloud-qualification.md).
+
+## 04 / Preuves de recherche
+
+| Qualification | Résultat observé | Preuves |
+| --- | ---: | --- |
+| R10 coffre chiffré, tmpfs Linux réel | 5/5 | [Actions](https://github.com/mmxb88/CTXVYR-public/actions/runs/47773771122) |
+| R11 HTTP local réel, moteur original | 3/3 | [Actions](https://github.com/mmxb88/CTXVYR-public/actions/runs/47775301607) |
+| R12 rotation des clés et reprise du processus | 6/6 | [Actions](https://github.com/mmxb88/CTXVYR-public/actions/runs/47775701269) |
+| R13 TLS local et contrôle d'admission | 4/4 | [Actions](https://github.com/mmxb88/CTXVYR-public/actions/runs/47776690543) |
+| R14 découverte OAuth et profil fournisseur | 4/4 | [Actions](https://github.com/mmxb88/CTXVYR-public/actions/runs/47778754344) |
+
+**83 réussites historiques de tests R1–R14**, au 7 décembre 2026. Évaluations distinctes et limitées, non une régression globale, une certification indépendante ou un benchmark de production. La préversion Linux R192 totalise séparément 204 contrôles. [Périmètres et limites](docs/cloud-qualification.md).
+
+<p align="center"><img src="assets/readme/response-verification.gif" width="720" alt="Illustration synthétique : valeur enregistrée acceptée, valeur inventée refusée"></p>
+
+*Illustration fondée sur les [preuves synthétiques du routeur natif](experimental/windows-native-r192/windows-integrated-router-evidence.json). Aucun gain universel de tokens ni élimination des hallucinations garantis.*
+
+## 05 / Commencer
+
+| Parcours disponible | Accès |
+| --- | --- |
+| Alpha Python locale | [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Installation](docs/installation.md) |
+| Pilote MCP local | [Guide](docs/start-here.fr.md#pilote-mcp) · [Configuration MCP](llms-install.md) |
+| Préversion Linux R192 | [Version](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview) · [Guide](docs/r192-quickstart.md) |
+| Connecteur MCP hébergé | En qualification ; pas encore accessible publiquement. |
+
+Les distributions locales sont gratuites sous MIT. Les démonstrations Windows sont historiques et ne constituent pas un parcours obligatoire pour le futur connecteur.
+
+<details>
+<summary>Distributions historiques, démonstration Windows et installation locale</summary>
+
+[Guide local complet](docs/start-here.fr.md) · [Démo Windows](docs/start-here.fr.md#démonstration-graphique-windows) · [Pilote Linux R19](docs/r19-quickstart.md) · [Alpha a7](dist/0.1.0a7-linux/README.md) · [Preuves R192](docs/r192-preview.md).
 
 ```sh
 python -m pip install ctxvyr==0.1.0a6.post1
 ctxvyr --version
 ```
 
-## 05 — Preuves reproductibles
+Utiliser un environnement isolé. L'alpha MCP locale nécessite un journal existant et une configuration de session valide.
 
-| Qualification | Résultat observé | Preuve |
-| --- | --- | --- |
-| Candidat Linux R192 original | 204 contrôles réussis | [Périmètre](docs/r192-preview.md) |
-| Acquisition Linux légère | 114 fichiers vérifiés ; 41 paquets installés | [Installation neuve](dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64) |
-| Routeur Windows supervisé | 8/8 tests natifs synthétiques | [Reçu](experimental/windows-native-r192/windows-integrated-router-evidence.json) |
-| Démo graphique Windows | 8/8 tests automatisés ; 3 modes réels | [Reçu](dist/windows-router-preview/windows-gui-evidence.json) |
+[README public précédent conservé](docs/readme-history/README-fr-2026-12-07.md).
 
-Ces résultats concernent des périmètres distincts, non une certification indépendante ou un score global. Aucun gain universel de tokens ni élimination des hallucinations garantis. Windows 10/11 de bureau, la distribution complète Windows/macOS, l'isolation de production et les journaux utilisateurs dans la démo Windows restent non qualifiés.
-
-## 06 — Documentation et participation
-
-[Architecture](docs/architecture.md) · [Sécurité et limites](docs/security.md) · [MCP](llms-install.md) · [Assistant Linux](dist/r192-distribution/assistant/README.md) · [Notes R192](docs/r192-release-notes.md) · [Registres](docs/registry/README.md) · [Fiche produit](docs/product.md).
-
-[FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) référence l'alpha PyPI et ses quatre outils standards. Il s'agit d'un examen documentaire, non d'une certification indépendante. [Décision](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853).
-
-[Partager un retour de test](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md) · [Soutien facultatif](docs/membership.md). Aucun abonnement requis pour utiliser le logiciel.
-
-<details>
-<summary>Historique des distributions et anciens README</summary>
-
-[README anglais conservé](docs/readme-history/README-en-2026-12-06.md) · [README français conservé](docs/readme-history/README-fr-2026-12-06.md). Les anciennes mentions sont historiques ; les sections actuelles prévalent.
 </details>
+
+## 06 / Recherche ouverte et prochaines étapes
+
+**À venir :** OAuth réel → HTTPS public stable → MCP Inspector et VerifyMCP externes → qualification par assistant → examen par les répertoires. Aucun score VerifyMCP n'est revendiqué. [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) référence l'ancienne alpha locale PyPI ; c'est un examen documentaire, pas une certification de sécurité ni l'approbation d'un connecteur distant.
+
+[Architecture](docs/architecture.md) · [Critères Cloud](docs/cloud-qualification.md) · [Fiche produit](docs/product.md) · [Partager un retour](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md) · [Soutien facultatif](docs/membership.md)
 
 ---
 
-Créé par **Maher Daoud Brikci** · Copyright (c) 2026 · [Licence MIT](LICENSE)
+<p align="center"><strong>CTXVYR</strong><br>Créé par <strong>Maher Daoud Brikci</strong> · Copyright © 2026 · <a href="LICENSE">Licence MIT</a></p>

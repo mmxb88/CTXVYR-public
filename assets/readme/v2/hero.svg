@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" role="img" aria-labelledby="title desc">
+<title id="title">CTXVYR — Context infrastructure for AI</title><desc id="desc">A research-grade context engine. Preserve, retrieve, verify. Cloud MCP is in development.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101820"/><stop offset="1" stop-color="#192831"/></linearGradient><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#91b9bd" opacity=".075"/></pattern></defs>
+<rect width="1000" height="340" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="998" height="338" rx="17" fill="none" stroke="#53666c"/><rect x="680" y="18" width="300" height="304" rx="12" fill="url(#grid)"/>
+<g font-family="system-ui,-apple-system,sans-serif">
+<path d="M42 39H958M42 298H958" stroke="#40555e"/>
+<text x="44" y="27" font-size="11" letter-spacing="2.7" fill="#b4c7cb">CONTEXT ENGINEERING / SYSTEMS RESEARCH</text><text x="956" y="27" text-anchor="end" font-size="11" letter-spacing="1.4" fill="#b4c7cb">2026 · MIT</text>
+<text x="42" y="145" font-size="96" font-weight="700" letter-spacing="2.5" fill="#eff4f5">CTX<tspan fill="#8bc7c3">VYR</tspan></text>
+<text x="48" y="191" font-size="26" font-weight="550" fill="#eff4f5">Context infrastructure for AI.</text>
+<text x="49" y="225" font-size="17" fill="#b4c7cb">Preserve what matters. Retrieve what is relevant.</text><text x="49" y="250" font-size="17" fill="#b4c7cb">Verify against recorded evidence.</text>
+<text x="48" y="320" font-size="11" letter-spacing="1.8" fill="#b4c7cb">LOCAL ENGINE AVAILABLE / CLOUD MCP IN QUALIFICATION</text>
+<g transform="translate(705 63)" fill="none"><rect x="0" y="0" width="244" height="212" rx="10" fill="#132028" stroke="#526d73"/><path d="M18 44H226M18 106H226M18 168H226" stroke="#344b54"/><path d="M32 44H86L122 106H165L211 168" stroke="#8bc7c3" stroke-width="2.5"/><path d="M32 44V168H211M122 106V168" stroke="#526d73" stroke-dasharray="4 5"/><circle cx="32" cy="44" r="7" fill="#8bc7c3"/><circle cx="122" cy="106" r="7" fill="#8bc7c3"/><circle cx="211" cy="168" r="7" fill="#8bc7c3"/><g font-size="10" fill="#c0d1d2" font-family="monospace"><text x="47" y="31">01 RECORD</text><text x="136" y="95">02 RETRIEVE</text><text x="114" y="190">03 VERIFY</text></g></g></g></svg>
