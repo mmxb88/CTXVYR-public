@@ -1,6 +1,6 @@
 # CTXVYR R192 — Windows native research candidate
 
-Status: diagnostic prototype only. Native Windows remains unqualified.
+Status: native Windows target probe and binary dependency acquisition verified. Engine installation, runtime and isolation remain unqualified.
 
 Target selected for investigation: Windows x64, CPython 3.13 x64 with pip. This does not change the Linux R192 target or the previously released preparation assistant.
 
@@ -22,8 +22,14 @@ The Linux installer is not authorized for native Windows. No product package has
 
 ## Evidence
 
-12 unit tests passed under Linux CPython 3.13.5 with simulated target data. The actual local diagnostic exited 3 because the environment is Linux. See [tests](tests.log) and [local report](local-probe.json).
+12 unit tests passed under Linux CPython 3.13.5 with simulated target data. The actual local diagnostic exited 3 because the environment is Linux. A subsequent native Windows Server 2025 x64 / CPython 3.13.17 runner passed the target probe. See [tests](tests.log) and [local report](local-probe.json).
 
 ## Français
 
-Premier diagnostic de la cible Windows x64 / CPython 3.13. Aucun téléchargement ni installation. Les tests Windows sont simulés ; une qualification native, un inventaire des dépendances propre à Windows et des protections adaptées restent nécessaires. Ne pas contourner les contrôles Linux.
+Premier diagnostic de la cible Windows x64 / CPython 3.13. Aucun téléchargement ni installation. Les tests initiaux étaient simulés ; le diagnostic Windows natif et l'acquisition de 30 roues ont ensuite réussi. L'installation et les protections adaptées restent à qualifier. Ne pas contourner les contrôles Linux.
+
+## Native dependency evidence
+
+[Windows Actions run](https://github.com/mmxb88/CTXVYR-public/actions/runs/47729556052) obtained all 30 binary wheels using native Windows Server 2025 x64 and CPython 3.13.17. All filenames and downloaded SHA-256 digests matched official non-yanked PyPI release metadata. All 25 universal baseline wheels matched the Linux manifest byte digests; four Windows-specific binary alternatives were selected at unchanged versions. MCP required pywin32>=310 and the resolver selected 312. Colorama was not selected by the resolver for this exact environment and package set. The resolver checked dependencies with native environment markers; the separate metadata check covers base requirements (empty extra marker). The full product wheel dependency closure has not yet been inspected.
+
+[Inventory receipt](windows-wheel-inventory.json) · [Candidate hash-pinned third-party lock](windows-sdk-candidate.lock) · [Wheel checksum manifest](windows-wheel-SHA256SUMS.txt). This lock is a research candidate, scoped to this Windows x64 CPython 3.13 target. It excludes the 12 CTXVYR project wheels and must not be used as proof of engine installation, Windows 10 support, security or production readiness. The wheel bytes were downloaded on an ephemeral runner but were not retained as a public artifact. No installation took place. Do not reuse the Linux installer.

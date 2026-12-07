@@ -1,0 +1,302 @@
+{
+  "run_id": 47729556052,
+  "job_id": 146335546544,
+  "workflow_commit": "8c8d3ebcd818e4f0cd76af3c50a948e78ecff5b2",
+  "baseline_commit": "7a9c152e38700175a1c50c13f31fb9ecc59aae36",
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47729556052",
+  "conclusion": "success",
+  "additional_requirements": [
+    {
+      "from": "mcp",
+      "requirement": "pywin32>=310; sys_platform == 'win32' and python_version < '3.14'"
+    }
+  ],
+  "installation_performed": false,
+  "target": {
+    "extra": "",
+    "implementation_name": "cpython",
+    "implementation_version": "3.13.17",
+    "os_name": "nt",
+    "platform_machine": "AMD64",
+    "platform_python_implementation": "CPython",
+    "platform_release": "2025Server",
+    "platform_system": "Windows",
+    "platform_version": "10.0.26100",
+    "python_full_version": "3.13.17",
+    "python_version": "3.13",
+    "sys_platform": "win32"
+  },
+  "wheels": [
+    {
+      "bytes": 13427,
+      "classification": "baseline-universal",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "name": "annotated-types",
+      "pypi_digest_verified": true,
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "version": "0.8.0"
+    },
+    {
+      "bytes": 134521,
+      "classification": "baseline-universal",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "name": "anyio",
+      "pypi_digest_verified": true,
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "version": "4.16.0"
+    },
+    {
+      "bytes": 67548,
+      "classification": "baseline-universal",
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "name": "attrs",
+      "pypi_digest_verified": true,
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "version": "26.1.0"
+    },
+    {
+      "bytes": 127913,
+      "classification": "baseline-universal",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "name": "certifi",
+      "pypi_digest_verified": true,
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "version": "2026.11.20"
+    },
+    {
+      "bytes": 185688,
+      "classification": "windows-binary",
+      "filename": "cffi-2.1.1-cp313-cp313-win_amd64.whl",
+      "name": "cffi",
+      "pypi_digest_verified": true,
+      "sha256": "1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d",
+      "version": "2.1.1"
+    },
+    {
+      "bytes": 126163,
+      "classification": "baseline-universal",
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "name": "click",
+      "pypi_digest_verified": true,
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "version": "8.5.1"
+    },
+    {
+      "bytes": 3968981,
+      "classification": "windows-binary",
+      "filename": "cryptography-51.0.1-cp311-abi3-win_amd64.whl",
+      "name": "cryptography",
+      "pypi_digest_verified": true,
+      "sha256": "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854",
+      "version": "51.0.1"
+    },
+    {
+      "bytes": 37515,
+      "classification": "baseline-universal",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "name": "h11",
+      "pypi_digest_verified": true,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "version": "0.16.0"
+    },
+    {
+      "bytes": 78784,
+      "classification": "baseline-universal",
+      "filename": "httpcore-1.0.9-py3-none-any.whl",
+      "name": "httpcore",
+      "pypi_digest_verified": true,
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "version": "1.0.9"
+    },
+    {
+      "bytes": 73532,
+      "classification": "baseline-universal",
+      "filename": "httpx-0.29.0-py3-none-any.whl",
+      "name": "httpx",
+      "pypi_digest_verified": true,
+      "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+      "version": "0.29.0"
+    },
+    {
+      "bytes": 8960,
+      "classification": "baseline-universal",
+      "filename": "httpx_sse-0.4.3-py3-none-any.whl",
+      "name": "httpx-sse",
+      "pypi_digest_verified": true,
+      "sha256": "0ac1c9fe3c0afad2e0ebb25a934a59f4c7823b60792691f779fad2c5568830fc",
+      "version": "0.4.3"
+    },
+    {
+      "bytes": 69750,
+      "classification": "baseline-universal",
+      "filename": "idna-3.21-py3-none-any.whl",
+      "name": "idna",
+      "pypi_digest_verified": true,
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+      "version": "3.21"
+    },
+    {
+      "bytes": 90630,
+      "classification": "baseline-universal",
+      "filename": "jsonschema-4.26.0-py3-none-any.whl",
+      "name": "jsonschema",
+      "pypi_digest_verified": true,
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "version": "4.26.0"
+    },
+    {
+      "bytes": 18437,
+      "classification": "baseline-universal",
+      "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "name": "jsonschema-specifications",
+      "pypi_digest_verified": true,
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "version": "2025.9.1"
+    },
+    {
+      "bytes": 234581,
+      "classification": "baseline-universal",
+      "filename": "mcp-1.30.0-py3-none-any.whl",
+      "name": "mcp",
+      "pypi_digest_verified": true,
+      "sha256": "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0",
+      "version": "1.30.0"
+    },
+    {
+      "bytes": 62600,
+      "classification": "baseline-universal",
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "name": "pycparser",
+      "pypi_digest_verified": true,
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "version": "3.12"
+    },
+    {
+      "bytes": 494865,
+      "classification": "baseline-universal",
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "name": "pydantic",
+      "pypi_digest_verified": true,
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "version": "2.14.4"
+    },
+    {
+      "bytes": 2268229,
+      "classification": "windows-binary",
+      "filename": "pydantic_core-2.50.5-cp313-cp313-win_amd64.whl",
+      "name": "pydantic-core",
+      "pypi_digest_verified": true,
+      "sha256": "d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704",
+      "version": "2.50.5"
+    },
+    {
+      "bytes": 85055,
+      "classification": "baseline-universal",
+      "filename": "pydantic_settings-2.16.4-py3-none-any.whl",
+      "name": "pydantic-settings",
+      "pypi_digest_verified": true,
+      "sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+      "version": "2.16.4"
+    },
+    {
+      "bytes": 33860,
+      "classification": "baseline-universal",
+      "filename": "pyjwt-2.15.1-py3-none-any.whl",
+      "name": "pyjwt",
+      "pypi_digest_verified": true,
+      "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+      "version": "2.15.1"
+    },
+    {
+      "bytes": 23266,
+      "classification": "baseline-universal",
+      "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+      "name": "python-dotenv",
+      "pypi_digest_verified": true,
+      "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+      "version": "1.2.4"
+    },
+    {
+      "bytes": 32585,
+      "classification": "baseline-universal",
+      "filename": "python_multipart-0.0.34-py3-none-any.whl",
+      "name": "python-multipart",
+      "pypi_digest_verified": true,
+      "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+      "version": "0.0.34"
+    },
+    {
+      "bytes": 6914298,
+      "classification": "additional-resolved",
+      "filename": "pywin32-312-cp313-cp313-win_amd64.whl",
+      "name": "pywin32",
+      "pypi_digest_verified": true,
+      "sha256": "c53e878d15a1c44788082bfe712a905433473aa38f86375b7cf8b45e3acbaaf9",
+      "version": "312"
+    },
+    {
+      "bytes": 26766,
+      "classification": "baseline-universal",
+      "filename": "referencing-0.37.0-py3-none-any.whl",
+      "name": "referencing",
+      "pypi_digest_verified": true,
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "version": "0.37.0"
+    },
+    {
+      "bytes": 222409,
+      "classification": "windows-binary",
+      "filename": "rpds_py-2026.9.1-cp313-cp313-win_amd64.whl",
+      "name": "rpds-py",
+      "pypi_digest_verified": true,
+      "sha256": "3e93b2cd69a9830be33e03945cd7cda940a0a8bfcfbff41d6144f0cb0d3d8bd9",
+      "version": "2026.9.1"
+    },
+    {
+      "bytes": 18969,
+      "classification": "baseline-universal",
+      "filename": "sse_starlette-3.7.1-py3-none-any.whl",
+      "name": "sse-starlette",
+      "pypi_digest_verified": true,
+      "sha256": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f",
+      "version": "3.7.1"
+    },
+    {
+      "bytes": 80571,
+      "classification": "baseline-universal",
+      "filename": "starlette-1.10.0-py3-none-any.whl",
+      "name": "starlette",
+      "pypi_digest_verified": true,
+      "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+      "version": "1.10.0"
+    },
+    {
+      "bytes": 45571,
+      "classification": "baseline-universal",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "name": "typing-extensions",
+      "pypi_digest_verified": true,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "version": "4.16.0"
+    },
+    {
+      "bytes": 14874,
+      "classification": "baseline-universal",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "name": "typing-inspection",
+      "pypi_digest_verified": true,
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "version": "0.4.5"
+    },
+    {
+      "bytes": 87457,
+      "classification": "baseline-universal",
+      "filename": "uvicorn-0.55.0-py3-none-any.whl",
+      "name": "uvicorn",
+      "pypi_digest_verified": true,
+      "sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+      "version": "0.55.0"
+    }
+  ],
+  "scope": "Native third-party dependency acquisition and hash comparison; candidate lock, not runtime qualification or supply-chain signature. No product wheels installed or tested. Downloaded wheel bytes not retained."
+}
