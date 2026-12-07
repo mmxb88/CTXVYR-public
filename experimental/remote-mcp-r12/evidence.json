@@ -1,0 +1,25 @@
+{
+  "status": "passed_local_anchor_key_rotation_process_interruption",
+  "test_commit": "feeb93de6350d7a6461d99fc4b13e3284b23530b",
+  "run_id": 47775701269,
+  "job_id": 146482338583,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47775701269",
+  "tests_passed": 6,
+  "tests_failed": 0,
+  "seconds": 0.553,
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "anchored_vault.py": "d80a3e965e83f7890769a81500c6dbc393a84dcb8fa0f6f5b77f8e2a4d82e7f6",
+    "backup.py": "84c3c04c7c39a2fe4a2e770fde988536c6e95539ab56955ec2a0cc4e0599d017",
+    "bridge.py": "2203fab2cb7452e0edd078cce368897db7ddae1c5a4f9e46687b6113ef6d707d",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "external_oauth.py": "5a8651aea3189a2c6ab1575f445ebceb048a55818ae87ce5d4da02eb778d1109",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "staging.py": "920859ff0d02eeb516530432bdf8d81dba833651184abb4d856e23b52880dac3",
+    "test_recovery.py": "8dcb040838d48f60229dd19125edf651320ee6ff9b0038acd6765d964136e739",
+    "tool_contract.py": "7c87234618218177e6d5f6ee2d6968987d9c02580acfa9805a55086bb00afadc",
+    "vault.py": "4c782aeca543112ac995f45b41ee8b813b8a9c46226772a3c3286fc73f7643b3",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Trusted local anchor; restoring anchor and ciphertext together defeats rollback detection. Actual child process exit tested, not power loss. No migration, live OAuth, external HTTPS or VerifyMCP score. R12 HTTP launcher not qualified end-to-end in this lot; abrupt death may leave plaintext in private tmpfs."
+}
