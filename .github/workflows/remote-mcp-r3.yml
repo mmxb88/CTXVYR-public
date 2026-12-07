@@ -1,0 +1,31 @@
+name: CTXVYR R3 dependency lock and admission
+'on':
+  push:
+    branches: [review/remote-mcp-r3-admission]
+    paths: ['.github/workflows/remote-mcp-r3.yml','experimental/remote-mcp-r3/**']
+permissions: {}
+jobs:
+  test:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Build exact candidate lock, offline install, admission and real MCP
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          for name in bridge.py auth_gate.py admission.py test_admission.py test_auth_http.py lock_wheels.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r3/$name" -o "$name"
+          done
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/e3c9bdb61bb704fd0225df72938622b95c3af940/experimental/remote-mcp-r1/observed-dependencies.txt" -o versions.txt
+          sha256sum *.py versions.txt
+          python3 -m venv venv
+          P="$work/venv/bin/python"
+          "$P" -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64"; print(sys.version)'
+          "$P" -m pip download --no-deps --only-binary=:all: --index-url https://pypi.org/simple --dest wheels -r versions.txt
+          "$P" -B lock_wheels.py
+          "$P" -m pip install --no-index --find-links wheels --require-hashes --no-deps -r requirements-linux-cp312.lock
+          "$P" -m pip check
+          "$P" -B -m unittest -v test_admission test_auth_http.AuthHTTP.test_concurrent_identity_and_tools

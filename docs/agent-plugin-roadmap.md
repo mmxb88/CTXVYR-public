@@ -35,3 +35,7 @@ Current work: [R1 loopback Streamable HTTP proof](../experimental/remote-mcp-r1/
 ### R2 qualification (2026-12-07)
 
 [Authenticated synthetic loopback](../experimental/remote-mcp-r2/README.md): 13 tests passed, two concurrent fixed subjects and eight successful original engine calls. Signed bearer validation is a test resource-server gate, not OAuth login or persistent tenant isolation. Public deployment remains blocked pending production authorization, dependency admission and operational controls.
+
+### R3 qualification (2026-12-07)
+
+[Locked environment and bounded admission](../experimental/remote-mcp-r3/README.md): 30 wheels pinned and verified; no-index hash-checked installation; six tests including five controlled worker-admission scenarios and one real concurrent HTTP regression. No production exposure. Next gate: real OAuth authorization and protected resource metadata.
