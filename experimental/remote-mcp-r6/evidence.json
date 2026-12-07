@@ -1,0 +1,17 @@
+{
+  "status": "passed_synthetic_external_oauth_adapter",
+  "test_commit": "1e1914085374578cdf89070fa80990fc39208796",
+  "run_id": 47771592002,
+  "job_id": 146469088445,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47771592002",
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "seconds": 0.022,
+  "dependency_check": "No broken requirements found.",
+  "source_sha256": {
+    "external_oauth.py": "293e0763d641ddf621d3babd2213b7e6cabe8ece6c88fffec43c302964ff8f79",
+    "test_external_oauth.py": "170bb37079c06cf92dfb0e7048ed1b54b47a312aba2be21bd6d67095534c5446",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Generated RSA keys and injected JWKS loader, in-process HTTP ASGI gate only. No live Auth0 tenant, TLS request, actual signup, persistent account ACL, MCP tool integration, deployment or directory approval."
+}
