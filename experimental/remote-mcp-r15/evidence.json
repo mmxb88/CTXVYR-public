@@ -1,0 +1,18 @@
+{
+  "status": "passed_reproducible_qualification_kit",
+  "test_commit": "346a322990a82cd9c7cf8f57ef06070b142e7f59",
+  "run_id": 47782683991,
+  "job_id": 146505213828,
+  "tests_passed": 3,
+  "tests_failed": 0,
+  "seconds": 2.592,
+  "server_commit": "8c72afb788cebd1add327678fcb706ac471d0800",
+  "kit_sha256": {
+    "prepare.py": "608dc2bf700a091dbdda0fa73134214537694a6e8d895bda1481cdf61e9d8f98",
+    "qualify.py": "8312d2156fd5a046cb4ace8e1ba398e3307d678e0462f894ff806cb4296258c0",
+    "test_qualification.py": "26d423caa9fef1d10fee93250eaf7bbf30a5502ea57a29040db889a0e6a82745",
+    "manifest.json": "7811375dfdf3e9a787c80200cd8a615a19a17f8b53eb015c0e59b418ab07575c",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Actual loopback TLS, synthetic signed tokens, two synthetic accounts; no live provider or public endpoint. No new server release."
+}
