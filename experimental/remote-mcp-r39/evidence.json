@@ -1,0 +1,14 @@
+{
+  "lock_sha256": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3",
+  "matches": [],
+  "packages_checked": 30,
+  "production_ready": false,
+  "schema": "ctxvyr-cloud-osv-v1",
+  "status": "no_known_matches_at_query_time",
+  "run_id": 47906849877,
+  "job_id": 146933523878,
+  "test_commit": "4f7f655f8b0c07c98d1f0d45216e8126c1a6a22d",
+  "audit_sha256": "1191c38702612a2293a047a3925792c208829ec59af74cdcca3ec23730a86f65",
+  "observed_at": "2026-12-07T20:03:29.6309017Z",
+  "limitations": "OSV point-in-time lookup of pinned Python packages only; not host OS, cloudflared, code security or production certification."
+}
