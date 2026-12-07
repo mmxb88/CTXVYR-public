@@ -1,0 +1,30 @@
+{
+  "scope": "Current Windows process-token TokenUser SID binding; fail-closed refusal of thread impersonation; no privileges modified or account-name lookup.",
+  "status": "passed",
+  "run_id": 47734988667,
+  "job_id": 146352821139,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47734988667",
+  "test_commit": "1bd1b0c8c51900fbfa96db2f630a06f9908ae197",
+  "runner": "Windows Server 2025 10.0.26100 x64",
+  "python": "CPython 3.13.17 AMD64",
+  "passed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.009,
+  "sha256": {
+    "windows_path_policy.py": "b267f86eab2ccc6d9c52f19a46eea7baa49b1373364422b6026c1d97af6aaa25",
+    "windows_handle_probe.py": "a8312d89ccd1d94ed20b4a38b8289fa69b104c8e4631ff88da182388219ede5e",
+    "windows_acl_probe.py": "cb4259a924e6abdec67ba7d9f2481d8e8e64cc71d13c06b40017200ea55fd215",
+    "windows_acl_policy.py": "d4680c23255a5856b3099f1948ad05443df33a301d7cbd42cba15651966d6539",
+    "windows_identity.py": "cf969073f948416dce1a49556bbcec00c1ea77df2bbd00808c6c9ca72962083f",
+    "test_windows_identity.py": "1de3652ce7784b6f6b92a277c6177bbc190d10194b02f76a4f768745a8819e6b"
+  },
+  "process_token_user_binding_tested": true,
+  "thread_impersonation_refusal_tested": true,
+  "account_lookup_verified": false,
+  "effective_access_verified": false,
+  "trusted_principal_verified": false,
+  "filesystem_trust_verified": false,
+  "installation_verified": false,
+  "limitations": "Snapshot of current process token, no claim of trusted account enrollment, group membership policy, token privilege restriction, access-check equivalence, concurrent mutation resistance, IPC authentication, product integration or Windows 10 compatibility. Raw SIDs are not logged by test suite."
+}
