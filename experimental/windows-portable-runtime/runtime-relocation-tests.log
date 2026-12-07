@@ -1,0 +1,17 @@
+2026-12-07T05:29:06.7098413Z build_runtime.py F62B33E6B5B10CB9B3EA5F0762617DE912E9E4135E4D9EE83A54E8535A243B3B
+2026-12-07T05:29:06.7954676Z test_portable_runtime.py B0776E4F4FB89F20A80E54A0B2E769A9AC925B9AE4927097AEB6BE114285DD59
+2026-12-07T05:29:14.6477408Z RUNTIME_INVENTORY {"count": 3404, "bytes": 78834217, "version": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]", "source": "preinstalled CI CPython; not independently authenticated for redistribution"}
+2026-12-07T05:29:14.8985801Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T05:29:15.3483551Z test_interpreter_and_import_origins (__main__.Portable.test_interpreter_and_import_origins) ... ok
+2026-12-07T05:29:15.3485344Z LOCAL_ORIGINS interpreter and six modules verified
+2026-12-07T05:29:15.7278515Z LOCAL_INVENTORY all staged runtime bytes unchanged
+2026-12-07T05:29:15.7282758Z test_inventory (__main__.Portable.test_inventory) ... ok
+2026-12-07T05:29:16.0914692Z LOCAL_DLLS Python Tcl Tk SQLite verified
+2026-12-07T05:29:16.0947797Z test_native_tk_libraries (__main__.Portable.test_native_tk_libraries) ... ok
+2026-12-07T05:29:17.5281193Z PORTABLE_REAL lookup
+2026-12-07T05:29:18.7353424Z PORTABLE_REAL verify-correct
+2026-12-07T05:29:19.9837144Z PORTABLE_REAL verify-incorrect
+2026-12-07T05:29:19.9950436Z test_three_real_modes (__main__.Portable.test_three_real_modes) ... ok
+2026-12-07T05:29:19.9954994Z Ran 4 tests in 4.649s
+2026-12-07T05:29:19.9956179Z OK
+2026-12-07T05:29:20.0264052Z RUNTIME_MANIFEST_SHA256 5FB799372DA3300844A6ED33134E0485F6579EA8C034B06E7FB677464E80A4FE
