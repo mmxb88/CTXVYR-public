@@ -1,0 +1,45 @@
+name: R192 first-launch official runtime bootstrap
+'on':
+  push:
+    branches: [review/r192-windows-first-launch]
+    paths: ['.github/workflows/r192-windows-first-launch.yml']
+permissions: {}
+jobs:
+  native:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 9
+    steps:
+      - name: Native first-launch, offline reuse and refusal checks
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $work = Join-Path $env:RUNNER_TEMP ('ctxvyr bootstrap '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/experimental/windows-portable-runtime/bootstrap/Start-CTXVYR.ps1" -OutFile Start-CTXVYR.ps1
+          Write-Output "BOOTSTRAP_SHA256 $((Get-FileHash -Algorithm SHA256 Start-CTXVYR.ps1).Hash)"
+          $ps=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+          $env:PATH="$env:SystemRoot\System32;$env:SystemRoot"
+          $out=& $ps -NoProfile -NonInteractive -File .\Start-CTXVYR.ps1 -Offline -Check 6>&1
+          if ($LASTEXITCODE -ne 2 -or ($out -join ' ') -notmatch 'Offline cache incomplete' -or (Test-Path cache)) {throw 'empty offline cache gate failed'}
+          Write-Output 'BOOTSTRAP_TEST empty offline cache refused'
+          $out='NON' | & $ps -NoProfile -File .\Start-CTXVYR.ps1 -Language fr -Check 6>&1
+          if ($LASTEXITCODE -ne 2 -or ($out -join ' ') -notmatch 'Consentement absent' -or (Test-Path cache)) {throw 'consent gate failed'}
+          Write-Output 'BOOTSTRAP_TEST declined consent refused'
+          & $ps -NoProfile -NonInteractive -File .\Start-CTXVYR.ps1 -Consent -Check
+          if ($LASTEXITCODE -ne 0) {throw 'first launch failed'}
+          if ((Get-ChildItem -Directory -Filter 'work-*').Count -ne 0) {throw 'work cleanup failed'}
+          Write-Output 'BOOTSTRAP_TEST first launch passed'
+          $out=& $ps -NoProfile -NonInteractive -File .\Start-CTXVYR.ps1 -Offline -SelfTest -Language fr 6>&1
+          if ($LASTEXITCODE -ne 0 -or ($out -join ' ') -match 'DOWNLOAD ') {throw 'offline reuse failed'}
+          $out | ForEach-Object {Write-Output "$_"}
+          if ((Get-ChildItem -Directory -Filter 'work-*').Count -ne 0) {throw 'work cleanup failed'}
+          Write-Output 'BOOTSTRAP_TEST offline real modes passed'
+          Add-Content -LiteralPath cache/CTXVYR-R192-Windows-Quick-Demo.zip -Value 'tamper'
+          $out=& $ps -NoProfile -NonInteractive -File .\Start-CTXVYR.ps1 -Offline -Check 6>&1
+          if ($LASTEXITCODE -ne 2 -or ($out -join ' ') -notmatch 'Integrity check failed' -or (Get-ChildItem -Directory -Filter 'work-*').Count -ne 0) {throw 'cache integrity refusal failed'}
+          Write-Output 'BOOTSTRAP_TEST corrupt cache refused before extraction'
+          Write-Output 'BOOTSTRAP_COMPLETE'
+          exit 0
