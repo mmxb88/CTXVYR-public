@@ -1,0 +1,33 @@
+{
+  "status": "passed_unified_project_resumption",
+  "test_commit": "ff4f1e9efe13cc98cba95304a705653d2511dabe",
+  "run_id": 47793822378,
+  "job_id": 146542451902,
+  "tests_passed": 3,
+  "tests_failed": 0,
+  "seconds": 1.246,
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "anchored_vault.py": "d80a3e965e83f7890769a81500c6dbc393a84dcb8fa0f6f5b77f8e2a4d82e7f6",
+    "answer_gate.py": "4aaf72cb2072ead81ec04eb45255a55e46c8c5caee74494f329009f44b2e5f01",
+    "backup.py": "84c3c04c7c39a2fe4a2e770fde988536c6e95539ab56955ec2a0cc4e0599d017",
+    "bridge.py": "2553ad95185e2b4801f804a869c5efe3fc513e924f3293b037ba482bfc57166f",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "context_worker.py": "355f62ba1eca931c031755989c91d05f620420ed063bc660f378abd8fbe63d2f",
+    "edge.py": "931fc27c5877d3fdfce4b2d1585d8776e0a81f28073746842e310a06f8546306",
+    "external_oauth.py": "0428392a2942ca4101dc845fc687807c235acb3bea55406451d1fec044a5be01",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "loop_worker.py": "b3ff788f655364d1c8cb37ef3a9bc9a8686cd523f79702d27736b4f509cc9cce",
+    "planner.py": "05fd6b5ac91aee72c29272124306710e1d15345164ea4143254634a3158cafc4",
+    "progress_worker.py": "4d73d79de3b58df56bc11b773b2253f8a367f409ceae0a38672fc0d61c2f45d4",
+    "provider_probe.py": "f25e5195a19fddc9cc4a3743ac1f918be6c987669832b1adb94cc6eac01b8b73",
+    "resource_plan.py": "6a48b7b1010c515cdc9764b7eab0adcf573079e93fc0cce7eb7f0e750cf47181",
+    "staging.py": "72f1d91b72a0d4e1cbcfbdf280f691536c33a5aa3afc1cae4f50435c0bcd6eda",
+    "test_unified_http.py": "ca9ccd42d9e8d56dc47f552b61b017d9d370018e843044409301aa446bbd06fd",
+    "tool_contract.py": "299ad193605c99cf19366542aa2912a64ab72c2d863564a18f97e9b089f91a92",
+    "unified_worker.py": "c7d5e8765be231fe32d421e7d41fd098390f9bf9a764483eaab7f91f3d1303ec",
+    "vault.py": "4c782aeca543112ac995f45b41ee8b813b8a9c46226772a3c3286fc73f7643b3",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Actual loopback TLS, synthetic credentials and one original engine journal snapshot. No live model, external OAuth or public deployment."
+}
