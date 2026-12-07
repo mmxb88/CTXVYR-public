@@ -1,0 +1,118 @@
+"""Operator-controlled loopback staging launcher. No public binding or fixture login."""
+import argparse
+import asyncio
+import json
+import os
+from pathlib import Path
+import resource
+import sys
+import uvicorn
+from external_oauth import Settings, Verifier
+from vault import read_private
+from anchored_vault import AnchoredVault
+from bridge import build_app
+
+def load(path):
+    config=json.loads(read_private(path,8192))
+    fields={"issuer","resource","vault","runtime","key_dir","anchor_dir","initial_key_id","approved_clients"}
+    if type(config) is not dict or set(config)!=fields:
+        raise ValueError("unexpected configuration")
+    clients=config["approved_clients"]
+    if type(clients) is not list or not 1<=len(clients)<=32 or any(type(x) is not str or not 1<=len(x)<=512 or not x.strip() for x in clients):
+        raise ValueError("explicit client allowlist required")
+    settings=Settings(config["issuer"],config["resource"])
+    vault=AnchoredVault(Path(config["vault"]),Path(config["runtime"]),Path(config["key_dir"]),Path(config["anchor_dir"]),config["initial_key_id"])
+    return settings,vault,clients
+
+def admit(vault,identity,clients,project):
+    if identity.client_id not in clients or "ctxvyr:read" not in identity.scopes:
+        raise ValueError("identity not admitted")
+    with vault.session(write=True) as catalog:
+        catalog.register(identity.account)
+        existing=[x["slug"] for x in catalog.list(identity.account)]
+        if project not in existing: catalog.create(identity.account,project)
+    return identity.account
+
+def main():
+    os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    p=argparse.ArgumentParser()
+    p.add_argument("config",type=Path)
+    sub=p.add_subparsers(dest="command",required=True)
+    sub.add_parser("init")
+    sub.add_parser("probe-provider")
+    run=sub.add_parser("serve")
+    run.add_argument("--port",type=int,default=8765)
+    run.add_argument("--tls-cert",type=Path)
+    run.add_argument("--tls-key",type=Path)
+    approval=sub.add_parser("serve-approval")
+    approval.add_argument("approval_config",type=Path)
+    approval.add_argument("--browser-config",type=Path)
+    approval.add_argument("--enable-self-service",action="store_true")
+    approval.add_argument("--port",type=int,default=8766)
+    approval.add_argument("--tls-cert",type=Path,required=True)
+    approval.add_argument("--tls-key",type=Path,required=True)
+    add=sub.add_parser("admit")
+    add.add_argument("token_file",type=Path)
+    add.add_argument("project")
+    imp=sub.add_parser("ingest")
+    imp.add_argument("token_file",type=Path)
+    imp.add_argument("project")
+    imp.add_argument("manifest",type=Path)
+    imp.add_argument("--sha256",required=True)
+    imp.add_argument("--confirm-reviewed",action="store_true",required=True)
+    rotation=sub.add_parser("rotate")
+    rotation.add_argument("key_id")
+    revoke=sub.add_parser("disable")
+    revoke.add_argument("account")
+    args=p.parse_args()
+    settings,vault,clients=load(args.config)
+    if args.command=="probe-provider":
+        from provider_probe import probe
+        print(json.dumps(asyncio.run(probe(settings)),sort_keys=True))
+    elif args.command=="init":
+        vault.initialize()
+    elif args.command=="admit":
+        token=read_private(args.token_file,8192).decode("ascii").strip()
+        identity=asyncio.run(Verifier(settings).verify(token))
+        print(admit(vault,identity,clients,args.project))
+    elif args.command=="ingest":
+        from ingest import import_file
+        token=read_private(args.token_file,8192).decode("ascii").strip()
+        identity=asyncio.run(Verifier(settings).verify(token))
+        print(json.dumps(import_file(vault,identity,clients,args.project,args.manifest,args.sha256),sort_keys=True))
+    elif args.command=="serve-approval":
+        from approval import load_approval,build_approval
+        if not 1024<=args.port<=65535:raise ValueError("invalid port")
+        settings2,clients2=load_approval(args.approval_config,settings,clients)
+        read_private(args.tls_key,65536);read_private(args.tls_cert,65536)
+        with vault.session():pass
+        from browser_oauth import load_browser
+        browser=load_browser(args.browser_config) if args.browser_config else None
+        app=build_approval(settings,settings2,vault,clients,clients2,browser=browser,self_service=args.enable_self_service)
+        uvicorn.run(app,host="127.0.0.1",port=args.port,workers=1,proxy_headers=False,access_log=False,limit_concurrency=16,ssl_certfile=str(args.tls_cert),ssl_keyfile=str(args.tls_key),timeout_keep_alive=5,log_level="warning")
+    elif args.command=="rotate":
+        vault.rotate(args.key_id)
+    elif args.command=="disable":
+        with vault.session(write=True) as catalog: catalog.disable(args.account)
+    else:
+        if not 1024<=args.port<=65535: raise ValueError("invalid port")
+        # Fail before opening a socket if ciphertext or runtime fails validation.
+        with vault.session(): pass
+        if bool(args.tls_cert)!=bool(args.tls_key): raise ValueError("both TLS files required")
+        tls=bool(args.tls_cert)
+        if tls:
+            read_private(args.tls_key,65536)
+            read_private(args.tls_cert,65536)
+        app=build_app(Verifier(settings),vault,clients,loopback=not tls,https_edge=tls)
+        uvicorn.run(app,host="127.0.0.1",port=args.port,workers=1,
+                    proxy_headers=False,access_log=False,limit_concurrency=16,
+                    ssl_certfile=str(args.tls_cert) if tls else None,
+                    ssl_keyfile=str(args.tls_key) if tls else None,
+                    timeout_keep_alive=5,log_level="warning")
+
+if __name__=="__main__":
+    try: main()
+    except Exception:
+        print("CTXVYR staging operation refused; inspect private configuration and runtime.",file=sys.stderr)
+        raise SystemExit(1)
