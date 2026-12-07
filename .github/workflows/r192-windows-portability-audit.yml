@@ -1,0 +1,128 @@
+name: R192 wheel portability static review
+'on':
+  push:
+    branches: [review/r192-windows-portability-audit]
+    paths: ['.github/workflows/r192-windows-portability-audit.yml']
+permissions: {}
+jobs:
+  audit:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Review hash-pinned public wheels without installing
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d "$RUNNER_TEMP/r192-audit.XXXXXXXX")"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 372858 'https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip' -o R192.zip
+          cat > expected.json <<'JSON'
+          [{"filename":"ctxvyr-0.1.0a7-py3-none-any.whl","sha256":"0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419"},{"filename":"ctxvyr_adaptive_mcp-0.1.0a1-py3-none-any.whl","sha256":"e1bec0a2a7727878d7c10ce06dd528c6095575fa3c401f944f147e9198522d48"},{"filename":"ctxvyr_adaptive_sdk-0.1.0a1-py3-none-any.whl","sha256":"bdac2c9451a9121085f3bf2899332f0976ccb1519d07fe5ca0ba3a50e88010b1"},{"filename":"ctxvyr_broker-0.1.0a1-py3-none-any.whl","sha256":"c5a63acbdaa5167f320b3618b2da1c65a3a99a2589b8b83829530b7ca2d00edd"},{"filename":"ctxvyr_cognitive-0.1.0a1-py3-none-any.whl","sha256":"1e4974c5956e75117ae21296e19b7a91b30af0549da9a5a769b0549aedb9b452"},{"filename":"ctxvyr_local_mcp-0.1.0a1-py3-none-any.whl","sha256":"5d373937154a1cd20c7219717ee336df973d4d6870e49dad981708b57d93041e"},{"filename":"ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl","sha256":"b0d8fcfa44021a059aece6e718e4bd28a4aaa9952818f3c61d1859c55b364701"},{"filename":"ctxvyr_router-0.1.0a1-py3-none-any.whl","sha256":"3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149"},{"filename":"ctxvyr_segmented_mcp-0.1.0a4-py3-none-any.whl","sha256":"a6c4f41abbed7b1b5f240354215f70b9941143456f2a3dfcc454b20cc851124e"},{"filename":"ctxvyr_service-0.1.0a1-py3-none-any.whl","sha256":"f0a669eee2d8c983e819b4189c5283057f580033db30250b25ab15cc351d111a"},{"filename":"ctxvyr_watchdog-0.1.0a1-py3-none-any.whl","sha256":"28680ebcdb95045c5f546f35d7a78cbe6786656294378bbdac4391c9427c363d"},{"filename":"ctxvyr_watchdog_mcp-0.1.0a1-py3-none-any.whl","sha256":"dc0b1cb6ab55d13935a88176ea9c52a249001e056ed8f68d645643d5ac345f6d"}]
+          JSON
+          cat > audit.py <<'PY'
+          """Static review of the exact R192 distribution; no imports from wheels or installation."""
+          import ast
+          import hashlib
+          import io
+          import json
+          import pathlib
+          import zipfile
+          from collections import Counter
+          from email.parser import BytesParser
+          
+          PIN = '4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6'
+          POSIX_MODULES = {'fcntl','pwd','grp','termios','resource','pty','posix','syslog','spwd','nis','crypt'}
+          POSIX_NAMES = {'os.getuid','os.geteuid','os.getgid','os.getegid','os.getgroups','os.setuid','os.setgid','os.setgroups','os.chown','os.fchown','os.lchown','os.fork','os.forkpty','os.setsid','os.killpg','os.getpgid','os.getpgrp','os.setpgid','os.O_NOFOLLOW','os.O_DIRECTORY','os.O_NONBLOCK','os.openpty','socket.AF_UNIX','socket.SO_PEERCRED','socket.SCM_RIGHTS','signal.SIGKILL','signal.SIGSTOP','signal.SIGUSR1','signal.SIGUSR2','asyncio.start_unix_server','asyncio.open_unix_connection'}
+          REVIEW_NAMES = {'os.chmod','os.fchmod','os.stat','os.lstat','os.open','os.replace','os.link','os.symlink','os.readlink','os.fsync','os.kill','subprocess.Popen','subprocess.run','signal.SIGTERM','socket.socket','socket.socketpair','pathlib.PosixPath'}
+          LINUX_STRINGS = ('/proc/','/etc/','/run/','/var/run/','/dev/','/usr/bin/','/bin/sh','/bin/bash','systemctl','unshare','seccomp','SO_PEERCRED')
+          
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          
+          def inspect_source(filename, data):
+              tree = ast.parse(data, filename=filename)
+              aliases = {}
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Import):
+                      for a in node.names:
+                          aliases[a.asname or a.name.split('.')[0]] = a.name if a.asname else a.name.split('.')[0]
+                  elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                      for a in node.names:
+                          aliases[a.asname or a.name] = node.module + '.' + a.name
+              def dotted(n):
+                  if isinstance(n, ast.Name):
+                      return aliases.get(n.id,n.id)
+                  if isinstance(n, ast.Attribute):
+                      p = dotted(n.value)
+                      return p + '.' + n.attr if p else ''
+                  return ''
+              findings = set()
+              for node in ast.walk(tree):
+                  line = getattr(node,'lineno',0)
+                  if isinstance(node, (ast.Import,ast.ImportFrom)):
+                      modules = [a.name for a in node.names] if isinstance(node,ast.Import) else [node.module or '']
+                      for m in modules:
+                          if m.split('.')[0] in POSIX_MODULES:
+                              findings.add(('posix_import',m,line))
+                  elif isinstance(node,(ast.Attribute,ast.Name)):
+                      name=dotted(node)
+                      if name in POSIX_NAMES: findings.add(('platform_api',name,line))
+                      elif name in REVIEW_NAMES: findings.add(('semantics_review',name,line))
+                  elif isinstance(node,ast.Constant) and isinstance(node.value,str):
+                      for marker in LINUX_STRINGS:
+                          if marker in node.value:
+                              findings.add(('linux_literal',marker,line))
+              return [{'kind':k,'symbol':s,'line':l} for k,s,l in sorted(findings,key=lambda x:(x[2],x[0],x[1]))]
+          
+          def scan_zip(z, name):
+              report=[]
+              files=[n for n in z.namelist() if n.endswith('.py') and not n.endswith('/')]
+              for n in sorted(files):
+                  findings=inspect_source(n,z.read(n))
+                  if findings: report.append({'file':n,'findings':findings})
+              counts=Counter(f['kind'] for r in report for f in r['findings'])
+              return {'name':name,'python_files':len(files),'counts':dict(counts),'files_with_findings':report}
+          
+          def main():
+              archive=pathlib.Path('R192.zip').read_bytes()
+              assert len(archive)==372858 and sha(archive)==PIN
+              expected=json.loads(pathlib.Path('expected.json').read_text())
+              reports=[]
+              with zipfile.ZipFile(io.BytesIO(archive)) as z:
+                  names=z.namelist()
+                  assert len(names)==len(set(names))
+                  for entry in expected:
+                      name=entry['filename']
+                      matches=[n for n in names if n.endswith('/wheels/'+name)]
+                      assert len(matches)==1,name
+                      raw=z.read(matches[0])
+                      assert sha(raw)==entry['sha256'],name
+                      with zipfile.ZipFile(io.BytesIO(raw)) as wheel:
+                          assert len(wheel.namelist())==len(set(wheel.namelist()))
+                          meta=[n for n in wheel.namelist() if n.endswith('.dist-info/METADATA')]
+                          assert len(meta)==1
+                          msg=BytesParser().parsebytes(wheel.read(meta[0]))
+                          r=scan_zip(wheel,name)
+                          r.update(sha256=entry['sha256'],distribution=msg['Name'],version=msg['Version'],requires_dist=msg.get_all('Requires-Dist',[]))
+                          reports.append(r)
+                  app=[n for n in names if '/kit/app/' in n and n.endswith('.py')]
+                  extra=[n for n in names if n.endswith('/kit/install.py') or n.endswith('/kit/watchdog-r178.py')]
+                  assert app and len(extra)==2
+                  external=[]
+                  for n in sorted(app+extra):
+                      f=inspect_source(n,z.read(n))
+                      if f: external.append({'file':n,'findings':f})
+              result={'archive_sha256':PIN,'wheels':reports,'external_python_files':len(app+extra),'external_findings':external,'installed':False,'executed_product':False,'scope':'AST heuristic; matches may be conditional, dead code or tests; absence is not portability certification'}
+              print('AUDIT_SUMMARY '+json.dumps({'wheels':[{k:v for k,v in r.items() if k!='files_with_findings'} for r in reports],'external_python_files':len(app+extra),'external_counts':dict(Counter(f['kind'] for r in external for f in r['findings']))},sort_keys=True),flush=True)
+              # Per-file records on separate lines to keep log lines bounded.
+              for r in reports:
+                  for f in r['files_with_findings']:
+                      print('AUDIT_FILE '+json.dumps({'component':r['name'],**f},sort_keys=True),flush=True)
+              for f in external:
+                  print('AUDIT_FILE '+json.dumps({'component':'external-app-and-installer',**f},sort_keys=True),flush=True)
+              print('AUDIT_PASS 12 wheel hashes checked; static AST only',flush=True)
+          
+          if __name__=='__main__':
+              main()
+          PY
+          python3 -I -B audit.py
