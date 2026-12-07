@@ -1,0 +1,8 @@
+# R7 — authenticated account catalog candidate
+
+Based on R6 evidence commit ee4e88fc883702df67206c2a56fee506a3cc9f2d. No change to R5 or R6.
+R7 extends the R6 verified access-token identity with signed scopes. The separate management API requires an explicit operator-approved OAuth client, ctxvyr:read and ctxvyr:manage for writes. Registration is explicit, idempotent, and cannot revive disabled accounts. Project identifiers are server-generated; ownership comes only from verified identity. SQLite transactions serialize changes, enforce ownership, quota, optimistic versions and logical deletion. Disabled accounts are rejected on subsequent admissions.
+
+This is an account and project **metadata** catalog, not the engine journal store. No real journal creation, content write, physical purge or migration from synthetic data. Renamed slugs can be reused; deleted current slugs remain reserved. No public server, real Auth0 token, real signup, or directory submission yet. Local SQLite is plaintext, trusted filesystem/operator required. No TOCTOU protection; no guarantee of interrupting already admitted work. The synchronous catalog is a staging prototype, not a throughput qualification. The management API is distinct from /mcp and needs its own resource/audience policy before exposure (the staging adapter currently uses the same configured MCP audience); no browser UI or CORS is provided. Client allowlist must be reviewed before live use.
+
+Next: actual provider and real user login, dedicated management resource and consent, engine journal lifecycle with atomic recovery, encryption/backup, HTTPS staging. No fees.
