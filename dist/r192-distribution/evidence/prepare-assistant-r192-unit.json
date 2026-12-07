@@ -1,0 +1,14 @@
+{
+  "scope": "local unit tests of orchestration using mocked helper calls; no real R192 archive, dependency download or install",
+  "python": "3.13.5",
+  "command": "python -B -m unittest -v test_prepare_assistant_r192",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.017,
+  "sha256": {
+    "prepare_assistant_r192.py": "69fedbebf119f360693fb773e4bb106994488b7aa709836d3ef57660ecf99534",
+    "test_prepare_assistant_r192.py": "8a0fe19409e554d5e45ed36951c814e0baf129dd470b20946e31023754724bf1",
+    "prepare-assistant-r192-tests.log": "880dd2320303428549e09b410a9abfbd238f9ea31d4f00a0ab1a0b3029c35c2a"
+  }
+}

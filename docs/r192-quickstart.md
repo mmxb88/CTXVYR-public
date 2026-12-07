@@ -50,6 +50,18 @@ Replace the example destination with a fresh, canonical absolute path under your
 
 Le script télécharge les 29 dépendances tierces épinglées et refuse les fichiers manquants, ajoutés ou modifiés. Le répertoire de destination doit être nouveau. Arrêtez si un contrôle échoue.
 
+### Experimental integrated preparation / Préparation intégrée expérimentale
+
+A separate [preparation assistant](../dist/r192-distribution/prepare_assistant_r192.py) combines diagnostics, archive verification, extraction and pinned dependency preparation. Obtain and review the assistant and its three sibling helpers (diagnose_r192.py, extract_r192.py, prepare.py) from the same trusted repository revision. As an unprivileged Linux x86-64 CPython 3.13 user, with a trusted parent directory owned by that user and not writable by group or others, run:
+
+```sh
+python3.13 -B prepare_assistant_r192.py /absolute/R192.zip /absolute/new-workspace --download
+```
+
+Use --cache /absolute/trusted-cache instead of --download for the exact offline cache. The command requires canonical paths and a fresh workspace. It reports the completed stages and final inventory; dependency output may appear on stdout and the JSON summary on stderr. Exit 0 means preparation verified only, 2 a failed stage, 3 unmet prerequisites. Never reuse incomplete output. No privileged installation, service startup, or production qualification is performed. The twelve local unit tests used mocked helper calls; real end-to-end execution of this assistant with R192 has not been qualified.
+
+Douze tests locaux d'orchestration avec composants simulés ont réussi. L'exécution intégrale sur l'archive réelle reste à valider. L'assistant ne procède pas à une installation privilégiée. [Evidence](../dist/r192-distribution/evidence/prepare-assistant-r192-tests.log).
+
 ## 4. Operator-controlled installation / Installation contrôlée
 
 This is not a one-command installer for a personal host. The original installer requires a trusted operator, a root-controlled kit directory and the dedicated Linux identities described in the reconstructed kit's `R192-README.md`. Verify the complete original manifest before handing off. Follow that guide in a disposable isolated Linux environment; do not run privileged installation from a mutable user directory. Do not disable ownership or isolation checks.

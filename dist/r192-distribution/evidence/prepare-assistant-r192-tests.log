@@ -1,0 +1,18 @@
+test_ambiguous_layout (test_prepare_assistant_r192.AssistantTests.test_ambiguous_layout) ... ok
+test_bad_archive (test_prepare_assistant_r192.AssistantTests.test_bad_archive) ... ok
+test_cache (test_prepare_assistant_r192.AssistantTests.test_cache) ... ok
+test_download (test_prepare_assistant_r192.AssistantTests.test_download) ... ok
+test_existing_workspace (test_prepare_assistant_r192.AssistantTests.test_existing_workspace) ... ok
+test_failed_extraction (test_prepare_assistant_r192.AssistantTests.test_failed_extraction) ... ok
+test_final_mismatch (test_prepare_assistant_r192.AssistantTests.test_final_mismatch) ... ok
+test_preparation_failure (test_prepare_assistant_r192.AssistantTests.test_preparation_failure) ... ok
+test_prerequisites (test_prepare_assistant_r192.AssistantTests.test_prerequisites) ... ok
+test_root_cli_refused (test_prepare_assistant_r192.AssistantTests.test_root_cli_refused) ... Unprivileged Linux required
+ok
+test_unsafe_parent (test_prepare_assistant_r192.AssistantTests.test_unsafe_parent) ... ok
+test_wrong_count (test_prepare_assistant_r192.AssistantTests.test_wrong_count) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.017s
+
+OK
