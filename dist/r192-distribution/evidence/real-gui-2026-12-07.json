@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "run_id": 47725264832,
+  "job_id": 146321959931,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47725264832",
+  "workflow_commit": "bd7ea2d95fefa92cd5eed0940747b385f762584c",
+  "helper_commit": "5c91fe694e60116b1bd62a590845ad77b309c4e9",
+  "runner": "ubuntu-24.04 x86-64",
+  "python": "3.13.18",
+  "tk": "8.6",
+  "display": "Xvfb; TCP listening disabled",
+  "archive_bytes": 372858,
+  "archive_sha256": "4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6",
+  "report": {
+    "completed": [
+      "diagnostics",
+      "paths",
+      "archive_verification",
+      "extraction",
+      "layout",
+      "dependency_preparation",
+      "final_inventory"
+    ],
+    "exit_code": 0,
+    "failed_stage": null,
+    "installation_verified": false,
+    "ready": true
+  },
+  "third_party_wheels": 29,
+  "verified_files": 114,
+  "confirmation": "scripted callback",
+  "limitations": "Real preparation subprocess and native Tk widgets, scripted interaction. No privileged installation, human usability test, operator snapshot, native Windows/macOS or production certification. Summary transcribed from the successful job log."
+}
