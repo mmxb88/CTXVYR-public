@@ -1,0 +1,61 @@
+name: R192 one-download Windows graphical demonstration
+'on':
+  push:
+    branches: [review/r192-windows-quick-demo]
+    paths: ['.github/workflows/r192-windows-quick-demo.yml']
+permissions: {}
+jobs:
+  native:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Build and test complete downloadable kit
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $p = Get-ChildItem (Join-Path $env:RUNNER_TOOL_CACHE 'Python') -Directory | Where-Object { $_.Name -match '^3\.13\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64\python.exe')) } | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (!$p) { throw 'Native CPython 3.13 x64 not preinstalled' }
+          $python = Join-Path $p.FullName 'x64\python.exe'
+          $work = Join-Path $env:RUNNER_TEMP ('ctxvyr-quick-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          New-Item -ItemType Directory -Path src | Out-Null
+          foreach ($name in @('launch.py','Demarrer-CTXVYR.cmd','Start-CTXVYR.cmd','README.md')) {
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/dist/windows-quick-demo/$name" -OutFile "src/$name"
+          }
+          foreach ($name in @('build_quick_demo.py','test_quick_demo.py')) {
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/dist/windows-quick-demo/$name" -OutFile $name
+          }
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/7fdf6efa04c6837daffced1dc01c27c17cdbb97b/LICENSE' -OutFile src/LICENSE
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/7d8939aeb9d1f7de002bfd2801476a2d01d70746/dist/windows-router-preview/CTXVYR-R192-Windows-Router-Demo.zip' -OutFile src/Windows-Demo.zip
+          Invoke-WebRequest -Uri 'https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip' -OutFile src/R192.zip
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/ce4e4968b8ba8e6d5c08a4275e22c45e5bfea6de/dist/windows-router-preview/gui_windows_demo.py' -OutFile src/gui_windows_demo.py
+          & $python -I -B -c 'import platform,sys,tkinter; print(platform.platform(),sys.version,"Tk",tkinter.TkVersion)'
+          & $python -I -B build_quick_demo.py src quick.zip
+          if ($LASTEXITCODE -ne 0) { throw 'package build failed' }
+          Expand-Archive -LiteralPath quick.zip -DestinationPath 'kit with spaces'
+          Copy-Item test_quick_demo.py 'kit with spaces/test_quick_demo.py'
+          Set-Location 'kit with spaces'
+          & $python -I -B launch.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'launcher preflight failed' }
+          & $python -I -B test_quick_demo.py
+          if ($LASTEXITCODE -ne 0) { throw 'GUI tests failed' }
+          if (Get-Command py -ErrorAction SilentlyContinue) {
+            & py -3.13 -I -B -c 'import sys; assert sys.version_info[:2]==(3,13) and sys.maxsize>2**32'
+            if ($LASTEXITCODE -eq 0) {
+              & cmd.exe /d /c 'Demarrer-CTXVYR.cmd --check'
+              if ($LASTEXITCODE -ne 0) { throw 'FR cmd failed' }
+              & cmd.exe /d /c 'Start-CTXVYR.cmd --check'
+              if ($LASTEXITCODE -ne 0) { throw 'EN cmd failed' }
+              Write-Output 'CMD_CHECK both passed'
+            } else { Write-Output 'CMD_CHECK skipped: py 3.13 not available' }
+          } else { Write-Output 'CMD_CHECK skipped: py not available' }
+          Set-Location $work
+          $encoded=[Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $work 'quick.zip')))
+          for ($i=0; $i -lt $encoded.Length; $i+=3000) {
+            Write-Output ("PACKAGE_CHUNK {0:D4} {1}" -f ($i/3000),$encoded.Substring($i,[Math]::Min(3000,$encoded.Length-$i)))
+          }
+          Write-Output 'PACKAGE_COMPLETE'
+          exit 0
