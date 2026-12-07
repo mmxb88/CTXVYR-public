@@ -1,0 +1,16 @@
+2026-12-07T01:50:49.6255709Z windows_path_policy.py B267F86EAB2CCC6D9C52F19A46EEA7BAA49B1373364422B6026C1D97AF6AAA25
+2026-12-07T01:50:49.7691266Z windows_handle_probe.py A8312D89CCD1D94ED20B4A38B8289FA69B104C8E4631FF88DA182388219EDE5E
+2026-12-07T01:50:49.9062830Z windows_acl_probe.py CB4259A924E6ABDEC67BA7D9F2481D8E8E64CC71D13C06B40017200EA55FD215
+2026-12-07T01:50:50.0958336Z test_windows_acl_probe.py 05BBD471CEA8B20C52BDAA732F2432CED95A836E83E9FD35AB958ADCACB6D6B0
+2026-12-07T01:50:51.5603004Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T01:50:52.2690775Z test_directory (test_windows_acl_probe.NativeACL.test_directory) ... ok
+2026-12-07T01:50:52.2779765Z test_hardlink (test_windows_acl_probe.NativeACL.test_hardlink) ... ok
+2026-12-07T01:50:52.2804479Z test_identity_stable (test_windows_acl_probe.NativeACL.test_identity_stable) ... ok
+2026-12-07T01:50:52.2895026Z test_junction (test_windows_acl_probe.NativeACL.test_junction) ... ok
+2026-12-07T01:50:52.2909783Z test_matching_owner (test_windows_acl_probe.NativeACL.test_matching_owner) ... ok
+2026-12-07T01:50:52.2918193Z test_missing (test_windows_acl_probe.NativeACL.test_missing) ... ok
+2026-12-07T01:50:52.2929647Z test_null_dacl (test_windows_acl_probe.NativeACL.test_null_dacl) ... ok
+2026-12-07T01:50:52.2963258Z test_owner_and_descriptor (test_windows_acl_probe.NativeACL.test_owner_and_descriptor) ... ok
+2026-12-07T01:50:52.2976115Z test_wrong_owner (test_windows_acl_probe.NativeACL.test_wrong_owner) ... ok
+2026-12-07T01:50:52.2977864Z Ran 9 tests in 0.043s
+2026-12-07T01:50:52.2978875Z OK

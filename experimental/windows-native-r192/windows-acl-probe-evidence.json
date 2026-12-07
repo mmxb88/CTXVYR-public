@@ -1,0 +1,28 @@
+{
+  "scope": "Read-only owner SID and DACL snapshot on actual disposable NTFS fixtures. Tests deliberately create a NULL DACL on one disposable test file only.",
+  "status": "passed",
+  "run_id": 47731636507,
+  "job_id": 146342119469,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47731636507",
+  "test_commit": "0a60e7a3e5a257296eb9b694218cf79b11d071e6",
+  "runner": "Windows Server 2025 10.0.26100 x64",
+  "python": "CPython 3.13.17 AMD64",
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.043,
+  "sha256": {
+    "windows_path_policy_py": "b267f86eab2ccc6d9c52f19a46eea7baa49b1373364422b6026c1d97af6aaa25",
+    "windows_handle_probe_py": "a8312d89ccd1d94ed20b4a38b8289fa69b104c8e4631ff88da182388219ede5e",
+    "windows_acl_probe_py": "cb4259a924e6abdec67ba7d9f2481d8e8e64cc71d13c06b40017200ea55fd215",
+    "test_windows_acl_probe_py": "05bbd471cea8b20c52bdaa732f2432ced95a836e83e9fd35ab958adcacb6d6b0"
+  },
+  "owner_sid_read_tested": true,
+  "expected_owner_comparison_tested": true,
+  "null_dacl_refusal_tested": true,
+  "effective_access_verified": false,
+  "filesystem_trust_verified": false,
+  "race_free_open_verified": false,
+  "installation_verified": false,
+  "limitations": "Single file snapshot on trusted quiescent path. Does not inspect ancestors in ACL probe, evaluate ACEs or effective access, enforce protected DACL, verify group membership or privileges, secure a race-free open, integrate the engine, or qualify Windows 10. SDDL and SID may be sensitive and should not be uploaded unredacted."
+}
