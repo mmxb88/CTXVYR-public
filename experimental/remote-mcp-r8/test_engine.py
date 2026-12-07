@@ -39,12 +39,18 @@ class Tests(unittest.IsolatedAsyncioTestCase):
             with Journal(path,ident) as j:
                 j.commit("test-1",[dict(id="c1",key="region",kind="constraint",version=1,at="2026-01-01T00:00:00.000000Z",source="synthetic-test",value=region,supersedes=None,expires=None,evidence=[])])
         self.app=build_app(self.v,self.cat,["approved","second"])
-        self.life=self.app.router.lifespan_context(self.app)
-        await self.life.__aenter__()
+        self.started=asyncio.Event(); self.stop=asyncio.Event()
+        async def lifecycle():
+            async with self.app.router.lifespan_context(self.app):
+                self.started.set()
+                await self.stop.wait()
+        self.life=asyncio.create_task(lifecycle())
+        await asyncio.wait_for(self.started.wait(),5)
         self.c=AsyncClient(transport=ASGITransport(app=self.app),base_url="https://ctxvyr.example.com")
     async def asyncTearDown(self):
         await self.c.aclose()
-        await self.life.__aexit__(None,None,None)
+        self.stop.set()
+        await asyncio.wait_for(self.life,5)
         os.umask(self.old_umask)
         self.tmp.cleanup()
     async def rpc(self,method,params=None,user="a",client="approved",auth=True,extra=None):
