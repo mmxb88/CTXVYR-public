@@ -1,0 +1,26 @@
+{
+  "status": "passed_local_tls_anchored_vault_admission",
+  "test_commit": "da1d220d4a6e1ba25f37cb332eedbcf2035f2957",
+  "run_id": 47776690543,
+  "job_id": 146485531733,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47776690543",
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "seconds": 2.518,
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "anchored_vault.py": "d80a3e965e83f7890769a81500c6dbc393a84dcb8fa0f6f5b77f8e2a4d82e7f6",
+    "backup.py": "84c3c04c7c39a2fe4a2e770fde988536c6e95539ab56955ec2a0cc4e0599d017",
+    "bridge.py": "f1b513da7c8113449fd19bedbffce4827eb43f6109ae76c9910dbfea77a69e48",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "edge.py": "3fa545464f9e892ed71a8926a9cc52a1d02190c0b6fc8a44285e4033e79daafb",
+    "external_oauth.py": "5a8651aea3189a2c6ab1575f445ebceb048a55818ae87ce5d4da02eb778d1109",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "staging.py": "9e23b183d78263476f8ae9215d89ec3741183a201e0f6c8d1bbd2cf5a5589ab5",
+    "test_edge.py": "78019cb7521790737ea8ce956582d48b75cd9c0a745299f752f369c7722db99f",
+    "tool_contract.py": "7c87234618218177e6d5f6ee2d6968987d9c02580acfa9805a55086bb00afadc",
+    "vault.py": "4c782aeca543112ac995f45b41ee8b813b8a9c46226772a3c3286fc73f7643b3",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "TLS TCP loopback with explicitly trusted generated test certificate; signed synthetic JWTs and injected JWKS. No public domain, certificate, real issuer, external verifier, independent anchor or public deployment. Local fixed-window rate limits only."
+}
