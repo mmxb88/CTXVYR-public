@@ -1,23 +1,18 @@
 # CTXVYR
 
-> Experimental local-first context optimization and cognitive integrity for AI agents. Public MIT-licensed Python runtime: 0.1.0a6.post1 on PyPI; 0.1.0a7 standalone experimental Linux alpha on GitHub. Created by Maher Daoud Brikci.
+> Context infrastructure for AI workflows. Created by Maher Daoud Brikci. The MIT local engine is available as an experimental Python alpha; the hosted MCP connector is in development and not publicly accessible.
 
-- [R192 development preview](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-preview.md): consolidated Linux candidate with local Tk dashboard, CLI, broker, catalog renewal and supervised recovery. 204 checks on the installed offline candidate; 7 separate preparation tests. Published on GitHub: [download ZIP](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) (372858 bytes; SHA-256 4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6). PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. [Evidence](https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64). Not a PyPI release or production certification. [Publication notice](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-release-notes.md).
+CTXVYR preserves versioned project knowledge, retrieves bounded context, tracks provenance, inspects structured contradictions and supports recovery from validated checkpoints. It is model-independent, not a language model or an automatic interceptor of conversations.
 
-- [Official website](https://ctxvyr-engine.maherdaoudbricki.workers.dev): public product showcase, not a remote MCP endpoint.
-- [Product facts](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/product.md): bilingual description, pricing and verified public release details.
-- [Linux a7 alpha](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux): free standalone experimental download for Linux x86-64 local evaluation; official MCP SDK not included; Windows, macOS, real-model a7 evaluation and production security not qualified.
-- [Linux R19 pilot](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/linux-pilot-r19): free experimental local MCP evaluation kit with the a7 engine, read-only router and configuration generator. Tested on Linux x86-64 with Python 3.13.5 and an official Go SDK reference client; no third-party AI agent or production certification.
-- [R19 quickstart](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r19-quickstart.md): checksum verification, offline installation and synthetic demonstration.
-- [Call for independent testers](https://github.com/mmxb88/CTXVYR-public/issues/1): voluntary evaluation invitation, not an adoption report.
-- [Pilot feedback](https://github.com/mmxb88/CTXVYR-public/issues/new?template=pilot-feedback.md): public bilingual feedback form; synthetic, sanitized details only.
-- [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public): approved listing for PyPI 0.1.0a6.post1 and all four standard-mode MCP tools, December 6, 2026. Documentation reviewed; maintainer runtime evidence acknowledged separately, not independent security certification. [Decision](https://github.com/strbbrn/freemcp-registry/issues/71#issuecomment-7454613853).
-- [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/): installable public alpha.
-- [Installation](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/installation.md): local stdio integration and requirements.
-- [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md): scope and limitations.
-- [Membership](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/membership.md): optional supporter membership, first 30 days free, then US$0.99/month plus applicable taxes.
-- [License](https://github.com/mmxb88/CTXVYR-public/blob/main/LICENSE): MIT.
+- [Website](https://ctxvyr-engine.maherdaoudbricki.workers.dev/)
+- [Public repository](https://github.com/mmxb88/CTXVYR-public)
+- [Local engine](https://pypi.org/project/ctxvyr/0.1.0a6.post1/)
+- [Architecture](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/architecture.md)
+- [Developer setup](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/installation.md)
+- [Cloud qualification](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/cloud-qualification.md)
+- [Target integrations](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-platform-matrix.md)
+- [Security and limits](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md)
+- [Release archive](https://github.com/mmxb88/CTXVYR-public/releases)
+- [Optional membership](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/membership.md)
 
-The software remains free. No production certification, guaranteed accuracy, or hosted MCP endpoint is claimed. Third-party directories list the PyPI alpha under this namespace; direct confirmation from the official registry API is pending. Private research is not part of the public package.
-
-- [R192 preparation assistant](https://github.com/mmxb88/CTXVYR-public/raw/6023ad9a01202a7e815cc966668fe701f8589282/dist/r192-distribution/assistant/CTXVYR-R192-preparation-assistant.zip) (33806 bytes; SHA-256 25c310c3265ae902fa520cad8769f48b9b9ad8093312b42ba648a9f739b59574): separate free bilingual graphical helper, requires the R192 engine ZIP, Linux x86-64, CPython 3.13, pip and Tk. Earlier English GUI real preparation passed 7 stages, 29 pinned PyPI wheels and 114 files; French widget tests used a simulated runner. No automatic privileged installation or production qualification. [Quickstart](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-quickstart.md) · [Checksum](https://github.com/mmxb88/CTXVYR-public/blob/6023ad9a01202a7e815cc966668fe701f8589282/dist/r192-distribution/assistant/SHA256SUMS.txt) · [Real GUI evidence](https://github.com/mmxb88/CTXVYR-public/blob/main/dist/r192-distribution/evidence/real-gui-2026-12-07.json).
+Local alpha: four standard MCP tools over stdio. Remote candidate: five read-only MCP tools; external provider, public HTTPS, and actual assistant integrations pending. No independent security certification or guaranteed accuracy, savings, or production availability.

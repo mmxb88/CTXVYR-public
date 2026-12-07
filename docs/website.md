@@ -1,19 +1,7 @@
-# CTXVYR public website
+# CTXVYR website
 
-Copyright (c) 2026 Maher Daoud Brikci. MIT License.
+The public product presentation is a bilingual static website in `site/`. The current design centers on context infrastructure, product capabilities, architecture and developer resources. Historical downloads, qualification receipts and optional supporter terms remain in the linked documentation, not the primary product narrative. The hosted MCP connector is not publicly available.
 
-The `site/` folder contains the self-contained static site (HTML, CSS, JavaScript and SVG). No framework, dependency installation, server-side component, tracking or private source code is needed. Open index.html locally or serve this folder from an HTTPS static host. Only the site folder should be served.
+Deployment: existing Cloudflare Worker `ctxvyr-engine`, static assets from `./site`, configuration in `wrangler.jsonc`. Preserve existing bindings and free plan. GitHub publication is not a Cloudflare deployment receipt. Verify live content and mobile/desktop layout after deploying. Previous site source and deployment notes are retained at [pre-refresh commit](https://github.com/mmxb88/CTXVYR-public/tree/4076b1fee5f9f0c856bd2989e2bb7fc0f62fad01/site) and [previous website documentation](https://github.com/mmxb88/CTXVYR-public/blob/4076b1fee5f9f0c856bd2989e2bb7fc0f62fad01/docs/website.md).
 
-- FR/EN language toggle.
-- Public PyPI alpha installation (a6.post1).
-- Separate experimental Linux a7 and R192 GitHub downloads.
-- Stripe-hosted live checkout and customer portal.
-- Explicit 30-day trial, USD 0.99/month plus taxes, auto-renewal and cancellation terms.
-- No exclusive premium functionality claimed.
-- The public MIT runtime remains free.
-
-Deployment: the maintainer confirms that the public showcase is displayed on mobile at [https://ctxvyr-engine.maherdaoudbricki.workers.dev](https://ctxvyr-engine.maherdaoudbricki.workers.dev), hosted on Cloudflare Workers. On December 6, 2026 the maintainer reported deployment `8370e7eb` of the existing Worker with all seven public files matching commit `008442ba70d15f13ff976115d4bc42bf9c1a8613`, including bilingual download navigation. This is maintainer-reported evidence, not independently repeated here. The later qualification wording in commit `9466fb68a1c324e598ec65c092536da71bdbf3e6` requires separate deployment verification. The repository's site folder is the source reference; do not assume the deployed bytes match it. For a static host, use the public repository, branch main, publish directory site, and no dependency installation or build step (use `true` if a host requires a command). Do not enable a paid plan or a GitHub Actions deployment without authorization. Check bandwidth/build allowances and spending policy before deployment. The source contains a canonical URL and sitemap; independently verify the deployed revision, desktop and mobile navigation, language switching and checkout/portal links. Do not make a live payment merely to test the link.
-
-## Existing Worker update
-
-The root `wrangler.jsonc` configures static assets from `./site` for `ctxvyr-engine`. Review the existing Worker settings and confirm it is static-only before connecting GitHub or deploying; do not replace any existing Worker logic or bindings. Keep the free plan and verify build allowances. Once deployed, confirm that the public home page and `/llms.txt` distinguish the GitHub-only Linux a7 alpha from PyPI a6.post1. The presence of this configuration does not establish a successful deployment.
+No backend, checkout change, new tracking or paid service. Supporter membership is documented separately and is not a Cloud subscription. Language switching is client-side; reduced-motion preferences are honored.
