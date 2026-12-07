@@ -1,0 +1,36 @@
+name: CTXVYR R37 qualification client
+'on':
+  push:
+    branches: [review/remote-mcp-r37-external-qualification]
+    paths: ['.github/workflows/remote-mcp-r37.yml','experimental/remote-mcp-r37/**']
+permissions: {}
+jobs:
+  test:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Locked context tool qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          umask 077
+          for name in prepare.py manifest.json qualify.py test_qualify.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r37/$name" -o "$name"
+          done
+          sha256sum prepare.py manifest.json qualify.py test_qualify.py
+          python3 -m py_compile qualify.py test_qualify.py
+          python3 prepare.py "$work/candidate"
+          cd "$work/candidate"
+          python3 -m venv venv
+          P="$work/candidate/venv/bin/python"
+          "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock
+          "$P" -m pip check
+          runtime="$work/runtime"
+          mkdir -m 700 "$runtime"
+          sudo mount -t tmpfs -o "size=64m,noswap,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$runtime"
+          trap 'sudo umount "$runtime"' EXIT
+          export CTXVYR_TEST_RUNTIME="$runtime"
+          "$P" -B "$work/test_qualify.py"
