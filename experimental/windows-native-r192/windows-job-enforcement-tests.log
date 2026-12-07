@@ -1,0 +1,12 @@
+2026-12-07T02:42:46.6517730Z windows_job_object.py 6523798E14769B1DA2ECAC3DC708A1CC7D648E44479E4126362A6ADE99552528
+2026-12-07T02:42:46.7522149Z test_windows_job_enforcement.py F7C5F4D9F360BB605980EC5F0ED96EBA9EFD7F0A2927E55D5E728A90750D36FF
+2026-12-07T02:42:47.6359107Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T02:42:48.0861169Z DESCENDANT member of same job and alive before close
+2026-12-07T02:42:48.0877712Z DESCENDANT both retained process handles signaled after close
+2026-12-07T02:42:48.0886572Z test_live_descendant_termination (test_windows_job_enforcement.ResourceEnforcement.test_live_descendant_termination) ... ok
+2026-12-07T02:42:48.1227289Z MEMORY_LIMIT 160 MiB request; 128 MiB cap; MemoryError exit 73
+2026-12-07T02:42:48.1229213Z test_memory_cap_rejects_allocation (test_windows_job_enforcement.ResourceEnforcement.test_memory_cap_rejects_allocation) ... ok
+2026-12-07T02:42:48.1905429Z MEMORY_CONTROL 160 MiB committed and touched; 256 MiB cap; exit 42
+2026-12-07T02:42:48.1907434Z test_memory_positive_control (test_windows_job_enforcement.ResourceEnforcement.test_memory_positive_control) ... ok
+2026-12-07T02:42:48.1910492Z Ran 3 tests in 0.184s
+2026-12-07T02:42:48.1911779Z OK
