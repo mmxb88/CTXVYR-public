@@ -1,0 +1,64 @@
+name: R192 Windows synthetic router demo package
+'on':
+  push:
+    branches: [review/r192-windows-demo-package]
+    paths: ['.github/workflows/r192-windows-demo-package.yml']
+permissions: {}
+jobs:
+  native:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Build and execute exact downloadable demo ZIP
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $p = Get-ChildItem (Join-Path $env:RUNNER_TOOL_CACHE 'Python') -Directory | Where-Object { $_.Name -match '^3\.13\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64\python.exe')) } | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (!$p) { throw 'Native CPython 3.13 x64 not preinstalled' }
+          $python = Join-Path $p.FullName 'x64\python.exe'
+          $work = Join-Path $env:RUNNER_TEMP ('r192-demo-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          New-Item -ItemType Directory -Path src | Out-Null
+          $original='https://raw.githubusercontent.com/mmxb88/CTXVYR-public/19eb7a286dd32b133cc9eb4a45fac4a4f675eb56/'
+          $candidate="https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/"
+          Invoke-WebRequest -Uri "${original}experimental/windows-native-r192/windows-integrated-router-evidence.json" -OutFile src/windows-integrated-router-evidence.json
+          $receipt = Get-Content -Raw src/windows-integrated-router-evidence.json | ConvertFrom-Json
+          foreach ($item in $receipt.sha256.PSObject.Properties) {
+            if ($item.Name -notmatch '^[a-zA-Z0-9_]+\.py$') { throw 'bad file name' }
+            Invoke-WebRequest -Uri "${original}experimental/windows-native-r192/$($item.Name)" -OutFile "src/$($item.Name)"
+            if ((Get-FileHash -Algorithm SHA256 "src/$($item.Name)").Hash -ne $item.Value) { throw 'source hash mismatch' }
+          }
+          Invoke-WebRequest -Uri "${original}LICENSE" -OutFile src/LICENSE
+          foreach ($name in @('README.md','demo_windows.py')) {
+            Invoke-WebRequest -Uri "${candidate}dist/windows-router-preview/$name" -OutFile "src/$name"
+          }
+          Invoke-WebRequest -Uri "${candidate}dist/windows-router-preview/build_demo.py" -OutFile build_demo.py
+          & $python -I -B -c 'import platform,sys; assert sys.platform=="win32" and sys.version_info[:2]==(3,13) and sys.maxsize>2**32; print(platform.platform(),sys.version)'
+          if ($LASTEXITCODE -ne 0) { throw 'wrong target' }
+          & $python -I -B build_demo.py src demo.zip
+          if ($LASTEXITCODE -ne 0) { throw 'package build failed' }
+          Expand-Archive -LiteralPath demo.zip -DestinationPath kit
+          Set-Location kit
+          Invoke-WebRequest -Uri 'https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip' -OutFile R192.zip
+          foreach ($mode in @('lookup','verify-correct','verify-incorrect')) {
+            $out = & $python -I -B demo_windows.py $mode
+            if ($LASTEXITCODE -ne 0) { throw "demo failed: $mode" }
+            $r = $out | ConvertFrom-Json
+            if ($r.demo -ne $mode -or !$r.synthetic_only -or !$r.result.journal_unchanged -or $r.result.action_authorized -or $r.full_windows_qualification) { throw 'unexpected demo response' }
+            $expected = if ($mode -eq 'verify-incorrect') { 'rejected' } else { 'accepted' }
+            if ($r.result.status -ne $expected) { throw 'unexpected demo status' }
+            Write-Output "DEMO_RESULT $out"
+          }
+          Add-Content -LiteralPath windows_ipc_frame.py -Value '# synthetic mutation'
+          & $python -I -B demo_windows.py lookup
+          if ($LASTEXITCODE -ne 2) { throw 'modified file not refused' }
+          Write-Output 'DEMO_TAMPER refused modified module before import'
+          Set-Location $work
+          $encoded = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $work 'demo.zip')))
+          for ($i=0; $i -lt $encoded.Length; $i+=900) {
+            Write-Output ("PACKAGE_CHUNK {0:D4} {1}" -f ($i/900),$encoded.Substring($i,[Math]::Min(900,$encoded.Length-$i)))
+          }
+          Write-Output 'PACKAGE_COMPLETE'
