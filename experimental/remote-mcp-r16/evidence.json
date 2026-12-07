@@ -1,0 +1,27 @@
+{
+  "status": "passed_context_budget_tls",
+  "test_commit": "57bf40919fbe72cb43e88dc394c617b615c8348d",
+  "run_id": 47788376319,
+  "job_id": 146524179429,
+  "tests_passed": 2,
+  "tests_failed": 0,
+  "seconds": 1.117,
+  "source_sha256": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "anchored_vault.py": "d80a3e965e83f7890769a81500c6dbc393a84dcb8fa0f6f5b77f8e2a4d82e7f6",
+    "backup.py": "84c3c04c7c39a2fe4a2e770fde988536c6e95539ab56955ec2a0cc4e0599d017",
+    "bridge.py": "84364297bf27d8ed0586be5648ea6a995a7006653ad2f8a839653c2bf74b6aa4",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "context_worker.py": "355f62ba1eca931c031755989c91d05f620420ed063bc660f378abd8fbe63d2f",
+    "edge.py": "931fc27c5877d3fdfce4b2d1585d8776e0a81f28073746842e310a06f8546306",
+    "external_oauth.py": "0428392a2942ca4101dc845fc687807c235acb3bea55406451d1fec044a5be01",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "provider_probe.py": "f25e5195a19fddc9cc4a3743ac1f918be6c987669832b1adb94cc6eac01b8b73",
+    "staging.py": "72f1d91b72a0d4e1cbcfbdf280f691536c33a5aa3afc1cae4f50435c0bcd6eda",
+    "test_context_http.py": "30546c25ab9ab3b06abac5f1fc7691cdf58212340478085806bdd04095eefd77",
+    "tool_contract.py": "9328ead6f417daa4e4c429c9fef4225f174d4a5486c2b1f0ce79af27c261fc06",
+    "vault.py": "4c782aeca543112ac995f45b41ee8b813b8a9c46226772a3c3286fc73f7643b3",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  },
+  "limitations": "Real loopback TLS, synthetic JWTs, original a6.post1 engine and noswap tmpfs. Byte budget, not model tokens; no live provider, public endpoint or production qualification."
+}
