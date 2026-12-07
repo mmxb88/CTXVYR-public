@@ -1,0 +1,25 @@
+{
+  "scope": "Read-only native Win32 handle metadata snapshots on disposable actual NTFS fixtures; not an authorization mechanism.",
+  "status": "passed",
+  "run_id": 47731133981,
+  "job_id": 146340518384,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47731133981",
+  "test_commit": "f4382b8ca2053d25cbac0173a7cd43a7f8a8bec7",
+  "runner": "Windows Server 2025 10.0.26100 x64",
+  "python": "CPython 3.13.17 AMD64",
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.035,
+  "sha256": {
+    "windows_path_policy_py": "b267f86eab2ccc6d9c52f19a46eea7baa49b1373364422b6026c1d97af6aaa25",
+    "windows_handle_probe_py": "a8312d89ccd1d94ed20b4a38b8289fa69b104c8e4631ff88da182388219ede5e",
+    "test_windows_handle_probe_py": "f90dd80d63825ba647ab68b2ca01bee1f571457952f511ddb390dc64ed9b4828"
+  },
+  "native_ntfs_snapshot_tested": true,
+  "owner_acl_verified": false,
+  "filesystem_trust_verified": false,
+  "race_free_open_verified": false,
+  "installation_verified": false,
+  "limitations": "Quiescent filesystem only; absolute path-based prefix opens with retained handles, not an atomic root-relative traversal. No owner SID/DACL, effective access, write protection, drive substitution proof, adversarial concurrent mutation, privilege isolation, product integration, or Windows 10 qualification. All handles closed at return. Not a security-equivalence claim."
+}

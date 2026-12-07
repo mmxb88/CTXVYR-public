@@ -1,0 +1,13 @@
+2026-12-07T01:46:01.6511653Z windows_path_policy.py B267F86EAB2CCC6D9C52F19A46EEA7BAA49B1373364422B6026C1D97AF6AAA25
+2026-12-07T01:46:01.7582113Z windows_handle_probe.py A8312D89CCD1D94ED20B4A38B8289FA69B104C8E4631FF88DA182388219EDE5E
+2026-12-07T01:46:01.8402906Z test_windows_handle_probe.py F90DD80D63825BA647AB68B2CA01BEE1F571457952F511DDB390DC64ED9B4828
+2026-12-07T01:46:02.6662299Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T01:46:03.0550166Z test_directory (test_windows_handle_probe.NativeSnapshot.test_directory) ... ok
+2026-12-07T01:46:03.0573814Z test_file (test_windows_handle_probe.NativeSnapshot.test_file) ... ok
+2026-12-07T01:46:03.0637447Z test_hardlink (test_windows_handle_probe.NativeSnapshot.test_hardlink) ... ok
+2026-12-07T01:46:03.0771456Z test_junction_and_intermediate (test_windows_handle_probe.NativeSnapshot.test_junction_and_intermediate) ... ok
+2026-12-07T01:46:03.0786370Z test_missing (test_windows_handle_probe.NativeSnapshot.test_missing) ... ok
+2026-12-07T01:46:03.0795916Z test_outside (test_windows_handle_probe.NativeSnapshot.test_outside) ... ok
+2026-12-07T01:46:03.0811319Z test_wrong_type (test_windows_handle_probe.NativeSnapshot.test_wrong_type) ... ok
+2026-12-07T01:46:03.0813464Z Ran 7 tests in 0.035s
+2026-12-07T01:46:03.0813875Z OK
