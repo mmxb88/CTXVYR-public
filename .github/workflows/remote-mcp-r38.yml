@@ -1,0 +1,33 @@
+name: CTXVYR R38 read-only registry observation
+'on':
+  push:
+    branches: [review/remote-mcp-r38-directory-readiness]
+    paths: ['.github/workflows/remote-mcp-r38.yml','experimental/remote-mcp-r38/**']
+permissions: {}
+jobs:
+  observe:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Query existing public registry records without mutation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, ssl, urllib.request, urllib.parse
+          ctx=ssl.create_default_context()
+          for name in ('io.github.mmxb88/ctxvyr','io.github.mmxb88/ctxvyr-cloud'):
+              url='https://registry.modelcontextprotocol.io/v0.1/servers?'+urllib.parse.urlencode({'search':name,'limit':100})
+              try:
+                  with urllib.request.urlopen(url,context=ctx,timeout=20) as r:
+                      raw=r.read(2097153)
+                  if len(raw)>2097152: raise ValueError('response cap')
+                  d=json.loads(raw)
+                  if not isinstance(d.get('servers'),list) or not isinstance(d.get('metadata'),dict): raise ValueError('response schema')
+                  matches=[{'name':s['server']['name'],'version':s['server']['version'],'remote_count':len(s['server'].get('remotes',[])),'package_count':len(s['server'].get('packages',[]))} for s in d['servers'] if s['server']['name']==name]
+                  complete=not bool(d['metadata'].get('nextCursor'))
+                  print(json.dumps({'name':name,'status':'observed' if complete else 'partial','matches':matches,'complete_page':complete,'mutation':False},sort_keys=True))
+              except Exception as e:
+                  print(json.dumps({'name':name,'status':'inconclusive','error_type':type(e).__name__,'mutation':False},sort_keys=True))
+          PY

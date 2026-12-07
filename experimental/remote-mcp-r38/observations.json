@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-07",
+  "pypi": {
+    "version": "0.1.0a6.post1",
+    "verifymcp_url": "https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr",
+    "score": 40,
+    "previous_repository_report": 25,
+    "supply_chain": 100,
+    "provenance": 48,
+    "runtime_categories_unverified": 5,
+    "build_attestation_found": false
+  },
+  "remote": {
+    "public_endpoint_verified": false,
+    "score": null,
+    "submitted": false
+  },
+  "official_registry_direct_lookup": "inconclusive_web_access",
+  "notes": "Public observed scan, not a new scan initiated by CTXVYR. No claims of cloud certification."
+}
