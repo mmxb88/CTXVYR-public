@@ -1,0 +1,28 @@
+name: CTXVYR R8 engine and MCP contract
+'on':
+  push:
+    branches: [review/remote-mcp-r8-engine-verification]
+    paths: ['.github/workflows/remote-mcp-r8.yml','experimental/remote-mcp-r8/**']
+permissions: {}
+jobs:
+  test:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Locked Linux original engine and MCP schema tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          for name in external_oauth.py catalog.py journal_catalog.py bridge.py admission.py tool_contract.py test_engine.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r8/$name" -o "$name"
+          done
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/dcd06732ac3cee4173ca60fbacc80e2cbe028e27/experimental/remote-mcp-r3/requirements-linux-cp312.lock" -o requirements.lock
+          sha256sum *.py requirements.lock
+          python3 -m venv venv
+          P="$work/venv/bin/python"
+          "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock
+          "$P" -m pip check
+          "$P" -B test_engine.py
