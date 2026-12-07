@@ -1,7 +1,7 @@
 name: CTXVYR R11 closed staging runtime
 'on':
   push:
-    branches: [review/remote-mcp-r11-encrypted-vault]
+    branches: [review/remote-mcp-r11-staging-runtime]
     paths: ['.github/workflows/remote-mcp-r11.yml','experimental/remote-mcp-r11/**']
 permissions: {}
 jobs:
@@ -31,4 +31,4 @@ jobs:
           P="$work/venv/bin/python"
           "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock
           "$P" -m pip check
-          "$P" -B test_vault.py
+          "$P" -B test_socket.py
