@@ -26,6 +26,7 @@ jobs:
           P="$work/venv/bin/python"
           "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock
           "$P" -m pip check
+          "$P" -m py_compile *.py
           runtime="$work/runtime"
           mkdir -m 700 "$runtime"
           sudo mount -t tmpfs -o "size=64m,noswap,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$runtime"
