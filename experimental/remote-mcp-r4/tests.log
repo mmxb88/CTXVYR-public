@@ -1,0 +1,19 @@
+2026-12-07T07:03:42.1848123Z 2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c  admission.py
+2026-12-07T07:03:42.1849576Z 9aab2857050972ede596ddda66c175be0219dd91caf0e8449b1b0a90f481b0ed  bridge.py
+2026-12-07T07:03:42.1850318Z 15a2ee996a299b0945e238cc308489a21c18ce849e2d0e2aa45ca2329cb99b2c  oauth_fixture.py
+2026-12-07T07:03:42.1851381Z db85242b86aca674bdd4894e8217730c3c37ad7ce04ad3062d91fe9080fe812b  test_oauth_http.py
+2026-12-07T07:03:42.1852149Z fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3  requirements.lock
+2026-12-07T07:03:49.6793172Z No broken requirements found.
+2026-12-07T07:03:50.5112842Z INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+2026-12-07T07:03:50.5309356Z test_consent_denied_and_replay (__main__.OAuthHTTP.test_consent_denied_and_replay) ... ok
+2026-12-07T07:03:50.5322121Z test_consent_requires_capability (__main__.OAuthHTTP.test_consent_requires_capability) ... ok
+2026-12-07T07:03:50.5337260Z test_discovery (__main__.OAuthHTTP.test_discovery) ... ok
+2026-12-07T07:03:50.5384534Z test_pkce_and_replay (__main__.OAuthHTTP.test_pkce_and_replay) ... ok
+2026-12-07T07:03:50.8880560Z OAUTH_REAL_TOOLS bob 2025-11-25
+2026-12-07T07:03:50.8881522Z OAUTH_REAL_TOOLS alice 2025-11-25
+2026-12-07T07:03:50.8888064Z test_real_mcp_two_users (__main__.OAuthHTTP.test_real_mcp_two_users) ... ok
+2026-12-07T07:03:50.8978926Z test_refresh_rotation_and_revocation (__main__.OAuthHTTP.test_refresh_rotation_and_revocation) ... ok
+2026-12-07T07:03:50.8985297Z test_wrong_redirect (__main__.OAuthHTTP.test_wrong_redirect) ... ok
+2026-12-07T07:03:50.8992922Z test_wrong_resource (__main__.OAuthHTTP.test_wrong_resource) ... ok
+2026-12-07T07:03:51.0636698Z Ran 8 tests in 0.865s
+2026-12-07T07:03:51.0637169Z OK

@@ -39,3 +39,7 @@ Current work: [R1 loopback Streamable HTTP proof](../experimental/remote-mcp-r1/
 ### R3 qualification (2026-12-07)
 
 [Locked environment and bounded admission](../experimental/remote-mcp-r3/README.md): 30 wheels pinned and verified; no-index hash-checked installation; six tests including five controlled worker-admission scenarios and one real concurrent HTTP regression. No production exposure. Next gate: real OAuth authorization and protected resource metadata.
+
+### R4 qualification (2026-12-07)
+
+[OAuth protocol fixture](../experimental/remote-mcp-r4/README.md): eight tests passed with SDK discovery, authorization-code/PKCE, simulated consent, refresh rotation, revocation and real engine reads by two synthetic identities. This remains loopback-only; production identity integration and durable per-user project authorization are required before hosting.
