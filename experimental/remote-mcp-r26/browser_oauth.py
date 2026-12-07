@@ -149,7 +149,7 @@ class BrowserFlow:
         if not self.same_origin(request):return None,None
         s,identity=await self.active(request)
         csrf=request.headers.getlist("x-ctxvyr-csrf")
-        if not s or len(csrf)!=1 or not hmac.compare_digest(csrf[0],s["csrf"]):return None,None
+        if not s or len(csrf)!=1 or not re.fullmatch(r"[A-Za-z0-9_-]{43}",csrf[0]) or not hmac.compare_digest(csrf[0],s["csrf"]):return None,None
         return s,identity
     async def logout(self,request):
         s,_=await self.protected(request)

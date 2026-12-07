@@ -2,7 +2,7 @@ import {visible,inspect,requestBody,receiptMatches} from "/review/core.js";
 const $=id=>document.getElementById(id);
 let reviewed=null,epoch=0,busy=false,csrf=null;
 const controls=["project","file","review","confirm","checked","reset","login","logout"];
-const options={credentials:"same-origin",cache:"no-store",redirect:"error",referrerPolicy:"no-referrer",mode:"same-origin",signal:AbortSignal.timeout(15000)};
+const options=()=>({credentials:"same-origin",cache:"no-store",redirect:"error",referrerPolicy:"no-referrer",mode:"same-origin",signal:AbortSignal.timeout(15000)});
 function status(s){$("status").textContent=s;}
 function update(){
     $("commit").disabled=busy||!csrf||!reviewed||$("project").value!==reviewed.project||$("confirm").value!=="APPROVE "+reviewed.sha||!$("checked").checked;
@@ -13,7 +13,7 @@ function invalidate(){epoch++;reviewed=null;$("preview").textContent="No proposa
 async function session(){
     csrf=null;
     try{
-        const response=await fetch("/review/session",options);
+        const response=await fetch("/review/session",options());
         if(!response.ok)throw Error("unavailable");
         const s=await response.json();
         if(s.signed_in===true&&typeof s.csrf==="string"&&/^[A-Za-z0-9_-]{43}$/.test(s.csrf))csrf=s.csrf;
@@ -25,7 +25,7 @@ $("login").addEventListener("click",async()=>{
     if(busy||csrf)return;
     busy=true;update();
     try{
-        const r=await fetch("/review/login",{...options,method:"POST"});
+        const r=await fetch("/review/login",{...options(),method:"POST"});
         if(!r.ok)throw Error("login refused");
         const d=await r.json(),url=new URL(d.authorization_url);
         if(url.protocol!=="https:"||url.username||url.password||url.hash)throw Error("invalid login");
@@ -36,7 +36,7 @@ $("logout").addEventListener("click",async()=>{
     if(busy||!csrf)return;
     busy=true;update();
     try{
-        const r=await fetch("/review/logout",{...options,method:"POST",headers:{"X-CTXVYR-CSRF":csrf}});
+        const r=await fetch("/review/logout",{...options(),method:"POST",headers:{"X-CTXVYR-CSRF":csrf}});
         if(!r.ok)throw Error("logout refused");
         csrf=null;invalidate();$("file").value="";status("Signed out.");
     }catch{status("Sign-out not confirmed; close the browser session if necessary.");}
@@ -62,7 +62,7 @@ $("commit").addEventListener("click",async()=>{
     try{body=requestBody(review,$("project").value,$("confirm").value,$("checked").checked);}catch{status("Approval not submitted.");return;}
     busy=true;for(const id of controls)$(id).disabled=true;update();
     try{
-        const r=await fetch("/review/commit",{...options,method:"POST",headers:{"Content-Type":"application/json","X-CTXVYR-CSRF":csrf},body});
+        const r=await fetch("/review/commit",{...options(),method:"POST",headers:{"Content-Type":"application/json","X-CTXVYR-CSRF":csrf},body});
         if(!r.ok)throw Error("refused");
         const d=await r.json();if(!receiptMatches(d,review))throw Error("receipt mismatch");
         status("Saved. Checkpoint: "+visible(d.checkpoint)+" · Cursor: "+d.cursor);
