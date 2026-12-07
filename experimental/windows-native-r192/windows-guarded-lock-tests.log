@@ -1,0 +1,20 @@
+2026-12-07T02:24:15.3777390Z windows_path_policy.py B267F86EAB2CCC6D9C52F19A46EEA7BAA49B1373364422B6026C1D97AF6AAA25
+2026-12-07T02:24:15.5773410Z windows_handle_probe.py A8312D89CCD1D94ED20B4A38B8289FA69B104C8E4631FF88DA182388219EDE5E
+2026-12-07T02:24:15.8456983Z windows_acl_probe.py CB4259A924E6ABDEC67BA7D9F2481D8E8E64CC71D13C06B40017200EA55FD215
+2026-12-07T02:24:16.0056024Z windows_acl_policy.py D4680C23255A5856B3099F1948AD05443DF33A301D7CBD42CBA15651966D6539
+2026-12-07T02:24:16.1657065Z windows_identity.py CF969073F948416DCE1A49556BBCEC00C1EA77DF2BBD00808C6C9CA72962083F
+2026-12-07T02:24:16.3463490Z windows_file_lock.py 52AA354D69D5790AE45FB10F21049440ABF897647324F91AC96A5FA2F0095ED6
+2026-12-07T02:24:16.6104475Z windows_guarded_lock.py D2F6BC850BECB1B9C1C819D1057BAF5193853AEDBC1B0596157206EABEF6C809
+2026-12-07T02:24:16.8845019Z test_windows_guarded_lock.py B090757C93E29CE178E8C6BAD55940A66162E57C912A3299A846444BD4748575
+2026-12-07T02:24:17.9336304Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T02:24:18.3926861Z test_file_write (test_windows_guarded_lock.GuardedLock.test_file_write) ... ok
+2026-12-07T02:24:18.4030909Z test_hardlink (test_windows_guarded_lock.GuardedLock.test_hardlink) ... ok
+2026-12-07T02:24:18.4186263Z test_junction (test_windows_guarded_lock.GuardedLock.test_junction) ... ok
+2026-12-07T02:24:18.4229596Z test_parent_delete_child (test_windows_guarded_lock.GuardedLock.test_parent_delete_child) ... ok
+2026-12-07T02:24:18.4274524Z test_positive (test_windows_guarded_lock.GuardedLock.test_positive) ... ok
+2026-12-07T02:24:18.5480173Z test_process_contention (test_windows_guarded_lock.GuardedLock.test_process_contention) ... ok
+2026-12-07T02:24:18.5561936Z test_release_after_exception (test_windows_guarded_lock.GuardedLock.test_release_after_exception) ... ok
+2026-12-07T02:24:18.5590219Z test_root_write (test_windows_guarded_lock.GuardedLock.test_root_write) ... ok
+2026-12-07T02:24:18.5610276Z test_wrong_identity (test_windows_guarded_lock.GuardedLock.test_wrong_identity) ... ok
+2026-12-07T02:24:18.5613034Z Ran 9 tests in 0.192s
+2026-12-07T02:24:18.5613529Z OK
