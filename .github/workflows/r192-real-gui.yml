@@ -1,0 +1,83 @@
+name: R192 graphical preparation - real integration
+'on':
+  push:
+    branches: [review/r192-real-gui]
+    paths: ['.github/workflows/r192-real-gui.yml']
+permissions: {}
+concurrency:
+  group: ctxvyr-r192-real-gui
+  cancel-in-progress: false
+jobs:
+  gui:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - name: Exercise exact GUI with real unprivileged preparation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          test "$(uname -m)" = x86_64
+          shopt -s nullglob
+          pythons=( "${RUNNER_TOOL_CACHE:?}"/Python/3.13.*/x64/bin/python3.13 )
+          test "${#pythons[@]}" -gt 0
+          P="${pythons[0]}"
+          "$P" --version
+          "$P" -I -B -c 'import tkinter; print("Tk", tkinter.TkVersion)'
+          command -v xvfb-run
+          WORK="$(mktemp -d "$RUNNER_TEMP/r192-gui.XXXXXXXX")"
+          cd "$WORK"
+          get() { curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 1000000 "$1" -o "$2"; }
+          get https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip R192.zip
+          test "$(stat -c '%s' R192.zip)" = 372858
+          printf '%s  %s\n' '4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6' R192.zip | sha256sum -c -
+          get 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/5c91fe694e60116b1bd62a590845ad77b309c4e9/dist/r192-distribution/diagnose_r192.py' 'diagnose_r192.py'
+          test "$(git hash-object 'diagnose_r192.py')" = '1734ba155cead8fd2532d25e8a653770f908edd6'
+          get 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/5c91fe694e60116b1bd62a590845ad77b309c4e9/dist/r192-distribution/extract_r192.py' 'extract_r192.py'
+          test "$(git hash-object 'extract_r192.py')" = 'bbd7a35fcd02c7bef05629e9f795f7cb763c79a4'
+          get 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/5c91fe694e60116b1bd62a590845ad77b309c4e9/dist/r192-distribution/prepare.py' 'prepare.py'
+          test "$(git hash-object 'prepare.py')" = 'e3f366d28a3e099004ea6a2156a0d225f7a54881'
+          get 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/5c91fe694e60116b1bd62a590845ad77b309c4e9/dist/r192-distribution/prepare_assistant_r192.py' 'prepare_assistant_r192.py'
+          test "$(git hash-object 'prepare_assistant_r192.py')" = 'cc112c85785ae860649bf78a1f1ed53acfdf23f3'
+          get 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/5c91fe694e60116b1bd62a590845ad77b309c4e9/dist/r192-distribution/gui_prepare_r192.py' 'gui_prepare_r192.py'
+          test "$(git hash-object 'gui_prepare_r192.py')" = '7439325ea0769e1e880d9d36f5b75598f425d4cc'
+          xvfb-run -a -s '-screen 0 1024x768x24 -nolisten tcp' timeout 390 "$P" -E -s -B - <<'PY'
+          import json, time, tkinter as tk
+          from pathlib import Path
+          import gui_prepare_r192 as g
+          import prepare
+          work = Path.cwd()
+          prompts = []
+          def confirm(title, question):
+              prompts.append([title, question])
+              return True
+          root = tk.Tk()
+          app = g.App(root, confirm=confirm)
+          assert app.runner is g.execute
+          app.archive.set(str(work / 'R192.zip'))
+          app.workspace.set(str(work / 'prepared'))
+          app.mode.set('download')
+          root.update()
+          app.start.invoke()
+          assert app.busy and app.start.instate(['disabled'])
+          deadline = time.monotonic() + 350
+          while app.busy and time.monotonic() < deadline:
+              root.update()
+              time.sleep(0.02)
+          assert not app.busy
+          result = json.loads(app.report.get('1.0', 'end'))
+          print('GUI_REAL_REPORT', json.dumps(result, sort_keys=True), flush=True)
+          assert len(prompts) == 1 and result['ready'] is True
+          assert result['completed'] == list(g.STAGES)
+          assert result['installation_verified'] is False and result['exit_code'] == 0
+          assert app.start.instate(['!disabled'])
+          assert 'installation NOT performed' in app.status.get()
+          kit = work / 'prepared/kit'
+          expected = prepare.manifest(kit)
+          assert len(expected) == 114
+          assert prepare.inventory(kit) == expected | {'SHA256SUMS.txt': prepare.MANIFEST}
+          assert len(list((kit / 'sdk-wheels').glob('*.whl'))) == 29
+          root.destroy()
+          print('GUI_REAL_PASS: 7 stages, 29 wheels, 114 files; no installation; confirmation callback scripted.', flush=True)
+          PY
