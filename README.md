@@ -1,9 +1,20 @@
 <p align="center"><img src="assets/readme/hero.svg" alt="CTXVYR — local-first context engineering" width="100%"></p>
 
 <p align="center"><b>Keep project context consistent across AI sessions.</b></p>
-<p align="center"><a href="README.fr.md">Français</a> · <a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Website</a> · <a href="docs/r192-quickstart.md">Quickstart</a> · <a href="docs/architecture.md">Architecture</a> · <a href="LICENSE">MIT License</a></p>
+<p align="center"><a href="README.fr.md">Français</a> · <a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Website</a> · <a href="docs/start-here.md">Start here</a> · <a href="docs/architecture.md">Architecture</a> · <a href="LICENSE">MIT License</a></p>
 
 CTXVYR is an experimental, local-first context engineering engine for AI agents. It maintains a versioned project journal, retrieves bounded context, tracks evidence and verifies structured responses against recorded knowledge. It complements language models rather than replacing them.
+
+## Start here
+
+**Choose one path based on your goal.** All public distributions are free and experimental.
+
+- **Windows:** [Try the graphical demo](docs/start-here.md#windows-graphical-demonstration) — three synthetic scenarios, not a full installation.
+- **Linux:** [Prepare R192](docs/start-here.md#linux-r192-preview) — the consolidated local preview.
+- **MCP:** [Integrate a local pilot](docs/start-here.md#mcp-developer-pilot).
+- **Python:** [Install the earlier PyPI alpha](docs/start-here.md#pypi-alpha).
+
+[Complete step-by-step guide](docs/start-here.md) · [Français](docs/start-here.fr.md)
 
 ## 01 — The problem
 

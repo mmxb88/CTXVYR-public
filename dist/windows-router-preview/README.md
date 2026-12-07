@@ -2,7 +2,13 @@
 
 Experimental research demonstration, NOT a Windows product, installer, sandbox or production release. MIT license. Uses original R192 a7 core and router via a fixed authenticated Job Object worker. Synthetic region/budget/missing keys only; no user journal, model call or general command interface.
 
-## English
+## Start with the graphical demo / Commencer par l'interface graphique
+
+[English step-by-step guide](../../docs/start-here.md#windows-graphical-demonstration) · [Guide français](../../docs/start-here.fr.md#démonstration-graphique-windows).
+
+The GUI is the suggested path for new users who want to try the three fixed synthetic scenarios. The CLI procedure below is an alternative. Both use the same pinned demo and R192 ZIPs.
+
+## English — command-line alternative
 
 1. Verify the demo ZIP SHA-256 against the published receipt before extracting into a new trusted, non-shared local directory. Use an ordinary account without elevation.
 2. Download the [original R192 archive](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip), 372858 bytes, SHA-256 `4eddd6b22ed595b226138b8f592c70abebcf4b4510d4db0f45e357b12985dba6`. Verify and save it as `R192.zip` in the demo directory. Do not extract this second ZIP or run its Linux installer.

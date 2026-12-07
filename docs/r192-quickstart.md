@@ -2,6 +2,8 @@
 
 Free experimental preview, MIT CTXVYR components. No account or subscription required. / Préversion expérimentale gratuite, composants CTXVYR sous MIT. Aucun abonnement nécessaire.
 
+[Start here](start-here.md) · [Commencer](start-here.fr.md). This page is the detailed Linux-only preparation and installation reference. For native Windows, use the separate [synthetic graphical demonstration](start-here.fr.md#démonstration-graphique-windows).
+
 ## 1. Scope / Périmètre
 
 Tested acquisition and fresh installation: Debian under WSL2, x86-64, CPython 3.13.5. The preparation script requires unprivileged Linux x86-64 Python 3.13, with a trusted pip installation. Native Windows/macOS, production and systemd operation are not qualified.

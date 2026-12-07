@@ -1,9 +1,20 @@
 <p align="center"><img src="assets/readme/hero.svg" alt="CTXVYR — ingénierie locale du contexte" width="100%"></p>
 
 <p align="center"><b>Préserver la continuité du contexte entre les sessions d'IA.</b></p>
-<p align="center"><a href="README.md">English</a> · <a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Site officiel</a> · <a href="docs/r192-quickstart.md">Démarrage rapide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Site officiel</a> · <a href="docs/start-here.fr.md">Commencer</a> · <a href="docs/architecture.md">Architecture</a> · <a href="LICENSE">MIT</a></p>
 
 CTXVYR est un moteur expérimental d'ingénierie locale du contexte pour les agents IA. Il conserve un journal versionné, récupère un contexte borné, suit les preuves et vérifie les réponses structurées par rapport aux connaissances enregistrées. Il complète les modèles de langage sans remplacer leur jugement.
+
+## Commencer
+
+**Choisissez un parcours selon votre objectif.** Toutes les distributions publiques sont gratuites et expérimentales.
+
+- **Windows :** [essayer la démo graphique](docs/start-here.fr.md#démonstration-graphique-windows) — trois scénarios synthétiques, sans installation complète.
+- **Linux :** [préparer R192](docs/start-here.fr.md#préversion-linux-r192) — la préversion locale consolidée.
+- **MCP :** [intégrer le pilote local](docs/start-here.fr.md#pilote-mcp).
+- **Python :** [installer l'ancienne alpha PyPI](docs/start-here.fr.md#alpha-pypi).
+
+[Guide pas à pas complet](docs/start-here.fr.md) · [English](docs/start-here.md)
 
 ## 01 — Le problème
 

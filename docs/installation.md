@@ -1,5 +1,7 @@
 # Installation and local integration
 
+**New to CTXVYR?** [Choose your distribution](start-here.md) · [Guide français](start-here.fr.md). For the Windows graphical demo, follow its separate guide; the PyPI and Linux instructions below are not a Windows demo installation procedure.
+
 ## Availability
 
 The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl](../dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) is available from this repository. Download it and verify the [SHA-256 checksum](../dist/SHA256SUMS.txt) before installation. This is an unsigned research release, not a production-certified package. The renamed distribution is now publicly available on [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/).
