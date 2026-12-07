@@ -1,0 +1,18 @@
+2026-12-07T02:29:15.4748223Z windows_path_policy.py B267F86EAB2CCC6D9C52F19A46EEA7BAA49B1373364422B6026C1D97AF6AAA25
+2026-12-07T02:29:15.8076563Z windows_handle_probe.py A8312D89CCD1D94ED20B4A38B8289FA69B104C8E4631FF88DA182388219EDE5E
+2026-12-07T02:29:16.1495821Z windows_acl_probe.py CB4259A924E6ABDEC67BA7D9F2481D8E8E64CC71D13C06B40017200EA55FD215
+2026-12-07T02:29:16.4759648Z windows_acl_policy.py D4680C23255A5856B3099F1948AD05443DF33A301D7CBD42CBA15651966D6539
+2026-12-07T02:29:16.8003713Z windows_identity.py CF969073F948416DCE1A49556BBCEC00C1EA77DF2BBD00808C6C9CA72962083F
+2026-12-07T02:29:17.1507901Z windows_named_pipe.py EA9D04A96369B9543CDB52AB391B26C27E1B19E4EF8AB7C2E9176E53E46A53EF
+2026-12-07T02:29:17.4715278Z test_windows_named_pipe.py D92FA37A06C8F9B5919D7260D748D4D6A9E7F15882DFED261BD2E1400827C16D
+2026-12-07T02:29:18.1260212Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T02:29:18.4815203Z test_anonymous_client (test_windows_named_pipe.NativePipe.test_anonymous_client) ... ok
+2026-12-07T02:29:18.4821018Z test_duplicate_name (test_windows_named_pipe.NativePipe.test_duplicate_name) ... ok
+2026-12-07T02:29:18.5334133Z test_invalid_hello (test_windows_named_pipe.NativePipe.test_invalid_hello) ... ok
+2026-12-07T02:29:18.5824824Z test_oversized_hello (test_windows_named_pipe.NativePipe.test_oversized_hello) ... ok
+2026-12-07T02:29:18.5899535Z test_remote_name (test_windows_named_pipe.NativePipe.test_remote_name) ... ok
+2026-12-07T02:29:18.6324494Z test_same_user (test_windows_named_pipe.NativePipe.test_same_user) ... ok
+2026-12-07T02:29:18.7353718Z test_timeout (test_windows_named_pipe.NativePipe.test_timeout) ... ok
+2026-12-07T02:29:18.7355826Z test_wrong_owner (test_windows_named_pipe.NativePipe.test_wrong_owner) ... ok
+2026-12-07T02:29:18.7358744Z Ran 8 tests in 0.316s
+2026-12-07T02:29:18.7358932Z OK
