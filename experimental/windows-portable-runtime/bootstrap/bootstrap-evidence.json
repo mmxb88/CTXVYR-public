@@ -1,0 +1,33 @@
+{
+  "status": "passed_experimental_bootstrap",
+  "scope": "Windows PowerShell first-launch consent, exact pinned official runtime and unchanged Quick Demo download, offline cache reuse",
+  "run_id": 47762407795,
+  "job_id": 146439710053,
+  "test_commit": "4bc61599bafc27c5528b354459717bad04588a9d",
+  "source_sha256": "0e4265be60fb13271f02ca4aceb4b0d572310bc450c81e07898d40afc5ed33d3",
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "real_gui_modes": 3,
+  "downloads": [
+    {
+      "name": "python-3.13.17-amd64.zip",
+      "bytes": 31162518,
+      "sha256": "b26ca4b4ee51e157836049934d2b8eabd55939be296f3130254251b6df96ec2f"
+    },
+    {
+      "name": "CTXVYR-R192-Windows-Quick-Demo.zip",
+      "bytes": 399458,
+      "sha256": "b61dfa34a7126fb18a569b1eab0cf038163848071fdb007421ba4235271a5a07"
+    }
+  ],
+  "cache_corruption_rejected": true,
+  "consent_refusal_tested": true,
+  "offline_missing_cache_refused": true,
+  "offline_no_bootstrap_download_observed": true,
+  "temporary_work_cleanup_checked": true,
+  "host_python_installed_on_test_runner": true,
+  "clean_windows_desktop_tested": false,
+  "interactive_double_click_tested": false,
+  "third_party_binaries_rehosted": false,
+  "limitations": "Windows Server 2025 hosted runner already has Python. System-only PATH; extracted Python used, not host Python. Offline flag disables launcher downloads, not OS network access. Script is not code-signed and may be restricted by Windows policy. Trusted directory and exclusive control required; no hostile concurrent modification protection. Synthetic demonstration only. No production sandbox or current patch status claim."
+}

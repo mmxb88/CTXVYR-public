@@ -26,3 +26,9 @@ The follow-up uses the official [Python 3.13.17 release](https://www.python.org/
 ### Distribution decision
 
 The archive includes Python's LICENSE.txt and additional third-party notice candidates (46 file paths, including pip and Tk). Preserve upstream bytes and notices. This is a filename/hash inventory, not legal clearance or a full SBOM. [PSF license and incorporated components](https://docs.python.org/3.13/license.html), [Tcl/Tk licensing](https://www.tcl-lang.org/about/support.html), and [Microsoft C++ redistribution terms](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) require component-specific review before CTXVYR republishes a runtime. No third-party binary has been published in this step. Prefer a consent-based first-launch download directly from python.org with exact pinned digest, original notices and a local runtime launcher, rather than rehosting Microsoft or other third-party files. Keep the existing Quick Demo available. Test on a clean desktop Windows host without installed Python before claiming autonomous desktop compatibility.
+
+## Consent-based first launch
+
+[Bootstrap script and guide](bootstrap/README.md) · [Evidence](bootstrap/bootstrap-evidence.json) · [Native run](https://github.com/mmxb88/CTXVYR-public/actions/runs/47762407795).
+
+Five scenarios passed on Windows Server 2025: empty offline cache, declined consent, authorized first launch, offline execution of three real synthetic GUI modes, and corrupt cache refusal. The script downloads exact upstream Python and the existing Quick Demo, verifies size and SHA-256, extracts both into a new work directory per launch, and cleans it afterward. It does not redistribute Python or change execution policies. This is an experimental PowerShell entry point, not an unsigned-policy workaround, clean desktop certification or double-click launcher. The existing Quick Demo remains unchanged.
