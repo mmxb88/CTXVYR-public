@@ -1,0 +1,33 @@
+name: R192 original router through authenticated job-admitted worker
+'on':
+  push:
+    branches: [review/r192-windows-integrated-router]
+    paths: ['.github/workflows/r192-windows-integrated-router.yml']
+permissions: {}
+jobs:
+  native:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Real original engine operations through native supervisor
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $p = Get-ChildItem (Join-Path $env:RUNNER_TOOL_CACHE 'Python') -Directory | Where-Object { $_.Name -match '^3\.13\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64\python.exe')) } | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (!$p) { throw 'Native CPython 3.13 x64 not preinstalled' }
+          $python = Join-Path $p.FullName 'x64\python.exe'
+          $work = Join-Path $env:RUNNER_TEMP ('r192-integrated-router-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          Invoke-WebRequest -Uri "https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip" -OutFile R192.zip
+          if ((Get-FileHash -Algorithm SHA256 R192.zip).Hash -ne '4EDDD6B22ED595B226138B8F592C70ABEBCF4B4510D4DB0F45E357B12985DBA6') { throw 'archive mismatch' }
+          foreach ($name in @('windows_path_policy.py','windows_handle_probe.py','windows_acl_probe.py','windows_acl_policy.py','windows_identity.py','windows_named_pipe.py','windows_ipc_frame.py','windows_framed_pipe.py','windows_session_supervisor.py','windows_job_object.py','test_real_router_r192.py','windows_router_launcher.py','windows_router_worker.py','test_windows_router_worker.py')) {
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/experimental/windows-native-r192/$name" -OutFile $name
+            Write-Output "$name $((Get-FileHash -Algorithm SHA256 $name).Hash)"
+          }
+          & $python -E -s -B -c 'import platform,sys; assert sys.platform=="win32" and sys.version_info[:2]==(3,13) and sys.maxsize>2**32; print(platform.platform(),sys.version)'
+          if ($LASTEXITCODE -ne 0) { throw 'wrong target' }
+          & $python -E -s -B -m unittest -v test_windows_router_worker
+          if ($LASTEXITCODE -ne 0) { throw 'native test failed' }
