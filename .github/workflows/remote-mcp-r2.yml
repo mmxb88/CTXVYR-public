@@ -1,0 +1,30 @@
+name: CTXVYR R2 authenticated MCP synthetic isolation
+'on':
+  push:
+    branches: [review/remote-mcp-r2-auth]
+    paths: ['.github/workflows/remote-mcp-r2.yml','experimental/remote-mcp-r2/**']
+permissions: {}
+jobs:
+  test:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Exact engine, pinned versions, real HTTP authentication tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          for name in bridge.py auth_gate.py test_auth_http.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r2/$name" -o "$name"
+          done
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/aba92c187d34db487d66de0c710a400153df2858/experimental/remote-mcp-r1/observed-dependencies.txt" -o versions.txt
+          sha256sum bridge.py auth_gate.py test_auth_http.py versions.txt
+          python3 -m venv venv
+          P="$work/venv/bin/python"
+          printf '%s\n' 'ctxvyr==0.1.0a6.post1 --hash=sha256:4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a' > engine.txt
+          "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r engine.txt
+          "$P" -m pip install --only-binary=:all: -r versions.txt
+          "$P" -m pip check
+          "$P" -B test_auth_http.py

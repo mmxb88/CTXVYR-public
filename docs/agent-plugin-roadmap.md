@@ -31,3 +31,7 @@ See the [integration matrix](agent-platform-matrix.md) for Google Gemini and Chi
 - MCP: https://py.sdk.modelcontextprotocol.io/run/authorization/
 
 Current work: [R1 loopback Streamable HTTP proof](../experimental/remote-mcp-r1/README.md) passed four tests against the original engine. Public deployment, authentication, user/project isolation, provider clients and directory review remain pending. The existing public software remains free under its existing license. Hosting and future commercial service terms are separate decisions.
+
+### R2 qualification (2026-12-07)
+
+[Authenticated synthetic loopback](../experimental/remote-mcp-r2/README.md): 13 tests passed, two concurrent fixed subjects and eight successful original engine calls. Signed bearer validation is a test resource-server gate, not OAuth login or persistent tenant isolation. Public deployment remains blocked pending production authorization, dependency admission and operational controls.

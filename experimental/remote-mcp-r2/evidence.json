@@ -1,0 +1,27 @@
+{
+  "status": "passed_synthetic_signed_bearer_loopback",
+  "run_id": 47767411194,
+  "job_id": 146455683732,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47767411194",
+  "test_commit": "f12ebb85ef5056b90119bbfd276567022c3c870f",
+  "engine": "0.1.0a6.post1",
+  "mcp_sdk": "1.30.0",
+  "tests_passed": 13,
+  "tests_failed": 0,
+  "seconds": 1.369,
+  "synthetic_subjects": 2,
+  "successful_original_engine_calls": 8,
+  "concurrent_subject_reads_tested": true,
+  "subject_selected_by_verified_token": true,
+  "cross_project_argument_refused": true,
+  "ed25519_signature_tested": true,
+  "issuer_audience_scope_lifetime_checks_tested": true,
+  "fixture_revocation_tested": true,
+  "source_sha256": {
+    "bridge.py": "9da17987e543d86d34c6c71c9cb08e2a6de6664b58fa2ab9e0efae6feec45abc",
+    "auth_gate.py": "fa75f498f96182642078e6d03f47a9009404f402286d8ca54bda0c698b475172",
+    "test_auth_http.py": "1d2ca390803342394b87fff363cbe23d6f81d4d02cf05bd8e494a76d981d9272",
+    "versions.txt": "86e18662f77abf9535ec4a36be281eeb19c7ad14c0a36b7f5f970feb14f5afe5"
+  },
+  "limitations": "Loopback HTTP only; test issuer and generated key pair, no real OAuth authorization server, discovery, login, PKCE, refresh, live revocation or key rotation. Two fixed synthetic fixtures, no persistent tenant database or real user data. Revocation is a single test identifier, not a production registry. No real provider client, HTTPS deployment or app listing. Dependency versions pinned, transitive hashes not yet locked. Cancellation-aware admission change is implemented but cancellation, overload and shutdown have not been independently exercised. No claim of production isolation or security certification."
+}

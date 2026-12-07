@@ -1,0 +1,23 @@
+2026-12-07T06:53:47.0578875Z 9da17987e543d86d34c6c71c9cb08e2a6de6664b58fa2ab9e0efae6feec45abc  bridge.py
+2026-12-07T06:53:47.0580772Z fa75f498f96182642078e6d03f47a9009404f402286d8ca54bda0c698b475172  auth_gate.py
+2026-12-07T06:53:47.0582599Z 1d2ca390803342394b87fff363cbe23d6f81d4d02cf05bd8e494a76d981d9272  test_auth_http.py
+2026-12-07T06:53:47.0584504Z 86e18662f77abf9535ec4a36be281eeb19c7ad14c0a36b7f5f970feb14f5afe5  versions.txt
+2026-12-07T06:53:57.5020580Z No broken requirements found.
+2026-12-07T06:53:58.4755769Z INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+2026-12-07T06:53:59.0056217Z ISOLATED_REAL_TOOLS bob
+2026-12-07T06:53:59.0058758Z ISOLATED_REAL_TOOLS alice
+2026-12-07T06:53:59.0067628Z test_concurrent_identity_and_tools (__main__.AuthHTTP.test_concurrent_identity_and_tools) ... ok
+2026-12-07T06:53:59.0240946Z test_expired (__main__.AuthHTTP.test_expired) ... ok
+2026-12-07T06:53:59.0410170Z test_forged_signature (__main__.AuthHTTP.test_forged_signature) ... ok
+2026-12-07T06:53:59.0582036Z test_future (__main__.AuthHTTP.test_future) ... ok
+2026-12-07T06:53:59.0757342Z test_host (__main__.AuthHTTP.test_host) ... WARNING:mcp.server.transport_security:Invalid Host header: untrusted.example
+2026-12-07T06:53:59.0941704Z test_lifetime (__main__.AuthHTTP.test_lifetime) ... ok
+2026-12-07T06:53:59.1114026Z test_missing_token (__main__.AuthHTTP.test_missing_token) ... ok
+2026-12-07T06:53:59.1291914Z test_revoked_fixture (__main__.AuthHTTP.test_revoked_fixture) ... ok
+2026-12-07T06:53:59.1468284Z test_scope (__main__.AuthHTTP.test_scope) ... ok
+2026-12-07T06:53:59.1648408Z test_unknown_subject (__main__.AuthHTTP.test_unknown_subject) ... ok
+2026-12-07T06:53:59.1892247Z test_wrong_audience (__main__.AuthHTTP.test_wrong_audience) ... ok
+2026-12-07T06:53:59.2062382Z test_wrong_client (__main__.AuthHTTP.test_wrong_client) ... ok
+2026-12-07T06:53:59.2230614Z test_wrong_issuer (__main__.AuthHTTP.test_wrong_issuer) ... ok
+2026-12-07T06:53:59.3870075Z Ran 13 tests in 1.369s
+2026-12-07T06:53:59.3870468Z OK
