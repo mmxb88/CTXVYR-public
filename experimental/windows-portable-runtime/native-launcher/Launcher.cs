@@ -43,15 +43,32 @@ namespace Ctxvyr {
     s.Position=0;return s;
    }catch{s.Dispose();throw;}
   }
+  public static string NetworkDiagnostic(string host,Exception error){
+   string result="HTTPS "+host;
+   for(Exception e=error;e!=null;e=e.InnerException){
+    result+=" | "+e.GetType().Name+" (0x"+e.HResult.ToString("X8")+")";
+    var web=e as WebException;
+    if(web!=null)result+=": "+web.Status;
+    var socket=e as System.Net.Sockets.SocketException;
+    if(socket!=null)result+=": "+socket.SocketErrorCode;
+   }
+   return result;
+  }
+  public static void ConfigureNetwork(){
+   // Local process setting only. Require TLS 1.2 for the fixed endpoints;
+   // no legacy protocol fallback or certificate-validation override.
+   ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
+  }
   static void Download(Spec spec,string path,Action<string> report){
    string temp=path+".partial-"+Guid.NewGuid().ToString("N");
    try{
+    ConfigureNetwork();
     report("DOWNLOAD "+spec.Name);
     using(var handler=new HttpClientHandler{AllowAutoRedirect=false})
     using(var client=new HttpClient(handler))
     using(var cancel=new CancellationTokenSource(TimeSpan.FromSeconds(120)))
     using(var response=client.GetAsync(spec.Url,HttpCompletionOption.ResponseHeadersRead,cancel.Token).GetAwaiter().GetResult()){
-     if(response.StatusCode!=HttpStatusCode.OK || (response.Content.Headers.ContentLength.HasValue && response.Content.Headers.ContentLength.Value!=spec.Size))throw new IOException("Unexpected download response.");
+     if(response.StatusCode!=HttpStatusCode.OK || (response.Content.Headers.ContentLength.HasValue && response.Content.Headers.ContentLength.Value!=spec.Size))throw new IOException("Unexpected HTTP response from "+new Uri(spec.Url).Host+" (status "+(int)response.StatusCode+").");
      using(var input=response.Content.ReadAsStreamAsync().GetAwaiter().GetResult())
      using(var output=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
       byte[] buffer=new byte[65536];long total=0;int n;
@@ -63,7 +80,10 @@ namespace Ctxvyr {
     }
     using(Verified(temp,spec)){}
     File.Move(temp,path);
-   }finally{if(File.Exists(temp))File.Delete(temp);}
+   }catch(HttpRequestException e){throw new IOException(NetworkDiagnostic(new Uri(spec.Url).Host,e),e);}
+   catch(OperationCanceledException e){throw new IOException(NetworkDiagnostic(new Uri(spec.Url).Host,e),e);}
+   catch(WebException e){throw new IOException(NetworkDiagnostic(new Uri(spec.Url).Host,e),e);}
+   finally{if(File.Exists(temp))File.Delete(temp);}
   }
   public bool NeedsDownload(){
    Ordinary(root,true);
@@ -162,7 +182,7 @@ finally:
   public readonly ProgressBar Progress=new ProgressBar();
   readonly Bootstrap bootstrap;bool busy;
   public LauncherForm(Bootstrap b){
-   bootstrap=b;Text="CTXVYR | Windows Quick Demo";ClientSize=new Size(620,275);MinimumSize=new Size(636,314);
+   bootstrap=b;Text="CTXVYR | Windows Quick Demo - network fix 1";ClientSize=new Size(620,275);MinimumSize=new Size(636,314);
    Font=new Font("Segoe UI",10);BackColor=Color.White;
    var title=new Label{Text="CTXVYR",Font=new Font("Segoe UI",24,FontStyle.Bold),Location=new Point(24,18),AutoSize=true,ForeColor=Color.FromArgb(30,42,54)};
    Language.Items.AddRange(new object[]{"Français","English"});Language.DropDownStyle=ComboBoxStyle.DropDownList;Language.Location=new Point(450,24);Language.Width=145;
@@ -194,7 +214,7 @@ finally:
     Status.Text=fr?"Préparation et lancement...":"Preparing and launching...";
     await Task.Run(()=>bootstrap.Run(consent,offline,fr?"fr":"en","gui",s=>{}));
     Status.Text=fr?"Démonstration terminée.":"Demonstration closed.";
-   }catch(Exception e){Status.Text=fr?"Échec ou refus.":"Failed or refused.";MessageBox.Show(this,e.Message,"CTXVYR",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+   }catch(Exception e){Status.Text=fr?"Échec ou refus.":"Failed or refused.";MessageBox.Show(this,e.Message+"\n\n"+(fr?"Si le téléchargement échoue, consultez le guide GitHub pour préparer le cache manuellement.":"If downloads fail, see the GitHub guide for manual cache preparation."),"CTXVYR",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
    finally{busy=false;Progress.Style=ProgressBarStyle.Blocks;StartButton.Enabled=OfflineButton.Enabled=Language.Enabled=true;}
   }
  }

@@ -1,0 +1,23 @@
+{
+  "status": "network_compatibility_candidate_passed_ci",
+  "run_id": 47764744735,
+  "job_id": 146447215616,
+  "test_commit": "f13d57f6d3752aec0e06a1b2185f72fe67c9e635",
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47764744735",
+  "exe_sha256": "92c5c869c32c76ee1a131cf974074751fa482b5d8f10bd31f3d1e84ab8482ab5",
+  "exe_bytes": 24576,
+  "source_sha256": {
+    "Launcher.cs": "e479e934fbf491155586bb41ba82e347c4a95bdb73de352227952b193d4d5dec",
+    "Tests.cs": "b3e8436565f5f8dabcb6d7bce83ece63238045bcbfa3f42028f44142c471f957"
+  },
+  "passed_scenarios": 6,
+  "real_worker_modes": 3,
+  "tls12_explicit_process_scope": true,
+  "certificate_validation_unchanged": true,
+  "sanitized_nested_diagnostic_unit_tested": true,
+  "real_downloads_tested": true,
+  "original_desktop_failure_reproduced": false,
+  "desktop_resolution_verified": false,
+  "previous_release": "797595b9d4ada123178827dd0eaed94cbf3074b7",
+  "limitations": "Reported Windows desktop HTTP request failure is generic; TLS is a hypothesis, not a confirmed diagnosis. Explicit TLS 1.2 avoids legacy defaults in this .NET Framework launcher for these fixed endpoints; no OS/registry changes, no insecure fallback, no certificate bypass. Tests on hosted Windows Server 2025, not reporting PC. The new endpoint/status diagnostic is tested synthetically; actual desktop error pending. Original runtime, hashes, and consent gates unchanged. Unsigned EXE. Manual cache route uses identical verified archives."
+}

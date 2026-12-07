@@ -10,6 +10,11 @@ class Tests {
   string root=AppDomain.CurrentDomain.BaseDirectory;
   var b=new Bootstrap(root);var events=new System.Collections.Generic.List<string>();Action<string> report=s=>{events.Add(s);Console.WriteLine(s);};
   try{
+   Bootstrap.ConfigureNetwork();
+   Require(System.Net.ServicePointManager.SecurityProtocol==System.Net.SecurityProtocolType.Tls12,"TLS 1.2 only");
+   string diagnostic=Bootstrap.NetworkDiagnostic("www.python.org",new System.Net.Http.HttpRequestException("hidden message",new System.Net.WebException("hidden proxy credential",System.Net.WebExceptionStatus.TrustFailure)));
+   Require(diagnostic.Contains("www.python.org")&&diagnostic.Contains("TrustFailure")&&!diagnostic.Contains("hidden"),"safe diagnostic");
+   Console.WriteLine("PASS TLS 1.2 and sanitized nested diagnostic");
    Refused(()=>b.Run(false,true,"fr","check",report),"Offline cache incomplete");
    Refused(()=>b.Run(false,false,"fr","check",report),"Consent absent");
    Require(!Directory.Exists(Path.Combine(root,"cache"))&&events.Count==0,"No cache/no downloads before consent");
