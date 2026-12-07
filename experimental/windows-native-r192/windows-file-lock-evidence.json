@@ -1,0 +1,29 @@
+{
+  "scope": "Native one-byte exclusive nonblocking NTFS range lock on existing disposable files; cooperating process exclusion and release after normal and abrupt process termination.",
+  "status": "passed",
+  "run_id": 47734727443,
+  "job_id": 146351986983,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47734727443",
+  "test_commit": "d0488a139a5b2302e8cfc6e4a62a2317f1ae449e",
+  "runner": "Windows Server 2025 10.0.26100 x64",
+  "python": "CPython 3.13.17 AMD64",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.365,
+  "sha256": {
+    "windows_path_policy_py": "b267f86eab2ccc6d9c52f19a46eea7baa49b1373364422b6026c1d97af6aaa25",
+    "windows_handle_probe_py": "a8312d89ccd1d94ed20b4a38b8289fa69b104c8e4631ff88da182388219ede5e",
+    "windows_file_lock_py": "52aa354d69d5790ae45fb10f21049440abf897647324f91ac96a5fa2f0095ed6",
+    "test_windows_file_lock_py": "9dd202c1471051caae6df432c036b52abea6d1a029865e109e20bca7434c04b6"
+  },
+  "native_lock_tested": true,
+  "process_exclusion_tested": true,
+  "abrupt_termination_release_tested": true,
+  "filesystem_trust_verified": false,
+  "owner_acl_verified": false,
+  "race_free_open_verified": false,
+  "posix_flock_equivalent": false,
+  "installation_verified": false,
+  "limitations": "Existing ordinary NTFS file, fixed byte range, trusted quiescent path. No proof of ancestor trust, trusted principal, ACL policy composition, file replacement under hostile concurrency, memory-mapped access exclusion, general POSIX flock equivalence, product integration, or Windows 10 compatibility."
+}

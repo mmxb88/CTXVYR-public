@@ -1,0 +1,15 @@
+2026-12-07T02:18:45.4538864Z windows_path_policy.py B267F86EAB2CCC6D9C52F19A46EEA7BAA49B1373364422B6026C1D97AF6AAA25
+2026-12-07T02:18:45.5908982Z windows_handle_probe.py A8312D89CCD1D94ED20B4A38B8289FA69B104C8E4631FF88DA182388219EDE5E
+2026-12-07T02:18:45.7159519Z windows_file_lock.py 52AA354D69D5790AE45FB10F21049440ABF897647324F91AC96A5FA2F0095ED6
+2026-12-07T02:18:45.8839999Z test_windows_file_lock.py 9DD202C1471051CAAE6DF432C036B52ABEA6D1A029865E109E20BCA7434C04B6
+2026-12-07T02:18:46.6123424Z Windows-2025Server-10.0.26100-SP0 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2026-12-07T02:18:47.0404796Z test_acquire_release_empty (test_windows_file_lock.NativeLock.test_acquire_release_empty) ... ok
+2026-12-07T02:18:47.0418068Z test_directory_refused (test_windows_file_lock.NativeLock.test_directory_refused) ... ok
+2026-12-07T02:18:47.0472187Z test_hardlink_refused (test_windows_file_lock.NativeLock.test_hardlink_refused) ... ok
+2026-12-07T02:18:47.0996600Z test_independent_file (test_windows_file_lock.NativeLock.test_independent_file) ... ok
+2026-12-07T02:18:47.1092105Z test_missing_not_created (test_windows_file_lock.NativeLock.test_missing_not_created) ... ok
+2026-12-07T02:18:47.1830985Z test_process_death_releases (test_windows_file_lock.NativeLock.test_process_death_releases) ... ok
+2026-12-07T02:18:47.2360677Z test_release_after_exception (test_windows_file_lock.NativeLock.test_release_after_exception) ... ok
+2026-12-07T02:18:47.3424585Z test_two_process_exclusion (test_windows_file_lock.NativeLock.test_two_process_exclusion) ... ok
+2026-12-07T02:18:47.4238337Z Ran 8 tests in 0.365s
+2026-12-07T02:18:47.4238703Z OK
