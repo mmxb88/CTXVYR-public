@@ -30,4 +30,4 @@ See the [integration matrix](agent-platform-matrix.md) for Google Gemini and Chi
 - Claude: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
 - MCP: https://py.sdk.modelcontextprotocol.io/run/authorization/
 
-Current work: remote transport design and admission, not yet deployed, submitted or approved. The existing public software remains free under its existing license. Hosting and future commercial service terms are separate decisions.
+Current work: [R1 loopback Streamable HTTP proof](../experimental/remote-mcp-r1/README.md) passed four tests against the original engine. Public deployment, authentication, user/project isolation, provider clients and directory review remain pending. The existing public software remains free under its existing license. Hosting and future commercial service terms are separate decisions.

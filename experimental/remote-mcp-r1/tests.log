@@ -1,0 +1,16 @@
+2026-12-07T06:49:46.2579767Z a8ac5b36cb2f22a32e8956c125e31b9c754d53b75cf2005397de3a147d658c4e  bridge.py
+2026-12-07T06:49:46.2580639Z 0c482a9c88733578683cad9278e29a8108204a2fe8535615bc191327d8bbe633  test_http.py
+2026-12-07T06:49:55.1553544Z No broken requirements found.
+2026-12-07T06:49:56.1587024Z INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+2026-12-07T06:49:56.2333377Z test_bad_host (__main__.HTTP.test_bad_host) ... WARNING:mcp.server.transport_security:Invalid Host header: untrusted.example
+2026-12-07T06:49:56.2473654Z test_body_limit (__main__.HTTP.test_body_limit) ... ok
+2026-12-07T06:49:56.2821329Z test_client_and_tools (__main__.HTTP.test_client_and_tools) ... /usr/lib/python3.12/contextlib.py:105: DeprecationWarning: Use `streamable_http_client` instead.
+2026-12-07T06:49:56.3082722Z MCP_PROTOCOL 2025-11-25
+2026-12-07T06:49:56.3890943Z REAL_HTTP_TOOL describe
+2026-12-07T06:49:56.4625085Z REAL_HTTP_TOOL lookup
+2026-12-07T06:49:56.5342861Z REAL_HTTP_TOOL audit
+2026-12-07T06:49:56.6047473Z REAL_HTTP_TOOL inspect
+2026-12-07T06:49:56.6148908Z HTTP_REFUSALS 4
+2026-12-07T06:49:56.6842917Z test_expired_critical_original (__main__.HTTP.test_expired_critical_original) ... ok
+2026-12-07T06:49:56.8986605Z Ran 4 tests in 1.047s
+2026-12-07T06:49:56.8987084Z OK

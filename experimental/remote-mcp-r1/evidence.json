@@ -1,0 +1,34 @@
+{
+  "status": "passed_loopback_synthetic_only",
+  "test_commit": "60983d5e83a6872fa8deb0375585229c2ca6c46c",
+  "run_id": 47766863147,
+  "job_id": 146453942041,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47766863147",
+  "engine_version": "0.1.0a6.post1",
+  "engine_sha256": "4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a",
+  "mcp_sdk": "1.30.0",
+  "negotiated_protocol": "2025-11-25",
+  "test_count": 4,
+  "failures": 0,
+  "seconds": 1.047,
+  "real_http_tools": [
+    "describe",
+    "lookup",
+    "audit",
+    "inspect"
+  ],
+  "invalid_tool_requests_refused": 4,
+  "invalid_host_refused": true,
+  "oversized_body_refused": true,
+  "expired_critical_refusal_tested_direct_backend": true,
+  "journal_digest_checked": true,
+  "actual_provider_client_tested": false,
+  "public_https_deployed": false,
+  "oauth_implemented": false,
+  "tenant_isolation_tested": false,
+  "source_sha256": {
+    "bridge.py": "a8ac5b36cb2f22a32e8956c125e31b9c754d53b75cf2005397de3a147d658c4e",
+    "test_http.py": "0c482a9c88733578683cad9278e29a8108204a2fe8535615bc191327d8bbe633"
+  },
+  "limitations": "Synthetic journals only, bound to loopback, no model calls. Dependency versions recorded but SDK dependencies not yet hash-pinned. Cancellation and overload not qualified; semaphore may release on coroutine cancellation before worker thread exits. No production data, OAuth, external HTTPS or provider approval. Client deprecated alias emitted a warning."
+}
