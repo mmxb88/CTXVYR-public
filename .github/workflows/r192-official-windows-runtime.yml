@@ -2,7 +2,7 @@ name: R192 official Windows runtime archive provenance and execution
 'on':
   push:
     branches: [review/r192-official-windows-runtime]
-    paths: ['.github/workflows/r192-official-windows-runtime.yml']
+    paths: ['.github/workflows/r192-official-windows-runtime.yml', 'experimental/windows-portable-runtime/stage_official_runtime.py']
 permissions: {}
 jobs:
   native:

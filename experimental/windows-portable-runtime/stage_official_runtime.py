@@ -11,7 +11,7 @@ import zipfile
 import stat
 
 URL='https://www.python.org/ftp/python/3.13.17/python-3.13.17-amd64.zip'
-MANIFEST='dda9bc720d8d1aaa612f6ae5b7da925b86dd8f8b20ef0560e3550ca8d003db'
+MANIFEST='dda9bc720d8d1aaa612f6ae5b8b7da925b86dd8f8b20ef0560e3550ca8d003db'
 DIGEST='b26ca4b4ee51e157836049934d2b8eabd55939be296f3130254251b6df96ec2f'
 
 def sha(data):return hashlib.sha256(data).hexdigest()
