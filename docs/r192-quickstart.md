@@ -62,6 +62,12 @@ Use --cache /absolute/trusted-cache instead of --download for the exact offline 
 
 Douze tests locaux d'orchestration avec composants simulés ont réussi. L'exécution intégrale sur l'archive réelle reste à valider. L'assistant ne procède pas à une installation privilégiée. [Evidence](../dist/r192-distribution/evidence/prepare-assistant-r192-tests.log).
 
+### Experimental graphical preparation / Préparation graphique expérimentale
+
+The [Tk graphical front end](../dist/r192-distribution/gui_prepare_r192.py) uses the preparation assistant and its three sibling helpers from the same trusted revision. Review all five files and run `python3.13 -B gui_prepare_r192.py` as an unprivileged Linux user with a working Tk display. Enter absolute archive, new workspace and optional cache paths. Offline cache is the default; online PyPI retrieval requires explicit confirmation. The activity indicator is indeterminate; completed stages appear only when the subprocess returns. Closing through the window manager is refused while preparation is active. The interface never elevates privileges or installs the kit. It is currently English-only.
+
+Les 12 tests locaux comprennent quatre tests de vrais widgets Tk sous Xvfb avec un moteur de préparation simulé. Aucun téléchargement ni installation réelle n'a été effectué. L'interface reste expérimentale. [Test log](../dist/r192-distribution/evidence/gui-prepare-r192-tests.log).
+
 ## 4. Operator-controlled installation / Installation contrôlée
 
 This is not a one-command installer for a personal host. The original installer requires a trusted operator, a root-controlled kit directory and the dedicated Linux identities described in the reconstructed kit's `R192-README.md`. Verify the complete original manifest before handing off. Follow that guide in a disposable isolated Linux environment; do not run privileged installation from a mutable user directory. Do not disable ownership or isolation checks.

@@ -1,0 +1,15 @@
+{
+  "scope": "8 logic tests and 4 native Tk widget tests under Xvfb; preparation runner mocked for widget tests; no real archive, download or installation",
+  "python": "3.13.5",
+  "tcl": "8.6",
+  "command": "xvfb-run -a -s '-screen 0 1024x768x24 -nolisten tcp' python -B -m unittest -v test_gui_prepare_r192",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.262,
+  "sha256": {
+    "gui_prepare_r192.py": "ac6e13e2b21f2438e1f8947227726f1f5be42967f042c784ccfe871a6a3c8b51",
+    "test_gui_prepare_r192.py": "8c37a6d4935d04573e4819e6f78b6eec81a0313978e9473221c8295bbb6d0efd",
+    "gui-prepare-r192-tests.log": "33c013a8fca5d6ef87e0e675cc1908275b2a1401ffb76ccbe3f024d431ccfde5"
+  }
+}

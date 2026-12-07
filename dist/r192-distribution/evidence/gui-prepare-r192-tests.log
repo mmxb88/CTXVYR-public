@@ -1,0 +1,17 @@
+test_bad_report (test_gui_prepare_r192.Logic.test_bad_report) ... ok
+test_cache (test_gui_prepare_r192.Logic.test_cache) ... ok
+test_download (test_gui_prepare_r192.Logic.test_download) ... ok
+test_failure_exit (test_gui_prepare_r192.Logic.test_failure_exit) ... ok
+test_partial_report (test_gui_prepare_r192.Logic.test_partial_report) ... ok
+test_relative (test_gui_prepare_r192.Logic.test_relative) ... ok
+test_success (test_gui_prepare_r192.Logic.test_success) ... ok
+test_wrong_count (test_gui_prepare_r192.Logic.test_wrong_count) ... ok
+test_cache_widget_flow (test_gui_prepare_r192.Widgets.test_cache_widget_flow) ... ok
+test_close_while_busy (test_gui_prepare_r192.Widgets.test_close_while_busy) ... ok
+test_download_declined (test_gui_prepare_r192.Widgets.test_download_declined) ... ok
+test_invalid_path (test_gui_prepare_r192.Widgets.test_invalid_path) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.262s
+
+OK
