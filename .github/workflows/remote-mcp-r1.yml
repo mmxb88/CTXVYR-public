@@ -1,0 +1,30 @@
+name: CTXVYR R1 Streamable HTTP synthetic proof
+'on':
+  push:
+    branches: [review/remote-mcp-r1]
+    paths: ['.github/workflows/remote-mcp-r1.yml','experimental/remote-mcp-r1/**']
+permissions: {}
+jobs:
+  test:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Exact engine and official SDK loopback HTTP
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          for name in bridge.py test_http.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r1/$name" -o "$name"
+          done
+          sha256sum bridge.py test_http.py
+          python3 -m venv venv
+          P="$work/venv/bin/python"
+          printf '%s\n' 'ctxvyr==0.1.0a6.post1 --hash=sha256:4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a' > engine.txt
+          "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r engine.txt
+          "$P" -m pip install --only-binary=:all: 'mcp==1.30.0'
+          "$P" -m pip check
+          "$P" -m pip freeze
+          "$P" -B test_http.py

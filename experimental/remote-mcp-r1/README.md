@@ -1,0 +1,3 @@
+# Remote MCP R1 — loopback candidate
+
+First implementation of a Streamable HTTP bridge using the exact public CTXVYR a6.post1 engine and official Python MCP SDK 1.30.0. Four read-only tools invoke the original stdio server against a fresh fixed synthetic journal per call. Main SQLite digest checked before/after. No arbitrary journal paths or real user data. Bind loopback only; **not a hosted endpoint**, OAuth implementation, cross-tenant proof or directory submission. The HTTP body and CLI duration are bounded; two active calls are configured, cancellation and overload behavior require further testing. SDK transitive dependencies are not yet hash-locked. No model API calls. Original distributions unchanged. CI candidate: validation pending until actual logs reviewed.
