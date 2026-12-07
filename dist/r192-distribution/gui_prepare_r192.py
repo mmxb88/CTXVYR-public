@@ -1,4 +1,5 @@
 """Tk front end for the trusted R192 preparation assistant; never installs."""
+import argparse
 import json
 import os
 import queue
@@ -11,6 +12,33 @@ from tkinter import filedialog, messagebox, ttk
 
 STAGES = ('diagnostics', 'paths', 'archive_verification', 'extraction',
           'layout', 'dependency_preparation', 'final_inventory')
+
+
+FR = {
+    "Select absolute paths and a valid preparation mode.": "Sélectionnez des chemins absolus et un mode de préparation valide.",
+    "Select the verified archive and a fresh workspace.": "Sélectionnez l’archive vérifiée et un nouvel espace de travail.",
+    "CTXVYR R192 — Preparation only": "CTXVYR R192 — Préparation uniquement",
+    "Archive ZIP": "Archive ZIP",
+    "New workspace": "Nouvel espace de travail",
+    "Wheel cache": "Cache des dépendances",
+    "Browse ZIP": "Parcourir",
+    "Exact offline cache": "Cache local exact",
+    "Official PyPI (network)": "PyPI officiel (réseau)",
+    "Prepare kit": "Préparer le kit",
+    "ZIP archives": "Archives ZIP",
+    "Network permission": "Autorisation réseau",
+    "Download the pinned wheels from official PyPI?": "Télécharger les dépendances épinglées depuis PyPI officiel ?",
+    "Download declined. Nothing started.": "Téléchargement refusé. Aucune opération lancée.",
+    "Preparation running. Completed stages will appear when it finishes.": "Préparation en cours. Les étapes terminées apparaîtront à la fin.",
+    "Kit prepared; installation NOT performed.": "Kit préparé ; installation NON effectuée.",
+    "Preparation not verified. Inspect and discard incomplete output before retrying.": "Préparation non vérifiée. Inspectez et écartez les fichiers incomplets avant de réessayer.",
+    "Preparation running. Wait for the result before closing.": "Préparation en cours. Attendez le résultat avant de fermer.",
+    "Unprivileged Linux required.": "Linux sans privilèges administrateur requis."
+}
+
+
+def translate(language, message):
+    return FR.get(message, message) if language == 'fr' else message
 
 
 def command(archive, workspace, mode, cache, helper):
@@ -49,22 +77,24 @@ def execute(args):
 
 
 class App:
-    def __init__(self, root, runner=execute, confirm=messagebox.askyesno):
+    def __init__(self, root, runner=execute, confirm=messagebox.askyesno, language="en"):
+        self.language = language
+        self.tr = lambda message: translate(language, message)
         self.root, self.runner, self.confirm = root, runner, confirm
         self.busy = False
         self.results = queue.Queue()
         self.archive, self.workspace, self.cache = (tk.StringVar(root) for _ in range(3))
         self.mode = tk.StringVar(root, 'cache')
-        self.status = tk.StringVar(root, 'Select the verified archive and a fresh workspace.')
-        root.title('CTXVYR R192 — Preparation only')
+        self.status = tk.StringVar(root, self.tr('Select the verified archive and a fresh workspace.'))
+        root.title(self.tr('CTXVYR R192 — Preparation only'))
         root.columnconfigure(1, weight=1)
-        for i, (label, var) in enumerate((('Archive ZIP', self.archive), ('New workspace', self.workspace), ('Wheel cache', self.cache))):
+        for i, (label, var) in enumerate(((self.tr('Archive ZIP'), self.archive), (self.tr('New workspace'), self.workspace), (self.tr('Wheel cache'), self.cache))):
             ttk.Label(root, text=label).grid(row=i, column=0, padx=8, pady=5, sticky='w')
             ttk.Entry(root, textvariable=var, width=55).grid(row=i, column=1, padx=8, sticky='ew')
-        ttk.Button(root, text='Browse ZIP', command=self.browse).grid(row=0, column=2, padx=8)
-        ttk.Radiobutton(root, text='Exact offline cache', variable=self.mode, value='cache').grid(row=3, column=0, sticky='w')
-        ttk.Radiobutton(root, text='Official PyPI (network)', variable=self.mode, value='download').grid(row=3, column=1, sticky='w')
-        self.start = ttk.Button(root, text='Prepare kit', command=self.launch)
+        ttk.Button(root, text=self.tr('Browse ZIP'), command=self.browse).grid(row=0, column=2, padx=8)
+        ttk.Radiobutton(root, text=self.tr('Exact offline cache'), variable=self.mode, value='cache').grid(row=3, column=0, sticky='w')
+        ttk.Radiobutton(root, text=self.tr('Official PyPI (network)'), variable=self.mode, value='download').grid(row=3, column=1, sticky='w')
+        self.start = ttk.Button(root, text=self.tr('Prepare kit'), command=self.launch)
         self.start.grid(row=4, column=0, padx=8, pady=8)
         self.progress = ttk.Progressbar(root, mode='indeterminate')
         self.progress.grid(row=4, column=1, sticky='ew', padx=8)
@@ -75,7 +105,7 @@ class App:
         root.protocol('WM_DELETE_WINDOW', self.close)
 
     def browse(self):
-        path = filedialog.askopenfilename(filetypes=[('ZIP archives', '*.zip')])
+        path = filedialog.askopenfilename(filetypes=[(self.tr('ZIP archives'), '*.zip')])
         if path:
             self.archive.set(path)
 
@@ -86,15 +116,15 @@ class App:
             args = command(self.archive.get(), self.workspace.get(), self.mode.get(), self.cache.get(),
                            Path(__file__).resolve().with_name('prepare_assistant_r192.py'))
         except ValueError as exc:
-            self.status.set(str(exc))
+            self.status.set(self.tr(str(exc)))
             return
-        if self.mode.get() == 'download' and not self.confirm('Network permission', 'Download the pinned wheels from official PyPI?'):
-            self.status.set('Download declined. Nothing started.')
+        if self.mode.get() == 'download' and not self.confirm(self.tr('Network permission'), self.tr('Download the pinned wheels from official PyPI?')):
+            self.status.set(self.tr('Download declined. Nothing started.'))
             return
         self.busy = True
         self.start.state(['disabled'])
         self.progress.start(100)
-        self.status.set('Preparation running. Completed stages will appear when it finishes.')
+        self.status.set(self.tr('Preparation running. Completed stages will appear when it finishes.'))
         self.show({})
         threading.Thread(target=self.work, args=(args,), daemon=True).start()
         self.root.after(50, self.poll)
@@ -115,8 +145,8 @@ class App:
         self.progress.stop()
         self.start.state(['!disabled'])
         self.show(result)
-        self.status.set('Kit prepared; installation NOT performed.' if result['ready'] else
-                        'Preparation not verified. Inspect and discard incomplete output before retrying.')
+        self.status.set(self.tr('Kit prepared; installation NOT performed.') if result['ready'] else
+                        self.tr('Preparation not verified. Inspect and discard incomplete output before retrying.'))
 
     def show(self, report):
         self.report.configure(state='normal')
@@ -126,17 +156,20 @@ class App:
 
     def close(self):
         if self.busy:
-            self.status.set('Preparation running. Wait for the result before closing.')
+            self.status.set(self.tr('Preparation running. Wait for the result before closing.'))
         else:
             self.root.destroy()
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lang", choices=("en", "fr"), default="en")
+    args = parser.parse_args(argv)
     if sys.platform != 'linux' or os.geteuid() == 0:
-        print('Unprivileged Linux required.', file=sys.stderr)
+        print(translate(args.lang, 'Unprivileged Linux required.'), file=sys.stderr)
         return 3
     root = tk.Tk()
-    App(root)
+    App(root, language=args.lang)
     root.mainloop()
     return 0
 

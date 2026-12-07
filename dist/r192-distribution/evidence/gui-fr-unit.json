@@ -1,0 +1,15 @@
+{
+  "scope": "12 prior GUI tests plus 4 French widget tests under Xvfb; mocked runner, no network or install; previous real integration covers earlier English source",
+  "python": "3.13.5",
+  "tk": "8.6",
+  "passed": 16,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.355,
+  "command": "xvfb-run -a -s '-screen 0 1024x768x24 -nolisten tcp' python -B -m unittest -v test_gui_prepare_r192 test_gui_fr",
+  "sha256": {
+    "gui_prepare_r192.py": "f689623311e2b6586e95ac7b9f520bbfb8af72175e66399ee995a28fb2f224fa",
+    "test_gui_fr.py": "a3084e7c252173b6d6cb15fb665e13dc26b10a5f84293dd860a16f77084b751f",
+    "gui-fr-tests.log": "cd1d42016c3b80d71d2092d888487d6162a83a55abd3aeb64585191bf5b2b6cd"
+  }
+}
