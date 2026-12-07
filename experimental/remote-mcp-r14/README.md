@@ -1,0 +1,7 @@
+# R14 — OAuth discovery and provider preflight
+
+R13 evidence base: 233f17093b0e4592c79e4d0325fbb3504196ece6. Adds scope-specific 401/403 challenges and least-privilege protected-resource discovery for the read-only MCP surface. The root metadata alias describes the same resource, not a second resource. Keeps signature, audience, issuer, approved client and account admission controls. Operator command: python staging.py /absolute/private/config.json probe-provider. Performs bounded read-only RFC 8414 metadata and pinned JWKS requests, without credentials, redirects or registration. Strict same-origin provider profile is a deliberate deployment restriction, not universal OAuth compliance. A provider with only OIDC discovery or distinct endpoint origins may need a reviewed adaptation. Advertised capabilities are not proof of working login, refresh, resource indicators, signup, consent, registration, revocation or client interoperability. Missing optional advertised fields are reported rather than inferred. No provider provisioned or probed externally in CI.
+
+Sources: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization ; https://www.rfc-editor.org/rfc/rfc9728 ; https://www.rfc-editor.org/rfc/rfc8414 ; https://verifymcp.io/docs/scoring/remote-rubric.
+
+Tests use signed synthetic JWTs, ASGI in-process and mocked outbound responses. R13 real loopback TLS evidence is historical; no new public TLS or real OAuth validation, no independent anti-rollback anchor, no external score. No new dependencies. Do not deploy publicly before review.
