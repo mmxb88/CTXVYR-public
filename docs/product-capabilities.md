@@ -1,0 +1,36 @@
+# CTXVYR — Product capability and research map
+
+Reviewed December 7, 2026. Source references are pinned to the inspected revisions. This is a product-facing synthesis, not a new benchmark or an exhaustive line-by-line security audit.
+
+| Capability | Mechanism | Product value | Source |
+| --- | --- | --- | --- |
+| Critical context retention | Deterministic, dependency-aware selection of goals and constraints; fail explicitly when critical context cannot fit or is unavailable | Avoid silent loss of essential instructions during context compression | [context.py](https://github.com/mmxb88/CTXVYR/blob/7083eff6340672480a0c7a308d2f7bba65e87b66/aco/context.py) |
+| Versioned state and provenance | Transactional journal, exact snapshot, current versus historical entries, evidence dependencies | Resume from recorded state instead of reconstructing from chat | [journal.py](https://github.com/mmxb88/CTXVYR/blob/7083eff6340672480a0c7a308d2f7bba65e87b66/aco/journal.py) |
+| Progress integrity | Dependency pins, evidence-required completion and invalidation on changed critical revisions | Detect tasks no longer supported rather than trusting a stale completion label | [progress.py](https://github.com/mmxb88/CTXVYR/blob/7083eff6340672480a0c7a308d2f7bba65e87b66/aco/progress.py) |
+| Repetition diagnostics | Advisory diagnostics over immutable attempt receipts | Identify stagnation and repeated attempts; not automatic prevention | [anti_loop.py](https://github.com/mmxb88/CTXVYR/blob/7083eff6340672480a0c7a308d2f7bba65e87b66/aco/anti_loop.py) |
+| Structured evidence and reasoning | Direct claim support, explicit rules, contradiction and quarantine diagnostics | Make unsupported or conflicting recorded claims visible; not natural-language truth determination | [claim_support.py](https://github.com/mmxb88/CTXVYR/blob/7083eff6340672480a0c7a308d2f7bba65e87b66/aco/claim_support.py), [logic.py](https://github.com/mmxb88/CTXVYR/blob/7083eff6340672480a0c7a308d2f7bba65e87b66/aco/logic.py), [claim_quarantine.py](https://github.com/mmxb88/CTXVYR/blob/7083eff6340672480a0c7a308d2f7bba65e87b66/aco/claim_quarantine.py) |
+| Response abstention | Host-selected exact journal lookup; rejects wrong values, missing or duplicated keys, incorrect statuses and action authorization | Refuse unsupported structured outputs instead of silently repairing them | [abstention.py](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/abstention.py) (separate a7 research) |
+| Adaptive resource planning | Choose groups under context, total token and call budgets; refuse inadmissible plan | Bound complex multi-key model work | [planner.py](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-planner/planner.py) (prototype, not physical resource enforcement) |
+| Large-scale authenticated retrieval | Segmented, pinned Merkle projection with separate audit and recovery | Investigate exact retrieval at scale with integrity checks | [R121 receipt](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json) (separate research) |
+
+## Measured model experiment
+
+[R66 source receipt](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/paired-holdout/r66-complete-result.json): 24 frozen synthetic cases per arm (72 case-arm pairs) across shipping, support, finance and operations, SmolLM2-360M-Instruct-Q4_K_M, llama.cpp b6500, fixed seed and decoding configuration.
+
+| Arm | Correct accepted | Incorrect accepted | Total input tokens |
+| --- | ---: | ---: | ---: |
+| Plain | 4/24 | 20/24 | 5,241 |
+| Selected | 24/24 | 0/24 | 3,005 |
+| Resolved | 24/24 | 0/24 | 2,674 |
+
+Resolved used 49.0% fewer input tokens than plain. The arms differ in supplied context, including deterministic resolution; this is not general LLM accuracy, universal token savings, a cloud benchmark or billing savings. Synthetic cases, one small model, no independent certification. The result is a recorded research outcome, not a claimed capability of every released build.
+
+## Retrieval-scale research
+
+[R121 source receipt](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json): a separate segmented Merkle prototype on a frozen synthetic fixture with 1,000,000 leaves and 1,000,032 events, 32 segments. Official SDK 1.30.0, protocol 2025-06-18, 24 requests over four sessions, 224 exact rows, reported 4.688 ms median accepted-request latency. No model calls. Short local workload; excludes refused reads, construction, and long-term load; not cloud latency, generalized speed or full-file integrity guarantee. Independent audit and trusted pins are prerequisites. Checkpoint recovery was on a disposable copied fixture.
+
+## Release boundaries
+
+The public local alpha and separate R192 preview are available. Advanced adaptive planning, abstention, Merkle scale and recovery are research tracks, not automatically packaged in the PyPI alpha or hosted connector. Remote MCP implements five read-only tools with scoped staging security; actual OAuth provider, stable public HTTPS and assistant connections remain pending. See [Cloud qualification](cloud-qualification.md), [local developer documentation](installation.md) and [research repository](https://github.com/mmxb88/CTXVYR).
+
+No new tests were run for this synthesis. The source trees of both repositories were enumerated; selected core implementation, experiment receipts and release documents were inspected, not every file or binary archive.

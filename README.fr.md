@@ -1,43 +1,53 @@
-<p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Un contexte durable pour les assistants IA"></p>
+<p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Un état de projet fiable pour l’IA"></p>
 
-<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Site officiel</a> · <a href="README.md">English</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/installation.md">Développeurs</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Site officiel</a> · <a href="README.md">English</a> · <a href="docs/product-capabilities.md">Recherche et architecture</a> · <a href="docs/installation.md">Développeurs</a></p>
 
-# Infrastructure de contexte pour l'IA
+# Intelligence du contexte pour l'IA
 
-**CTXVYR donne aux flux de travail IA un contexte de projet durable et structuré.** Préservez les décisions, faits et contraintes essentiels ; récupérez les connaissances pertinentes plutôt que de rejouer une conversation entière ; examinez ce qui est étayé par les preuves enregistrées.
+Un assistant IA raisonne à partir d'une conversation. **CTXVYR lui fournit un état de projet structuré sur lequel s'appuyer.** Son objectif : préserver les instructions essentielles entre sessions, réduire le contexte redondant, identifier les affirmations non étayées et reprendre le travail sans considérer les tâches inachevées comme terminées.
 
-Conçu pour la recherche, l'ingénierie et les projets de longue durée, CTXVYR complète les modèles de langage sans les remplacer.
+## Pourquoi CTXVYR
 
-## La couche de contexte
+| Problème | Approche CTXVYR |
+| --- | --- |
+| Des instructions essentielles disparaissent | Préserver objectifs, contraintes et preuves nécessaires ; refuser un budget insuffisant. |
+| L'historique répétitif consomme des tokens | Sélection déterministe des connaissances pertinentes sous limites explicites. |
+| L'IA confond hypothèses et faits | Suivre provenance, révisions, expiration et contradictions structurées. |
+| Une tâche est déclarée terminée sans preuve | Exiger des preuves et révisions de dépendances pour les tâches structurées ; signaler une complétion devenue obsolète. |
+| L'assistant répète des tentatives infructueuses | Diagnostiquer les cycles et la stagnation à partir des tentatives enregistrées. |
 
-<img src="assets/readme/brand/lifecycle.svg" width="100%" alt="Cycle du contexte CTXVYR : journal, sélection pertinente et vérification des preuves">
+<img src="assets/readme/brand/lifecycle.svg" width="100%" alt="Intelligence du contexte : état du projet, sélection, vérification des preuves">
 
-| Préserver | Récupérer | Vérifier |
-| --- | --- | --- |
-| Connaissances de projet transactionnelles, versionnées et traçables. | Sélection par projet sous limites explicites de ressources. | Cohérence structurée et reprise depuis les états validés. |
+## Au-delà de la mémoire
 
-CTXVYR distingue les connaissances actuelles des entrées remplacées et des hypothèses. Le contexte reste séparé de l'autorisation d'agir : une information récupérée ne donne pas silencieusement la permission d'exécuter une opération.
+La recherche CTXVYR associe **optimisation du contexte, intégrité cognitive et récupération contrôlée**. Son validateur expérimental compare les réponses structurées du modèle aux valeurs exactes du journal et refuse les valeurs incorrectes, manquantes ou dupliquées plutôt que de les corriger silencieusement. Le planificateur adaptatif étudie les requêtes complexes sous budget ; la récupération segmentée authentifiée étudie l'accès vérifiable aux connaissances à grande échelle.
 
-## Un moteur, plusieurs écosystèmes IA
+## Résultats de recherche significatifs
 
-La direction Cloud de CTXVYR est un connecteur MCP indépendant des modèles, destiné aux assistants compatibles. Le candidat distant expose cinq outils en lecture seule : `list_projects`, `describe`, `lookup`, `audit` et `inspect`. Il s'appuie sur un accès par compte et projet, des résultats structurés et une architecture de stockage protégée.
+| | Contexte brut | Contexte résolu |
+| --- | ---: | ---: |
+| Réponses correctes acceptées | 4/24 | **24/24** |
+| Réponses incorrectes acceptées | 20/24 | **0/24** |
+| Tokens d'entrée | 5 241 | **2 674 (−49,0 %) ** |
 
-**Intégrations visées :** ChatGPT · Claude · Gemini · Qwen · DeepSeek · Kimi · GLM · ERNIE.
+[Expérience contrôlée R66](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/paired-holdout/r66-complete-result.json) : 24 cas synthétiques par groupe, un modèle local réel SmolLM2-360M, quatre domaines. Le contexte résolu inclut une résolution déterministe. Résultats propres à l'expérience, pas une garantie générale ni un benchmark Cloud.
 
-Le moteur local est disponible sous MIT. Le connecteur hébergé est en développement ; l'accès public et les intégrations aux plateformes ne sont pas encore disponibles. [Feuille de route des intégrations](docs/agent-platform-matrix.md).
+Une [recherche distincte sur la récupération authentifiée](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json) a porté sur **1 million de feuilles synthétiques indexées** : 224 lignes exactes pour 24 requêtes SDK officielles, médiane annoncée de **4,69 ms** pour les requêtes locales acceptées. Aucun appel de modèle ; hors construction de l'index et requêtes refusées. Ce n'est pas une latence globale d'assistant ou du Cloud.
 
-## Accès contrôlé dès la conception
+[Méthodes, code et limites](docs/product-capabilities.md)
 
-Le moteur local utilise un journal transactionnel. L'architecture distante de préproduction ajoute la vérification des jetons signés, l'isolation des projets, les instantanés persistants AES-256-GCM, les espaces SQLite temporaires en mémoire, la rotation des clés et les limites de requêtes. Ces capacités expérimentales ont un périmètre défini ; le déploiement, OAuth externe et la sécurité opérationnelle restent à qualifier.
+## Une couche de contexte pour les usages IA
 
-[Architecture](docs/architecture.md) · [Sécurité](docs/security.md) · [Qualification Cloud](docs/cloud-qualification.md)
+- **Recherche :** distinguer les hypothèses des faits étayés et conserver les preuves.
+- **Ingénierie :** maintenir les contraintes, dépendances et progrès vérifiés entre sessions.
+- **Agents IA :** récupérer uniquement le contexte autorisé et séparer les données de l'autorisation d'agir.
 
-## Développer avec CTXVYR
+Le candidat Cloud MCP indépendant des modèles propose cinq opérations en lecture seule pour les projets, le contexte, la recherche, l'audit et l'inspection, avec accès par compte et stockage chiffré. Écosystèmes visés : ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM et ERNIE.
 
-[Paquet Python](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Intégration locale](llms-install.md) · [Documentation développeur](docs/start-here.fr.md) · [Archives des versions](https://github.com/mmxb88/CTXVYR-public/releases)
+**Disponibilité :** moteur local expérimental MIT disponible. Les composants de recherche avancés sont distincts ; le connecteur hébergé et les intégrations aux assistants ne sont pas encore accessibles publiquement.
 
-Le moteur public est une alpha locale expérimentale. L'ancienne interface MCP standard expose quatre outils ; l'interface à cinq outils appartient au candidat distant. Les preuves techniques, l'historique des distributions et les limites sont conservés séparément dans la documentation.
+[Architecture](docs/architecture.md) · [Sécurité](docs/security.md) · [Capacités et recherche](docs/product-capabilities.md) · [Paquet Python](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Guide développeur](docs/installation.md)
 
 ---
 
-**CTXVYR** · Créé par Maher Daoud Brikci · Copyright © 2026 · [Licence MIT](LICENSE)
+CTXVYR · Créé par **Maher Daoud Brikci** · © 2026 · [MIT](LICENSE)

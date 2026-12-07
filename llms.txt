@@ -1,18 +1,14 @@
 # CTXVYR
 
-> Context infrastructure for AI workflows. Created by Maher Daoud Brikci. The MIT local engine is available as an experimental Python alpha; the hosted MCP connector is in development and not publicly accessible.
+> Context intelligence for AI: structured project state, critical constraint preservation, budgeted retrieval, evidence diagnostics and verified recovery. Created by Maher Daoud Brikci. Local experimental MIT engine available; Cloud MCP in development.
 
-CTXVYR preserves versioned project knowledge, retrieves bounded context, tracks provenance, inspects structured contradictions and supports recovery from validated checkpoints. It is model-independent, not a language model or an automatic interceptor of conversations.
-
-- [Website](https://ctxvyr-engine.maherdaoudbricki.workers.dev/)
-- [Public repository](https://github.com/mmxb88/CTXVYR-public)
-- [Local engine](https://pypi.org/project/ctxvyr/0.1.0a6.post1/)
+- [Product and source map](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/product-capabilities.md)
+- [R66 model experiment](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/paired-holdout/r66-complete-result.json) — 24 synthetic cases per arm; plain 4/24 correct, resolved 24/24; 5241 vs 2674 input tokens. Scope-specific, not a general guarantee.
+- [R121 retrieval research](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json) — 1 million synthetic leaves, 224 exact rows, 24 SDK requests, 4.69 ms median accepted local request. Separate prototype, no model calls.
+- [Public repo](https://github.com/mmxb88/CTXVYR-public)
 - [Architecture](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/architecture.md)
-- [Developer setup](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/installation.md)
+- [Local engine](https://pypi.org/project/ctxvyr/0.1.0a6.post1/)
+- [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md)
 - [Cloud qualification](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/cloud-qualification.md)
-- [Target integrations](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-platform-matrix.md)
-- [Security and limits](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md)
-- [Release archive](https://github.com/mmxb88/CTXVYR-public/releases)
-- [Optional membership](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/membership.md)
 
-Local alpha: four standard MCP tools over stdio. Remote candidate: five read-only MCP tools; external provider, public HTTPS, and actual assistant integrations pending. No independent security certification or guaranteed accuracy, savings, or production availability.
+Research components are separate from published local releases and the hosted connector. No public Cloud MCP, verified assistant integrations or universal performance guarantee.

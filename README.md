@@ -1,43 +1,53 @@
-<p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Context that lasts. Intelligence that builds."></p>
+<p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Give AI a reliable project state"></p>
 
-<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Website</a> · <a href="README.fr.md">Français</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/installation.md">Developers</a> · <a href="LICENSE">MIT License</a></p>
+<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Website</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Research &amp; architecture</a> · <a href="docs/installation.md">Developers</a></p>
 
-# Context infrastructure for AI
+# AI context intelligence
 
-**CTXVYR gives AI workflows a durable, structured project context.** Preserve the decisions, facts and constraints that matter; retrieve relevant knowledge instead of replaying an entire conversation; and inspect what is supported by recorded evidence.
+AI assistants can reason over a conversation. **CTXVYR gives them a structured project state to reason from.** It is designed to preserve critical instructions across sessions, reduce redundant context, identify unsupported claims and help agents resume work without silently treating unfinished tasks as completed.
 
-Built for research, engineering and long-running agent workflows, CTXVYR complements language models rather than replacing them.
+## Why CTXVYR
 
-## The context layer
+| Problem | CTXVYR approach |
+| --- | --- |
+| Critical instructions disappear as context grows | Preserve goals, constraints and required evidence; refuse a budget that cannot contain them. |
+| Repeated history consumes context | Select relevant project knowledge deterministically under explicit limits. |
+| The assistant confuses assumptions with facts | Track provenance, revisions, expiration and structured contradictions. |
+| A task is marked complete without proof | Require evidence and dependency revisions in structured task records; flag stale completion. |
+| The model repeats failed work | Diagnose recurring attempts and stagnation from recorded receipts. |
 
-<img src="assets/readme/brand/lifecycle.svg" width="100%" alt="CTXVYR context lifecycle: preserve in a journal, retrieve relevant context, verify against evidence">
+<img src="assets/readme/brand/lifecycle.svg" width="100%" alt="The context intelligence layer: project state, context selection, evidence control">
 
-| Preserve | Retrieve | Verify |
-| --- | --- | --- |
-| Transactional, versioned project knowledge with provenance. | Project-scoped selection under explicit resource limits. | Structured consistency checks and recovery from validated checkpoints. |
+## Beyond memory
 
-CTXVYR separates current knowledge from superseded entries and assumptions. It keeps context separate from permission to act, so retrieved information does not silently authorize an operation.
+CTXVYR's research direction combines **context optimization, cognitive integrity and controlled retrieval**. Its separate structured-answer validator compares model outputs with exact journal values and rejects wrong, missing or duplicated values, rather than silently repairing them. Its adaptive planner explores bounded multi-key requests; authenticated segmented retrieval explores verifiable knowledge access at scale.
 
-## One engine, multiple AI ecosystems
+## Research outcomes that matter
 
-CTXVYR's cloud direction is a model-independent MCP connector for compatible AI assistants. The remote candidate exposes five read-only tools: `list_projects`, `describe`, `lookup`, `audit`, and `inspect`. It uses account-scoped project access, structured results and a protected storage architecture.
+|  | Plain context | Resolved context |
+| --- | ---: | ---: |
+| Correct accepted answers | 4/24 | **24/24** |
+| Incorrect accepted answers | 20/24 | **0/24** |
+| Input tokens | 5,241 | **2,674 (−49.0%)** |
 
-**Integration targets:** ChatGPT · Claude · Gemini · Qwen · DeepSeek · Kimi · GLM · ERNIE.
+[R66 controlled experiment](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/paired-holdout/r66-complete-result.json) — 24 synthetic cases per arm, one real local SmolLM2-360M model, across four domains. Resolved context includes deterministic resolution. These are observed outcomes for this experiment, not guaranteed accuracy, savings or a released Cloud benchmark.
 
-The local engine is available under MIT today. The hosted connector is in development; public access and platform integrations are not yet released. [Integration roadmap](docs/agent-platform-matrix.md).
+Separate [authenticated retrieval research](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json) exercised **1 million synthetic indexed leaves**, returning 224 exact rows in 24 official SDK requests, with a reported median of **4.69 ms** for accepted local requests. No model calls; excludes index construction and refused requests. Not end-to-end assistant or cloud latency.
 
-## Designed for controlled access
+[Methods, source code and limitations](docs/product-capabilities.md)
 
-The local engine uses a transactional journal. The remote staging architecture adds signed-token verification, isolated project access, AES-256-GCM persistent snapshots, temporary volatile SQLite workspaces, key rotation and bounded request admission. These are scoped experimental capabilities; deployment, external OAuth and operational security remain release gates.
+## One context layer for AI workflows
 
-[Architecture](docs/architecture.md) · [Security](docs/security.md) · [Cloud qualification](docs/cloud-qualification.md)
+- **Research:** keep hypotheses distinct from supported facts and preserve evidence.
+- **Engineering:** maintain constraints, dependencies and verified project progress across sessions.
+- **AI agents:** retrieve only authorized project context and keep data distinct from action authority.
 
-## Build with CTXVYR
+The model-independent Cloud MCP candidate provides five read-only operations for projects, context, lookup, audit and inspection, with account-scoped access and encrypted storage. Target ecosystems: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM and ERNIE.
 
-[Python package](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Local integration guide](llms-install.md) · [Developer documentation](docs/start-here.md) · [Release archive](https://github.com/mmxb88/CTXVYR-public/releases)
+**Availability:** the experimental local MIT engine is available. Advanced research components are separate prototypes; the hosted connector and assistant integrations are not yet publicly available.
 
-The public engine is an experimental local alpha. The earlier standard-mode MCP interface exposes four tools; the five-tool interface belongs to the remote candidate. Technical receipts, distribution history and limitations are maintained separately in the documentation.
+[Architecture](docs/architecture.md) · [Security](docs/security.md) · [Research and product capabilities](docs/product-capabilities.md) · [Python package](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Developer guide](docs/installation.md)
 
 ---
 
-**CTXVYR** · Created by Maher Daoud Brikci · Copyright © 2026 · [MIT License](LICENSE)
+CTXVYR · Created by **Maher Daoud Brikci** · © 2026 · [MIT](LICENSE)

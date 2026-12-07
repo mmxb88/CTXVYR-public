@@ -5,3 +5,6 @@ The public product presentation is a bilingual static website in `site/`. The cu
 Deployment: existing Cloudflare Worker `ctxvyr-engine`, static assets from `./site`, configuration in `wrangler.jsonc`. Preserve existing bindings and free plan. GitHub publication is not a Cloudflare deployment receipt. Verify live content and mobile/desktop layout after deploying. Previous site source and deployment notes are retained at [pre-refresh commit](https://github.com/mmxb88/CTXVYR-public/tree/4076b1fee5f9f0c856bd2989e2bb7fc0f62fad01/site) and [previous website documentation](https://github.com/mmxb88/CTXVYR-public/blob/4076b1fee5f9f0c856bd2989e2bb7fc0f62fad01/docs/website.md).
 
 No backend, checkout change, new tracking or paid service. Supporter membership is documented separately and is not a Cloud subscription. Language switching is client-side; reduced-motion preferences are honored.
+
+## Product intelligence refresh (2026-12-07)
+The current site highlights core mechanisms and scoped R66 and R121 research outcomes. See [product capability map](product-capabilities.md). These are measured research results, not product-wide guarantees. Previous presentation preserved in commit d743dcf731a859989a5edc9c98ba4786f59ca207. Cloudflare deployment is separate from GitHub publication.
