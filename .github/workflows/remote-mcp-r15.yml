@@ -1,0 +1,36 @@
+name: CTXVYR R15 qualification kit
+'on':
+  push:
+    branches: [review/remote-mcp-r15-qualification-kit]
+    paths: ['.github/workflows/remote-mcp-r15.yml','experimental/remote-mcp-r15/**']
+permissions: {}
+jobs:
+  test:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify source and run TLS qualification kit
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          umask 077
+          for name in prepare.py manifest.json qualify.py test_qualification.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r15/$name" -o "$name"
+          done
+          python3 prepare.py "$work/source"
+          cp qualify.py test_qualification.py prepare.py manifest.json source/
+          cd source
+          sha256sum *.py requirements.lock manifest.json
+          python3 -m venv venv
+          P="$work/source/venv/bin/python"
+          "$P" -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock
+          "$P" -m pip check
+          runtime="$work/runtime"
+          mkdir -m 700 "$runtime"
+          sudo mount -t tmpfs -o "size=64m,noswap,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$runtime"
+          trap 'sudo umount "$runtime"' EXIT
+          export CTXVYR_TEST_RUNTIME="$runtime"
+          "$P" -B test_qualification.py

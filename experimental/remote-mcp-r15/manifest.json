@@ -1,0 +1,22 @@
+{
+  "source_commit": "8c72afb788cebd1add327678fcb706ac471d0800",
+  "source_directory": "experimental/remote-mcp-r14",
+  "lock_commit": "dcd06732ac3cee4173ca60fbacc80e2cbe028e27",
+  "lock_path": "experimental/remote-mcp-r3/requirements-linux-cp312.lock",
+  "files": {
+    "admission.py": "2b85f910b7e3a2befaff5e6db01138b254090cd416b944eb40fb589770b54f2c",
+    "anchored_vault.py": "d80a3e965e83f7890769a81500c6dbc393a84dcb8fa0f6f5b77f8e2a4d82e7f6",
+    "backup.py": "84c3c04c7c39a2fe4a2e770fde988536c6e95539ab56955ec2a0cc4e0599d017",
+    "bridge.py": "c157cb6b0fa3587d1c33aa82ee43e66c0119e80ae1d0e151ab5b9b7dd9b23a86",
+    "catalog.py": "2914109c41c596fc70ca232317242a1fe3c3512cfef00622519bc394e7f52eec",
+    "edge.py": "931fc27c5877d3fdfce4b2d1585d8776e0a81f28073746842e310a06f8546306",
+    "external_oauth.py": "0428392a2942ca4101dc845fc687807c235acb3bea55406451d1fec044a5be01",
+    "journal_catalog.py": "9911629603bc27a24bc8837d0fc073bc5e671191d83033c1d09268642796a78a",
+    "provider_probe.py": "f25e5195a19fddc9cc4a3743ac1f918be6c987669832b1adb94cc6eac01b8b73",
+    "staging.py": "72f1d91b72a0d4e1cbcfbdf280f691536c33a5aa3afc1cae4f50435c0bcd6eda",
+    "test_discovery.py": "a5d46ba5a93e0c45642297955f97d04587d41df383883c7ef860baba8db89935",
+    "tool_contract.py": "7c87234618218177e6d5f6ee2d6968987d9c02580acfa9805a55086bb00afadc",
+    "vault.py": "4c782aeca543112ac995f45b41ee8b813b8a9c46226772a3c3286fc73f7643b3",
+    "requirements.lock": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3"
+  }
+}
