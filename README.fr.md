@@ -22,6 +22,8 @@ CTXVYR (anciennement AI Context Optimizer) est un moteur expérimental conçu po
 - Reprendre un projet depuis un point de contrôle validé.
 - Intégrer localement des outils MCP via stdio avec un journal existant et une configuration préparée.
 
+**Nouvel assistant graphique :** [Télécharger et vérifier le ZIP FR/EN de 33,8 Ko](dist/r192-distribution/assistant/README.md). La version anglaise précédente a préparé le kit réel sous Ubuntu 24.04 (29 dépendances épinglées, 114 fichiers vérifiés). Widgets français testés localement. Linux x86-64, Python 3.13, pip et Tk requis ; aucune installation privilégiée automatique.
+
 **Vous découvrez CTXVYR ?** Consultez le [guide de préparation R192](docs/r192-quickstart.md) pour la dernière préversion Linux, ou le [démarrage rapide gratuit R19](docs/r19-quickstart.md) pour un pilote MCP local. Nous recherchons des [testeurs indépendants](https://github.com/mmxb88/CTXVYR-public/issues/1), y compris pour signaler des installations bloquées. Aucun abonnement requis.
 
 ## Commencer

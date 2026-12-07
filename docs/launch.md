@@ -10,11 +10,13 @@ R192 est disponible gratuitement en préversion expérimentale Linux, avec inter
 
 [Download / Télécharger](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [Release / Publication](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview) · [Scope / Périmètre](r192-preview.md)
 
+**Preparation assistant / Assistant de préparation:** [Free FR/EN helper bundle](../dist/r192-distribution/assistant/README.md) · [Quickstart](r192-quickstart.md). Separate from the engine, with a real English GUI preparation qualification and localized widget tests. Installation remains operator-controlled. / Assistant distinct du moteur, préparation réelle validée avec la version anglaise précédente et widgets français testés ; installation sous contrôle de l'opérateur.
+
 ## Product Hunt launch / Lancement Product Hunt
 
 The CTXVYR launch has been accepted and scheduled by Product Hunt for December 8, 2026, at 00:01 Pacific / 03:01 Quebec time. This is a scheduled launch, not a claim of current live ranking or adoption. No paid advertising is planned.
 
-[Independent developer testing invitation / Appel à testeurs indépendants](https://github.com/mmxb88/CTXVYR-public/issues/1) · [Bilingual R19 quickstart / Démarrage rapide](r19-quickstart.md)
+[Independent developer testing invitation / Appel à testeurs indépendants](https://github.com/mmxb88/CTXVYR-public/issues/1) · [R192 quickstart / Démarrage rapide R192](r192-quickstart.md) · [R19 MCP pilot / Pilote MCP R19](r19-quickstart.md)
 
 Share the public Product Hunt launch link only after verifying the launch is live. Invite genuine technical feedback; do not solicit coordinated votes, incentives or fabricated reviews.
 

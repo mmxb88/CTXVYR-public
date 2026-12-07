@@ -12,6 +12,14 @@ title: "[Pilot] "
 
 **R192 dependency preparation / Préparation des dépendances R192 :** PyPI download / exact local cache / blocked / not applicable
 
+**Preparation method / Mode de préparation :** integrated CLI / graphical EN / graphique FR / original manual procedure / not attempted
+
+**Preparation assistant version or archive SHA-256 / Version ou empreinte de l'assistant :** (if used / si utilisé)
+
+**First failed stage / Première étape en échec :** diagnostics / paths / archive verification / extraction / layout / dependency preparation / final inventory / none / not attempted
+
+**Preparation completed / Préparation terminée :** yes / no / not attempted (do not count preparation as installation / distinguer préparation et installation)
+
 **Installation / Installation :** completed / blocked / not attempted
 
 **R192 dashboard or CLI / Interface graphique ou CLI R192 :** completed / blocked / not applicable

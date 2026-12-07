@@ -11,6 +11,8 @@
 - Includes administration CLI, local graphical dashboard, authenticated catalog renewal and the experimental broker and recovery components.
 - Original consolidated R192 qualification: 204 checks. Separate preparation variant: 7 local tests using the exact retained wheel cache.
 - [Static archive audit](../dist/r192-distribution/release-audit.json): 102 manifest entries, 12 pure-Python MIT CTXVYR wheels and 173 wheel RECORD entries verified. Targeted checks for private-key headers and common GitHub, Stripe and AWS access-token formats found no matches. This is not a comprehensive security, provenance or license audit.
+- **Separate preparation assistant:** [FR/EN helper bundle](../dist/r192-distribution/assistant/README.md), 33.8 kB. Actual CLI and earlier English GUI preparation passed on Ubuntu 24.04 / CPython 3.13.18 with all 29 pinned dependencies and 114 files verified. [CLI evidence](../dist/r192-distribution/evidence/real-assistant-2026-12-07.json) · [GUI evidence](../dist/r192-distribution/evidence/real-gui-2026-12-07.json). No installation was performed by these helpers. French widgets tested locally; native Windows/macOS and production remain unqualified.
+
 - 29 third-party wheels are omitted and must be acquired with the original pinned hashes. PyPI acquisition and fresh installation verified on Debian WSL2 x86-64 / CPython 3.13.5. [Evidence](https://github.com/mmxb88/CTXVYR-public/tree/71b09e80ff50436e7c0f3ea04b3abd2452009cfd/dist/r192-distribution/evidence/2026-12-06-pypi-linux-x86_64).
 
 ## Historical publication procedure (completed; do not repeat)

@@ -30,6 +30,8 @@ CTXVYR (formerly AI Context Optimizer) is an experimental engine for maintaining
 - [Security and limitations](docs/security.md)
 - [MIT License](LICENSE)
 
+**New graphical preparation assistant:** [Download and verify the separate 33.8 kB FR/EN helper](dist/r192-distribution/assistant/README.md). The earlier English GUI successfully prepared the actual R192 kit under Ubuntu 24.04 (29 pinned wheels; 114 files verified). French widgets tested locally. Linux x86-64, Python 3.13, pip and Tk required; no automatic privileged installation.
+
 **New to CTXVYR?** Choose the [R192 preparation guide](docs/r192-quickstart.md) for the latest Linux preview, or the [free R19 Linux quickstart](docs/r19-quickstart.md) for a focused local MCP pilot. We welcome [independent pilot testers](https://github.com/mmxb88/CTXVYR-public/issues/1), including reports of failed installations. No subscription required.
 
 ## Install from PyPI
