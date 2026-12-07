@@ -1,0 +1,42 @@
+name: R192 relocatable Windows runtime research
+'on':
+  push:
+    branches: [review/r192-windows-portable-runtime]
+    paths: ['.github/workflows/r192-windows-portable-runtime.yml']
+permissions: {}
+jobs:
+  native:
+    if: ${{ github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 6
+    steps:
+      - name: Relocate existing CPython and exercise original GUI
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $p = Get-ChildItem (Join-Path $env:RUNNER_TOOL_CACHE 'Python') -Directory | Where-Object { $_.Name -match '^3\.13\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64\python.exe')) } | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (!$p) { throw 'Native CPython 3.13 x64 not preinstalled' }
+          $python = Join-Path $p.FullName 'x64\python.exe'
+          $work = Join-Path $env:RUNNER_TEMP ('ctxvyr-relocate-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          foreach ($name in @('build_runtime.py','test_portable_runtime.py')) {
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$env:GITHUB_SHA/experimental/windows-portable-runtime/$name" -OutFile $name
+            Write-Output "$name $((Get-FileHash -Algorithm SHA256 $name).Hash)"
+          }
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/0e407fb8ba94170133d15e6b9672688c938b8795/dist/windows-quick-demo/CTXVYR-R192-Windows-Quick-Demo.zip' -OutFile quick.zip
+          if ((Get-FileHash -Algorithm SHA256 quick.zip).Hash -ne 'B61DFA34A7126FB18A569B1EAB0CF038163848071FDB007421BA4235271A5A07') { throw 'original kit mismatch' }
+          Expand-Archive -LiteralPath quick.zip -DestinationPath kit
+          & $python -I -B build_runtime.py 'runtime moved' runtime-inventory.json
+          if ($LASTEXITCODE -ne 0) { throw 'runtime staging failed' }
+          $runtime = Join-Path $work 'runtime moved'
+          $local = Join-Path $runtime 'python.exe'
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          foreach ($name in @('PYTHONHOME','PYTHONPATH','TCL_LIBRARY','TK_LIBRARY','PYTHONUSERBASE','VIRTUAL_ENV')) { Remove-Item "Env:$name" -ErrorAction SilentlyContinue }
+          & $local -I -B -c 'import platform,sys;print(platform.platform(),sys.version)'
+          if ($LASTEXITCODE -ne 0) { throw 'relocated interpreter failed' }
+          & $local -I -B test_portable_runtime.py (Join-Path $work 'kit')
+          if ($LASTEXITCODE -ne 0) { throw 'native relocation test failed' }
+          Write-Output "RUNTIME_MANIFEST_SHA256 $((Get-FileHash -Algorithm SHA256 runtime-inventory.json).Hash)"
+          exit 0
