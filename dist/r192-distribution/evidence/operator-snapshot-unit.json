@@ -1,0 +1,18 @@
+{
+  "scope": "Actual Linux ownership and permission checks on temporary synthetic 114-file fixtures; only the manifest digest was substituted for synthetic data. Unchanged verifier source matched the published blob. No real kit, no original installer, no user's PC or production host accessed.",
+  "python": "3.13.5",
+  "architecture": "x86_64",
+  "uid": 0,
+  "environment": "local execution container, private temporary fixture directories under /root, removed by test cleanup",
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 0.055,
+  "command": "python -B -m unittest -v test_operator_snapshot_r192",
+  "sha256": {
+    "verify_handoff_r192.py": "8221302b0c7bc7f704a2a464b377edc2ce70dd82734e8b96043ff1c5294a65b0",
+    "test_operator_snapshot_r192.py": "78152839b62e68a3d08194ca095d8930b63b3796c6c28a5ba76cf34b51e21d69",
+    "operator-snapshot-tests.log": "a92a84cbdff72d0b4d710d2c0b83f22a805978473b8f789642dd9c04bdb7e18b"
+  },
+  "limitations": "No ACL/mount/concurrency/isolation proof; no positive operator snapshot of the real kit; not an end-to-end installation qualification."
+}

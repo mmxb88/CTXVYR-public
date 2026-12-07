@@ -1,0 +1,12 @@
+test_manifest_permissions (test_operator_snapshot_r192.OperatorSnapshot.test_manifest_permissions) ... ok
+test_nonroot_ancestor (test_operator_snapshot_r192.OperatorSnapshot.test_nonroot_ancestor) ... ok
+test_nonroot_file (test_operator_snapshot_r192.OperatorSnapshot.test_nonroot_file) ... ok
+test_positive_snapshot (test_operator_snapshot_r192.OperatorSnapshot.test_positive_snapshot) ... ok
+test_writable_ancestor (test_operator_snapshot_r192.OperatorSnapshot.test_writable_ancestor) ... ok
+test_writable_file (test_operator_snapshot_r192.OperatorSnapshot.test_writable_file) ... ok
+test_writable_subdirectory (test_operator_snapshot_r192.OperatorSnapshot.test_writable_subdirectory) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.055s
+
+OK
