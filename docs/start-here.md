@@ -17,6 +17,10 @@ CTXVYR is free experimental software. Choose one path; the packages are separate
 
 **Scope:** three fixed synthetic demonstrations, not a full Windows installation. Verified on Windows Server 2025 x64, CPython 3.13.17 and Tk 8.6. Desktop Windows 10/11 remains unqualified.
 
+### Experimental option without preinstalled Python
+
+[**CTXVYR.exe graphical launcher**](../experimental/windows-portable-runtime/native-launcher/README.md): retrieves the pinned upstream archives after consent, then supports offline reuse. Requires compatible x64 .NET Framework; unsigned, tested on Windows Server 2025, not yet qualified on Windows 10/11 desktop. Do not bypass OS security warnings or policies. The ZIP below remains the reference path for users with Python already installed.
+
 ### Recommended: one download
 
 1. Ensure trusted native CPython 3.13 x64 with Tk and the `py` launcher are installed. No administrator rights needed.

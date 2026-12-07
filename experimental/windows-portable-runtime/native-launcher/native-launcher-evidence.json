@@ -1,0 +1,29 @@
+{
+  "status": "experimental_native_launcher_validated",
+  "scope": "Windows Forms .NET Framework x64 launcher, fixed official runtime and original Quick Demo; no PowerShell invoked by launcher",
+  "run_id": 47763966080,
+  "job_id": 146444740627,
+  "test_commit": "1f3c859c0fc0142802250480f8707d16f10d210e",
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47763966080",
+  "exe_sha256": "3f58f167616915e1b8e3fef70a9e6ff326ebe1770265d0300d3f8a21fce89d57",
+  "exe_bytes": 23040,
+  "source_sha256": {
+    "Launcher.cs": "d1cd7ad92c552436b4d7c71b926c9ad3c99b44600241e67af0cdd03d12fb532d",
+    "Tests.cs": "709df3ae2e4967e6628270ccf8637b83a0dcc3f076602b8b94fa288eb13d873f"
+  },
+  "passed_scenarios": 5,
+  "failed_scenarios": 0,
+  "real_worker_modes": 3,
+  "first_downloads_bytes": 31561976,
+  "offline_bootstrap_downloads_observed": 0,
+  "requires_dotnet_framework": true,
+  "python_preinstallation_required": false,
+  "third_party_binaries_rehosted": false,
+  "code_signed": false,
+  "actual_interactive_double_click_tested": false,
+  "actual_dialog_click_tested": false,
+  "host_without_python_tested": false,
+  "desktop_windows_10_11_tested": false,
+  "production_qualified": false,
+  "limitations": "Native test harness references the exact compiled executable assembly and exercises real backend operations plus bilingual form controls. Consent gates tested through backend; actual human clicking and consent dialog interaction not tested. CI host already has Python; child launched from extracted official archive with system-only PATH. No OS network isolation. Trusted local directory and exclusive control required. Unsigned executable; do not bypass Windows policy or SmartScreen. .NET Framework with required assemblies must be present. Synthetic demonstration only."
+}
