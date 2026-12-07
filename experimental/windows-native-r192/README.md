@@ -37,3 +37,7 @@ Premier diagnostic de la cible Windows x64 / CPython 3.13. Aucun téléchargemen
 ## Internal component review
 
 [Static portability audit](portability-audit.md): exact 12 R192 wheels and 184 Python files inspected. Windows-specific file-trust, IPC and process isolation work remains mandatory. No runtime portability claim. The candidate dependency versions cover the exact declared project-wheel metadata requirements.
+
+## Windows path syntax gate
+
+[Module](windows_path_policy.py) · [Tests](windows-path-policy-tests.log) · [Receipt](windows-path-policy-evidence.json). Nine local Linux unit tests passed. The conservative lexical gate accepts only ASCII restricted component names and absolute drive-letter paths, rejects ambiguous names and supplied reparse/device attributes. It deliberately does not establish filesystem trust. Drive mapping, real NTFS attributes, hardlinks, owner SID, DACL, handle identity and races remain outside this module. No Windows-native execution or integration into the engine. The next gate is a read-only Windows handle-based filesystem probe, not a permission bypass.

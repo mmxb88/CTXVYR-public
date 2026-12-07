@@ -1,0 +1,23 @@
+{
+  "status": "local unit tests passed",
+  "tests": 9,
+  "failures": 0,
+  "skipped": 0,
+  "command": "python -B -m unittest -v test_windows_path_policy",
+  "platform": "Linux local container; Windows syntax and synthetic attribute values only",
+  "sha256": {
+    "windows_path_policy.py": "b267f86eab2ccc6d9c52f19a46eea7baa49b1373364422b6026c1d97af6aaa25",
+    "test_windows_path_policy.py": "b109a343516c1748ac6f996a5935521005d412735dab0d811241f95e18958c46",
+    "windows-path-policy-tests.log": "e0f0f43d9ed70ff4c7ed2a6c33099915b265e9b173360bf3feaa6c04b2ce495d"
+  },
+  "filesystem_trust_verified": false,
+  "native_windows_execution": false,
+  "product_integration": false,
+  "limitations": [
+    "ASCII restricted names only, no spaces or non-ASCII names; length <=240",
+    "Conservative case-sensitive lexical containment after drive-letter normalization",
+    "Attributes are supplied, not read from actual filesystem",
+    "No handle identity, hardlink, ACL, owner SID, local fixed volume, NTFS or race assurance",
+    "Drive-letter syntax can still map to network or substituted drives; later handle/volume checks mandatory"
+  ]
+}

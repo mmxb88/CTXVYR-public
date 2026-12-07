@@ -1,0 +1,14 @@
+test_absolute (test_windows_path_policy.PathPolicy.test_absolute) ... ok
+test_ambiguous_paths (test_windows_path_policy.PathPolicy.test_ambiguous_paths) ... ok
+test_attributes (test_windows_path_policy.PathPolicy.test_attributes) ... ok
+test_child (test_windows_path_policy.PathPolicy.test_child) ... ok
+test_devices (test_windows_path_policy.PathPolicy.test_devices) ... ok
+test_long (test_windows_path_policy.PathPolicy.test_long) ... ok
+test_not_child (test_windows_path_policy.PathPolicy.test_not_child) ... ok
+test_root (test_windows_path_policy.PathPolicy.test_root) ... ok
+test_unsafe_attributes (test_windows_path_policy.PathPolicy.test_unsafe_attributes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
