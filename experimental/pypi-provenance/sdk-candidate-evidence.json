@@ -1,0 +1,36 @@
+{
+  "schema": "ctxvyr-sdk-candidate-v1",
+  "observed_at": "2026-12-08T06:29:09Z",
+  "candidate": "ctxvyr-0.1.0a6.post2-py3-none-any.whl",
+  "candidate_sha256": "b2795b9e86b3b04ba7b6d3dc46bd066aad88b0cc0592cb0908f9c758226bca18",
+  "workflow_commit": "f2150a6a28931f6943d9fc2ff2a359426d3fbad2",
+  "run_id": 48002554366,
+  "job_id": 147260944958,
+  "sdk_version": "1.30.0",
+  "sdk_lock_sha256": "fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3",
+  "hash_locked_client_packages": 29,
+  "pip_check": true,
+  "protocol": "2025-06-18",
+  "transport": "stdio",
+  "cases": [
+    {
+      "name": "healthy",
+      "tools": 4,
+      "successful_calls": 4,
+      "expected_refusals": 0,
+      "journal_unchanged": true
+    },
+    {
+      "name": "expired-critical",
+      "tools": 4,
+      "successful_calls": 3,
+      "expected_refusals": 1,
+      "journal_unchanged": true
+    }
+  ],
+  "unexpected_failures": 0,
+  "action_authorized": false,
+  "publisher_attestation": false,
+  "pypi_uploaded": false,
+  "limitations": "Official Python SDK client interoperability with synthetic journals on Linux; not independent certification, external VerifyMCP scan, strict mode qualification or cloud interoperability."
+}
