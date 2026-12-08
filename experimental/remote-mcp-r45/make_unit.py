@@ -25,6 +25,7 @@ def render(user,python,kit,source,config,approval,browser,billing,runtime,tls,ca
         raise ValueError("directories required")
     if not all(Path(p).is_file() for p in (config,approval,browser,billing)):
         raise ValueError("configuration files required")
+    gate=path(Path(__file__).resolve().with_name("runtime_gate.py"))
     pre=path(Path(kit)/"preflight.py")
     sup=path(Path(kit)/"supervisor.py")
     if not Path(pre).is_file() or not Path(sup).is_file():
@@ -42,6 +43,7 @@ def render(user,python,kit,source,config,approval,browser,billing,runtime,tls,ca
         "StartLimitIntervalSec=300","StartLimitBurst=3","",
         "[Service]","Type=simple","User="+user,"WorkingDirectory="+source,
         "UMask=0077","NoNewPrivileges=true","LimitCORE=0",
+        "ExecStartPre="+python+" -I -B "+gate+" "+config+" "+runtime,
         "ExecStartPre="+python+" -B "+pre+" "+common,
         "ExecStart="+python+" -B "+sup+" "+common+" --ca "+" ".join(cas),
         "Restart=on-failure","RestartSec=10","KillMode=control-group",
