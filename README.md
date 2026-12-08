@@ -46,6 +46,16 @@ The model-independent Cloud MCP candidate provides five read-only operations for
 
 **Availability:** the experimental local MIT engine is available. Advanced research components are separate prototypes; the hosted connector and assistant integrations are not yet publicly available.
 
+### Install the local MCP release
+
+The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post1) describes PyPI `0.1.0a6.post1` over local stdio. Prepare the journal and session JSON using the [synthetic quickstart with recorded MCP exchanges](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md), then launch:
+
+```sh
+uvx ctxvyr==0.1.0a6.post1 mcp --config /absolute/path/to/session.json
+```
+
+Replace the sample path with your own prepared session JSON. `uvx ctxvyr mcp` alone is incomplete. See [registry and verification status](docs/registry/README.md) for the distinction between the local package and hosted development.
+
 [Architecture](docs/architecture.md) · [Security](docs/security.md) · [Research and product capabilities](docs/product-capabilities.md) · [Python package](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Developer guide](docs/installation.md)
 
 ---
