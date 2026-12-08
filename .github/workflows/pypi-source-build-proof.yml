@@ -107,3 +107,7 @@ jobs:
           test "$rc" = 2
           test ! -s refusal.out
           echo 'Missing-config refusal verified. No upload or signing.'
+          test "$(sha256sum a/dist/*.whl | cut -d ' ' -f 1)" = b2795b9e86b3b04ba7b6d3dc46bd066aad88b0cc0592cb0908f9c758226bca18
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/d678900eff240c180ec2a3b8a859c6fdc1943cf3/experimental/pypi-provenance/qualify_candidate.py' -o qualify_candidate.py
+          test "$(git hash-object qualify_candidate.py)" = 1c72c012756465a96b4e6e2bf9d4c8c5c7cfa72c
+          "$work/smoke/bin/python" -I -B qualify_candidate.py
