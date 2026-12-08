@@ -15,7 +15,7 @@ def path(value):
     return str(p)
 
 def render(user,python,kit,source,config,approval,browser,billing,runtime,tls,cas,ports):
-    if not re.fullmatch(r"[a-z_][a-z0-9_-]{0,31}",user) or pwd.getpwnam(user).pw_uid==0:
+    if not re.fullmatch(r"[a-z_][a-z0-9_-]{0,31}",user) or user=="nobody" or pwd.getpwnam(user).pw_uid in (0,65534):
         raise ValueError("dedicated non-root account required")
     python,kit,source,config,approval,browser,billing,runtime=map(path,(python,kit,source,config,approval,browser,billing,runtime))
     # venv executables can be symlinks; use --copies when preparing a venv.
