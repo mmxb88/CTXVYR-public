@@ -70,7 +70,9 @@ def main():
             if allowed:
                 require(v["action_authorized"] is False and v["trust_review"]["truth_verified"] is False,"authority boundary")
                 require(v["trust_review"]["policy_revision"]==revision,"revision")
-                require({e["key"] for e in v["entries"]}==set(keys),"evidence inventory")
+                expected=set(keys)
+                if "evidence:child" in expected: expected.add("evidence:test")
+                require({e["key"] for e in v["entries"]}==expected,"authenticated evidence closure")
             else:
                 require(v=={"error":"cognitive_read_refused"},"no partial disclosure")
             require(secret.hex() not in r.stdout and secret.hex() not in r.stderr,"secret disclosure")
@@ -79,10 +81,11 @@ def main():
         require(r.returncode==0 and not r.stdout,"provision")
         lookup(["evidence:test"],True,"r1")
         lookup(["evidence:test","evidence:child"],True,"r1")
-        lookup(["evidence:child"],False,"r1")
+        lookup(["evidence:child"],True,"r1")
         put("r2",[bad,child_att])
         lookup(["evidence:test"],False,"r2")
         lookup(["evidence:test","evidence:child"],False,"r2")
+        lookup(["evidence:child"],False,"r2")
         put("r3",[])
         lookup(["evidence:test"],False,"r3")
         put("r4",[valid,child_att],True)
@@ -91,7 +94,7 @@ def main():
         r=run(["mcp","--strict",*args])
         require(r.returncode==2 and not r.stdout,"revocation reversal refused")
         require(hashlib.sha256(db.read_bytes()).hexdigest()==before,"journal modified")
-        print(json.dumps(dict(valid_hmac_admissions=2,expected_lookup_refusals=5,
+        print(json.dumps(dict(valid_hmac_admissions=3,expected_lookup_refusals=5,
             revocation_reversal_refused=True,journal_unchanged=True,secret_disclosure=False,
             synthetic_keys_only=True,truth_verified=False,action_authorized=False),sort_keys=True))
 
