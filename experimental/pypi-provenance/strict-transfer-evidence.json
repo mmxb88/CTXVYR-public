@@ -1,0 +1,31 @@
+{
+  "schema": "ctxvyr-strict-transfer-v1",
+  "candidate_sha256": "b2795b9e86b3b04ba7b6d3dc46bd066aad88b0cc0592cb0908f9c758226bca18",
+  "workflow_commit": "89aa9d62cea71462e68997010ac468d9ecfb1c6f",
+  "run_id": 48003680964,
+  "build_job": 147264633337,
+  "transfer_job": 147264855377,
+  "strict": {
+    "allowed_calls": 2,
+    "expected_call_refusals": 3,
+    "expected_startup_or_provision_refusals": 4,
+    "revision_advance": true,
+    "journal_unchanged": true,
+    "policy_scope": "synthetic empty-key host policy",
+    "cryptographic_evidence_authentication_tested": false,
+    "hardware_rollback_protection_tested": false
+  },
+  "transfer": {
+    "artifact_id": 16142665773,
+    "artifact_zip_sha256": "ed0196719eda6139dd67dc707d35910edc46c77902e4c47f71d1e825f6aeab9d",
+    "one_wheel": true,
+    "wheel_digest_verified": true,
+    "oidc": false
+  },
+  "warnings": [
+    "upload-artifact and download-artifact runner reports Node 20 targets forced to Node 24",
+    "Node API deprecation warnings"
+  ],
+  "pypi_uploaded": false,
+  "publisher_attestation": false
+}

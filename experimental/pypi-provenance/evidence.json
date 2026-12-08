@@ -1,0 +1,36 @@
+{
+  "schema": "ctxvyr-historical-runtime-comparison-v1",
+  "observed_at": "2026-12-08T06:08:12Z",
+  "workflow_commit": "a43057368814af8d7f15ed881b5902d4bd2655c2",
+  "run_id": 47999696676,
+  "job_id": 147251539813,
+  "run_url": "https://github.com/mmxb88/CTXVYR-public/actions/runs/47999696676",
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "legacy": {
+    "name": "ai-context-optimizer",
+    "version": "0.1.0a6.post1",
+    "sha256": "1d3e5e25c25a0b5031128c28c07360a5c1830de90b258a4d9d76407e9330bce7",
+    "cli_sha256": "5270d9e71f09ed0bc881706851f0dbfc612e175c06006022c976741b4e3c825e",
+    "entry_point": "aco = aco.cli:main"
+  },
+  "pypi": {
+    "name": "ctxvyr",
+    "version": "0.1.0a6.post1",
+    "sha256": "4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a",
+    "cli_sha256": "e46607c76380d75f1e62c133da2ddec86f5c88f5e765ac5187b62a6c437e002a",
+    "entry_point": "ctxvyr = aco.cli:main"
+  },
+  "python_modules_identical": 45,
+  "python_modules_changed": 1,
+  "changed_file": "aco/cli.py",
+  "changes": [
+    "ArgumentParser prog: aco -> ctxvyr",
+    "Distribution lookup for --version: ai-context-optimizer -> ctxvyr"
+  ],
+  "python_requirement": ">=3.10",
+  "declared_runtime_dependencies": 0,
+  "original_build_provenance_established": false,
+  "reproducible_build_established": false,
+  "limitations": "Static comparison of hash-pinned wheel Python sources and selected metadata, no package execution, no full non-Python member equivalence claim, no source repository build recipe or publisher attestation."
+}

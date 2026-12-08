@@ -1,0 +1,38 @@
+name: CTXVYR public wheel source fingerprints
+on:
+  push:
+    branches: [review/pypi-runtime-provenance]
+    paths: ['.github/workflows/pypi-source-lineage.yml']
+permissions: {}
+jobs:
+  compare:
+    if: github.repository == 'mmxb88/CTXVYR-public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Fingerprint public Python sources only
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$(mktemp -d)"
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/aa8ec244028e07f2ccd12ba40d26e08f28b994d0/dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl' -o legacy.whl
+          python3 -I -B - <<'PY'
+          import hashlib
+          import io
+          import json
+          from zipfile import ZipFile
+          with open('legacy.whl', 'rb') as stream:
+              raw = stream.read(32 * 1024 * 1024 + 1)
+          if hashlib.sha256(raw).hexdigest() != '1d3e5e25c25a0b5031128c28c07360a5c1830de90b258a4d9d76407e9330bce7':
+              raise SystemExit('archive identity refused')
+          with ZipFile(io.BytesIO(raw)) as z:
+              names = [e.filename for e in z.infolist() if e.filename.endswith('.py')]
+              if len(names) != 46 or len(set(names)) != 46:
+                  raise SystemExit('unexpected source inventory')
+              result = {}
+              for name in sorted(names):
+                  data = z.read(name)
+                  result[name] = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+          print(json.dumps(result, sort_keys=True))
+          PY

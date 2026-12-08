@@ -1,0 +1,41 @@
+{
+  "schema": "ctxvyr-local-mcp-candidate-v1",
+  "observed_at": "2026-12-08T06:23:18Z",
+  "candidate": "ctxvyr-0.1.0a6.post2-py3-none-any.whl",
+  "sha256": "b2795b9e86b3b04ba7b6d3dc46bd066aad88b0cc0592cb0908f9c758226bca18",
+  "workflow_commit": "62883bfa1abe38a0d104d1dca3d40706b4db9c97",
+  "run_id": 48001772070,
+  "job_id": 147258350456,
+  "rebuild_matches_prior_run": true,
+  "python_modules_unchanged": 46,
+  "protocol": "2025-06-18",
+  "transport": "stdio",
+  "cases": [
+    {
+      "name": "healthy",
+      "successful_calls": 4,
+      "expected_refusals": 0,
+      "journal_unchanged": true
+    },
+    {
+      "name": "expired-critical",
+      "successful_calls": 3,
+      "expected_refusals": 1,
+      "journal_unchanged": true
+    },
+    {
+      "name": "expired-optional",
+      "successful_calls": 4,
+      "expected_refusals": 0,
+      "journal_unchanged": true
+    }
+  ],
+  "tool_calls": 12,
+  "successful_calls": 11,
+  "expected_refusals": 1,
+  "unexpected_failures": 0,
+  "action_authorized": false,
+  "publisher_attestation": false,
+  "pypi_uploaded": false,
+  "limitations": "Synthetic journals and raw JSON-RPC subprocess client. No independent SDK certification, strict-mode qualification, external VerifyMCP scan or hosted connector validation."
+}
