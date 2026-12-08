@@ -1,0 +1,9 @@
+cff-version: "1.2.0"
+message: "Please cite the R192 Linux preview. The local PyPI MCP alpha and hosted research are separate."
+title: "CTXVYR R192 Linux distribution preview"
+version: "R192"
+type: "software"
+url: "https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview"
+authors:
+  - family-names: "Daoud Brikci"
+    given-names: "Maher"
