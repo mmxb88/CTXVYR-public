@@ -22,6 +22,19 @@ The listing is separate from the official Model Context Protocol registry, whose
 
 [VerifyMCP](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) now displays **40/100** for the same PyPI package version, scan dated December 7. Its changelog attributes the change from 25 to 40 to the malware-check status returning from unverified to pass. It still cannot report a tool capture, and no provenance attestation is displayed. Its generated `uvx ctxvyr mcp` invocation is incomplete without the operator's required `--config` value. This is a verified installation-documentation gap, not proof of the scanner's underlying failure. The reproducible path is the [pinned synthetic setup](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md), never real project data. No new package, scan, or certification is claimed.
 
+## Local startup comparison (2026-12-08 UTC)
+
+A fresh Linux virtual environment installed the public PyPI `0.1.0a6.post1` wheel with SHA-256 `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`, without dependencies. In a clean subprocess environment, the same installed executable yielded two different outcomes:
+
+| Launch arguments | Direct observation |
+| --- | --- |
+| `mcp` | No MCP output; stderr `aco: local session refused`. A separate missing-config confirmation returned exit code 2. |
+| `mcp --config /absolute/path/to/session.json` | MCP `initialize` returned protocol `2025-06-18`; `tools/list` advertised `describe`, `lookup`, `audit`, and `inspect`. |
+
+The configuration came from the [pinned synthetic fixture generator](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/prepare_demo.py). Before and after the probe, the fixture database had SHA-256 `77561e172ddab886a12c2c7729f2d472769f90bcfb7dbd31feacc23b4f89bee5`. The two main outputs had SHA-256 `a9293eec22fab8dea0121a0613820d293a66b18292c51a4ac8c61f37521236a3` (missing-config stderr) and `81176584a73ea79cb5607664f07f6dc74fa7d562bfc1cb4852cbf9a9f6cda5f3` (configured stdout).
+
+This reproduces a concrete difference with and without a valid session. It does not reproduce VerifyMCP's private sandbox, identify its failure cause, change any published artifact or qualify a hosted connector.
+
 ## Direct official registry observation (2026-12-07)
 
 [Read-only official API result](https://github.com/mmxb88/CTXVYR-public/actions/runs/47903312995) and [recorded evidence](https://github.com/mmxb88/CTXVYR-public/blob/70dbaf8f7fcf92ef87bb93bb549b807192c69b1d/experimental/remote-mcp-r38/evidence.json): exact namespace `io.github.mmxb88/ctxvyr`, version `0.1.0a6.post1`, one package, zero remotes, complete returned page. The proposed `io.github.mmxb88/ctxvyr-cloud` returned no exact match. No registry mutation performed. This confirms local registration, not remote availability or marketplace approval.
