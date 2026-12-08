@@ -42,7 +42,7 @@ Separate [authenticated retrieval research](https://github.com/mmxb88/CTXVYR/blo
 - **Engineering:** maintain constraints, dependencies and verified project progress across sessions.
 - **AI agents:** retrieve only authorized project context and keep data distinct from action authority.
 
-The model-independent Cloud MCP candidate provides five read-only operations for projects, context, lookup, audit and inspection, with account-scoped access and encrypted storage. Target ecosystems: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM and ERNIE.
+The model-independent Cloud MCP research candidate extends project-scoped retrieval with structured context building, progress and loop diagnosis, resumable project state, answer verification, resource planning and nonpersistent ingestion proposals requiring separate approval. The [pinned R37 qualification kit](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) targets twelve MCP tools with account isolation; qualification to date is synthetic and local, not a public service. Target ecosystems: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM and ERNIE.
 
 **Availability:** the experimental local MIT engine is available. Advanced research components are separate prototypes; the hosted connector and assistant integrations are not yet publicly available.
 
