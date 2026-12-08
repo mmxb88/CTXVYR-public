@@ -32,3 +32,37 @@ jobs:
           cat result.json
           test "$rc" -le 1
           echo "Static comparison complete; build provenance remains unestablished."
+          python3 -B - <<'PY'
+          import difflib
+          import glob
+          import hashlib
+          from email.parser import BytesParser
+          from zipfile import ZipFile
+          names = ['legacy.whl', glob.glob('ctxvyr-0.1.0a6.post1-*.whl')[0]]
+          expected = ['1d3e5e25c25a0b5031128c28c07360a5c1830de90b258a4d9d76407e9330bce7',
+                      '4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a']
+          lines = []
+          for path, digest in zip(names, expected):
+              with open(path, 'rb') as f:
+                  if hashlib.sha256(f.read()).hexdigest() != digest:
+                      raise SystemExit('archive identity mismatch')
+              with ZipFile(path) as z:
+                  source = z.read('aco/cli.py')
+                  lines.append(source.decode('utf-8').splitlines(keepends=True))
+                  print('cli.py sha256:', hashlib.sha256(source).hexdigest())
+                  meta = [n for n in z.namelist() if n.endswith('.dist-info/METADATA')]
+                  if len(meta) != 1:
+                      raise SystemExit('ambiguous metadata')
+                  m = BytesParser().parsebytes(z.read(meta[0]))
+                  for key in ('Name', 'Version', 'Requires-Python', 'Requires-Dist'):
+                      print(key, m.get_all(key, []))
+                  for n in z.namelist():
+                      if n.endswith('.dist-info/entry_points.txt') or n.endswith('.dist-info/WHEEL'):
+                          print(n)
+                          print(z.read(n).decode('utf-8'))
+          diff = ''.join(difflib.unified_diff(*lines, fromfile='legacy/aco/cli.py', tofile='pypi/aco/cli.py'))
+          if not diff or len(diff) > 32768:
+              raise SystemExit('unexpected diff bounds')
+          print(diff)
+          print('Static diff only: no package execution or build provenance claim.')
+          PY
