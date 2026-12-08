@@ -123,6 +123,9 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/b489812d439712ca0a7755afdbd17ad079e49998/experimental/pypi-provenance/qualify_strict.py' -o qualify_strict.py
           test "$(git hash-object qualify_strict.py)" = d0903b4b2b6ad0661970397b6a7d402eaf435f0e
           "$work/smoke/bin/python" -I -B qualify_strict.py
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/2c897d20def1d8202d00e85b064dde4845b33f69/experimental/pypi-provenance/qualify_hmac.py' -o qualify_hmac.py
+          test "$(git hash-object qualify_hmac.py)" = 8ad4bed7db07a76278ca17e1940483d1c5c1c156
+          "$work/smoke/bin/python" -I -B qualify_hmac.py
           mkdir -p "$GITHUB_WORKSPACE/dist"
           cp a/dist/ctxvyr-0.1.0a6.post2-py3-none-any.whl "$GITHUB_WORKSPACE/dist/"
       - name: Transfer qualified wheel only
