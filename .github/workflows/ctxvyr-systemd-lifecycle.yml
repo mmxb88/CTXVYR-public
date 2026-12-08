@@ -1,0 +1,108 @@
+name: CTXVYR systemd lifecycle qualification (synthetic process)
+on:
+  push:
+    branches: [review/remote-mcp-r45-systemd-unit]
+    paths: ['.github/workflows/ctxvyr-systemd-lifecycle.yml']
+permissions: {}
+jobs:
+  lifecycle:
+    if: github.repository == 'mmxb88/CTXVYR-public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Test actual generated unit on systemd with isolated synthetic process
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(cat /proc/1/comm)" = systemd
+          test "$(id -u)" != 0
+          work=$(mktemp -d)
+          unit="ctxvyr-r47-ci-$GITHUB_RUN_ID.service"
+          destination="/run/systemd/system/$unit"
+          test ! -e "$destination"
+          cleanup() {
+            sudo systemctl stop "$unit" >/dev/null 2>&1 || true
+            sudo rm -f "$destination"
+            sudo systemctl daemon-reload
+            sudo systemctl reset-failed "$unit" >/dev/null 2>&1 || true
+            sudo umount "$work/runtime" >/dev/null 2>&1 || true
+            rm -rf "$work"
+          }
+          trap cleanup EXIT
+          cd "$work"
+          mkdir runtime private kit source
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/1ae702d8966c3e85916f580b3cbcb8f3a7cf119b/experimental/remote-mcp-r45/runtime_gate.py' -o runtime_gate.py
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/1ae702d8966c3e85916f580b3cbcb8f3a7cf119b/experimental/remote-mcp-r45/make_unit.py' -o make_unit.py
+          test "$(git hash-object runtime_gate.py)" = ccd1028c5ed2512eb527d1f574519a08e67fbca0
+          test "$(git hash-object make_unit.py)" = c5351f890ecad2c8f8644f422115b5d40c17fb7a
+          sudo mount -t tmpfs -o "noswap,size=8m,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$work/runtime"
+          config="$work/private/config.json"
+          put() { printf '{"runtime":"%s"}\n' "$1" > "$config"; }
+          # These processes are instrumentation only, not the actual MCP engine.
+          cat > kit/preflight.py <<'PY'
+          from pathlib import Path
+          with (Path.cwd()/"preflight.marker").open("a") as f:
+              f.write("preflight\n")
+          PY
+          cat > kit/supervisor.py <<'PY'
+          import os, time
+          from pathlib import Path
+          with (Path.cwd()/"supervisor.marker").open("a") as f:
+              f.write(str(os.getpid())+"\n")
+          while True:
+              time.sleep(1)
+          PY
+          touch private/approval private/browser private/billing private/cert private/key private/ca
+          put "$work/runtime"
+          python3 -I -B make_unit.py --user "$(id -un)" --python "$(readlink -f "$(command -v python3)")" --kit "$work/kit" --source "$work/source" --config "$config" --approval "$work/private/approval" --browser "$work/private/browser" --billing "$work/private/billing" --runtime "$work/runtime" --tls "$work/private/cert" "$work/private/key" "$work/private/cert" "$work/private/key" "$work/private/cert" "$work/private/key" --ca "$work/private/ca" "$work/private/ca" "$work/private/ca" --output "$work/$unit"
+          systemd-analyze verify "$work/$unit"
+          sudo install -m 0644 "$work/$unit" "$destination"
+          sudo systemctl daemon-reload
+          # The first gate must stop all subsequent execution.
+          put "$work/source"
+          if sudo systemctl start "$unit"; then echo 'Unexpected start'; exit 1; fi
+          sudo systemctl stop "$unit"
+          sudo systemctl reset-failed "$unit" || true
+          test ! -e source/preflight.marker
+          test ! -e source/supervisor.marker
+          echo 'Actual systemd refused invalid runtime before preflight and supervisor.'
+          put "$work/runtime"
+          sudo systemctl start "$unit"
+          for i in $(seq 1 50); do
+            test -s source/supervisor.marker && break
+            sleep .2
+          done
+          test "$(wc -l < source/preflight.marker)" = 1
+          test "$(wc -l < source/supervisor.marker)" = 1
+          sudo systemctl is-active --quiet "$unit"
+          first=$(sudo systemctl show "$unit" -p InvocationID --value)
+          pid=$(sudo systemctl show "$unit" -p MainPID --value)
+          test -n "$first"
+          test "$pid" -gt 0
+          test "$(tail -1 source/supervisor.marker)" = "$pid"
+          echo 'Actual systemd started admitted synthetic supervisor.'
+          sudo systemctl kill --kill-whom=main --signal=SIGKILL "$unit"
+          for i in $(seq 1 40); do
+            if test "$(wc -l < source/supervisor.marker)" -eq 2 && sudo systemctl is-active --quiet "$unit"; then break; fi
+            sleep 1
+          done
+          test "$(wc -l < source/preflight.marker)" = 2
+          test "$(wc -l < source/supervisor.marker)" = 2
+          new=$(sudo systemctl show "$unit" -p InvocationID --value)
+          newpid=$(sudo systemctl show "$unit" -p MainPID --value)
+          test -n "$new" && test "$first" != "$new"
+          test "$newpid" -gt 0 && test "$pid" != "$newpid"
+          test "$(tail -1 source/supervisor.marker)" = "$newpid"
+          echo 'Automatic restart verified: new invocation and PID; admission rerun.'
+          sudo systemctl stop "$unit"
+          if sudo systemctl is-active --quiet "$unit"; then exit 1; fi
+          test "$(sudo systemctl show "$unit" -p MainPID --value)" = 0
+          echo 'Explicit stop verified.'
+          put "$work/source"
+          if sudo systemctl start "$unit"; then exit 1; fi
+          sudo systemctl stop "$unit"
+          test "$(wc -l < source/preflight.marker)" = 2
+          test "$(wc -l < source/supervisor.marker)" = 2
+          echo 'Changed configuration refused on subsequent start.'
+          echo 'Five lifecycle scenarios passed on real systemd. Synthetic processes only; no MCP network or production deployment.'
