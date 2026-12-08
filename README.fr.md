@@ -42,7 +42,7 @@ Une [recherche distincte sur la récupération authentifiée](https://github.com
 - **Ingénierie :** maintenir les contraintes, dépendances et progrès vérifiés entre sessions.
 - **Agents IA :** récupérer uniquement le contexte autorisé et séparer les données de l'autorisation d'agir.
 
-Le candidat Cloud MCP indépendant des modèles propose cinq opérations en lecture seule pour les projets, le contexte, la recherche, l'audit et l'inspection, avec accès par compte et stockage chiffré. Écosystèmes visés : ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM et ERNIE.
+Le candidat de recherche Cloud MCP, indépendant des modèles, étend la récupération par projet à la construction de contexte structuré, au suivi de progression, au diagnostic des boucles, à la reprise de projet, à la vérification des réponses, à la planification des ressources et aux propositions d'ingestion non persistantes nécessitant une approbation distincte. Le [kit de qualification R37 épinglé](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) cible douze outils MCP avec isolation des comptes ; la qualification à ce jour est locale et synthétique, et non celle d'un service public. Écosystèmes visés : ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM et ERNIE.
 
 **Disponibilité :** moteur local expérimental MIT disponible. Les composants de recherche avancés sont distincts ; le connecteur hébergé et les intégrations aux assistants ne sont pas encore accessibles publiquement.
 
