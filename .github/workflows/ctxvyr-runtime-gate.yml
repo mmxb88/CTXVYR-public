@@ -1,0 +1,73 @@
+name: CTXVYR private runtime admission qualification
+on:
+  push:
+    branches: [review/remote-mcp-r45-systemd-unit]
+    paths: ['.github/workflows/ctxvyr-runtime-gate.yml']
+permissions: {}
+jobs:
+  mount-gate:
+    if: github.repository == 'mmxb88/CTXVYR-public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Exercise real Linux mount and generated startup ordering
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          cd "$work"
+          mkdir safe unsafe private kit source
+          trap 'sudo umount "$work/safe" 2>/dev/null || true; sudo umount "$work/unsafe" 2>/dev/null || true; rm -rf "$work"' EXIT
+          test "$(id -u)" != 0
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/1ae702d8966c3e85916f580b3cbcb8f3a7cf119b/experimental/remote-mcp-r45/runtime_gate.py' -o runtime_gate.py
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/1ae702d8966c3e85916f580b3cbcb8f3a7cf119b/experimental/remote-mcp-r45/make_unit.py' -o make_unit.py
+          test "$(git hash-object runtime_gate.py)" = ccd1028c5ed2512eb527d1f574519a08e67fbca0
+          test "$(git hash-object make_unit.py)" = c5351f890ecad2c8f8644f422115b5d40c17fb7a
+          sudo mount -t tmpfs -o "noswap,size=8m,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$work/safe"
+          sudo mount -t tmpfs -o "size=8m,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$work/unsafe"
+          mkdir safe/sub
+          config="$work/private/config.json"
+          put() { printf '{"runtime":"%s"}\n' "$1" > "$config"; }
+          reject() {
+            rc=0
+            python3 -I -B runtime_gate.py "$1" "$2" >refused.out 2>refused.err || rc=$?
+            test "$rc" = 2 && test ! -s refused.out
+            echo "Expected refusal: $3"
+          }
+          put "$work/safe"
+          python3 -I -B runtime_gate.py "$config" "$work/safe"
+          reject "$config" "$work/unsafe" mismatch
+          put "$work/unsafe"
+          reject "$config" "$work/unsafe" missing-noswap
+          put "$work/safe/sub"
+          reject "$config" "$work/safe/sub" nonexact-mount
+          put "$work/safe"
+          chmod 0644 "$config"
+          reject "$config" "$work/safe" config-permissions
+          chmod 0600 "$config"
+          ln -s "$config" private/link.json
+          reject "$work/private/link.json" "$work/safe" symlink-config
+          printf '{"runtime":"%s","runtime":"%s"}\n' "$work/safe" "$work/safe" > "$config"
+          reject "$config" "$work/safe" duplicate-field
+          put "$work/safe"
+          chmod 0755 safe
+          reject "$config" "$work/safe" runtime-permissions
+          chmod 0700 safe
+          rc=0
+          sudo python3 -I -B runtime_gate.py "$config" "$work/safe" >refused.out 2>refused.err || rc=$?
+          test "$rc" = 2 && test ! -s refused.out
+          echo 'Expected refusal: root'
+          touch kit/preflight.py kit/supervisor.py private/approval private/browser private/billing private/cert private/key private/ca
+          python3 -I -B make_unit.py --user "$(id -un)" --python "$(readlink -f "$(command -v python3)")" --kit "$work/kit" --source "$work/source" --config "$config" --approval "$work/private/approval" --browser "$work/private/browser" --billing "$work/private/billing" --runtime "$work/safe" --tls "$work/private/cert" "$work/private/key" "$work/private/cert" "$work/private/key" "$work/private/cert" "$work/private/key" --ca "$work/private/ca" "$work/private/ca" "$work/private/ca" --output "$work/ctxvyr.service"
+          python3 -B - <<'PY'
+          from pathlib import Path
+          s=Path("ctxvyr.service").read_text().splitlines()
+          pre=[x for x in s if x.startswith("ExecStartPre=")]
+          assert len(pre)==2 and "runtime_gate.py" in pre[0] and "preflight.py" in pre[1]
+          assert any(x.startswith("AssertPathIsMountPoint=") for x in s)
+          assert Path("ctxvyr.service").stat().st_mode & 0o777 == 0o600
+          print("Startup ordering and private output verified")
+          PY
+          systemd-analyze verify "$work/ctxvyr.service"
+          echo 'Real mount: 1 admission, 8 expected refusals. Unit generation and syntax verified. No service started.'
