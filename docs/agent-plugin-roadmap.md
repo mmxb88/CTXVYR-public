@@ -6,6 +6,16 @@ Decision (2026-12-07): prioritize a hosted MCP connector usable from AI assistan
 
 The existing public MCP alpha 0.1.0a6.post1 uses local stdio and requires an operator-prepared session configuration and journal. Its documented standard-mode tools are describe, lookup, audit and inspect. The R192 engine and router demonstrations are separate experimental distributions. None is a deployed remote CTXVYR endpoint or an approved ChatGPT/Claude directory listing. Do not advertise either until independently verified.
 
+## Operational status — 2026-12-08
+
+Product Hunt launch 1344617 is live according to the launch API. The launch is the free R192 Linux preview, not a hosted service; the MCP endpoint field is empty. Do not advertise a public MCP connection or active subscription until externally verified.
+
+The remote candidate has advanced beyond the historical R1–R5 entries below. The [R39 deployment handoff](https://github.com/mmxb88/CTXVYR-public/blob/c8d751c2f3aa750ea3a92a57fe6478f8dfb0f9ca/experimental/remote-mcp-r39/README.md) pins the engine, authorization, billing integrity, runtime, tunnel configuration and verification components. The [R37 external verifier](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) targets twelve remote tools and two isolated synthetic identities; it has not yet been run against a deployed public endpoint. The [R44 integrated host admission](https://github.com/mmxb88/CTXVYR-public/blob/d3c5670f343a01346430902db9c17df884d4d95b/experimental/remote-mcp-r43/INTEGRATION-R44.md) passed 26 synthetic tests and correctly refused the unqualified execution container. It does not demonstrate admission on the intended WSL2 host.
+
+**Next operational gate:** qualify the actual Linux/WSL2 host, using the pinned R39 and R44 instructions. Preserve existing vaults, anchors and keys. Real identity-provider and named-tunnel inputs, trusted TLS, service persistence, external two-account tests and a separately authorized Stripe sandbox are still required. Do not create a public route, accept customer data or charge real funds before the corresponding release gates. No extra fees without owner approval.
+
+The separate local post2 packaging qualification is tracked in [draft PR #3](https://github.com/mmxb88/CTXVYR-public/pull/3). It is not a remote deployment or a new PyPI release. The two workstreams must not be conflated.
+
 ## Release gates (in order)
 
 1. Adapt the existing real engine and MCP implementation to a Streamable HTTP endpoint using a supported MCP SDK. Start with isolated synthetic fixtures and read-only tools; no fake responses, automatic execution or arbitrary filesystem paths. Keep local behavior and release packages unchanged.
