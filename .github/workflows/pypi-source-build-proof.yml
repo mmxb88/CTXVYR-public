@@ -1,0 +1,109 @@
+name: CTXVYR source build qualification (no publication)
+on:
+  push:
+    branches: [review/pypi-runtime-provenance]
+    paths: ['.github/workflows/pypi-source-build-proof.yml']
+permissions: {}
+jobs:
+  build:
+    if: github.repository == 'mmxb88/CTXVYR-public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Build twice from selected public source files using locked backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          cd "$work"
+          export SOURCE_DATE_EPOCH=1767225600 PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8
+          python3 --version
+          printf '%s\n' 'setuptools==84.2.1 --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2' > build.lock
+          printf '%s\n' 'ctxvyr==0.1.0a6.post1 --hash=sha256:4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a' > runtime.lock
+          python3 -m pip --isolated download --index-url https://pypi.org/simple --no-deps --only-binary=:all: --require-hashes -r runtime.lock -r build.lock -d .
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/744a44c2f85e64b4114e4d0f3fca92c20db51eb5/experimental/pypi-provenance/rebuild.py' -o rebuild.py
+          test "$(git hash-object rebuild.py)" = e697018a792d0dc1f89a98b2732027709c9f02a4
+          python3 -B - <<'PY'
+          from pathlib import Path
+          from rebuild import load
+          from hashlib import sha256
+          files = load(next(Path('.').glob('ctxvyr-0.1.0a6.post1-*.whl')).read_bytes())
+          sources = {k:v for k,v in files.items() if k.startswith('aco/') and k.endswith('.py')}
+          assert len(sources) == 46
+          assert all(len(Path(k).parts)==2 for k in sources)
+          assert all(k in sources or k.startswith('ctxvyr-0.1.0a6.post1.dist-info/') for k in files)
+          assert sha256(sources['aco/cli.py']).hexdigest() == 'e46607c76380d75f1e62c133da2ddec86f5c88f5e765ac5187b62a6c437e002a'
+          licenses = [v for k,v in files.items() if k.rsplit('/',1)[-1].upper() in ('LICENSE','LICENSE.TXT')]
+          assert len(licenses) == 1 and b'MIT' in licenses[0] and b'Maher' in licenses[0]
+          for name in ('a','b'):
+              root = Path(name)
+              root.mkdir()
+              for k,v in sources.items():
+                  p = root/k
+                  p.parent.mkdir(exist_ok=True)
+                  p.write_bytes(v)
+              (root/'LICENSE').write_bytes(licenses[0])
+              (root/'pyproject.toml').write_text('''[build-system]
+          requires = ["setuptools==84.2.1"]
+          build-backend = "setuptools.build_meta"
+
+          [project]
+          name = "ctxvyr"
+          version = "0.1.0a6.post2"
+          description = "Experimental local cognitive journal and advisory context tools"
+          requires-python = ">=3.10"
+          dependencies = []
+          authors = [{name = "Maher Daoud Brikci"}]
+          license = "MIT"
+          license-files = ["LICENSE"]
+          readme = "README.md"
+
+          [project.urls]
+          Repository = "https://github.com/mmxb88/CTXVYR-public"
+
+          [project.scripts]
+          ctxvyr = "aco.cli:main"
+
+          [tool.setuptools.packages.find]
+          include = ["aco"]
+          namespaces = false
+          ''', encoding='utf-8')
+              (root/'README.md').write_text('# CTXVYR\n\nExperimental local-only qualification candidate. Not released.\n\nmcp-name: io.github.mmxb88/ctxvyr\n',encoding='utf-8')
+          print('Selected source files:',len(sources))
+          PY
+          python3 -m venv builder
+          "$work/builder/bin/python" -m pip --isolated install --no-index --find-links "$work" --require-hashes --no-deps -r build.lock
+          "$work/builder/bin/python" -m pip check
+          for name in a b; do
+            (cd "$name"; "$work/builder/bin/python" -I -B -c 'from setuptools import build_meta; print(build_meta.build_wheel("dist"))')
+          done
+          cmp a/dist/*.whl b/dist/*.whl
+          sha256sum a/dist/*.whl b/dist/*.whl
+          python3 -B - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from rebuild import load
+          from email.parser import BytesParser
+          p = next(Path('a/dist').glob('*.whl'))
+          original = load(next(Path('.').glob('ctxvyr-0.1.0a6.post1-*.whl')).read_bytes())
+          with ZipFile(p) as z:
+              new = {n:z.read(n) for n in z.namelist() if n.endswith('.py')}
+              assert new == {k:v for k,v in original.items() if k.endswith('.py')}
+              metadata = [n for n in z.namelist() if n.endswith('.dist-info/METADATA')]
+              assert len(metadata) == 1
+              m = BytesParser().parsebytes(z.read(metadata[0]))
+              assert m['Name']=='ctxvyr' and m['Version']=='0.1.0a6.post2'
+              assert m['License-Expression']=='MIT' and not m.get_all('Requires-Dist')
+              assert 'mcp-name: io.github.mmxb88/ctxvyr' in m.get_payload()
+          print('46/46 Python files unchanged; candidate metadata checked')
+          PY
+          python3 -m venv smoke
+          "$work/smoke/bin/python" -m pip --isolated install --no-index --no-deps a/dist/*.whl
+          "$work/smoke/bin/python" -m pip check
+          "$work/smoke/bin/ctxvyr" --version
+          rc=0
+          "$work/smoke/bin/ctxvyr" mcp </dev/null > refusal.out 2> refusal.err || rc=$?
+          test "$rc" = 2
+          test ! -s refusal.out
+          echo 'Missing-config refusal verified. No upload or signing.'
