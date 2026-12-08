@@ -46,6 +46,16 @@ Le candidat Cloud MCP indépendant des modèles propose cinq opérations en lect
 
 **Disponibilité :** moteur local expérimental MIT disponible. Les composants de recherche avancés sont distincts ; le connecteur hébergé et les intégrations aux assistants ne sont pas encore accessibles publiquement.
 
+### Démarrer le MCP local
+
+La [fiche du registre officiel](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post1) concerne le paquet PyPI `0.1.0a6.post1` en mode local stdio. Prépare le journal et le fichier de session avec le [guide sur données fictives et ses échanges MCP enregistrés](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md), puis lance :
+
+```sh
+uvx ctxvyr==0.1.0a6.post1 mcp --config /chemin/absolu/session.json
+```
+
+Remplace le chemin par celui de la session préparée. La commande `uvx ctxvyr mcp` seule est incomplète. Voir [l’état du registre et des vérifications](docs/registry/README.md) pour distinguer le paquet local du Cloud.
+
 [Architecture](docs/architecture.md) · [Sécurité](docs/security.md) · [Capacités et recherche](docs/product-capabilities.md) · [Paquet Python](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Guide développeur](docs/installation.md)
 
 ---
