@@ -96,6 +96,8 @@ python3.13 -B gui_prepare_r192.py --lang fr
 
 Pour une évaluation synthétique MCP locale, utilisez le [guide R19](r19-quickstart.md). L'interface standard de l'alpha publique nécessite quant à elle un journal existant et un JSON de session valide : [configuration MCP](../llms-install.md). Aucun des deux n'est un serveur distant hébergé.
 
+Pour l’alpha PyPI exacte référencée au registre MCP, suivez le [guide de préparation d’une session fictive et ses échanges MCP enregistrés](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md). Lancez ensuite `uvx ctxvyr==0.1.0a6.post1 mcp --config /chemin/absolu/session.json` avec le chemin de la session préparée. Sur Linux, le paquet épinglé [a listé quatre outils avec cette session et a refusé de démarrer sans elle](registry/README.md#local-startup-comparison-2026-12-08-utc). C’est une preuve locale, pas un nouveau scan VerifyMCP.
+
 ## Alpha PyPI
 
 Version expérimentale distincte 0.1.0a6.post1. Utilisez un environnement Python isolé et le [guide d'installation](installation.md), notamment l'option avec empreinte imposée.
