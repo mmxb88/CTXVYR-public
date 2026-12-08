@@ -22,6 +22,17 @@ The listing is separate from the official Model Context Protocol registry, whose
 
 [VerifyMCP](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) now displays **40/100** for the same PyPI package version, scan dated December 7. Its changelog attributes the change from 25 to 40 to the malware-check status returning from unverified to pass. It still cannot report a tool capture, and no provenance attestation is displayed. Its generated `uvx ctxvyr mcp` invocation is incomplete without the operator's required `--config` value. This is a verified installation-documentation gap, not proof of the scanner's underlying failure. The reproducible path is the [pinned synthetic setup](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md), never real project data. No new package, scan, or certification is claimed.
 
+## VerifyMCP follow-up (2026-12-08 scan)
+
+The [public scanner report](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) now reports 25/100 for the unchanged `0.1.0a6.post1` package. Its changelog attributes the 15-point decrease to malware scanning changing from pass to unverified, not to a detected malicious file. Eight checks ran and six could not complete. Five runtime-related categories remain unverified because the scanner captured no handshake or tool list. No known CVEs are reported by that scan. No build-provenance attestation is reported. The generated install command still omits the required operator-provided session configuration, which the report explicitly labels incomplete. This does not establish the cause of the private sandbox failure.
+
+### Corrective actions
+
+- Preserve the required explicit local session and fail-closed behavior. Supply only a dedicated synthetic journal and valid configuration for independent testing; never use a real project journal or silently fall back to fabricated tool responses.
+- For a future separately qualified package, establish the exact source commit, build recipe and reproducible artifact identity. Use a dedicated approved PyPI Trusted Publisher workflow with signed attestations, following [PyPI attestation documentation](https://docs.pypi.org/attestations/producing-attestations/) and independently verify the downloaded artifacts. A publication attestation identifies the publisher; it is not by itself proof of reproducible compilation or security certification.
+- Do not reupload the existing release, claim a retrospective build attestation from an unrelated workflow or remove authentication/configuration requirements to improve a score.
+- Request an independent rescan only after the actual configuration path or new qualified distribution is available. No new PyPI upload, attestation, external support request or scan was performed here.
+
 ## Local startup comparison (2026-12-08 UTC)
 
 A fresh Linux virtual environment installed the public PyPI `0.1.0a6.post1` wheel with SHA-256 `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`, without dependencies. In a clean subprocess environment, the same installed executable yielded two different outcomes:
