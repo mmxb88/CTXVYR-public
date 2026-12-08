@@ -129,7 +129,7 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/dist"
           cp a/dist/ctxvyr-0.1.0a6.post2-py3-none-any.whl "$GITHUB_WORKSPACE/dist/"
       - name: Transfer qualified wheel only
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ctxvyr-post2-qualified
           path: dist/ctxvyr-0.1.0a6.post2-py3-none-any.whl
@@ -142,7 +142,7 @@ jobs:
     permissions: {}
     steps:
       - name: Retrieve qualified artifact from current run
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
           name: ctxvyr-post2-qualified
           path: dist
