@@ -111,3 +111,12 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/d678900eff240c180ec2a3b8a859c6fdc1943cf3/experimental/pypi-provenance/qualify_candidate.py' -o qualify_candidate.py
           test "$(git hash-object qualify_candidate.py)" = 1c72c012756465a96b4e6e2bf9d4c8c5c7cfa72c
           "$work/smoke/bin/python" -I -B qualify_candidate.py
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/dcd06732ac3cee4173ca60fbacc80e2cbe028e27/experimental/remote-mcp-r3/requirements-linux-cp312.lock' -o sdk-full.lock
+          echo 'fc14325cf940e57fbf0b3426f6d50811a954d37535fb092f3e93e2601aee01b3  sdk-full.lock' | sha256sum -c -
+          grep -v '^ctxvyr==' sdk-full.lock > sdk.lock
+          test "$(wc -l < sdk.lock)" = 29
+          "$work/smoke/bin/python" -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --no-deps --require-hashes -r sdk.lock
+          "$work/smoke/bin/python" -m pip check
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/a51109b9f30e8002bae1b0735a3589aa488f9d45/experimental/pypi-provenance/qualify_sdk.py' -o qualify_sdk.py
+          test "$(git hash-object qualify_sdk.py)" = 8fa997a7c5a41b1724f1e63fb6eebc81351359d8
+          "$work/smoke/bin/python" -I -B qualify_sdk.py
