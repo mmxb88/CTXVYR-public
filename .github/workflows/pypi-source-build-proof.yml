@@ -120,3 +120,35 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/a51109b9f30e8002bae1b0735a3589aa488f9d45/experimental/pypi-provenance/qualify_sdk.py' -o qualify_sdk.py
           test "$(git hash-object qualify_sdk.py)" = 8fa997a7c5a41b1724f1e63fb6eebc81351359d8
           "$work/smoke/bin/python" -I -B qualify_sdk.py
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 'https://raw.githubusercontent.com/mmxb88/CTXVYR-public/b489812d439712ca0a7755afdbd17ad079e49998/experimental/pypi-provenance/qualify_strict.py' -o qualify_strict.py
+          test "$(git hash-object qualify_strict.py)" = d0903b4b2b6ad0661970397b6a7d402eaf435f0e
+          "$work/smoke/bin/python" -I -B qualify_strict.py
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp a/dist/ctxvyr-0.1.0a6.post2-py3-none-any.whl "$GITHUB_WORKSPACE/dist/"
+      - name: Transfer qualified wheel only
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: ctxvyr-post2-qualified
+          path: dist/ctxvyr-0.1.0a6.post2-py3-none-any.whl
+          if-no-files-found: error
+          retention-days: 3
+  transfer:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - name: Retrieve qualified artifact from current run
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: ctxvyr-post2-qualified
+          path: dist
+      - name: Confirm exact single wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(find dist -mindepth 1 | wc -l)" = 1
+          test -f dist/ctxvyr-0.1.0a6.post2-py3-none-any.whl
+          test ! -L dist/ctxvyr-0.1.0a6.post2-py3-none-any.whl
+          echo 'b2795b9e86b3b04ba7b6d3dc46bd066aad88b0cc0592cb0908f9c758226bca18  dist/ctxvyr-0.1.0a6.post2-py3-none-any.whl' | sha256sum -c -
+          echo 'Artifact transfer verified; no OIDC or upload to PyPI.'
