@@ -52,6 +52,24 @@ jobs:
           ln -s /etc/passwd input/secret-fixture.txt
           if python3 candidate_bundle.py create "$PWD/input" "$PWD/symlink.zip"; then exit 1; fi
           test ! -e symlink.zip
+          python3 candidate_bundle.py unpack evidence/ctxvyr-r64-source.zip "$(cat digest.txt)" "$PWD/unpacked" > unpack.json
+          python3 - <<'PY'
+          import candidate_bundle as b
+          from pathlib import Path
+          import stat
+          out=Path("unpacked")
+          assert stat.S_IMODE(out.stat().st_mode)==0o700
+          assert stat.S_IMODE((out/"app").stat().st_mode)==0o700
+          for name in b.SOURCES:
+              p=out/name
+              assert stat.S_IMODE(p.stat().st_mode)==0o600
+              assert p.read_bytes()==(Path("input")/name).read_bytes()
+          PY
+          if python3 candidate_bundle.py unpack evidence/ctxvyr-r64-source.zip "$(cat digest.txt)" "$PWD/unpacked"; then exit 1; fi
+          if python3 candidate_bundle.py unpack tampered.zip "$(cat digest.txt)" "$PWD/refused"; then exit 1; fi
+          test ! -e refused
+          cp unpack.json evidence/unpack-verification.json
+          echo 'R64_1_UNPACK_GATE=PASS'
           cat evidence/verification.json
           echo 'R64_SOURCE_BUNDLE_GATE=PASS; review-only source artifact'
       - name: Retain source candidate and independent digest
