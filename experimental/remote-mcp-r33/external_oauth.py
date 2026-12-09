@@ -4,8 +4,10 @@ from dataclasses import dataclass
 import hashlib
 import json
 import re
+import ssl
 import time
 from urllib.parse import urlsplit
+from pathlib import Path
 import httpx
 import jwt
 from starlette.responses import JSONResponse
@@ -33,15 +35,58 @@ def https_url(value):
 class Settings:
     issuer: str
     resource: str
+    approved_jwks: str | None = None
+    discovery: str = "oauth"
+    introspection: str | None = None
+    introspection_client: str | None = None
+    introspection_secret_file: Path | None = None
+    provider_ca_file: Path | None = None
+
     def __post_init__(self):
-        if https_url(self.issuer).path != "/" or https_url(self.resource).path != "/mcp/":
-            raise ValueError("issuer root and canonical MCP resource required")
+        self.validate_provider()
+        if https_url(self.resource).path != "/mcp/":
+            raise ValueError("canonical MCP resource required")
+
+    def validate_provider(self):
+        issuer = https_url(self.issuer)
+        if self.provider_ca_file is not None and (not isinstance(self.provider_ca_file, Path) or not self.provider_ca_file.is_absolute()):
+            raise ValueError("invalid provider CA path")
+        if "//" in issuer.path or not issuer.path:
+            raise ValueError("noncanonical issuer")
+        if self.discovery not in ("oauth", "oidc"):
+            raise ValueError("unsupported metadata profile")
+        if self.approved_jwks is None and (issuer.path != "/" or self.discovery != "oauth" or self.introspection is not None):
+            raise ValueError("explicit JWKS pin required")
+        for value in (self.approved_jwks, self.introspection):
+            if value is not None:
+                endpoint = https_url(value)
+                if endpoint.netloc != issuer.netloc or endpoint.path in ("", "/") or "//" in endpoint.path:
+                    raise ValueError("provider endpoint must match the pinned HTTPS origin")
+        if self.introspection is not None:
+            if type(self.introspection_client) is not str or not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", self.introspection_client):
+                raise ValueError("invalid introspection client")
+            if not isinstance(self.introspection_secret_file, Path) or not self.introspection_secret_file.is_absolute():
+                raise ValueError("private introspection secret file required")
+        elif self.introspection_client is not None or self.introspection_secret_file is not None:
+            raise ValueError("incomplete introspection configuration")
+
+    @property
+    def discovery_uri(self):
+        if self.discovery == "oidc":
+            return self.issuer.rstrip("/") + "/.well-known/openid-configuration"
+        p = https_url(self.issuer)
+        return f"https://{p.netloc}/.well-known/oauth-authorization-server{p.path.rstrip('/')}"
+
+    def provider_options(self):
+        return dict(approved_jwks=self.approved_jwks, discovery=self.discovery,
+                    introspection=self.introspection, introspection_client=self.introspection_client,
+                    introspection_secret_file=self.introspection_secret_file, provider_ca_file=self.provider_ca_file)
     @property
     def metadata(self):
         return self.resource.removesuffix("/mcp/") + "/.well-known/oauth-protected-resource/mcp/"
     @property
     def jwks_uri(self):
-        return self.issuer + ".well-known/jwks.json"
+        return self.approved_jwks or (self.issuer + ".well-known/jwks.json")
     def document(self):
         return {"resource": self.resource, "authorization_servers": [self.issuer],
                 "scopes_supported": [SCOPE], "bearer_methods_supported": ["header"]}
@@ -78,9 +123,19 @@ def parse_keys(document):
         raise ValueError("no usable verification keys")
     return keys
 
+def provider_tls(settings):
+    if settings.provider_ca_file is None:
+        return True
+    from vault import read_private
+    return ssl.create_default_context(cadata=read_private(settings.provider_ca_file, 65536).decode("ascii"))
+
 async def fetch_jwks(settings):
     # Operator-configured HTTPS origin only; no token-controlled URL, redirects or proxy environment.
-    async with httpx.AsyncClient(timeout=httpx.Timeout(5.0), follow_redirects=False, trust_env=False) as client:
+    async with httpx.AsyncClient(timeout=httpx.Timeout(5.0), follow_redirects=False, trust_env=False, verify=provider_tls(settings)) as client:
+        if settings.approved_jwks is not None:
+            from provider_probe import assess, document
+            assess(settings, await document(client, settings.discovery_uri))
+            return await document(client, settings.jwks_uri)
         async with asyncio.timeout(8):
             async with client.stream("GET", settings.jwks_uri, headers={"Accept": "application/json", "Accept-Encoding": "identity"}) as response:
                 response.raise_for_status()
@@ -93,9 +148,38 @@ async def fetch_jwks(settings):
                     body.extend(chunk)
     return json.loads(body)
 
+async def introspection_active(settings, token, claims):
+    # Called only after offline verification; no bearer or reply cache.
+    from vault import read_private
+    from provider_probe import invalid_constant, unique, MAX
+    secret = read_private(settings.introspection_secret_file, 1024).decode("ascii").strip()
+    if not re.fullmatch(r"[A-Za-z0-9._~-]{16,512}", secret):
+        raise ValueError("invalid introspection secret")
+    async with httpx.AsyncClient(timeout=5, follow_redirects=False, trust_env=False, verify=provider_tls(settings)) as client:
+        async with asyncio.timeout(8):
+            async with client.stream(
+                "POST", settings.introspection, auth=(settings.introspection_client, secret),
+                data={"token": token, "token_type_hint": "access_token"},
+                headers={"Accept":"application/json","Accept-Encoding":"identity"},
+            ) as response:
+                response.raise_for_status()
+                if response.headers.get("content-encoding", "identity") != "identity":
+                    raise ValueError("encoded introspection")
+                if response.headers.get("content-type","").split(";")[0].strip().lower() != "application/json":
+                    raise ValueError("JSON introspection required")
+                body = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(body) + len(chunk) > MAX:
+                        raise ValueError("introspection too large")
+                    body.extend(chunk)
+    result = json.loads(body, object_pairs_hook=unique, parse_constant=invalid_constant)
+    return (type(result) is dict and result.get("active") is True
+            and result.get("sub") == claims["sub"] and result.get("client_id") == claims["client_id"]
+            and all(k not in result or result[k] == claims[k] for k in ("iss", "jti")))
+
 class Verifier:
-    def __init__(self, settings, *, loader=fetch_jwks, required_scope=SCOPE, strict_audience=False):
-        self.settings, self.loader = settings, loader
+    def __init__(self, settings, *, loader=fetch_jwks, required_scope=SCOPE, strict_audience=False, active_check=introspection_active):
+        self.settings, self.loader, self.active_check = settings, loader, active_check
         self.required_scope,self.strict_audience=required_scope,strict_audience
         self.keys = {}
         self.until = 0.0
@@ -142,6 +226,12 @@ class Verifier:
                 raise Refused("invalid scope")
             if self.required_scope not in claims["scope"].split():
                 raise InsufficientScope("insufficient scope")
+            if self.settings.introspection is not None:
+                try:
+                    if await self.active_check(self.settings, token, claims) is not True:
+                        raise Refused("inactive token")
+                except Exception:
+                    raise Refused("token activity not confirmed") from None
             account = hashlib.sha256(json.dumps([claims["iss"], claims["sub"]], ensure_ascii=True, separators=(",", ":")).encode("ascii")).hexdigest()
             return Identity(account, claims["client_id"], frozenset(claims["scope"].split()))
         except (jwt.PyJWTError, ValueError, TypeError, KeyError, OverflowError):

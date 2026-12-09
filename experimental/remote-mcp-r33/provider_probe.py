@@ -4,7 +4,7 @@ Read-only discovery. No registration, credentials, or token issuance.
 import asyncio
 import json
 import httpx
-from external_oauth import Settings,https_url,parse_keys,SCOPE
+from external_oauth import Settings,https_url,parse_keys,SCOPE,provider_tls
 
 MAX=65536
 def unique(pairs):
@@ -13,6 +13,9 @@ def unique(pairs):
         if k in obj:raise ValueError("duplicate JSON member")
         obj[k]=v
     return obj
+
+def invalid_constant(value):
+    raise ValueError("nonfinite JSON number")
 
 async def document(client,url):
     async with asyncio.timeout(8):
@@ -24,7 +27,7 @@ async def document(client,url):
             async for chunk in r.aiter_bytes():
                 if len(data)+len(chunk)>MAX:raise ValueError("metadata too large")
                 data.extend(chunk)
-    result=json.loads(data,object_pairs_hook=unique)
+    result=json.loads(data,object_pairs_hook=unique,parse_constant=invalid_constant)
     if type(result) is not dict:raise ValueError("object required")
     return result
 
@@ -36,8 +39,10 @@ def assess(settings,doc):
         if endpoint.netloc!=origin or endpoint.path in ("","/"):
             raise ValueError("candidate requires same-origin provider endpoints")
     if doc["jwks_uri"]!=settings.jwks_uri:raise ValueError("JWKS path differs from locked verifier")
+    if settings.introspection is not None and doc.get("introspection_endpoint") != settings.introspection:
+        raise ValueError("introspection endpoint differs from locked verifier")
     for field,required in (("response_types_supported","code"),("code_challenge_methods_supported","S256")):
-        if type(doc.get(field)) is not list or required not in doc[field]:
+        if type(doc.get(field)) is not list or not all(type(v) is str for v in doc[field]) or required not in doc[field]:
             raise ValueError("required OAuth capability missing")
     def supports(field,value):
         return type(doc.get(field)) is list and value in doc[field]
@@ -45,8 +50,8 @@ def assess(settings,doc):
 
 async def probe(settings,*,transport=None):
     # Transport injection solely for tests. No redirects, proxies or credentials.
-    async with httpx.AsyncClient(transport=transport,trust_env=False,follow_redirects=False,timeout=5) as client:
-        metadata=await document(client,settings.issuer+".well-known/oauth-authorization-server")
+    async with httpx.AsyncClient(transport=transport,trust_env=False,follow_redirects=False,timeout=5,verify=provider_tls(settings)) as client:
+        metadata=await document(client,settings.discovery_uri)
         result=assess(settings,metadata)
         keys=parse_keys(await document(client,settings.jwks_uri))
         result["usable_rs256_keys"]=len(keys)

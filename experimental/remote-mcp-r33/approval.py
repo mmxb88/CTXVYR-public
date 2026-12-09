@@ -26,7 +26,8 @@ META="/.well-known/oauth-protected-resource/approval/"
 @dataclass(frozen=True)
 class ApprovalSettings(Settings):
     def __post_init__(self):
-        if https_url(self.issuer).path!="/" or https_url(self.resource).path!="/approval/":raise ValueError("invalid approval resource")
+        self.validate_provider()
+        if https_url(self.resource).path!="/approval/":raise ValueError("invalid approval resource")
     @property
     def metadata(self):
         return self.resource.removesuffix("/approval/")+META
@@ -34,7 +35,7 @@ class ApprovalSettings(Settings):
         return {"resource":self.resource,"authorization_servers":[self.issuer],"scopes_supported":[SCOPE],"bearer_methods_supported":["header"]}
 
 def approval_clients(mcp,settings,mcp_clients,clients):
-    if type(mcp) is not Settings or type(settings) is not ApprovalSettings or mcp.issuer!=settings.issuer or urlsplit(mcp.resource).hostname==urlsplit(settings.resource).hostname:raise ValueError("separate approval host, same issuer required")
+    if type(mcp) is not Settings or type(settings) is not ApprovalSettings or mcp.issuer!=settings.issuer or mcp.provider_options()!=settings.provider_options() or urlsplit(mcp.resource).hostname==urlsplit(settings.resource).hostname:raise ValueError("separate approval host, same issuer required")
     if not isinstance(clients,(list,tuple,frozenset)) or not 1<=len(clients)<=32 or any(type(c) is not str or not 1<=len(c)<=512 or not c.strip() for c in clients):raise ValueError("approval client allowlist")
     if len(set(clients))!=len(clients) or set(mcp_clients)&set(clients):raise ValueError("disjoint client allowlists required")
     return frozenset(clients)
@@ -129,6 +130,6 @@ def build_approval(mcp_settings,settings,vault,mcp_clients,clients,*,loader=fetc
 def load_approval(path,mcp_settings,mcp_clients):
     config=json.loads(read_private(path,8192),object_pairs_hook=unique,parse_constant=fail_constant)
     if type(config) is not dict or set(config)!={"resource","approved_clients"}:raise ValueError("approval config")
-    settings=ApprovalSettings(mcp_settings.issuer,config["resource"])
+    settings=ApprovalSettings(mcp_settings.issuer,config["resource"], **mcp_settings.provider_options())
     clients=approval_clients(mcp_settings,settings,mcp_clients,config["approved_clients"])
     return settings,clients

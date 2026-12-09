@@ -7,20 +7,32 @@ from pathlib import Path
 import resource
 import sys
 import uvicorn
-from external_oauth import Settings, Verifier
+from external_oauth import Settings, Verifier, https_url
+from provider_probe import unique
 from vault import read_private
 from anchored_vault import AnchoredVault
 from bridge import build_app
 
 def load(path):
-    config=json.loads(read_private(path,8192))
+    config=json.loads(read_private(path,8192),object_pairs_hook=unique)
     fields={"issuer","resource","vault","runtime","key_dir","anchor_dir","initial_key_id","approved_clients"}
-    if type(config) is not dict or set(config)!=fields:
+    if type(config) is not dict or set(config) not in (fields, fields|{"oauth_provider"}):
         raise ValueError("unexpected configuration")
     clients=config["approved_clients"]
     if type(clients) is not list or not 1<=len(clients)<=32 or any(type(x) is not str or not 1<=len(x)<=512 or not x.strip() for x in clients):
         raise ValueError("explicit client allowlist required")
-    settings=Settings(config["issuer"],config["resource"])
+    provider=config.get("oauth_provider")
+    opts={}
+    if "oauth_provider" in config:
+        keys={"approved_jwks","discovery","introspection","introspection_client","introspection_secret_file"}
+        if type(provider) is not dict or set(provider) not in (keys, keys|{"provider_ca_file"}) or any(type(v) is not str or not v for v in provider.values()):
+            raise ValueError("all OAuth provider pins are required")
+        opts=provider|{"introspection_secret_file":Path(provider["introspection_secret_file"])}
+        if "provider_ca_file" in opts:
+            opts["provider_ca_file"]=Path(opts["provider_ca_file"])
+    if https_url(config["issuer"]).path != "/" and not opts:
+        raise ValueError("path issuer requires explicit provider and introspection pins")
+    settings=Settings(config["issuer"],config["resource"], **opts)
     vault=AnchoredVault(Path(config["vault"]),Path(config["runtime"]),Path(config["key_dir"]),Path(config["anchor_dir"]),config["initial_key_id"])
     return settings,vault,clients
 

@@ -12,7 +12,8 @@ from urllib.parse import urlencode,urlsplit,parse_qsl
 import httpx
 from starlette.responses import JSONResponse,RedirectResponse
 from starlette.routing import Route
-from external_oauth import https_url,Refused
+from external_oauth import https_url,Refused,provider_tls
+from provider_probe import assess,document
 from ingest import unique,fail_constant
 from vault import read_private
 from admission import Busy
@@ -93,8 +94,22 @@ class BrowserFlow:
         return request.headers.getlist("origin")==[self.origin]
     def fail(self,status=403):
         return JSONResponse({"error":"browser_request_refused"},status_code=status)
+    async def verify_provider_endpoints(self,client):
+        if self.settings.approved_jwks is None:
+            return
+        metadata=await document(client,self.settings.discovery_uri)
+        assess(self.settings,metadata)
+        if (metadata["authorization_endpoint"],metadata["token_endpoint"])!=(self.config.authorization_endpoint,self.config.token_endpoint):
+            raise ValueError("browser endpoints differ from exact metadata")
+
     async def login(self,request):
         if not self.same_origin(request):return self.fail()
+        if self.settings.approved_jwks is not None:
+            try:
+                async with httpx.AsyncClient(transport=self.transport,trust_env=False,follow_redirects=False,timeout=5,verify=provider_tls(self.settings)) as client:
+                    await self.verify_provider_endpoints(client)
+            except (ValueError,KeyError,httpx.HTTPError,TimeoutError,OSError):
+                return self.fail(503)
         self.prune()
         old=get_cookie(request,STATE)
         if old:self.pending.pop(old,None)
@@ -119,7 +134,8 @@ class BrowserFlow:
         form={"grant_type":"authorization_code","client_id":self.config.client_id,"code":code,"redirect_uri":self.redirect,"code_verifier":verifier}
         # RFC 8707 resource must be included when using that profile.
         if self.config.resource_parameter=="resource":form["resource"]=self.settings.resource
-        async with httpx.AsyncClient(transport=self.transport,trust_env=False,follow_redirects=False,timeout=5) as client:
+        async with httpx.AsyncClient(transport=self.transport,trust_env=False,follow_redirects=False,timeout=5,verify=provider_tls(self.settings)) as client:
+            await self.verify_provider_endpoints(client)
             async with asyncio.timeout(8):
                 async with client.stream("POST",self.config.token_endpoint,data=form,headers={"Accept":"application/json","Accept-Encoding":"identity"}) as r:
                     r.raise_for_status()
