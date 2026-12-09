@@ -95,7 +95,7 @@ class BrowserTests(unittest.TestCase):
         self.start()
         try:
             base={"code":"synthetic-code","iss":S.issuer}
-            for extra in ({"session_state":"bad"}, {"unknown":"value"}, {"session_state":""}):
+            for extra in ({"session_state":"bad"}, {"unknown":"value"}, {"session_state":""}, {"session_state":"x"*257}, {"session_state":"x"*24+"\n"}, {"session_state":"x"*24+" "}, {"session_state":"é"*24}):
                 with self.subTest(extra=extra):
                     state=self.login()
                     r=self.http.get("/review/callback",params=base|{"state":state}|extra)
@@ -103,7 +103,7 @@ class BrowserTests(unittest.TestCase):
                     self.assertFalse(self.session()["signed_in"])
                     self.assertEqual(len(self.exchanges),0)
             state=self.login()
-            params=base|{"state":state,"session_state":"12345678-1234-1234-1234-123456789abc"}
+            params=base|{"state":state,"session_state":"Abcdef0123456789_-abcdef"}
             self.assertEqual(self.http.get("/review/callback",params=params).status_code,303)
             self.assertTrue(self.session()["signed_in"])
             self.assertEqual(len(self.exchanges),1)
