@@ -64,6 +64,8 @@ CTXVYR · Created by **Maher Daoud Brikci** · © 2026 · [MIT](LICENSE)
 
 ## Independent directory references
 
+- [Official Product Hunt launch](https://www.producthunt.com/posts/ctxvyr) — R192 Linux preview, launched December 8, 2026.
+
 - [PyPI package](https://pypi.org/project/ctxvyr/) and [piwheels package index](https://www.piwheels.org/project/ctxvyr/).
 - [VerifyMCP automated assessment](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) — includes incomplete checks; not a security certification.
 - [Toolpulse registry index](https://toolpulse.avanciq.com/servers/p/119/) — registry identifier `io.github.mmxb88/ctxvyr`.
