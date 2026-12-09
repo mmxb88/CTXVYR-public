@@ -1,4 +1,4 @@
-name: CTXVYR R51 approval introspection
+name: CTXVYR R52 complete candidate regression
 'on':
   push:
     branches: [review/remote-mcp-r51-approval-introspection]
@@ -42,3 +42,8 @@ jobs:
           "$P" -B test_entitlement.py
           "$P" -B test_billing_service.py
           "$P" -B test_payment_integrity.py
+          "$P" -B test_proposal_http.py
+          "$P" -B test_review_http.py
+          "$P" -B test_self_service.py
+          "$P" -B test_billing.py
+          "$P" -B test_billing_reconcile.py
