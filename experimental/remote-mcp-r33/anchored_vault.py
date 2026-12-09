@@ -117,16 +117,16 @@ class AnchoredVault(Vault):
         with self.lock():
             if any(os.path.lexists(p) for p in (self.anchor,self.pending,self.snapshot)):
                 raise FileExistsError("existing state; do not silently initialize")
-            with self.workspace() as root
+            with self.workspace() as root:
                 JournalCatalog.initialize(root)
                 self.publish(seal(root,self.key(self.initial)),self.initial,1)
 
     @contextlib.contextmanager
     def session(self,*,write=False):
         with self.lock():
-            head,blob=self.recover()
-            key=self.key(head["key_id"])
-            with self.workspace() as root
+            with self.workspace() as root:
+                head,blob=self.recover()
+                key=self.key(head["key_id"])
                 restore(blob,key,root)
                 yield JournalCatalog(root)
                 if write:
@@ -140,6 +140,6 @@ class AnchoredVault(Vault):
             new=self.key(new_id)
             if new_id==head["key_id"] or old==new:
                 raise ValueError("distinct new key required")
-            with self.workspace() as root
+            with self.workspace() as root:
                 restore(blob,old,root)
                 self.publish(seal(root,new),new_id,head["generation"]+1)
