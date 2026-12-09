@@ -62,11 +62,20 @@ Replace the sample path with your own prepared session JSON. `uvx ctxvyr mcp` al
 
 CTXVYR · Created by **Maher Daoud Brikci** · © 2026 · [MIT](LICENSE)
 
+## Independent directory references
+
+- [PyPI package](https://pypi.org/project/ctxvyr/) and [piwheels package index](https://www.piwheels.org/project/ctxvyr/).
+- [VerifyMCP automated assessment](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) — includes incomplete checks; not a security certification.
+- [Toolpulse registry index](https://toolpulse.avanciq.com/servers/p/119/) — registry identifier `io.github.mmxb88/ctxvyr`.
+- [Product Hunt launch dashboard](https://hunted.space/dashboard/ctxvyr) — independent launch tracking.
+
+Directory entries describe the published local package or launch preview, not a qualified hosted MCP integration.
+
 ## Related products by the same author
 
 Independent products by Maher Daoud-Brikci. Each product has its own availability, licensing and qualification boundaries; no integration or shared production assurance is implied.
 
 - [QryptPath](https://mmxb88.github.io/QryptPath/) — Cryptographic inventory review and post-quantum migration planning; local evaluation pilot.
 - [AEVRIX](https://aevrix-vq0b.onrender.com/) — Typed computational language and execution platform for AI agents; public local MCP distribution, proprietary engine development.
-- [Bastion Agent Defense](https://github.com/mmxb88/Bastion-Agent-Defense) — Experimental defensive endpoint observation and controls against automated abuse; alpha preview.
+- [Bastion Agent Defense](https://mmxb88.github.io/Bastion-Agent-Defense/) — Experimental defensive endpoint observation and controls against automated abuse; alpha preview.
 - [AxiomFlux](https://axiomflux-demo.cladgiant2.chatgpt.site/en/) — Experimental swap-quote simulation; no wallet required for the public demo.
