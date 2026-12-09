@@ -1,0 +1,63 @@
+name: CTXVYR R64 source candidate bundle
+on:
+  push:
+    branches: [review/remote-mcp-r51-approval-introspection]
+    paths:
+      - 'experimental/remote-mcp-r33/candidate_bundle.py'
+      - '.github/workflows/remote-mcp-r64-source-bundle.yml'
+permissions: {}
+jobs:
+  bundle:
+    if: github.repository == 'mmxb88/CTXVYR-public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Reproduce immutable reviewed source candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/ctxvyr-r64/input/app" "$RUNNER_TEMP/ctxvyr-r64/evidence"
+          cd "$RUNNER_TEMP/ctxvyr-r64"
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r33/candidate_bundle.py" -o candidate_bundle.py
+          python3 - <<'PY'
+          import candidate_bundle as b
+          import subprocess
+          from pathlib import Path
+          root=Path.cwd()/"input"
+          for name,commit in b.SOURCES.items():
+              if name=="requirements-linux-cp312.lock":
+                  src="experimental/remote-mcp-r3/"+name
+              else:
+                  src="experimental/remote-mcp-r33/"+name.removeprefix("app/")
+              url=f"https://raw.githubusercontent.com/mmxb88/CTXVYR-public/{commit}/{src}"
+              subprocess.run(["curl","-fsSL","--retry","2",url,"-o",str(root/name)],check=True)
+          PY
+          python3 -m compileall -q input
+          find input -type d -name __pycache__ -prune -exec rm -rf {} +
+          python3 candidate_bundle.py create "$PWD/input" "$PWD/evidence/ctxvyr-r64-source.zip" > digest.txt
+          python3 candidate_bundle.py create "$PWD/input" "$PWD/duplicate.zip" > duplicate.txt
+          cmp digest.txt duplicate.txt
+          cmp evidence/ctxvyr-r64-source.zip duplicate.zip
+          python3 candidate_bundle.py verify evidence/ctxvyr-r64-source.zip "$(cat digest.txt)" > evidence/verification.json
+          cp digest.txt evidence/SHA256.txt
+          cp candidate_bundle.py evidence/verify_candidate.py
+          cp duplicate.zip tampered.zip
+          printf 'unexpected' >> tampered.zip
+          if python3 candidate_bundle.py verify tampered.zip "$(cat digest.txt)"; then exit 1; fi
+          touch input/secret-fixture.txt
+          if python3 candidate_bundle.py create "$PWD/input" "$PWD/unexpected.zip"; then exit 1; fi
+          test ! -e unexpected.zip
+          rm input/secret-fixture.txt
+          ln -s /etc/passwd input/secret-fixture.txt
+          if python3 candidate_bundle.py create "$PWD/input" "$PWD/symlink.zip"; then exit 1; fi
+          test ! -e symlink.zip
+          cat evidence/verification.json
+          echo 'R64_SOURCE_BUNDLE_GATE=PASS; review-only source artifact'
+      - name: Retain source candidate and independent digest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-r64-source-candidate
+          path: ${{ runner.temp }}/ctxvyr-r64/evidence/
+          if-no-files-found: error
+          retention-days: 14
