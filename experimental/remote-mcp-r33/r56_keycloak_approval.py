@@ -13,10 +13,11 @@ from pathlib import Path
 from urllib.parse import urljoin,urlsplit,parse_qs
 import httpx
 from approval import ApprovalSettings,build_approval
-from external_oauth import Settings
-from browser_oauth import BrowserConfig,SESSION,STATE,get_cookie
+from external_oauth import Settings,Verifier
+from browser_oauth import BrowserConfig,SESSION,STATE,get_cookie,challenge
 from anchored_vault import AnchoredVault
-from r54_keycloak_audience_probe import ISS,RESOURCE,BROWSER,REDIRECT,SCOPE,UNRELATED
+from r54_keycloak_audience_probe import ISS,RESOURCE,BROWSER,REDIRECT,SCOPE,UNRELATED,MCP_RESOURCE,MCP_CLIENT,MCP_REDIRECT
+from bridge import build_app
 
 ORIGIN="https://approve.example.invalid"
 TOKEN=ISS+"/protocol/openid-connect/token"
@@ -48,8 +49,8 @@ async def run(root):
         path.write_text(value)
         path.chmod(0o600)
         return path
-    mcp=Settings(ISS,"https://mcp.example.invalid/mcp/",JWKS,"oidc",INTRO,
-                 UNRELATED,secret_file("mcp",values["other"]),ca)
+    mcp=Settings(ISS,MCP_RESOURCE,JWKS,"oidc",INTRO,
+                 MCP_RESOURCE,secret_file("mcp",values["mcp"]),ca)
     approve=ApprovalSettings(ISS,RESOURCE,JWKS,"oidc",INTRO,RESOURCE,
                              secret_file("approval",values["resource"]),ca)
     key=root/"keys"/"first.key"
@@ -167,6 +168,59 @@ async def run(root):
             before=vault.head()
             r=await a.post("/review/commit",json=body,headers=headers(caa))
             require(r.status_code==409 and vault.head()==before,"R57 approval replay refused")
+            # Independent MCP user credentials from the same genuine provider.
+            async def mcp_token(user):
+                verifier=secrets.token_urlsafe(48)
+                state=secrets.token_urlsafe(32)
+                async with httpx.AsyncClient(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as provider:
+                    r=await provider.get(AUTH,params={"client_id":MCP_CLIENT,"redirect_uri":MCP_REDIRECT,
+                        "response_type":"code","scope":"ctxvyr:read","state":state,"resource":MCP_RESOURCE,
+                        "code_challenge":challenge(verifier),"code_challenge_method":"S256"})
+                    require(r.status_code==200,"R58 MCP login form")
+                    form=LoginForm();form.feed(r.text)
+                    action=urljoin(str(r.url),form.action or "")
+                    require(urlsplit(action).scheme=="https" and urlsplit(action).netloc=="issuer.example.invalid"
+                            and "/login-actions/authenticate" in urlsplit(action).path,"R58 pinned login action")
+                    r=await provider.post(action,data={"username":user,"password":values[user]})
+                    require(r.status_code in (302,303),"R58 MCP authentication")
+                    dest=urlsplit(r.headers["location"]);q=parse_qs(dest.query)
+                    require(dest.scheme+"://"+dest.netloc+dest.path==MCP_REDIRECT and q.get("state")==[state]
+                        and q.get("iss")==[ISS] and len(q.get("code",[]))==1,"R58 MCP callback")
+                    r=await provider.post(TOKEN,data={"grant_type":"authorization_code","client_id":MCP_CLIENT,
+                        "redirect_uri":MCP_REDIRECT,"code":q["code"][0],"code_verifier":verifier,"resource":MCP_RESOURCE})
+                    require(r.status_code==200 and "refresh_token" not in r.json(),"R58 MCP token exchange")
+                    return r.json()["access_token"]
+            ta,tb=await mcp_token("alice"),await mcp_token("bob")
+            mcp_app=build_app(Verifier(mcp),vault,[MCP_CLIENT],https_edge=True)
+            inner=mcp_app.app
+            async with inner.router.lifespan_context(inner):
+                async with httpx.AsyncClient(transport=httpx.ASGITransport(app=mcp_app),base_url="https://mcp.example.invalid") as mc:
+                    async def rpc(access,method,params=None):
+                        h={"Authorization":"Bearer "+access,"Accept":"application/json, text/event-stream",
+                           "MCP-Protocol-Version":"2025-11-25"}
+                        msg={"jsonrpc":"2.0","id":1,"method":method}
+                        if params is not None:msg["params"]=params
+                        return await mc.post("/mcp/",json=msg,headers=h)
+                    for access in (ta,tb):
+                        r=await rpc(access,"tools/list")
+                        require(r.status_code==200 and len(r.json()["result"]["tools"])==12,"R58 real MCP tool discovery")
+                    for access,owner in ((ta,pa),(tb,pb)):
+                        r=await rpc(access,"tools/call",{"name":"build_context","arguments":{"project":"work","budget_bytes":4096}})
+                        require(r.status_code==200 and r.json()["result"].get("isError") is False,"R58 real MCP context call")
+                        report=r.json()["result"]["structuredContent"]
+                        payload=json.loads(report["context_json"])
+                        require(report["project"]==owner["id"] and payload["cursor"]==(1 if owner==pa else 0),"R58 approved context isolated")
+                    browser_token=flow.sessions[a.cookies.get(SESSION)]["token"]
+                    require((await rpc(browser_token,"tools/list")).status_code==401,"R58 approval token rejected by MCP")
+                    r=await a.post("/approval/",json=body,headers={"Authorization":"Bearer "+ta})
+                    require(r.status_code==401,"R58 MCP token rejected by approval")
+                    async with httpx.AsyncClient(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as provider:
+                        r=await provider.post(REVOKE,data={"client_id":MCP_CLIENT,"token":ta,"token_type_hint":"access_token"})
+                        require(r.status_code==200,"R58 MCP token revoked")
+                    require((await rpc(ta,"tools/list")).status_code==401,"R58 revoked MCP denied")
+                    require((await rpc(tb,"tools/list")).status_code==200,"R58 second MCP user remains active")
+                    require(vault.head()==before,"R58 read operations preserved vault")
+            print("R58_MCP_GATE=PASS",flush=True)
             # Retrieve the actual token only inside this isolated test process.
             sid=a.cookies.get(SESSION)
             token=flow.sessions[sid]["token"]
@@ -188,12 +242,12 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith("R58 ") or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
             "revoked session cannot write","revoked session invalidated","other session unaffected",
             "R57 CSRF refusal","R57 cross-owner approval refused","R57 reviewed journal persisted",
-            "R57 approval replay refused","R57 revoked approval refused"):
+            "R57 approval replay refused","R57 revoked approval refused")):
             print("Failed gate: "+exc.args[0],file=sys.stderr)
         sys.exit("R56 qualification refused: "+type(exc).__name__)
