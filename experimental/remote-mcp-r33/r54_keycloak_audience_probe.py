@@ -192,7 +192,7 @@ def run(root):
         require(activity.get("active") is True and activity.get("sub")==claims["sub"]
                 and activity.get("client_id")==BROWSER,"user introspection identity")
     revoke=metadata["revocation_endpoint"]
-    require(revoke==token_url+"/revoke","exact revocation endpoint")
+    require(revoke==ISS+"/protocol/openid-connect/revoke","exact revocation endpoint")
     with httpx.Client(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as browser:
         response=browser.post(revoke,data={"client_id":BROWSER,"token":alpha,"token_type_hint":"access_token"})
         require(response.status_code==200,"real revocation request")
