@@ -1,0 +1,41 @@
+name: CTXVYR R63 private service plan
+on:
+  push:
+    branches: [review/remote-mcp-r51-approval-introspection]
+    paths:
+      - 'experimental/remote-mcp-r33/service_plan.py'
+      - '.github/workflows/remote-mcp-r63-service-plan.yml'
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'mmxb88/CTXVYR-public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify review-only units without enabling services
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r33/service_plan.py" -o "$work/service_plan.py"
+          python3 "$work/service_plan.py" "$work/units" --uid 12345 --gid 12345
+          if python3 "$work/service_plan.py" "$work/units" --uid 12345 --gid 12345; then exit 1; fi
+          if python3 "$work/service_plan.py" "$work/root-units" --uid 0 --gid 12345; then exit 1; fi
+          test ! -e "$work/root-units"
+          test "$(find "$work/units" -type f | wc -l)" -eq 3
+          grep -Fx 'Options=noswap,nodev,nosuid,noexec,mode=0700,uid=12345,gid=12345,size=64m' "$work/units/run-ctxvyr.mount"
+          for unit in "$work/units/"*.service; do
+            grep -Fx 'BindsTo=run-ctxvyr.mount' "$unit"
+            grep -Fx 'User=12345' "$unit"
+            grep -Fx 'ProtectSystem=strict' "$unit"
+            grep -Fx 'NoNewPrivileges=yes' "$unit"
+            grep -Fx 'ReadWritePaths=/var/lib/ctxvyr/vault /var/lib/ctxvyr/anchor /run/ctxvyr' "$unit"
+          done
+          # Verify unit syntax using a disposable path substitution for the uninstalled application only.
+          mkdir "$work/verify"
+          cp "$work/units/"* "$work/verify/"
+          sed -i 's|/opt/ctxvyr/candidate/venv/bin/python|/usr/bin/python3|g; s|WorkingDirectory=/opt/ctxvyr/candidate/app|WorkingDirectory=/tmp|g' "$work/verify/"*.service
+          systemd-analyze verify --man=no "$work/verify/run-ctxvyr.mount" "$work/verify/ctxvyr-mcp.service" "$work/verify/ctxvyr-approval.service"
+          echo 'R63_PLAN_GATE=PASS; syntax and policy only, no service installed or started'
