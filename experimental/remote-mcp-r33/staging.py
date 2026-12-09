@@ -5,7 +5,11 @@ import json
 import os
 from pathlib import Path
 import resource
+import ssl
 import sys
+from datetime import datetime, timezone
+from urllib.parse import urlsplit
+from cryptography import x509
 import uvicorn
 from external_oauth import Settings, Verifier, https_url, introspection_secret, provider_tls
 from provider_probe import unique, invalid_constant
@@ -44,6 +48,51 @@ def load(path):
     vault=AnchoredVault(Path(config["vault"]),Path(config["runtime"]),Path(config["key_dir"]),Path(config["anchor_dir"]),config["initial_key_id"])
     return settings,vault,clients
 
+def verify_server_certificate(cert_path,key_path,origin):
+    cert_data=read_private(cert_path,65536)
+    read_private(key_path,65536)
+    context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.minimum_version=ssl.TLSVersion.TLSv1_2
+    context.load_cert_chain(str(cert_path),str(key_path),password=lambda: "")
+    cert=x509.load_pem_x509_certificate(cert_data)
+    now=datetime.now(timezone.utc)
+    if not cert.not_valid_before_utc <= now < cert.not_valid_after_utc:
+        raise ValueError("certificate not currently valid")
+    names=cert.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
+    if urlsplit(origin).hostname not in names.get_values_for_type(x509.DNSName):
+        raise ValueError("exact resource hostname missing from certificate SAN")
+
+async def preflight(settings,vault,clients,cert_path,key_path,*,approval_path=None,browser_path=None,approval_cert=None,approval_key=None):
+    from provider_probe import probe,assess,document
+    import httpx
+    if settings.introspection is None:
+        raise ValueError("per-use introspection required for candidate preflight")
+    verify_server_certificate(cert_path,key_path,settings.resource)
+    approval_settings=None
+    if any(x is not None for x in (approval_path,browser_path,approval_cert,approval_key)):
+        if not all(x is not None for x in (approval_path,browser_path,approval_cert,approval_key)):
+            raise ValueError("complete independent approval configuration required")
+        from approval import load_approval
+        from browser_oauth import load_browser
+        approval_settings,approval_clients=load_approval(approval_path,settings,clients)
+        verify_server_certificate(approval_cert,approval_key,approval_settings.resource)
+        browser=load_browser(browser_path)
+        browser.validate(approval_settings,approval_clients)
+        async with httpx.AsyncClient(trust_env=False,follow_redirects=False,timeout=5,verify=provider_tls(settings)) as client:
+            metadata=await document(client,settings.discovery_uri)
+            assess(settings,metadata)
+            if (metadata["authorization_endpoint"],metadata["token_endpoint"]) != (browser.authorization_endpoint,browser.token_endpoint):
+                raise ValueError("browser endpoints differ from provider metadata")
+    with vault.session():
+        pass
+    provider=await probe(settings)
+    if provider.get("issuer_verified") is not True or provider.get("pkce_s256_advertised") is not True or provider.get("usable_rs256_keys",0)<1:
+        raise ValueError("provider metadata not qualified")
+    return {"status":"PREFLIGHT_ONLY","vault_opened":True,"tls_key_and_exact_san_checked":True,
+            "provider_metadata_verified":True,"approval_configuration_checked":approval_settings is not None,
+            "live_login_verified":False,"revocation_verified":False,"stripe_verified":False,
+            "service_started":False,"public_deployment_authorized":False}
+
 def admit(vault,identity,clients,project):
     if identity.client_id not in clients or "ctxvyr:read" not in identity.scopes:
         raise ValueError("identity not admitted")
@@ -61,6 +110,13 @@ def main():
     sub=p.add_subparsers(dest="command",required=True)
     sub.add_parser("init")
     sub.add_parser("probe-provider")
+    pre=sub.add_parser("preflight")
+    pre.add_argument("--tls-cert",type=Path,required=True)
+    pre.add_argument("--tls-key",type=Path,required=True)
+    pre.add_argument("--approval-config",type=Path)
+    pre.add_argument("--browser-config",type=Path)
+    pre.add_argument("--approval-cert",type=Path)
+    pre.add_argument("--approval-key",type=Path)
     bill=sub.add_parser("probe-billing")
     bill.add_argument("billing_config",type=Path)
     bind=sub.add_parser("bind-sandbox-billing")
@@ -112,6 +168,8 @@ def main():
     if args.command=="probe-provider":
         from provider_probe import probe
         print(json.dumps(asyncio.run(probe(settings)),sort_keys=True))
+    elif args.command=="preflight":
+        print(json.dumps(asyncio.run(preflight(settings,vault,clients,args.tls_cert,args.tls_key,approval_path=args.approval_config,browser_path=args.browser_config,approval_cert=args.approval_cert,approval_key=args.approval_key)),sort_keys=True))
     elif args.command=="probe-billing":
         from billing import load_config,probe
         print(json.dumps(asyncio.run(probe(vault,load_config(args.billing_config))),sort_keys=True))
