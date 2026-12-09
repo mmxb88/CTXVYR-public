@@ -77,6 +77,41 @@ async def mcp_https(app,root,provider_ca):
         try:await asyncio.wait_for(task,10)
         finally:sock.close()
 
+@asynccontextmanager
+async def staging_process(root,config):
+    # Separate OS process using the actual staging launcher and persistent roots.
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1",0))
+        port=probe.getsockname()[1]
+    require(port>=1024,"R60 unprivileged port")
+    proc=await asyncio.create_subprocess_exec(sys.executable,str(root/"staging.py"),
+        str(config),"serve","--port",str(port),"--tls-cert",str(root/"mcp-cert.pem"),
+        "--tls-key",str(root/"mcp-key.pem"),stdout=asyncio.subprocess.DEVNULL,
+        stderr=asyncio.subprocess.DEVNULL)
+    try:
+        tls=ssl.create_default_context(cafile=str(root/"mcp-cert.pem"))
+        async with httpx.AsyncClient(base_url=f"https://127.0.0.1:{port}",verify=tls,
+                trust_env=False,timeout=5,headers={"Host":"mcp.example.invalid"}) as client:
+            for _ in range(100):
+                if proc.returncode is not None:raise ValueError("R60 launcher exited")
+                try:
+                    r=await client.get("/.well-known/oauth-protected-resource")
+                    if r.status_code==200 and r.json().get("resource")==MCP_RESOURCE:break
+                except httpx.ConnectError:pass
+                await asyncio.sleep(.05)
+            else:raise ValueError("R60 startup timed out")
+            require(proc.returncode is None,"R60 separate staging process ready")
+            yield client,proc.pid
+    finally:
+        if proc.returncode is None:proc.terminate()
+        try:await asyncio.wait_for(proc.wait(),10)
+        except TimeoutError:
+            proc.kill()
+            await proc.wait()
+            raise ValueError("R60 clean shutdown timed out")
+        # Python/uvicorn may re-raise SIGTERM on a graceful shutdown.
+        require(proc.returncode in (0,-15),"R60 staging process stopped")
+
 async def run(root):
     values=json.loads((root/"credentials.json").read_text())
     ca=root/"cert.pem"
@@ -258,6 +293,44 @@ async def run(root):
                 require((await rpc(tb,"tools/list")).status_code==200,"R58 second MCP user remains active")
                 require(vault.head()==before,"R58 read operations preserved vault")
             print("R58_MCP_GATE=PASS; R59 actual loopback HTTPS transport",flush=True)
+            # Reload from disk, never initialize an existing vault during startup.
+            config=root/"mcp-staging.json"
+            config.write_text(json.dumps({"issuer":ISS,"resource":MCP_RESOURCE,
+                "vault":str(root/"vault"),"runtime":os.environ["CTXVYR_TEST_RUNTIME"],
+                "key_dir":str(root/"keys"),"anchor_dir":str(root/"anchor"),
+                "initial_key_id":"first","approved_clients":[MCP_CLIENT],
+                "oauth_provider":{"approved_jwks":JWKS,"discovery":"oidc","introspection":INTRO,
+                    "introspection_client":MCP_RESOURCE,
+                    "introspection_secret_file":str(root/"secrets"/"mcp"),"provider_ca_file":str(ca)}}))
+            config.chmod(0o600)
+            # A newly authenticated Alice gets access; the revoked credential must stay denied.
+            fresh=await mcp_token("alice")
+            anchor_before=vault.head()
+            ciphertext_before=hashlib.sha256(vault.snapshot.read_bytes()).hexdigest()
+            pids=[]
+            for _ in range(2):
+                async with staging_process(root,config) as (client,pid):
+                    pids.append(pid)
+                    async def read(access):
+                        return await client.post("/mcp/",headers={"Authorization":"Bearer "+access,
+                            "Accept":"application/json, text/event-stream","MCP-Protocol-Version":"2025-11-25"},
+                            json={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+                                "name":"build_context","arguments":{"project":"work","budget_bytes":4096}}})
+                    require((await read(ta)).status_code==401,"R60 revoked credential still denied")
+                    for access,owner,cursor in ((fresh,pa,1),(tb,pb,0)):
+                        r=await read(access)
+                        require(r.status_code==200 and r.json()["result"].get("isError") is False,
+                            "R60 authenticated context after process launch")
+                        report=r.json()["result"]["structuredContent"]
+                        payload=json.loads(report["context_json"])
+                        require(report["project"]==owner["id"] and payload["cursor"]==cursor,
+                            "R60 persisted owner context recovered")
+                require(vault.head()==anchor_before and hashlib.sha256(vault.snapshot.read_bytes()).hexdigest()==ciphertext_before,
+                    "R60 ciphertext and anchor unchanged")
+                require(not vault.workspace_path.exists(),"R60 volatile plaintext workspace absent")
+            require(len(set(pids))==2,"R60 distinct process restart")
+            print("R60_PROCESS_RESTART_GATE=PASS; Linux staging process restart, not WSL2 reboot",flush=True)
+
             # Retrieve the actual token only inside this isolated test process.
             sid=a.cookies.get(SESSION)
             token=flow.sessions[sid]["token"]
@@ -279,7 +352,7 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ")) or exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ")) or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
