@@ -1,0 +1,1 @@
+{"stripe_api_confirmed": true, "livemode": false, "status": "trialing", "days": 30, "trial_invoice_amount_due": 0, "trial_invoice_amount_paid": 0, "currency": "CAD", "monthly_cents": 99, "missing_payment_method": "cancel", "initiated_by_ctxvyr_application": false, "no_existing_stripe_resources_used": true}

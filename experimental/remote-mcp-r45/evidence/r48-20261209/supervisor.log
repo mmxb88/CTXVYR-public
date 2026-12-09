@@ -1,0 +1,7 @@
+test_busy_port_refuses_before_launch (__main__.SupervisorTests.test_busy_port_refuses_before_launch) ... ok
+test_real_three_service_start_and_shutdown (__main__.SupervisorTests.test_real_three_service_start_and_shutdown) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.952s
+
+OK
