@@ -71,7 +71,14 @@ class AnchoredVault(Vault):
         return read_key(self.keys/(key_id(ident)+".key"))
 
     def head(self):
-        record=json.loads(read_private(self.anchor,4096))
+        def unique(pairs):
+            out={}
+            for key,value in pairs:
+                if key in out:
+                    raise ValueError("duplicate anchor member")
+                out[key]=value
+            return out
+        record=json.loads(read_private(self.anchor,4096),object_pairs_hook=unique)
         if type(record) is not dict or set(record)!={"generation","key_id","sha256"}:
             raise ValueError("invalid anchor")
         if type(record["generation"]) is not int or not 1<=record["generation"]<2**63-1:
@@ -135,11 +142,11 @@ class AnchoredVault(Vault):
     def rotate(self,new_id):
         new_id=key_id(new_id)
         with self.lock():
-            head,blob=self.recover()
-            old=self.key(head["key_id"])
-            new=self.key(new_id)
-            if new_id==head["key_id"] or old==new:
-                raise ValueError("distinct new key required")
             with self.workspace() as root:
+                head,blob=self.recover()
+                old=self.key(head["key_id"])
+                new=self.key(new_id)
+                if new_id==head["key_id"] or old==new:
+                    raise ValueError("distinct new key required")
                 restore(blob,old,root)
                 self.publish(seal(root,new),new_id,head["generation"]+1)
