@@ -214,7 +214,7 @@ def main():
         from approval import load_approval,build_approval
         if not 1024<=args.port<=65535:raise ValueError("invalid port")
         settings2,clients2=load_approval(args.approval_config,settings,clients)
-        read_private(args.tls_key,65536);read_private(args.tls_cert,65536)
+        verify_server_certificate(args.tls_cert,args.tls_key,settings2.resource)
         with vault.session():pass
         from browser_oauth import load_browser
         browser=load_browser(args.browser_config) if args.browser_config else None
@@ -231,8 +231,7 @@ def main():
         if bool(args.tls_cert)!=bool(args.tls_key): raise ValueError("both TLS files required")
         tls=bool(args.tls_cert)
         if tls:
-            read_private(args.tls_key,65536)
-            read_private(args.tls_cert,65536)
+            verify_server_certificate(args.tls_cert,args.tls_key,settings.resource)
         app=build_app(Verifier(settings),vault,clients,loopback=not tls,https_edge=tls,sandbox_price=args.sandbox_price)
         uvicorn.run(app,host="127.0.0.1",port=args.port,workers=1,
                     proxy_headers=False,access_log=False,limit_concurrency=16,
