@@ -248,12 +248,12 @@ async def run(root):
             r=await a.post("/review/commit",json=body,headers=headers(caa))
             require(r.status_code==409 and vault.head()==before,"R57 approval replay refused")
             # Independent MCP user credentials from the same genuine provider.
-            async def mcp_token(user):
+            async def mcp_token(user,scope="ctxvyr:read"):
                 verifier=secrets.token_urlsafe(48)
                 state=secrets.token_urlsafe(32)
                 async with httpx.AsyncClient(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as provider:
                     r=await provider.get(AUTH,params={"client_id":MCP_CLIENT,"redirect_uri":MCP_REDIRECT,
-                        "response_type":"code","scope":"ctxvyr:read","state":state,"resource":MCP_RESOURCE,
+                        "response_type":"code","scope":scope,"state":state,"resource":MCP_RESOURCE,
                         "code_challenge":challenge(verifier),"code_challenge_method":"S256"})
                     require(r.status_code==200,"R58 MCP login form")
                     form=LoginForm();form.feed(r.text)
@@ -540,6 +540,67 @@ async def run(root):
     require(vault.head()==saved and not vault.workspace_path.exists(),"R66 SDK calls preserved vault")
     print("R67_READ_TOOL_MATRIX_GATE=PASS; eleven read and analysis tools plus proposal refusal",flush=True)
     print("R66_OFFICIAL_MCP_SDK_GATE=PASS; pinned Python SDK 1.30.0, supplied real OAuth tokens, not platform registration",flush=True)
+    # Real provider grants a separate proposal scope; this is still not approval.
+    proposing=await mcp_token("alice","ctxvyr:read ctxvyr:propose")
+    identity=await Verifier(mcp).verify(proposing)
+    require(identity.scopes=={"ctxvyr:read","ctxvyr:propose"},"R68 actual proposal scope")
+    def proposal_for(owner,base,checkpoint):
+        manifest=json.loads(approval_body(owner,checkpoint,base,1)["manifest_json"])
+        manifest["events"][0]["key"]="r68-new-claim"
+        manifest["events"][0]["value"]="independently reviewed proposal"
+        return json.dumps(manifest,separators=(",",":"))
+    raw=proposal_for(pa,"r57-first","r68-proposed")
+    cross=proposal_for(pb,"r62-bob","r68-cross-owner")
+    proposal_head=vault.head()
+    proposal_cipher=hashlib.sha256(vault.snapshot.read_bytes()).hexdigest()
+    async with staging_process(root,config) as (client,_):
+        url=str(client.base_url).rstrip("/")+"/mcp/"
+        tls=ssl.create_default_context(cafile=str(root/"mcp-cert.pem"))
+        async with httpx.AsyncClient(verify=tls,trust_env=False,timeout=10,
+                headers={"Host":"mcp.example.invalid","Authorization":"Bearer "+proposing}) as transport:
+            async with streamable_http_client(url,http_client=transport,terminate_on_close=False) as (reader,writer,_):
+                async with ClientSession(reader,writer) as session:
+                    await session.initialize()
+                    result=await session.call_tool("propose_ingest",{"project":"work","manifest_json":raw})
+                    require(result.isError is False and result.structuredContent is not None,"R68 valid scoped proposal")
+                    reviewed=result.structuredContent
+                    require(reviewed["manifest_json"]==raw and reviewed["proposal_sha256"]==hashlib.sha256(raw.encode()).hexdigest()
+                        and reviewed["project"]==pa["id"] and reviewed["proposed_cursor"]==2
+                        and reviewed["review_required"] is True and reviewed["persisted"] is False
+                        and reviewed["action_authorized"] is False,"R68 exact uncommitted review receipt")
+                    denied=await session.call_tool("propose_ingest",{"project":"work","manifest_json":cross})
+                    require(denied.isError is True,"R68 cross-owner proposal refused")
+                    result=await session.call_tool("build_context",{"project":"work","budget_bytes":4096})
+                    require(result.isError is False and json.loads(result.structuredContent["context_json"])["checkpoint"]=="r57-first",
+                        "R68 proposed data not visible before approval")
+    require(vault.head()==proposal_head and hashlib.sha256(vault.snapshot.read_bytes()).hexdigest()==proposal_cipher
+        and not vault.workspace_path.exists(),"R68 proposal preserved ciphertext and anchor")
+    digest=reviewed["proposal_sha256"]
+    body={"project":"work","manifest_json":reviewed["manifest_json"],"sha256":digest,"confirm":"APPROVE "+digest}
+    async with staging_process(root,config,approval_config=approval_config,browser_config=browser_config) as (review,_):
+        r=await review.post("/approval/",json=body,headers={"Authorization":"Bearer "+proposing})
+        require(r.status_code==401 and vault.head()==proposal_head,"R68 proposal token cannot approve")
+        csrf=await network_login(review,"alice")
+        r=await review.post("/review/commit",json=body,headers=headers(csrf))
+        require(r.status_code==200 and r.json().get("persisted") is True and r.json().get("cursor")==2
+            and vault.head()["generation"]==proposal_head["generation"]+1,"R68 independent approval committed exact proposal")
+    committed=vault.head()
+    async with staging_process(root,config) as (client,_):
+        url=str(client.base_url).rstrip("/")+"/mcp/"
+        async with httpx.AsyncClient(verify=tls,trust_env=False,timeout=10,
+                headers={"Host":"mcp.example.invalid","Authorization":"Bearer "+proposing}) as transport:
+            async with streamable_http_client(url,http_client=transport,terminate_on_close=False) as (reader,writer,_):
+                async with ClientSession(reader,writer) as session:
+                    await session.initialize()
+                    result=await session.call_tool("lookup",{"project":"work","keys":["r68-new-claim"]})
+                    require(result.isError is False and result.structuredContent["cursor"]==2
+                        and result.structuredContent["entries"][0]["value"]=="independently reviewed proposal",
+                        "R68 approved context visible")
+                    replay=await session.call_tool("propose_ingest",{"project":"work","manifest_json":raw})
+                    require(replay.isError is True,"R68 already committed proposal refused")
+    require(vault.head()==committed and not vault.workspace_path.exists(),"R68 final read-only integrity")
+    print("R68_REAL_PROPOSAL_REVIEW_GATE=PASS; separate OAuth scopes and exact human-review boundary",flush=True)
+
 
     print("R56_APPROVAL_GATE=PASS; actual ASGI service, real Keycloak TLS, no public deployment",flush=True)
 
@@ -548,7 +609,7 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ","R66 ","R67 ")) or exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ","R66 ","R67 ","R68 ")) or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
