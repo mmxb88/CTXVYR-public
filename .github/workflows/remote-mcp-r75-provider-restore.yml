@@ -1,0 +1,189 @@
+name: CTXVYR R75 database backup and restore qualification
+on:
+  push:
+    branches: [review/remote-mcp-r51-approval-introspection]
+    paths:
+      - '.github/workflows/remote-mcp-r75-provider-restore.yml'
+permissions: {}
+jobs:
+  systemd:
+    if: github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Restore a logical database backup into a distinct empty volume
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(ps -p 1 -o comm=)" = systemd
+          for path in /etc/ctxvyr /opt/ctxvyr /var/lib/ctxvyr /run/ctxvyr /etc/systemd/system/ctxvyr-mcp.service /etc/systemd/system/ctxvyr-approval.service /etc/systemd/system/run-ctxvyr.mount; do
+            test ! -e "$path" && test ! -L "$path"
+          done
+          ! id ctxvyr-r71 >/dev/null 2>&1
+          ! docker container inspect ctxvyr-r71 >/dev/null 2>&1
+          ! docker container inspect ctxvyr-r72-db >/dev/null 2>&1
+          ! docker network inspect ctxvyr-r72-net >/dev/null 2>&1
+          ! docker volume inspect ctxvyr-r72-data >/dev/null 2>&1
+          ! docker volume inspect ctxvyr-r75-restore >/dev/null 2>&1
+          work=$(mktemp -d)
+          cleanup() {
+            rc=$?
+            trap - EXIT
+            sudo systemctl stop ctxvyr-mcp.service ctxvyr-approval.service run-ctxvyr.mount >/dev/null 2>&1 || rc=1
+            sudo rm -f /etc/systemd/system/ctxvyr-mcp.service /etc/systemd/system/ctxvyr-approval.service /etc/systemd/system/run-ctxvyr.mount
+            sudo systemctl daemon-reload || rc=1
+            docker rm -f ctxvyr-r71 ctxvyr-r72-db >/dev/null 2>&1 || true
+            docker network rm ctxvyr-r72-net >/dev/null 2>&1 || true
+            docker volume rm ctxvyr-r72-data ctxvyr-r75-restore >/dev/null 2>&1 || true
+            sudo rm -rf -- /etc/ctxvyr /var/lib/ctxvyr /opt/ctxvyr "$work" || rc=1
+            sudo rmdir /run/ctxvyr 2>/dev/null || true
+            sudo userdel ctxvyr-r71 >/dev/null 2>&1 || true
+            exit "$rc"
+          }
+          trap cleanup EXIT
+          pin=447ab7131d6e62ecb3f82638a2cbf6bb3d8c239e
+          app=/opt/ctxvyr/candidate/app
+          venv=/opt/ctxvyr/candidate/venv
+          sudo install -d -m 755 /opt/ctxvyr "$app"
+          sudo chown "$(id -u):$(id -g)" /opt/ctxvyr/candidate
+          ( umask 022; python3 -m venv "$venv" )
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/dcd06732ac3cee4173ca60fbacc80e2cbe028e27/experimental/remote-mcp-r3/requirements-linux-cp312.lock" -o "$work/requirements.lock"
+          ( umask 022; "$venv/bin/python" -m pip install --require-hashes --no-deps --only-binary=:all: -r "$work/requirements.lock" )
+          "$venv/bin/python" -m pip check
+          for name in admission.py anchored_vault.py answer_gate.py approval.py approval_client.py backup.py billing_service.py browser_oauth.py catalog.py context_worker.py edge.py entitlement.py external_oauth.py ingest.py journal_catalog.py loop_worker.py planner.py progress_worker.py proposal_worker.py provider_probe.py resource_plan.py review-core.mjs review.css review.html review.js review_assets.py self_service.py session_policy.py staging.py tool_contract.py unified_worker.py vault.py payment_integrity.py billing.py billing_reconcile.py bridge.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$pin/experimental/remote-mcp-r33/$name" -o "$work/source"
+            sudo install -m 644 "$work/source" "$app/$name"
+          done
+          sudo chown -R root:root /opt/ctxvyr
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/3178039fb767fe3a4fe7a6a08df2b32e35bc5c8f/experimental/remote-mcp-r33/service_plan.py" -o "$work/service_plan.py"
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/316ca5b4166978f227b007e0c83aeabcea80eaea/experimental/remote-mcp-r33/r54_keycloak_audience_probe.py" -o "$work/r54_keycloak_audience_probe.py"
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r33/r71_systemd_probe.py" -o "$work/r71_systemd_probe.py"
+          "$venv/bin/python" "$work/r54_keycloak_audience_probe.py" prepare "$work"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=issuer.example.invalid' -addext 'subjectAltName=DNS:issuer.example.invalid' -keyout "$work/key.pem" -out "$work/cert.pem" >/dev/null 2>&1
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=mcp.example.invalid' -addext 'subjectAltName=DNS:mcp.example.invalid,IP:127.0.0.1' -keyout "$work/mcp-key.pem" -out "$work/mcp-cert.pem" >/dev/null 2>&1
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=approve.example.invalid' -addext 'subjectAltName=DNS:approve.example.invalid' -keyout "$work/approval-key.pem" -out "$work/approval-cert.pem" >/dev/null 2>&1
+          echo '127.0.0.1 issuer.example.invalid approve.example.invalid' | sudo tee -a /etc/hosts >/dev/null
+          image=quay.io/keycloak/keycloak@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43
+          docker pull "$image"
+          mkdir -m 700 "$work/tls" "$work/import"
+          cp "$work/cert.pem" "$work/key.pem" "$work/tls/"
+          cp "$work/realm.json" "$work/import/realm.json"
+          sudo chown -R 1000:0 "$work/tls" "$work/import"
+          db_image=docker.io/library/postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+          docker pull "$db_image"
+          echo "Observed PostgreSQL image: $db_image"
+          db_password=$(openssl rand -hex 32)
+          printf 'POSTGRES_USER=ctxvyr\nPOSTGRES_DB=ctxvyr\nPOSTGRES_PASSWORD=%s\n' "$db_password" > "$work/postgres.env"
+          printf 'KC_DB=postgres\nKC_DB_URL=jdbc:postgresql://ctxvyr-r72-db:5432/ctxvyr\nKC_DB_USERNAME=ctxvyr\nKC_DB_PASSWORD=%s\n' "$db_password" > "$work/keycloak.env"
+          unset db_password
+          docker network create ctxvyr-r72-net >/dev/null
+          docker volume create ctxvyr-r72-data >/dev/null
+          db_volume=ctxvyr-r72-data
+          start_db() {
+            docker run -d --name ctxvyr-r72-db --network ctxvyr-r72-net --env-file "$work/postgres.env" -v "$db_volume:/var/lib/postgresql/data" "$db_image" >/dev/null
+            for attempt in $(seq 1 60); do
+              if docker exec ctxvyr-r72-db pg_isready -U ctxvyr -d ctxvyr >/dev/null 2>&1; then
+                if docker exec ctxvyr-r72-db pg_isready -h 127.0.0.1 -U ctxvyr -d ctxvyr >/dev/null 2>&1; then return 0; fi
+              fi
+              sleep 1
+            done
+            return 1
+          }
+          start_provider() {
+            docker run -d --name ctxvyr-r71 --network ctxvyr-r72-net --env-file "$work/keycloak.env" -p 127.0.0.1:443:8443 -v "$work/tls:/fixture:ro" "$@" "$image" start --http-enabled=false --https-certificate-file=/fixture/cert.pem --https-certificate-key-file=/fixture/key.pem --hostname=https://issuer.example.invalid ${IMPORT_REALM:-} >/dev/null
+          }
+          start_db
+          IMPORT_REALM=--import-realm start_provider -v "$work/import:/opt/keycloak/data/import:ro"
+          unset IMPORT_REALM
+          test -z "$(docker port ctxvyr-r72-db)"
+          echo 'R72 database isolated from host ports'
+          "$venv/bin/python" "$work/r54_keycloak_audience_probe.py" run "$work"
+          "$venv/bin/python" "$work/r71_systemd_probe.py" prepare "$work"
+          sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin ctxvyr-r71
+          uid=$(id -u ctxvyr-r71)
+          gid=$(id -g ctxvyr-r71)
+          sudo install -d -m 700 -o "$uid" -g "$gid" /etc/ctxvyr /var/lib/ctxvyr /var/lib/ctxvyr/vault /var/lib/ctxvyr/anchor /var/lib/ctxvyr/keys
+          for file in "$work/private/"*; do
+            name=$(basename "$file")
+            dest=/etc/ctxvyr/$name
+            if [ "$name" = first.key ]; then dest=/var/lib/ctxvyr/keys/first.key; fi
+            sudo install -m 600 -o "$uid" -g "$gid" "$file" "$dest"
+          done
+          python3 "$work/service_plan.py" "$work/units" --uid "$uid" --gid "$gid"
+          sudo install -m 644 "$work/units/"* /etc/systemd/system/
+          sudo systemd-analyze verify --man=no /etc/systemd/system/run-ctxvyr.mount /etc/systemd/system/ctxvyr-mcp.service /etc/systemd/system/ctxvyr-approval.service
+          sudo systemctl daemon-reload
+          sudo systemctl start run-ctxvyr.mount
+          findmnt -n -o OPTIONS --target /run/ctxvyr | grep -w noswap
+          sudo -u ctxvyr-r71 "$venv/bin/python" "$app/staging.py" /etc/ctxvyr/mcp.json init
+          sudo -u ctxvyr-r71 "$venv/bin/python" "$app/staging.py" /etc/ctxvyr/mcp.json preflight --tls-cert /etc/ctxvyr/mcp-cert.pem --tls-key /etc/ctxvyr/mcp-key.pem --approval-config /etc/ctxvyr/approval.json --browser-config /etc/ctxvyr/browser.json --approval-cert /etc/ctxvyr/approval-cert.pem --approval-key /etc/ctxvyr/approval-key.pem
+          ready() {
+            for attempt in $(seq 1 40); do
+              if curl -fsS --max-time 2 --cacert "$work/mcp-cert.pem" -H 'Host: mcp.example.invalid' https://127.0.0.1:8765/.well-known/oauth-protected-resource >/dev/null 2>&1 &&
+                 curl -fsS --max-time 2 --noproxy '*' --resolve approve.example.invalid:8766:127.0.0.1 --cacert "$work/approval-cert.pem" -H 'Host: approve.example.invalid' https://approve.example.invalid:8766/.well-known/oauth-protected-resource >/dev/null 2>&1; then return 0; fi
+              sleep .25
+            done
+            return 1
+          }
+          sudo systemctl start ctxvyr-mcp.service
+          # Avoid a startup lock collision; await first origin before starting second.
+          for attempt in $(seq 1 40); do
+            if curl -fsS --max-time 2 --cacert "$work/mcp-cert.pem" -H 'Host: mcp.example.invalid' https://127.0.0.1:8765/.well-known/oauth-protected-resource >/dev/null 2>&1; then break; fi
+            sleep .25
+          done
+          sudo systemctl start ctxvyr-approval.service
+          ready
+          for unit in ctxvyr-mcp.service ctxvyr-approval.service; do
+            pid=$(systemctl show -p MainPID --value "$unit")
+            test "$pid" -gt 1
+            sudo grep -Eq "^Uid:[[:space:]]+$uid[[:space:]]" "/proc/$pid/status"
+            sudo grep -Eq '^NoNewPrivs:[[:space:]]+1$' "/proc/$pid/status"
+            sudo grep -Eq '^CapEff:[[:space:]]+0+$' "/proc/$pid/status"
+            sudo nsenter -t "$pid" -m -- findmnt -n -o OPTIONS --target /etc/ctxvyr | grep -w ro
+            sudo nsenter -t "$pid" -m -- findmnt -n -o OPTIONS --target /var/lib/ctxvyr/vault | grep -w rw
+          done
+          "$venv/bin/python" "$work/r71_systemd_probe.py" first "$work"
+          before=$(sudo sha256sum /var/lib/ctxvyr/vault/state.enc /var/lib/ctxvyr/anchor/head.json)
+          old_provider=$(docker inspect -f '{{.Id}}' ctxvyr-r71)
+          old_db=$(docker inspect -f '{{.Id}}' ctxvyr-r72-db)
+          # Quiesce identity provider and application before the private logical backup.
+          sudo systemctl stop ctxvyr-mcp.service ctxvyr-approval.service
+          docker stop ctxvyr-r71 >/dev/null
+          docker exec ctxvyr-r72-db pg_dump -U ctxvyr -d ctxvyr --format=custom --no-owner --no-privileges > "$work/provider.dump"
+          test -s "$work/provider.dump"
+          test "$(stat -c %a "$work/provider.dump")" = 600
+          backup_hash=$(sha256sum "$work/provider.dump")
+          docker exec -i ctxvyr-r72-db pg_restore --list < "$work/provider.dump" > "$work/backup-inventory"
+          test -s "$work/backup-inventory"
+          docker stop ctxvyr-r72-db >/dev/null
+          docker rm ctxvyr-r71 ctxvyr-r72-db >/dev/null
+          # The source volume is retained unchanged; no realm reimport and no source-volume mount.
+          docker volume create ctxvyr-r75-restore >/dev/null
+          db_volume=ctxvyr-r75-restore
+          start_db
+          test "$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/var/lib/postgresql/data"}}{{.Name}}{{end}}{{end}}' ctxvyr-r72-db)" = ctxvyr-r75-restore
+          test "$(docker exec ctxvyr-r72-db psql -U ctxvyr -d ctxvyr -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")" = 0
+          docker exec -i ctxvyr-r72-db pg_restore -U ctxvyr -d ctxvyr --exit-on-error --single-transaction --no-owner --no-privileges < "$work/provider.dump"
+          test "$backup_hash" = "$(sha256sum "$work/provider.dump")"
+          docker volume inspect ctxvyr-r72-data >/dev/null
+          start_provider
+          test "$old_provider" != "$(docker inspect -f '{{.Id}}' ctxvyr-r71)"
+          test "$old_db" != "$(docker inspect -f '{{.Id}}' ctxvyr-r72-db)"
+          echo "R75 logical restore into distinct initially empty volume"
+          "$venv/bin/python" "$work/r54_keycloak_audience_probe.py" run "$work"
+          sudo systemctl start ctxvyr-mcp.service
+          for attempt in $(seq 1 40); do
+            if curl -fsS --max-time 2 --cacert "$work/mcp-cert.pem" -H 'Host: mcp.example.invalid' https://127.0.0.1:8765/.well-known/oauth-protected-resource >/dev/null 2>&1; then break; fi
+            sleep .25
+          done
+          sudo systemctl start ctxvyr-approval.service
+          ready
+          "$venv/bin/python" "$work/r71_systemd_probe.py" restart "$work"
+          test "$before" = "$(sudo sha256sum /var/lib/ctxvyr/vault/state.enc /var/lib/ctxvyr/anchor/head.json)"
+          test -z "$(sudo find /run/ctxvyr -mindepth 1 -maxdepth 1 -print -quit)"
+          sudo systemctl stop run-ctxvyr.mount
+          ! systemctl is-active --quiet ctxvyr-mcp.service
+          ! systemctl is-active --quiet ctxvyr-approval.service
+          ! mountpoint -q /run/ctxvyr
+          echo 'R75_PROVIDER_RESTORE_GATE=PASS; private logical backup restored to distinct volume, no realm reimport, existing identity and approved context recovered'
