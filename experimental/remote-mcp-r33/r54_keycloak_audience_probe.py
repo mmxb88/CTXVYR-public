@@ -51,13 +51,14 @@ def prepare(root):
         redirectUris=[REDIRECT],defaultClientScopes=[],optionalClientScopes=[SCOPE],
         attributes={"pkce.code.challenge.method":"S256","use.refresh.tokens":"false",
                     "access.token.header.type.rfc9068":"true"},protocolMappers=[mapper,claim,subject]))
-    realm["clientScopes"].append(dict(name="ctxvyr:read",protocol="openid-connect",
-        attributes={"include.in.token.scope":"true","display.on.consent.screen":"false"}))
+    for scope in ("ctxvyr:read","ctxvyr:propose"):
+        realm["clientScopes"].append(dict(name=scope,protocol="openid-connect",
+            attributes={"include.in.token.scope":"true","display.on.consent.screen":"false"}))
     mcp_mapper=mapper | {"name":"exact MCP audience","config":mapper["config"] | {"included.client.audience":MCP_RESOURCE}}
     mcp_claim=claim | {"config":claim["config"] | {"claim.value":MCP_CLIENT}}
     realm["clients"].extend([client(MCP_RESOURCE,values["mcp"]),
         client(MCP_CLIENT,"",publicClient=True,standardFlowEnabled=True,
-            redirectUris=[MCP_REDIRECT],defaultClientScopes=[],optionalClientScopes=["ctxvyr:read"],
+            redirectUris=[MCP_REDIRECT],defaultClientScopes=[],optionalClientScopes=["ctxvyr:read","ctxvyr:propose"],
             attributes={"pkce.code.challenge.method":"S256","use.refresh.tokens":"false",
                         "access.token.header.type.rfc9068":"true"},protocolMappers=[mcp_mapper,mcp_claim,subject])])
     realm["users"]=[dict(username=name,enabled=True,emailVerified=True,firstName="Fixture",
