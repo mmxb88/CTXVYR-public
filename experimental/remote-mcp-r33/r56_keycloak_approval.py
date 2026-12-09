@@ -1,5 +1,8 @@
 """Real provider + actual CTXVYR ASGI approval service, private fixture only."""
 import asyncio
+import socket
+from contextlib import asynccontextmanager
+import uvicorn
 import hashlib
 import json
 import os
@@ -37,6 +40,42 @@ class LoginForm(HTMLParser):
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=="form" and a.get("id")=="kc-form-login":self.action=a.get("action")
+
+@asynccontextmanager
+async def mcp_https(app,root,provider_ca):
+    # Actual TLS on an ephemeral loopback socket, with independent trust.
+    sock=socket.socket()
+    sock.bind(("127.0.0.1",0))
+    sock.listen(128)
+    port=sock.getsockname()[1]
+    config=uvicorn.Config(app,host="127.0.0.1",port=port,workers=1,
+        ssl_certfile=str(root/"mcp-cert.pem"),ssl_keyfile=str(root/"mcp-key.pem"),
+        proxy_headers=False,access_log=False,log_level="warning")
+    server=uvicorn.Server(config)
+    task=asyncio.create_task(server.serve(sockets=[sock]))
+    try:
+        for _ in range(100):
+            if server.started:break
+            if task.done():await task;raise RuntimeError("R59 listener exited")
+            await asyncio.sleep(.05)
+        require(server.started,"R59 HTTPS listener")
+        url=f"https://127.0.0.1:{port}"
+        tls=ssl.create_default_context(cafile=str(root/"mcp-cert.pem"))
+        async with httpx.AsyncClient(verify=provider_ca,trust_env=False,timeout=5) as wrong:
+            try:await wrong.get(url+"/.well-known/oauth-protected-resource",headers={"Host":"mcp.example.invalid"})
+            except httpx.ConnectError:print("R59 unrelated trust anchor refused: PASS",flush=True)
+            else:raise ValueError("R59 unrelated trust anchor accepted")
+        async with httpx.AsyncClient(base_url=url,verify=tls,trust_env=False,timeout=10,
+                headers={"Host":"mcp.example.invalid"},follow_redirects=False) as client:
+            r=await client.get("/.well-known/oauth-protected-resource")
+            require(r.status_code==200 and r.json().get("resource")==MCP_RESOURCE,"R59 verified TLS metadata")
+            require((await client.get("/.well-known/oauth-protected-resource",headers={"Host":"wrong.example.invalid"})).status_code==421,
+                "R59 foreign host denied")
+            yield client
+    finally:
+        server.should_exit=True
+        try:await asyncio.wait_for(task,10)
+        finally:sock.close()
 
 async def run(root):
     values=json.loads((root/"credentials.json").read_text())
@@ -192,35 +231,33 @@ async def run(root):
                     return r.json()["access_token"]
             ta,tb=await mcp_token("alice"),await mcp_token("bob")
             mcp_app=build_app(Verifier(mcp),vault,[MCP_CLIENT],https_edge=True)
-            inner=mcp_app.app
-            async with inner.router.lifespan_context(inner):
-                async with httpx.AsyncClient(transport=httpx.ASGITransport(app=mcp_app),base_url="https://mcp.example.invalid") as mc:
-                    async def rpc(access,method,params=None):
-                        h={"Authorization":"Bearer "+access,"Accept":"application/json, text/event-stream",
-                           "MCP-Protocol-Version":"2025-11-25"}
-                        msg={"jsonrpc":"2.0","id":1,"method":method}
-                        if params is not None:msg["params"]=params
-                        return await mc.post("/mcp/",json=msg,headers=h)
-                    for access in (ta,tb):
-                        r=await rpc(access,"tools/list")
-                        require(r.status_code==200 and len(r.json()["result"]["tools"])==12,"R58 real MCP tool discovery")
-                    for access,owner in ((ta,pa),(tb,pb)):
-                        r=await rpc(access,"tools/call",{"name":"build_context","arguments":{"project":"work","budget_bytes":4096}})
-                        require(r.status_code==200 and r.json()["result"].get("isError") is False,"R58 real MCP context call")
-                        report=r.json()["result"]["structuredContent"]
-                        payload=json.loads(report["context_json"])
-                        require(report["project"]==owner["id"] and payload["cursor"]==(1 if owner==pa else 0),"R58 approved context isolated")
-                    browser_token=flow.sessions[a.cookies.get(SESSION)]["token"]
-                    require((await rpc(browser_token,"tools/list")).status_code==401,"R58 approval token rejected by MCP")
-                    r=await a.post("/approval/",json=body,headers={"Authorization":"Bearer "+ta})
-                    require(r.status_code==401,"R58 MCP token rejected by approval")
-                    async with httpx.AsyncClient(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as provider:
-                        r=await provider.post(REVOKE,data={"client_id":MCP_CLIENT,"token":ta,"token_type_hint":"access_token"})
-                        require(r.status_code==200,"R58 MCP token revoked")
-                    require((await rpc(ta,"tools/list")).status_code==401,"R58 revoked MCP denied")
-                    require((await rpc(tb,"tools/list")).status_code==200,"R58 second MCP user remains active")
-                    require(vault.head()==before,"R58 read operations preserved vault")
-            print("R58_MCP_GATE=PASS",flush=True)
+            async with mcp_https(mcp_app,root,ctx) as mc:
+                async def rpc(access,method,params=None):
+                    h={"Authorization":"Bearer "+access,"Accept":"application/json, text/event-stream",
+                       "MCP-Protocol-Version":"2025-11-25"}
+                    msg={"jsonrpc":"2.0","id":1,"method":method}
+                    if params is not None:msg["params"]=params
+                    return await mc.post("/mcp/",json=msg,headers=h)
+                for access in (ta,tb):
+                    r=await rpc(access,"tools/list")
+                    require(r.status_code==200 and len(r.json()["result"]["tools"])==12,"R58 real MCP tool discovery")
+                for access,owner in ((ta,pa),(tb,pb)):
+                    r=await rpc(access,"tools/call",{"name":"build_context","arguments":{"project":"work","budget_bytes":4096}})
+                    require(r.status_code==200 and r.json()["result"].get("isError") is False,"R58 real MCP context call")
+                    report=r.json()["result"]["structuredContent"]
+                    payload=json.loads(report["context_json"])
+                    require(report["project"]==owner["id"] and payload["cursor"]==(1 if owner==pa else 0),"R58 approved context isolated")
+                browser_token=flow.sessions[a.cookies.get(SESSION)]["token"]
+                require((await rpc(browser_token,"tools/list")).status_code==401,"R58 approval token rejected by MCP")
+                r=await a.post("/approval/",json=body,headers={"Authorization":"Bearer "+ta})
+                require(r.status_code==401,"R58 MCP token rejected by approval")
+                async with httpx.AsyncClient(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as provider:
+                    r=await provider.post(REVOKE,data={"client_id":MCP_CLIENT,"token":ta,"token_type_hint":"access_token"})
+                    require(r.status_code==200,"R58 MCP token revoked")
+                require((await rpc(ta,"tools/list")).status_code==401,"R58 revoked MCP denied")
+                require((await rpc(tb,"tools/list")).status_code==200,"R58 second MCP user remains active")
+                require(vault.head()==before,"R58 read operations preserved vault")
+            print("R58_MCP_GATE=PASS; R59 actual loopback HTTPS transport",flush=True)
             # Retrieve the actual token only inside this isolated test process.
             sid=a.cookies.get(SESSION)
             token=flow.sessions[sid]["token"]
@@ -242,7 +279,7 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith("R58 ") or exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ")) or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
