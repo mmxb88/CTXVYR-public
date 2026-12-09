@@ -303,6 +303,51 @@ async def run(root):
                     "introspection_client":MCP_RESOURCE,
                     "introspection_secret_file":str(root/"secrets"/"mcp"),"provider_ca_file":str(ca)}}))
             config.chmod(0o600)
+            approval_config=root/"approval-staging.json"
+            approval_config.write_text(json.dumps({"resource":RESOURCE,"approved_clients":[BROWSER],
+                "introspection_client":RESOURCE,"introspection_secret_file":str(root/"secrets"/"approval")}))
+            approval_config.chmod(0o600)
+            browser_config=root/"browser-staging.json"
+            browser_config.write_text(json.dumps({"client_id":BROWSER,"authorization_endpoint":AUTH,
+                "token_endpoint":TOKEN,"resource_parameter":"resource"}))
+            browser_config.chmod(0o600)
+            # Exercise the actual command, with exact DNS SANs and the real provider.
+            async def preflight(cert,key):
+                proc=await asyncio.create_subprocess_exec(sys.executable,str(root/"staging.py"),str(config),
+                    "preflight","--tls-cert",str(cert),"--tls-key",str(key),
+                    "--approval-config",str(approval_config),"--browser-config",str(browser_config),
+                    "--approval-cert",str(root/"approval-cert.pem"),"--approval-key",str(root/"approval-key.pem"),
+                    stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
+                try:out,_=await asyncio.wait_for(proc.communicate(),20)
+                finally:
+                    if proc.returncode is None:proc.kill();await proc.wait()
+                return proc.returncode,out
+            head_preflight=vault.head()
+            rc,out=await preflight(root/"mcp-cert.pem",root/"mcp-key.pem")
+            require(rc==0,"R61 actual CLI preflight succeeded")
+            receipt=json.loads(out)
+            require(receipt.get("status")=="PREFLIGHT_ONLY" and all(receipt.get(k) is True for k in
+                ("vault_opened","tls_key_and_exact_san_checked","provider_metadata_verified","approval_configuration_checked"))
+                and all(receipt.get(k) is False for k in ("service_started","public_deployment_authorized","stripe_verified")),
+                "R61 preflight receipt boundaries")
+            rc,_=await preflight(root/"approval-cert.pem",root/"approval-key.pem")
+            require(rc==1,"R61 foreign certificate refused at preflight")
+            rc,_=await preflight(root/"mcp-cert.pem",root/"approval-key.pem")
+            require(rc==1,"R61 mismatched key refused at preflight")
+            require(vault.head()==head_preflight,"R61 preflight read only")
+            # The runtime must enforce the same certificate boundary even without preflight.
+            with socket.socket() as reserved:
+                reserved.bind(("127.0.0.1",0))
+                bad_port=reserved.getsockname()[1]
+            proc=await asyncio.create_subprocess_exec(sys.executable,str(root/"staging.py"),str(config),
+                "serve","--port",str(bad_port),"--tls-cert",str(root/"approval-cert.pem"),
+                "--tls-key",str(root/"approval-key.pem"),stdout=asyncio.subprocess.DEVNULL,stderr=asyncio.subprocess.DEVNULL)
+            try:
+                require(await asyncio.wait_for(proc.wait(),10)==1,"R61 wrong DNS SAN refused at startup")
+            finally:
+                if proc.returncode is None:proc.kill();await proc.wait()
+            require(vault.head()==head_preflight,"R61 refused startup preserved anchor")
+            print("R61_PREFLIGHT_GATE=PASS",flush=True)
             # A newly authenticated Alice gets access; the revoked credential must stay denied.
             fresh=await mcp_token("alice")
             anchor_before=vault.head()
@@ -352,7 +397,7 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ")) or exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ")) or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
