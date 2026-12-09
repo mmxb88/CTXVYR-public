@@ -38,7 +38,7 @@ jobs:
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=issuer.example.invalid' -addext 'subjectAltName=DNS:issuer.example.invalid' -keyout "$work/key.pem" -out "$work/cert.pem" >/dev/null 2>&1
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=ctxvyr-loopback-fixture' -addext 'subjectAltName=IP:127.0.0.1,DNS:mcp.example.invalid' -keyout "$work/mcp-key.pem" -out "$work/mcp-cert.pem" >/dev/null 2>&1
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=approve.example.invalid' -addext 'subjectAltName=DNS:approve.example.invalid' -keyout "$work/approval-key.pem" -out "$work/approval-cert.pem" >/dev/null 2>&1
-          echo '127.0.0.1 issuer.example.invalid' | sudo tee -a /etc/hosts >/dev/null
+          echo '127.0.0.1 issuer.example.invalid approve.example.invalid' | sudo tee -a /etc/hosts >/dev/null
           image=quay.io/keycloak/keycloak@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43
           docker pull "$image"
           digest=$(docker image inspect "$image" --format '{{index .RepoDigests 0}}')
