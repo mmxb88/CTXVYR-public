@@ -41,10 +41,13 @@ def prepare(root):
                 "access.token.claim":"true","id.token.claim":"false","introspection.token.claim":"true"})
     realm["clientScopes"]=[dict(name=SCOPE,protocol="openid-connect",
         attributes={"include.in.token.scope":"true","display.on.consent.screen":"false"})]
+    subject=dict(name="actual authenticated subject",protocol="openid-connect",
+        protocolMapper="oidc-sub-mapper",consentRequired=False,
+        config={"access.token.claim":"true","introspection.token.claim":"true"})
     realm["clients"].append(client(BROWSER,"",publicClient=True,standardFlowEnabled=True,
-        redirectUris=[REDIRECT],defaultClientScopes=["basic"],optionalClientScopes=[SCOPE],
+        redirectUris=[REDIRECT],defaultClientScopes=[],optionalClientScopes=[SCOPE],
         attributes={"pkce.code.challenge.method":"S256","use.refresh.tokens":"false",
-                    "access.token.header.type.rfc9068":"true"},protocolMappers=[mapper,claim]))
+                    "access.token.header.type.rfc9068":"true"},protocolMappers=[mapper,claim,subject]))
     realm["users"]=[dict(username=name,enabled=True,emailVerified=True,firstName="Fixture",
         lastName=name,email=name+"@example.invalid",requiredActions=[],
         credentials=[dict(type="password",value=values[name],temporary=False)])
@@ -168,8 +171,14 @@ def run(root):
         header=jwt.get_unverified_header(access)
         require(header.get("typ") in ("at+jwt","application/at+jwt"),"access token profile")
         pk=jwt.algorithms.RSAAlgorithm.from_jwk(next(k for k in keys if k["kid"]==header["kid"]))
-        claims=jwt.decode(access,pk,algorithms=["RS256"],issuer=ISS,audience=RESOURCE,
-            options={"strict_aud":True,"require":["sub","iat","exp","jti","client_id","scope"]})
+        required=["iss","aud","sub","iat","exp","jti","client_id","scope"]
+        try:
+            claims=jwt.decode(access,pk,algorithms=["RS256"],issuer=ISS,audience=RESOURCE,
+                options={"strict_aud":True,"require":required})
+        except jwt.MissingRequiredClaimError as exc:
+            if exc.claim in required:
+                print("Required claim absent: "+exc.claim,flush=True)
+            raise
         require(claims["client_id"]==BROWSER and set(claims["scope"].split())=={SCOPE},
                 "exact issuing client and approval scope")
         return claims
