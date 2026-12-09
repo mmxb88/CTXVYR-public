@@ -91,6 +91,25 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(self.http.get("/review/session?token=secret").status_code,400)
             self.assertEqual(self.http.post("/review/commit",json={},headers={"Origin":ORIGIN,"Authorization":"Bearer "+signed()}).status_code,403)
         finally:self.stop()
+    def test_auxiliary_provider_session_identifier(self):
+        self.start()
+        try:
+            base={"code":"synthetic-code","iss":S.issuer}
+            for extra in ({"session_state":"bad"}, {"unknown":"value"}, {"session_state":""}):
+                with self.subTest(extra=extra):
+                    state=self.login()
+                    r=self.http.get("/review/callback",params=base|{"state":state}|extra)
+                    self.assertEqual(r.status_code,303)
+                    self.assertFalse(self.session()["signed_in"])
+                    self.assertEqual(len(self.exchanges),0)
+            state=self.login()
+            params=base|{"state":state,"session_state":"12345678-1234-1234-1234-123456789abc"}
+            self.assertEqual(self.http.get("/review/callback",params=params).status_code,303)
+            self.assertTrue(self.session()["signed_in"])
+            self.assertEqual(len(self.exchanges),1)
+            self.assertEqual(self.http.get("/review/callback",params=params).status_code,303)
+            self.assertEqual(len(self.exchanges),1)
+        finally:self.stop()
     def test_wrong_audience_and_invalid_profile(self):
         self.start(bad_token=True)
         try:
