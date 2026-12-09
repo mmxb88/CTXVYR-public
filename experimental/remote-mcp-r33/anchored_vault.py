@@ -7,9 +7,10 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import tempfile
 from backup import seal, restore
-from catalog import root_path
+from catalog import root_path, private
 from journal_catalog import JournalCatalog
 from vault import Vault, read_private, read_key, check_runtime, LIMIT
 
@@ -47,6 +48,24 @@ class AnchoredVault(Vault):
             raise ValueError("four distinct non-nested roots required")
         self.anchor=self.anchor_dir/"head.json"
         self.pending=self.directory/"next.enc"
+        # Stable per-vault namespace; do not scan or remove other runtime workspaces.
+        self.workspace_path=self.runtime/("ctxvyr-vault-"+sha(os.fsencode(self.directory)))
+
+    @contextlib.contextmanager
+    def workspace(self):
+        # Caller holds the persistent vault lock for the entire operation.
+        check_runtime(self.runtime)
+        if os.path.lexists(self.workspace_path):
+            private(self.workspace_path, True)
+            if self.workspace_path.is_mount():
+                raise ValueError("unexpected workspace mount")
+            shutil.rmtree(self.workspace_path)
+        self.workspace_path.mkdir(mode=0o700)
+        try:
+            yield self.workspace_path/"state"
+        finally:
+            private(self.workspace_path, True)
+            shutil.rmtree(self.workspace_path)
 
     def key(self,ident):
         return read_key(self.keys/(key_id(ident)+".key"))
@@ -98,8 +117,7 @@ class AnchoredVault(Vault):
         with self.lock():
             if any(os.path.lexists(p) for p in (self.anchor,self.pending,self.snapshot)):
                 raise FileExistsError("existing state; do not silently initialize")
-            with tempfile.TemporaryDirectory(dir=check_runtime(self.runtime),prefix="ctxvyr-") as d:
-                root=Path(d)/"state"
+            with self.workspace() as root
                 JournalCatalog.initialize(root)
                 self.publish(seal(root,self.key(self.initial)),self.initial,1)
 
@@ -108,8 +126,7 @@ class AnchoredVault(Vault):
         with self.lock():
             head,blob=self.recover()
             key=self.key(head["key_id"])
-            with tempfile.TemporaryDirectory(dir=check_runtime(self.runtime),prefix="ctxvyr-") as d:
-                root=Path(d)/"state"
+            with self.workspace() as root
                 restore(blob,key,root)
                 yield JournalCatalog(root)
                 if write:
@@ -123,7 +140,6 @@ class AnchoredVault(Vault):
             new=self.key(new_id)
             if new_id==head["key_id"] or old==new:
                 raise ValueError("distinct new key required")
-            with tempfile.TemporaryDirectory(dir=check_runtime(self.runtime),prefix="ctxvyr-") as d:
-                root=Path(d)/"state"
+            with self.workspace() as root
                 restore(blob,old,root)
                 self.publish(seal(root,new),new_id,head["generation"]+1)
