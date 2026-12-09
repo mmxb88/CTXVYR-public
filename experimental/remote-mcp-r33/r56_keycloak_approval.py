@@ -143,7 +143,30 @@ async def run(root):
             for browser,csrf,p in ((a,caa,pa),(b,cbb,pb)):
                 r=await browser.post("/review/projects",json={},headers=headers(csrf))
                 require(r.status_code==200 and r.json()["projects"]==[p],"owner-only project listing")
+            def approval_body(project,checkpoint,expected_checkpoint=None,expected_cursor=0):
+                manifest={"schema":"ctxvyr-ingest-v1","project_id":project["id"],
+                    "expected_checkpoint":expected_checkpoint,"expected_cursor":expected_cursor,
+                    "checkpoint":checkpoint,"events":[{"id":checkpoint,"key":"fixture-claim",
+                    "kind":"hypothesis","version":1,"at":"2026-01-02T00:00:00.000000Z",
+                    "source":"r57-synthetic-fixture","value":"reviewed context",
+                    "supersedes":None,"expires":None,"evidence":[]}]}
+                raw=json.dumps(manifest)
+                digest=hashlib.sha256(raw.encode()).hexdigest()
+                return {"project":"work","manifest_json":raw,"sha256":digest,"confirm":"APPROVE "+digest}
+            body=approval_body(pa,"r57-first")
             before=vault.head()
+            r=await a.post("/review/commit",json=body,headers=headers("invalid"))
+            require(r.status_code==403 and vault.head()==before,"R57 CSRF refusal")
+            r=await b.post("/review/commit",json=body,headers=headers(cbb))
+            require(r.status_code==409 and vault.head()==before,"R57 cross-owner approval refused")
+            r=await a.post("/review/commit",json=body,headers=headers(caa))
+            require(r.status_code==200 and r.json().get("persisted") is True
+                and r.json().get("project")==pa["id"] and r.json().get("cursor")==1
+                and r.json().get("action_authorized") is False
+                and vault.head()["generation"]==before["generation"]+1,"R57 reviewed journal persisted")
+            before=vault.head()
+            r=await a.post("/review/commit",json=body,headers=headers(caa))
+            require(r.status_code==409 and vault.head()==before,"R57 approval replay refused")
             # Retrieve the actual token only inside this isolated test process.
             sid=a.cookies.get(SESSION)
             token=flow.sessions[sid]["token"]
@@ -152,6 +175,8 @@ async def run(root):
                 require(r.status_code==200,"actual session token revoked")
             r=await a.post("/review/projects",json={"project":"denied","confirm":"CREATE denied"},headers=headers(caa))
             require(r.status_code==403 and vault.head()==before,"revoked session cannot write")
+            r=await a.post("/review/commit",json=approval_body(pa,"r57-second","r57-first",1),headers=headers(caa))
+            require(r.status_code==403 and vault.head()==before,"R57 revoked approval refused")
             require((await a.get("/review/session")).json().get("signed_in") is False,"revoked session invalidated")
             r=await b.post("/review/projects",json={},headers=headers(cbb))
             require(r.status_code==200 and r.json()["projects"]==[pb],"other session unaffected")
@@ -167,6 +192,8 @@ if __name__=="__main__":
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
-            "revoked session cannot write","revoked session invalidated","other session unaffected"):
+            "revoked session cannot write","revoked session invalidated","other session unaffected",
+            "R57 CSRF refusal","R57 cross-owner approval refused","R57 reviewed journal persisted",
+            "R57 approval replay refused","R57 revoked approval refused"):
             print("Failed gate: "+exc.args[0],file=sys.stderr)
         sys.exit("R56 qualification refused: "+type(exc).__name__)
