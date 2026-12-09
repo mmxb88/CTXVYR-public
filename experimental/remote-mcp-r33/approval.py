@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import datetime,timezone
 from pathlib import Path
+import hmac
 import json
 import sqlite3
 from urllib.parse import urlsplit
@@ -151,4 +152,10 @@ def load_approval(path,mcp_settings,mcp_clients):
         opts.update(introspection_client=config["introspection_client"],introspection_secret_file=Path(config["introspection_secret_file"]))
     settings=ApprovalSettings(mcp_settings.issuer,config["resource"], **opts)
     clients=approval_clients(mcp_settings,settings,mcp_clients,config["approved_clients"])
+    if settings.introspection is not None:
+        from external_oauth import introspection_secret
+        mcp_secret=introspection_secret(mcp_settings)
+        approval_secret=introspection_secret(settings)
+        if hmac.compare_digest(mcp_secret,approval_secret):
+            raise ValueError("distinct introspection secret values required")
     return settings,clients
