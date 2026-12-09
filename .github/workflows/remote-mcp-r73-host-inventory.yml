@@ -1,0 +1,65 @@
+name: CTXVYR R73 host inventory qualification
+on:
+  push:
+    branches: [review/remote-mcp-r51-approval-introspection]
+    paths:
+      - 'experimental/remote-mcp-r33/r73_host_readiness.py'
+      - '.github/workflows/remote-mcp-r73-host-inventory.yml'
+permissions: {}
+jobs:
+  inventory:
+    if: github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify read-only inventory and fail-closed behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          cd "$work"
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r33/r73_host_readiness.py" -o r73_host_readiness.py
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import tempfile
+          import unittest
+          from unittest.mock import patch
+          import r73_host_readiness as probe
+          class Tests(unittest.TestCase):
+              def test_missing(self):
+                  with tempfile.TemporaryDirectory() as root:
+                      self.assertIs(probe.present(root+"/missing"),False)
+              def test_existing(self):
+                  with tempfile.TemporaryDirectory() as root:
+                      self.assertIs(probe.present(root),True)
+              def test_broken_symlink(self):
+                  with tempfile.TemporaryDirectory() as root:
+                      path=root+"/link"
+                      os.symlink(root+"/missing",path)
+                      self.assertIs(probe.present(path),True)
+              def test_permission_denied(self):
+                  with patch.object(probe.os,"lstat",side_effect=PermissionError):
+                      self.assertIsNone(probe.present("/unavailable"))
+              def test_other_io_error(self):
+                  with patch.object(probe.os,"lstat",side_effect=OSError):
+                      self.assertIsNone(probe.present("/unavailable"))
+          unittest.main(verbosity=2)
+          PY
+          rc=0
+          python3 r73_host_readiness.py > receipt.json || rc=$?
+          test "$rc" = 2
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("receipt.json").read_text())
+          assert r["status"]=="REVIEW_REQUIRED"
+          assert r["checks"]["linux"] is True
+          assert r["checks"]["wsl2_kernel_marker"] is False
+          assert "wsl2_kernel_marker" in r["blockers"]
+          for key in ("noswap_qualified","provider_qualified","installation_authorized","public_deployment_authorized"):
+              assert r[key] is False
+          print("R73_HOST_INVENTORY_GATE=PASS; Linux refusal and filesystem edge cases, not WSL2 qualification")
+          PY
