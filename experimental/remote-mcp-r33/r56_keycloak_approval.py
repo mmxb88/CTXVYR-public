@@ -78,25 +78,30 @@ async def mcp_https(app,root,provider_ca):
         finally:sock.close()
 
 @asynccontextmanager
-async def staging_process(root,config):
+async def staging_process(root,config,*,approval_config=None,browser_config=None):
     # Separate OS process using the actual staging launcher and persistent roots.
     with socket.socket() as probe:
         probe.bind(("127.0.0.1",0))
         port=probe.getsockname()[1]
     require(port>=1024,"R60 unprivileged port")
+    approval_plane=approval_config is not None
+    prefix="approval" if approval_plane else "mcp"
+    command=["serve-approval",str(approval_config),"--browser-config",str(browser_config),"--enable-self-service"] if approval_plane else ["serve"]
+    host="approve.example.invalid" if approval_plane else "mcp.example.invalid"
+    resource=RESOURCE if approval_plane else MCP_RESOURCE
     proc=await asyncio.create_subprocess_exec(sys.executable,str(root/"staging.py"),
-        str(config),"serve","--port",str(port),"--tls-cert",str(root/"mcp-cert.pem"),
-        "--tls-key",str(root/"mcp-key.pem"),stdout=asyncio.subprocess.DEVNULL,
+        str(config),*command,"--port",str(port),"--tls-cert",str(root/(prefix+"-cert.pem")),
+        "--tls-key",str(root/(prefix+"-key.pem")),stdout=asyncio.subprocess.DEVNULL,
         stderr=asyncio.subprocess.DEVNULL)
     try:
-        tls=ssl.create_default_context(cafile=str(root/"mcp-cert.pem"))
-        async with httpx.AsyncClient(base_url=f"https://127.0.0.1:{port}",verify=tls,
-                trust_env=False,timeout=5,headers={"Host":"mcp.example.invalid"}) as client:
+        tls=ssl.create_default_context(cafile=str(root/(prefix+"-cert.pem")))
+        async with httpx.AsyncClient(base_url=f"https://{host if approval_plane else '127.0.0.1'}:{port}",verify=tls,
+                trust_env=False,timeout=5,headers={"Host":host}) as client:
             for _ in range(100):
                 if proc.returncode is not None:raise ValueError("R60 launcher exited")
                 try:
                     r=await client.get("/.well-known/oauth-protected-resource")
-                    if r.status_code==200 and r.json().get("resource")==MCP_RESOURCE:break
+                    if r.status_code==200 and r.json().get("resource")==resource:break
                 except httpx.ConnectError:pass
                 await asyncio.sleep(.05)
             else:raise ValueError("R60 startup timed out")
@@ -390,6 +395,64 @@ async def run(root):
             r=await b.post("/review/projects",json={},headers=headers(cbb))
             require(r.status_code==200 and r.json()["projects"]==[pb],"other session unaffected")
             await project(b,cbb,"still-active")
+    # Qualify the independent approval CLI over genuine network TLS, not ASGI transport.
+    async def network_login(browser,user):
+        r=await browser.post("/review/login",headers={"Origin":ORIGIN})
+        require(r.status_code==200,"R62 approval login initiated")
+        url=r.json()["authorization_url"]
+        require(urlsplit(url).scheme=="https" and urlsplit(url).netloc=="issuer.example.invalid"
+            and urlsplit(url).path==urlsplit(AUTH).path,"R62 pinned provider origin")
+        async with httpx.AsyncClient(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as provider:
+            r=await provider.get(url)
+            require(r.status_code==200,"R62 provider login form")
+            form=LoginForm();form.feed(r.text)
+            action=urljoin(str(r.url),form.action or "")
+            require(urlsplit(action).scheme=="https" and urlsplit(action).netloc=="issuer.example.invalid"
+                and "/login-actions/authenticate" in urlsplit(action).path,"R62 pinned form action")
+            r=await provider.post(action,data={"username":user,"password":values[user]})
+            require(r.status_code in (302,303),"R62 provider login")
+            dest=urlsplit(r.headers["location"])
+            require(dest.scheme+"://"+dest.netloc+dest.path==REDIRECT,"R62 callback exact")
+        # The fixture uses an ephemeral loopback port instead of production port 443.
+        r=await browser.get(dest.path+"?"+dest.query)
+        require(r.status_code==303,"R62 callback processed")
+        r=await browser.get("/review/session")
+        require(r.status_code==200 and r.json().get("signed_in") is True,"R62 real HTTPS session")
+        return r.json()["csrf"]
+    async with staging_process(root,config,approval_config=approval_config,browser_config=browser_config) as (review,pid1):
+        csrf=await network_login(review,"bob")
+        r=await review.post("/review/projects",json={},headers=headers(csrf))
+        require(r.status_code==200 and pb in r.json()["projects"] and pa not in r.json()["projects"],
+            "R62 owner isolation through HTTPS")
+        approved=approval_body(pb,"r62-bob")
+        old_head=vault.head()
+        r=await review.post("/review/commit",json=approved,headers=headers(csrf))
+        require(r.status_code==200 and r.json().get("persisted") is True
+            and r.json().get("project")==pb["id"] and vault.head()["generation"]==old_head["generation"]+1,
+            "R62 HTTPS reviewed context committed")
+        previous_session=review.cookies.get(SESSION)
+        require(previous_session is not None,"R62 session cookie issued")
+        saved=vault.head()
+    async with staging_process(root,config,approval_config=approval_config,browser_config=browser_config) as (review,pid2):
+        require(pid1!=pid2,"R62 distinct approval restart")
+        review.cookies.set(SESSION,previous_session,domain="approve.example.invalid",path="/")
+        r=await review.get("/review/session")
+        require(r.status_code==200 and r.json().get("signed_in") is False,"R62 old local session expired on restart")
+        csrf=await network_login(review,"bob")
+        r=await review.post("/review/commit",json=approved,headers=headers(csrf))
+        require(r.status_code==409 and vault.head()==saved,"R62 replay refused after restart")
+    fresh_bob=await mcp_token("bob")
+    async with staging_process(root,config) as (client,_):
+        r=await client.post("/mcp/",headers={"Authorization":"Bearer "+fresh_bob,
+            "Accept":"application/json, text/event-stream","MCP-Protocol-Version":"2025-11-25"},
+            json={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+                "name":"build_context","arguments":{"project":"work","budget_bytes":4096}}})
+        require(r.status_code==200 and r.json()["result"].get("isError") is False,"R62 MCP recovered approved context")
+        report=r.json()["result"]["structuredContent"];payload=json.loads(report["context_json"])
+        require(report["project"]==pb["id"] and payload["cursor"]==1 and payload["checkpoint"]=="r62-bob",
+            "R62 independent service recovered exact checkpoint")
+    require(vault.head()==saved and not vault.workspace_path.exists(),"R62 read only and no residual plaintext")
+    print("R62_APPROVAL_HTTPS_RESTART_GATE=PASS; separate Linux processes, not WSL2 or public deployment",flush=True)
     print("R56_APPROVAL_GATE=PASS; actual ASGI service, real Keycloak TLS, no public deployment",flush=True)
 
 if __name__=="__main__":
@@ -397,7 +460,7 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ")) or exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ")) or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
