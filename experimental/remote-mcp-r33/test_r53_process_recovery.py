@@ -51,10 +51,12 @@ class RecoveryTests(unittest.TestCase):
         old_names = self.names(self.v)
         self.crash_write(False)
         self.assertTrue(self.v.pending.exists())
+        self.assertTrue(self.v.workspace_path.exists())
         fresh = self.reopen()
         self.assertEqual(fresh.head(), before)
         self.assertEqual(self.names(fresh), old_names)
         self.assertFalse(fresh.pending.exists())
+        self.assertFalse(fresh.workspace_path.exists())
         self.assertEqual(fresh.head(), before)
 
     def test_interrupted_after_anchor_recovers_committed_state(self):
@@ -66,7 +68,27 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(fresh.pending.exists())
         self.assertEqual(self.names(fresh), old_names | {"recovered"})
         self.assertFalse(fresh.pending.exists())
+        self.assertFalse(fresh.workspace_path.exists())
         self.assertEqual(self.names(self.reopen()), old_names | {"recovered"})
+
+    def test_cleanup_is_scoped_and_refuses_symlink(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory(dir=self.v.runtime, prefix="other-vault-") as d:
+            other = Path(d)
+            marker = other / "keep"
+            marker.write_text("synthetic unrelated data")
+            self.crash_write(False)
+            self.names(self.reopen())
+            self.assertFalse(self.v.workspace_path.exists())
+            self.assertEqual(marker.read_text(), "synthetic unrelated data")
+            self.v.workspace_path.symlink_to(other, target_is_directory=True)
+            try:
+                with self.assertRaises(ValueError):
+                    self.names(self.reopen())
+                self.assertEqual(marker.read_text(), "synthetic unrelated data")
+            finally:
+                self.v.workspace_path.unlink()
 
     def test_rolled_back_ciphertext_fails_closed(self):
         old = self.v.snapshot.read_bytes()
