@@ -78,6 +78,11 @@ async def run(root):
             location=response.headers["location"]
             dest=urlsplit(location)
             require(dest.scheme+"://"+dest.netloc+dest.path==REDIRECT,"exact application callback")
+        # Record only counts and presence of known fields, never query values.
+        fields=parse_qs(urlsplit(location).query,keep_blank_values=True)
+        known={"code","state","iss","session_state"}
+        print("Callback structure: "+json.dumps({"known_fields":sorted(set(fields)&known),
+            "unexpected_count":len(set(fields)-known),"duplicates":sum(len(v)!=1 for v in fields.values())}),flush=True)
         callback=await browser.get(location)
         require(callback.status_code==303,"application callback")
         session=await browser.get("/review/session")
