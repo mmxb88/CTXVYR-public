@@ -486,11 +486,59 @@ async def run(root):
                             require(report["project"]==owner["id"] and payload["checkpoint"]==checkpoint
                                 and payload["cursor"]==1 and report["action_authorized"] is False,
                                 "R66 SDK exact isolated context")
+                            # Qualify all eleven read/analysis tools using actual SDK calls.
+                            async def checked(name,args):
+                                response=await session.call_tool(name,args)
+                                require(response.isError is False and response.structuredContent is not None,
+                                    "R67 SDK "+name+" successful")
+                                value=response.structuredContent
+                                Draft202012Validator(tools[name].outputSchema).validate(value)
+                                require(value.get("action_authorized") is False and
+                                    (name=="list_projects" or value.get("project")==owner["id"]),
+                                    "R67 SDK "+name+" owner and authority boundary")
+                                return value
+                            projects=await checked("list_projects",{})
+                            require("work" in projects["projects"] and
+                                ("still-active" in projects["projects"])==(owner==pb),
+                                "R67 SDK exact owner project listing")
+                            for name in ("describe","audit","inspect","project_progress","diagnose_loops"):
+                                value=await checked(name,{"project":"work"})
+                                if name in ("project_progress","diagnose_loops"):
+                                    require(value["cursor"]==1 and value["checkpoint"]==checkpoint,
+                                        "R67 SDK "+name+" exact checkpoint")
+                            unified=await checked("resume_project",{"project":"work","budget_bytes":4096})
+                            require(unified["cursor"]==1 and unified["checkpoint"]==checkpoint and
+                                unified["progress"]["as_of"]==unified["loops"]["as_of"]==unified["as_of"] and
+                                json.loads(unified["context"]["context_json"])["checkpoint"]==checkpoint,
+                                "R67 SDK unified snapshot consistent")
+                            keys=["fixture-claim","absent-r67"]
+                            lookup=await checked("lookup",{"project":"work","keys":keys})
+                            expected={row["key"]:row["status"] for row in lookup["statuses"]}
+                            require(expected=={"fixture-claim":"available","absent-r67":"missing"} and
+                                len(lookup["entries"])==1 and lookup["entries"][0]["value"]=="reviewed context",
+                                "R67 SDK lookup exact value and missing key")
+                            candidate={"action_authorized":False,"results":[
+                                {"key":"fixture-claim","status":"available","value":"reviewed context"},
+                                {"key":"absent-r67","status":"missing","value":None}]}
+                            args={"project":"work","keys":keys,"candidate_json":json.dumps(candidate)}
+                            correct=await checked("verify_answer",args)
+                            require(correct["accepted"] is True,"R67 SDK correct answer accepted")
+                            candidate["results"][0]["value"]="incorrect fixture value"
+                            wrong=await checked("verify_answer",args|{"candidate_json":json.dumps(candidate)})
+                            require(wrong["accepted"] is False,"R67 SDK incorrect answer rejected")
+                            plan=await checked("plan_resources",{"project":"work","keys":["fixture-claim"],
+                                "costs":[{"start":0,"stop":1,"prompt_tokens":100,"output_reserve":20}],
+                                "budget":{"context":256,"total_tokens":256,"max_calls":1,"max_group":1,"margin":10}})
+                            require(plan["feasible"] is True and plan["calls"]==1 and plan["reserved_tokens"]==130
+                                and plan["execution_performed"] is False,"R67 SDK bounded advisory plan")
+                            unauthorized=await session.call_tool("build_context",{"project":"nonexistent","budget_bytes":4096})
+                            require(unauthorized.isError is True,"R67 SDK unavailable project refused")
                             denied=await session.call_tool("propose_ingest",{"project":"work",
                                 "manifest_json":approval_body(owner,"r66-denied",checkpoint,1)["manifest_json"]})
                             require(denied.isError is True,"R66 SDK read-only token cannot propose")
                             require(session_id() is None,"R66 SDK stateless session")
     require(vault.head()==saved and not vault.workspace_path.exists(),"R66 SDK calls preserved vault")
+    print("R67_READ_TOOL_MATRIX_GATE=PASS; eleven read and analysis tools plus proposal refusal",flush=True)
     print("R66_OFFICIAL_MCP_SDK_GATE=PASS; pinned Python SDK 1.30.0, supplied real OAuth tokens, not platform registration",flush=True)
 
     print("R56_APPROVAL_GATE=PASS; actual ASGI service, real Keycloak TLS, no public deployment",flush=True)
@@ -500,7 +548,7 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ","R66 ")) or exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ","R66 ","R67 ")) or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
