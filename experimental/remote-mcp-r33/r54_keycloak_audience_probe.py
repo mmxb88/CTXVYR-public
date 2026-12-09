@@ -109,6 +109,88 @@ def run(root):
     require(active(UNRELATED,values["other"]).get("active") is False,"unrelated client refused")
     require(active(RESOURCE,secrets.token_hex(32)).get("active") is False,"wrong secret refused")
     print("R54_PROVIDER_AUDIENCE_GATE=PASS; service-account fixture only; no browser or production admission")
+    # Real authorization code flow over HTTPS. Never follow redirects to the
+    # unserved approval origin, or submit credentials outside the issuer.
+    import httpx
+    import hashlib
+    from html.parser import HTMLParser
+    class LoginForm(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.action=None
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag=="form" and a.get("id")=="kc-form-login":
+                self.action=a.get("action")
+    def challenge(verifier):
+        return base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+    def code_flow(user,wrong_verifier=False):
+        verifier=secrets.token_urlsafe(48)
+        state=secrets.token_urlsafe(32)
+        query={"client_id":BROWSER,"redirect_uri":REDIRECT,"response_type":"code",
+               "scope":SCOPE,"state":state,"resource":RESOURCE,
+               "code_challenge":challenge(verifier),"code_challenge_method":"S256"}
+        with httpx.Client(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as browser:
+            response=browser.get(metadata["authorization_endpoint"],params=query)
+            require(response.status_code==200,"authorization login form")
+            form=LoginForm()
+            form.feed(response.text)
+            action=urllib.parse.urljoin(str(response.url),form.action or "")
+            require(urllib.parse.urlsplit(action).netloc=="issuer.example.invalid"
+                    and urllib.parse.urlsplit(action).scheme=="https"
+                    and "/login-actions/authenticate" in urllib.parse.urlsplit(action).path,
+                    "same-origin login form")
+            response=browser.post(action,data={"username":user,"password":values[user]})
+            require(response.status_code in (302,303),"user authentication redirect")
+            location=response.headers["location"]
+            target=urllib.parse.urlsplit(location)
+            require(target.scheme+"://"+target.netloc+target.path==REDIRECT,"exact callback")
+            args=urllib.parse.parse_qs(target.query)
+            require(args.get("state")==[state] and args.get("iss")==[ISS] and len(args.get("code",[]))==1,
+                    "authorization code state and issuer")
+            response=browser.post(token_url,data={"grant_type":"authorization_code","client_id":BROWSER,
+                "code":args["code"][0],"redirect_uri":REDIRECT,
+                "code_verifier":secrets.token_urlsafe(48) if wrong_verifier else verifier})
+            if wrong_verifier:
+                require(response.status_code==400 and response.json().get("error")=="invalid_grant",
+                        "wrong PKCE verifier refused")
+                return None
+            require(response.status_code==200,"real PKCE exchange")
+            data=response.json()
+            require("refresh_token" not in data and data.get("token_type","").lower()=="bearer",
+                    "no refresh credential returned")
+            return data["access_token"]
+
+    code_flow("alice",wrong_verifier=True)
+    alpha=code_flow("alice")
+    beta=code_flow("bob")
+    def verify_user(access):
+        header=jwt.get_unverified_header(access)
+        require(header.get("typ") in ("at+jwt","application/at+jwt"),"access token profile")
+        pk=jwt.algorithms.RSAAlgorithm.from_jwk(next(k for k in keys if k["kid"]==header["kid"]))
+        claims=jwt.decode(access,pk,algorithms=["RS256"],issuer=ISS,audience=RESOURCE,
+            options={"strict_aud":True,"require":["sub","iat","exp","jti","client_id","scope"]})
+        require(claims["client_id"]==BROWSER and set(claims["scope"].split())=={SCOPE},
+                "exact issuing client and approval scope")
+        return claims
+    a,b=verify_user(alpha),verify_user(beta)
+    require(a["sub"]!=b["sub"],"distinct real user subjects")
+    def user_active(access):
+        return request(introspect_url,{"token":access,"token_type_hint":"access_token",
+                       "client_id":RESOURCE,"client_secret":values["resource"]})
+    for access,claims in ((alpha,a),(beta,b)):
+        activity=user_active(access)
+        require(activity.get("active") is True and activity.get("sub")==claims["sub"]
+                and activity.get("client_id")==BROWSER,"user introspection identity")
+    revoke=metadata["revocation_endpoint"]
+    require(revoke==token_url+"/revoke","exact revocation endpoint")
+    with httpx.Client(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as browser:
+        response=browser.post(revoke,data={"client_id":BROWSER,"token":alpha,"token_type_hint":"access_token"})
+        require(response.status_code==200,"real revocation request")
+    require(user_active(alpha).get("active") is False,"revoked user token inactive")
+    require(user_active(beta).get("active") is True,"other user still active")
+    print("R55_USER_PKCE_GATE=PASS; real provider HTTP login flow, not CTXVYR browser approval admission")
+
 
 if __name__=="__main__":
     os.umask(0o077)
