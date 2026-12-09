@@ -97,7 +97,7 @@ jobs:
           "$temp/venv/bin/python" -m pip check
           # Fixtures are retrieved separately and are not part of the deployable source archive.
           for name in r54_keycloak_audience_probe.py r56_keycloak_approval.py; do
-            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/447ab7131d6e62ecb3f82638a2cbf6bb3d8c239e/experimental/remote-mcp-r33/$name" -o "$work/$name"
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/316ca5b4166978f227b007e0c83aeabcea80eaea/experimental/remote-mcp-r33/$name" -o "$work/$name"
           done
           "$temp/venv/bin/python" "$work/r54_keycloak_audience_probe.py" prepare "$work"
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=issuer.example.invalid' -addext 'subjectAltName=DNS:issuer.example.invalid' -keyout "$work/key.pem" -out "$work/cert.pem" >/dev/null 2>&1
@@ -120,12 +120,16 @@ jobs:
           export CTXVYR_TEST_RUNTIME="$work/runtime"
           "$temp/venv/bin/python" "$work/r56_keycloak_approval.py" "$work" | tee "$base/runtime-gates.log"
           grep -Fx "R62_APPROVAL_HTTPS_RESTART_GATE=PASS; separate Linux processes, not WSL2 or public deployment" "$base/runtime-gates.log"
-          printf '%s\n' '{"status":"R65_PACKAGED_RUNTIME_PASS","installed_on_user_pc":false,"public_deployment_authorized":false}' > "$base/evidence/runtime-verification.json"
-          echo "R65_PACKAGED_RUNTIME_GATE=PASS"
+          grep -Fx "R66_OFFICIAL_MCP_SDK_GATE=PASS; pinned Python SDK 1.30.0, supplied real OAuth tokens, not platform registration" "$base/runtime-gates.log"
+          grep -Fx "R67_READ_TOOL_MATRIX_GATE=PASS; eleven read and analysis tools plus proposal refusal" "$base/runtime-gates.log"
+          grep -Fx "R68_REAL_PROPOSAL_REVIEW_GATE=PASS; separate OAuth scopes and exact human-review boundary" "$base/runtime-gates.log"
+          grep -Fx "R69_CONCURRENT_SERVICES_GATE=PASS; simultaneous loopback HTTPS processes and deterministic cross-process lock" "$base/runtime-gates.log"
+          printf '%s\n' '{"status":"R70_PACKAGED_RUNTIME_PASS","source_sha256":"2b08c41a231201f5d748d1b9eac4264e4cd8c381b75940e9a2f96d4328e22a98","fixture_commit":"316ca5b4166978f227b007e0c83aeabcea80eaea","sdk_tools_qualified":12,"concurrent_services":true,"installed_on_user_pc":false,"public_deployment_authorized":false}' > "$base/evidence/runtime-verification.json"
+          echo "R70_PACKAGED_RUNTIME_GATE=PASS"
       - name: Retain source candidate and independent digest
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ctxvyr-r64-source-candidate
+          name: ctxvyr-r70-source-candidate
           path: ${{ runner.temp }}/ctxvyr-r64/evidence/
           if-no-files-found: error
           retention-days: 14
