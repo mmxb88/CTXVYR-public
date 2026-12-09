@@ -116,7 +116,7 @@ async def run(root):
             "state_matches":cookie is not None and hmac.compare_digest(cookie,state),
             "state_pending":state in flow.pending,
             "issuer_exact":fields.get("iss")==[ISS],
-            "aux_uuid":bool(re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}",aux)),
+            "aux_opaque_bounded":bool(re.fullmatch(r"[!-~]{16,256}",aux)),
             "aux_length":len(aux),
             "code_length":len(code),
             "code_printable_ascii":code.isascii() and all(33<=ord(ch)<=126 for ch in code)
