@@ -4,6 +4,8 @@ import hashlib
 import json
 import os
 import secrets
+import re
+import hmac
 import ssl
 import sys
 from html.parser import HTMLParser
@@ -12,7 +14,7 @@ from urllib.parse import urljoin,urlsplit,parse_qs
 import httpx
 from approval import ApprovalSettings,build_approval
 from external_oauth import Settings
-from browser_oauth import BrowserConfig,SESSION
+from browser_oauth import BrowserConfig,SESSION,STATE,get_cookie
 from anchored_vault import AnchoredVault
 from r54_keycloak_audience_probe import ISS,RESOURCE,BROWSER,REDIRECT,SCOPE,UNRELATED
 
@@ -60,6 +62,25 @@ async def run(root):
     # The application is exercised in process via ASGI; all provider exchanges are real TLS.
     route=next(r for r in app.app.routes if r.path=="/review/session")
     flow=route.endpoint.__self__
+    # Diagnostic wrappers only in this disposable test: no production logging,
+    # no credential values, and no change to the actual verification result.
+    original_exchange=flow.exchange
+    async def observed_exchange(*args):
+        print("Callback exchange entered",flush=True)
+        try:
+            result=await original_exchange(*args)
+        except Exception as exc:
+            print("Callback exchange refused: "+type(exc).__name__,flush=True)
+            raise
+        print("Callback exchange succeeded",flush=True)
+        return result
+    flow.exchange=observed_exchange
+    original_allowed=flow.allowed
+    async def observed_allowed(account):
+        result=await original_allowed(account)
+        print("Account admission: "+str(result is True),flush=True)
+        return result
+    flow.allowed=observed_allowed
     async def login(browser,user):
         start=await browser.post("/review/login",headers={"Origin":ORIGIN})
         require(start.status_code==200,"application login")
@@ -83,8 +104,26 @@ async def run(root):
         known={"code","state","iss","session_state"}
         print("Callback structure: "+json.dumps({"known_fields":sorted(set(fields)&known),
             "unexpected_count":len(set(fields)-known),"duplicates":sum(len(v)!=1 for v in fields.values())}),flush=True)
+        # Check the actual request cookie, not just cookie-jar contents.
+        from types import SimpleNamespace
+        req=browser.build_request("GET",location)
+        cookie=get_cookie(SimpleNamespace(scope={"headers":req.headers.raw}),STATE)
+        state=fields.get("state",[""])[0]
+        aux=fields.get("session_state",[""])[0]
+        code=fields.get("code",[""])[0]
+        print("Callback boundary: "+json.dumps({
+            "state_cookie_present":cookie is not None,
+            "state_matches":cookie is not None and hmac.compare_digest(cookie,state),
+            "state_pending":state in flow.pending,
+            "issuer_exact":fields.get("iss")==[ISS],
+            "aux_uuid":bool(re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}",aux)),
+            "aux_length":len(aux),
+            "code_length":len(code),
+            "code_printable_ascii":code.isascii() and all(33<=ord(ch)<=126 for ch in code)
+        },sort_keys=True),flush=True)
         callback=await browser.get(location)
         require(callback.status_code==303,"application callback")
+        print("Local session issued: "+str(browser.cookies.get(SESSION) is not None),flush=True)
         session=await browser.get("/review/session")
         require(session.status_code==200 and session.json().get("signed_in") is True,"application session admitted")
         return session.json()["csrf"]
