@@ -19,9 +19,12 @@ UNRELATED="r54-unrelated-verifier"
 BROWSER="r55-browser"
 REDIRECT="https://approve.example.invalid/review/callback"
 SCOPE="ctxvyr:approve"
+MCP_RESOURCE="https://mcp.example.invalid/mcp/"
+MCP_CLIENT="r56-mcp-client"
+MCP_REDIRECT="https://mcp.example.invalid/fixture-callback"
 
 def prepare(root):
-    values={key:secrets.token_hex(32) for key in ("issuer","resource","other","alice","bob")}
+    values={key:secrets.token_hex(32) for key in ("issuer","resource","other","alice","bob","mcp")}
     def client(name,secret,**extra):
         return dict(clientId=name,enabled=True,protocol="openid-connect",
                     publicClient=False,clientAuthenticatorType="client-secret",
@@ -48,6 +51,15 @@ def prepare(root):
         redirectUris=[REDIRECT],defaultClientScopes=[],optionalClientScopes=[SCOPE],
         attributes={"pkce.code.challenge.method":"S256","use.refresh.tokens":"false",
                     "access.token.header.type.rfc9068":"true"},protocolMappers=[mapper,claim,subject]))
+    realm["clientScopes"].append(dict(name="ctxvyr:read",protocol="openid-connect",
+        attributes={"include.in.token.scope":"true","display.on.consent.screen":"false"}))
+    mcp_mapper=mapper | {"name":"exact MCP audience","config":mapper["config"] | {"included.client.audience":MCP_RESOURCE}}
+    mcp_claim=claim | {"config":claim["config"] | {"claim.value":MCP_CLIENT}}
+    realm["clients"].extend([client(MCP_RESOURCE,values["mcp"]),
+        client(MCP_CLIENT,"",publicClient=True,standardFlowEnabled=True,
+            redirectUris=[MCP_REDIRECT],defaultClientScopes=[],optionalClientScopes=["ctxvyr:read"],
+            attributes={"pkce.code.challenge.method":"S256","use.refresh.tokens":"false",
+                        "access.token.header.type.rfc9068":"true"},protocolMappers=[mcp_mapper,mcp_claim,subject])])
     realm["users"]=[dict(username=name,enabled=True,emailVerified=True,firstName="Fixture",
         lastName=name,email=name+"@example.invalid",requiredActions=[],
         credentials=[dict(type="password",value=values[name],temporary=False)])
