@@ -1,0 +1,12 @@
+# R50 — observed on Debian WSL2, 2026-12-09
+
+Implementation commit 77ee1103c099e6630c72def2cd530b3daf65eac1; source baseline 57e9d2f839d04a3782343436e7eb85f456425182. The R47 admitted tree and the R48/R49 evidence branch were not changed.
+
+## Observed results
+
+- All 73 local Python tests passed on pinned CPython 3.12 with owner-only no-swap tmpfs. R50 synthetic cases cover path construction, same-origin metadata pins, wrong issuer and audience, required JWT profile/client_id/scope, expiry and unavailable or inactive introspection.
+- Genuine Keycloak 26.8.2 ran only in an isolated Linux network namespace with loopback and no default route. Full TLS verification was used for real discovery, JWKS, authorization, token exchange, and introspection. An untrusted issuer certificate was refused. No app password, token, secret, or certificate was published.
+- A real authorization request without PKCE challenge was refused. S256 exchanges produced signed RS256 at+jwt tokens for two users and two OAuth clients. A client-local, operator-controlled mapper on each issuing client produced that client's own signed client_id. The trusted subject mapper emitted real distinct user subjects; CTXVYR did not infer or fill either identity field. The registered MCP audience and signed ctxvyr:read scope were present.
+- Keycloak correctly returned inactive until the resource-side confidential introspection client was explicitly added as an audience. Its audience check was not turned off. Once explicitly authorized, the real introspection endpoint returned active with the matching client identity and subject.
+- The actual CTXVYR MCP ASGI application admitted the approved client, refused the unapproved client and denied access from user B to user A's isolated project. After the real Keycloak revocation call, the same previously accepted access token returned HTTP 401 on the next MCP call, while user B still returned HTTP 200. No application access-token result was cached. The app side was exercised in-process; the Keycloak network exchanges were real HTTPS. This does not qualify the browser approval audience profile end to end.
+- Stripe's original independent temporary sandbox remained accessible with the bootstrap key. Durable claim, standard restricted test key, and real provider-signed webhook delivery remain unconfirmed. No public address, permanent Keycloak/systemd service, tunnel, assistant connection, charge, cross-project resource reuse or WSL restart was performed.
