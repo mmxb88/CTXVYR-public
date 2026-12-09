@@ -1,0 +1,128 @@
+"""Real provider + actual CTXVYR ASGI approval service, private fixture only."""
+import asyncio
+import hashlib
+import json
+import os
+import secrets
+import ssl
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin,urlsplit,parse_qs
+import httpx
+from approval import ApprovalSettings,build_approval
+from external_oauth import Settings
+from browser_oauth import BrowserConfig,SESSION
+from anchored_vault import AnchoredVault
+from r54_keycloak_audience_probe import ISS,RESOURCE,BROWSER,REDIRECT,SCOPE,UNRELATED
+
+ORIGIN="https://approve.example.invalid"
+TOKEN=ISS+"/protocol/openid-connect/token"
+AUTH=ISS+"/protocol/openid-connect/auth"
+INTRO=TOKEN+"/introspect"
+JWKS=ISS+"/protocol/openid-connect/certs"
+REVOKE=ISS+"/protocol/openid-connect/revoke"
+
+def require(ok,name):
+    if not ok:raise ValueError(name)
+    print(name+": PASS",flush=True)
+
+class LoginForm(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.action=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="form" and a.get("id")=="kc-form-login":self.action=a.get("action")
+
+async def run(root):
+    values=json.loads((root/"credentials.json").read_text())
+    ca=root/"cert.pem"
+    ctx=ssl.create_default_context(cafile=str(ca))
+    for name in ("vault","keys","anchor","secrets"):
+        (root/name).mkdir(mode=0o700)
+    def secret_file(name,value):
+        path=root/"secrets"/name
+        path.write_text(value)
+        path.chmod(0o600)
+        return path
+    mcp=Settings(ISS,"https://mcp.example.invalid/mcp/",JWKS,"oidc",INTRO,
+                 UNRELATED,secret_file("mcp",values["other"]),ca)
+    approve=ApprovalSettings(ISS,RESOURCE,JWKS,"oidc",INTRO,RESOURCE,
+                             secret_file("approval",values["resource"]),ca)
+    key=root/"keys"/"first.key"
+    key.write_bytes(secrets.token_bytes(32))
+    key.chmod(0o600)
+    vault=AnchoredVault(root/"vault",Path(os.environ["CTXVYR_TEST_RUNTIME"]),root/"keys",root/"anchor","first")
+    vault.initialize()
+    app=build_approval(mcp,approve,vault,["r56-mcp-client"],[BROWSER],
+        browser=BrowserConfig(BROWSER,AUTH,TOKEN,"resource"),self_service=True)
+    # The application is exercised in process via ASGI; all provider exchanges are real TLS.
+    route=next(r for r in app.app.routes if r.path=="/review/session")
+    flow=route.endpoint.__self__
+    async def login(browser,user):
+        start=await browser.post("/review/login",headers={"Origin":ORIGIN})
+        require(start.status_code==200,"application login")
+        url=start.json()["authorization_url"]
+        require(urlsplit(url).scheme=="https" and urlsplit(url).netloc=="issuer.example.invalid"
+                and urlsplit(url).path==urlsplit(AUTH).path,"pinned authorization URL")
+        async with httpx.AsyncClient(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as provider:
+            response=await provider.get(url)
+            require(response.status_code==200,"provider login form")
+            form=LoginForm();form.feed(response.text)
+            action=urljoin(str(response.url),form.action or "")
+            require(urlsplit(action).scheme=="https" and urlsplit(action).netloc=="issuer.example.invalid"
+                    and "/login-actions/authenticate" in urlsplit(action).path,"pinned login form action")
+            response=await provider.post(action,data={"username":user,"password":values[user]})
+            require(response.status_code in (302,303),"provider authenticated user")
+            location=response.headers["location"]
+            dest=urlsplit(location)
+            require(dest.scheme+"://"+dest.netloc+dest.path==REDIRECT,"exact application callback")
+        callback=await browser.get(location)
+        require(callback.status_code==303,"application callback")
+        session=await browser.get("/review/session")
+        require(session.status_code==200 and session.json().get("signed_in") is True,"application session admitted")
+        return session.json()["csrf"]
+    def headers(csrf):
+        return {"Origin":ORIGIN,"X-CTXVYR-CSRF":csrf}
+    async def project(browser,csrf,name):
+        response=await browser.post("/review/projects",json={"project":name,"confirm":"CREATE "+name},headers=headers(csrf))
+        require(response.status_code==200 and response.json().get("created") is True,"owner project created")
+        return response.json()["project"]
+    async with app.app.router.lifespan_context(app.app):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url=ORIGIN) as a, httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url=ORIGIN) as b:
+            caa=await login(a,"alice")
+            cbb=await login(b,"bob")
+            pa=await project(a,caa,"work")
+            pb=await project(b,cbb,"work")
+            require(pa["id"]!=pb["id"],"distinct owner projects")
+            for browser,csrf,p in ((a,caa,pa),(b,cbb,pb)):
+                r=await browser.post("/review/projects",json={},headers=headers(csrf))
+                require(r.status_code==200 and r.json()["projects"]==[p],"owner-only project listing")
+            before=vault.head()
+            # Retrieve the actual token only inside this isolated test process.
+            sid=a.cookies.get(SESSION)
+            token=flow.sessions[sid]["token"]
+            async with httpx.AsyncClient(verify=ctx,trust_env=False,follow_redirects=False,timeout=10) as provider:
+                r=await provider.post(REVOKE,data={"client_id":BROWSER,"token":token,"token_type_hint":"access_token"})
+                require(r.status_code==200,"actual session token revoked")
+            r=await a.post("/review/projects",json={"project":"denied","confirm":"CREATE denied"},headers=headers(caa))
+            require(r.status_code==403 and vault.head()==before,"revoked session cannot write")
+            require((await a.get("/review/session")).json().get("signed_in") is False,"revoked session invalidated")
+            r=await b.post("/review/projects",json={},headers=headers(cbb))
+            require(r.status_code==200 and r.json()["projects"]==[pb],"other session unaffected")
+            await project(b,cbb,"still-active")
+    print("R56_APPROVAL_GATE=PASS; actual ASGI service, real Keycloak TLS, no public deployment",flush=True)
+
+if __name__=="__main__":
+    os.umask(0o077)
+    try:asyncio.run(run(Path(sys.argv[1])))
+    except Exception as exc:
+        # Diagnostic labels are static and never include credential values.
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and exc.args[0] in (
+            "application login","pinned authorization URL","provider login form","pinned login form action",
+            "provider authenticated user","exact application callback","application callback","application session admitted",
+            "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
+            "revoked session cannot write","revoked session invalidated","other session unaffected"):
+            print("Failed gate: "+exc.args[0],file=sys.stderr)
+        sys.exit("R56 qualification refused: "+type(exc).__name__)
