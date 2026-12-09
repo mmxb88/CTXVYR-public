@@ -16,9 +16,12 @@ ISS=HOST+"/realms/ctxvyr-r54"
 RESOURCE="https://approve.example.invalid/approval/"
 ISSUING="r54-fixture-issuer"
 UNRELATED="r54-unrelated-verifier"
+BROWSER="r55-browser"
+REDIRECT="https://approve.example.invalid/review/callback"
+SCOPE="ctxvyr:approve"
 
 def prepare(root):
-    values={key:secrets.token_hex(32) for key in ("issuer","resource","other")}
+    values={key:secrets.token_hex(32) for key in ("issuer","resource","other","alice","bob")}
     def client(name,secret,**extra):
         return dict(clientId=name,enabled=True,protocol="openid-connect",
                     publicClient=False,clientAuthenticatorType="client-secret",
@@ -32,6 +35,20 @@ def prepare(root):
     realm=dict(realm="ctxvyr-r54",enabled=True,sslRequired="all",accessTokenLifespan=120,
         clients=[client(RESOURCE,values["resource"]),client(UNRELATED,values["other"]),
                  client(ISSUING,values["issuer"],serviceAccountsEnabled=True,protocolMappers=[mapper])])
+    claim=dict(name="signed issuing client",protocol="openid-connect",
+        protocolMapper="oidc-hardcoded-claim-mapper",consentRequired=False,
+        config={"claim.name":"client_id","claim.value":BROWSER,"jsonType.label":"String",
+                "access.token.claim":"true","id.token.claim":"false","introspection.token.claim":"true"})
+    realm["clientScopes"]=[dict(name=SCOPE,protocol="openid-connect",
+        attributes={"include.in.token.scope":"true","display.on.consent.screen":"false"})]
+    realm["clients"].append(client(BROWSER,"",publicClient=True,standardFlowEnabled=True,
+        redirectUris=[REDIRECT],defaultClientScopes=["basic"],optionalClientScopes=[SCOPE],
+        attributes={"pkce.code.challenge.method":"S256","use.refresh.tokens":"false",
+                    "access.token.header.type.rfc9068":"true"},protocolMappers=[mapper,claim]))
+    realm["users"]=[dict(username=name,enabled=True,emailVerified=True,firstName="Fixture",
+        lastName=name,email=name+"@example.invalid",requiredActions=[],
+        credentials=[dict(type="password",value=values[name],temporary=False)])
+        for name in ("alice","bob")]
     (root/"realm.json").write_text(json.dumps(realm))
     (root/"credentials.json").write_text(json.dumps(values))
     for name in ("realm.json","credentials.json"):
