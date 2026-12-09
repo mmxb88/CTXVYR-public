@@ -82,13 +82,43 @@ def verify(path,expected):
     return {"status":"VERIFIED_SOURCE_CANDIDATE","sha256":expected,"files":len(files),
         "installed":False,"public_deployment_authorized":False}
 
+def unpack(path,expected,out):
+    # Use the same immutable bytes for verification and extraction, not a second file read.
+    if path.stat().st_size>MAX:raise ValueError("oversized archive")
+    raw=path.read_bytes()
+    if sha(raw)!=expected:raise ValueError("archive digest mismatch")
+    if not out.is_absolute() or out.parent.resolve()!=out.parent:
+        raise ValueError("canonical absolute destination required")
+    # Verify a private copy before creating the destination; never use extractall.
+    import tempfile
+    import os
+    import shutil
+    with tempfile.TemporaryDirectory() as temp:
+        copy=Path(temp)/"bundle.zip"
+        copy.write_bytes(raw)
+        result=verify(copy,expected)
+    out.mkdir(mode=0o700)
+    try:
+        (out/"app").mkdir(mode=0o700)
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            for name in sorted(set(SOURCES)|{MANIFEST}):
+                with (out/name).open("xb") as target:
+                    os.fchmod(target.fileno(),0o600)
+                    target.write(archive.read(name))
+        return result | {"unpacked":True,"destination":str(out)}
+    except BaseException:
+        shutil.rmtree(out)
+        raise
+
 def main():
     p=argparse.ArgumentParser()
     s=p.add_subparsers(dest="command",required=True)
     a=s.add_parser("create");a.add_argument("root",type=Path);a.add_argument("output",type=Path)
     a=s.add_parser("verify");a.add_argument("archive",type=Path);a.add_argument("sha256")
+    u=s.add_parser("unpack");u.add_argument("archive",type=Path);u.add_argument("sha256");u.add_argument("destination",type=Path)
     args=p.parse_args()
     if args.command=="create":print(create(args.root,args.output))
-    else:print(json.dumps(verify(args.archive,args.sha256),sort_keys=True))
+    elif args.command=="verify":print(json.dumps(verify(args.archive,args.sha256),sort_keys=True))
+    else:print(json.dumps(unpack(args.archive,args.sha256,args.destination),sort_keys=True))
 
 if __name__=="__main__":main()
