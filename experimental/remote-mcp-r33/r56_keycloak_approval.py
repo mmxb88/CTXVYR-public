@@ -453,6 +453,46 @@ async def run(root):
             "R62 independent service recovered exact checkpoint")
     require(vault.head()==saved and not vault.workspace_path.exists(),"R62 read only and no residual plaintext")
     print("R62_APPROVAL_HTTPS_RESTART_GATE=PASS; separate Linux processes, not WSL2 or public deployment",flush=True)
+    # Exercise the official pinned Python MCP client rather than hand-written JSON-RPC.
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
+    from tool_contract import DESCRIPTIONS
+    from jsonschema import Draft202012Validator
+    fresh_alice=await mcp_token("alice")
+    fresh_bob=await mcp_token("bob")
+    async with staging_process(root,config) as (client,_):
+        url=str(client.base_url).rstrip("/")+"/mcp/"
+        tls=ssl.create_default_context(cafile=str(root/"mcp-cert.pem"))
+        for access,owner,checkpoint in ((fresh_alice,pa,"r57-first"),(fresh_bob,pb,"r62-bob")):
+            async with asyncio.timeout(25):
+                async with httpx.AsyncClient(verify=tls,trust_env=False,follow_redirects=False,
+                        timeout=10,headers={"Host":"mcp.example.invalid","Authorization":"Bearer "+access}) as transport:
+                    async with streamable_http_client(url,http_client=transport,terminate_on_close=False) as (reader,writer,session_id):
+                        async with ClientSession(reader,writer) as session:
+                            init=await session.initialize()
+                            require(init.serverInfo.name=="CTXVYR" and init.capabilities.tools is not None,
+                                "R66 SDK initialization and capability negotiation")
+                            listing=await session.list_tools()
+                            tools={tool.name:tool for tool in listing.tools}
+                            require(len(listing.tools)==len(DESCRIPTIONS)==12 and set(tools)==set(DESCRIPTIONS),
+                                "R66 SDK complete tool inventory")
+                            require(all(t.outputSchema is not None for t in listing.tools),"R66 SDK output schemas advertised")
+                            result=await session.call_tool("build_context",{"project":"work","budget_bytes":4096})
+                            require(not result.isError and result.structuredContent is not None,
+                                "R66 SDK structured context response")
+                            report=result.structuredContent
+                            Draft202012Validator(tools["build_context"].outputSchema).validate(report)
+                            payload=json.loads(report["context_json"])
+                            require(report["project"]==owner["id"] and payload["checkpoint"]==checkpoint
+                                and payload["cursor"]==1 and report["action_authorized"] is False,
+                                "R66 SDK exact isolated context")
+                            denied=await session.call_tool("propose_ingest",{"project":"work",
+                                "manifest_json":approval_body(owner,"r66-denied",checkpoint,1)["manifest_json"]})
+                            require(denied.isError is True,"R66 SDK read-only token cannot propose")
+                            require(session_id() is None,"R66 SDK stateless session")
+    require(vault.head()==saved and not vault.workspace_path.exists(),"R66 SDK calls preserved vault")
+    print("R66_OFFICIAL_MCP_SDK_GATE=PASS; pinned Python SDK 1.30.0, supplied real OAuth tokens, not platform registration",flush=True)
+
     print("R56_APPROVAL_GATE=PASS; actual ASGI service, real Keycloak TLS, no public deployment",flush=True)
 
 if __name__=="__main__":
@@ -460,7 +500,7 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ")) or exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ","R66 ")) or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
