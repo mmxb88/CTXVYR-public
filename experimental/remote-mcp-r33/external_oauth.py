@@ -152,13 +152,17 @@ async def fetch_jwks(settings):
                     body.extend(chunk)
     return json.loads(body)
 
-async def introspection_active(settings, token, claims):
-    # Called only after offline verification; no bearer or reply cache.
+def introspection_secret(settings):
     from vault import read_private
-    from provider_probe import invalid_constant, unique, MAX
     secret = read_private(settings.introspection_secret_file, 1024).decode("ascii").strip()
     if not re.fullmatch(r"[A-Za-z0-9._~-]{16,512}", secret):
         raise ValueError("invalid introspection secret")
+    return secret
+
+async def introspection_active(settings, token, claims):
+    # Called only after offline verification; no bearer or reply cache.
+    from provider_probe import invalid_constant, unique, MAX
+    secret = introspection_secret(settings)
     form = {"token": token, "token_type_hint": "access_token"}
     auth = (settings.introspection_client, secret)
     if settings.introspection_client == settings.resource:
