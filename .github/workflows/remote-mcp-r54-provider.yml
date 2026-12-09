@@ -1,9 +1,10 @@
-name: CTXVYR R54 isolated real Keycloak gate
+name: CTXVYR R56 real Keycloak approval gate
 on:
   push:
     branches: [review/remote-mcp-r51-approval-introspection]
     paths:
       - 'experimental/remote-mcp-r33/r54_keycloak_audience_probe.py'
+      - 'experimental/remote-mcp-r33/r56_keycloak_approval.py'
       - '.github/workflows/remote-mcp-r54-provider.yml'
 permissions: {}
 jobs:
@@ -22,6 +23,7 @@ jobs:
             rc=$?
             trap - EXIT
             docker rm -f ctxvyr-r54 >/dev/null 2>&1 || true
+            if mountpoint -q "$work/runtime"; then sudo umount "$work/runtime" || rc=1; fi
             sudo rm -rf -- "$work/tls" "$work/import" || rc=1
             rm -rf -- "$work" || rc=1
             exit "$rc"
@@ -45,3 +47,11 @@ jobs:
           sudo chown -R 1000:0 "$work/tls" "$work/import"
           docker run -d --name ctxvyr-r54 -p 127.0.0.1:443:8443 -v "$work/tls:/fixture:ro" -v "$work/import:/opt/keycloak/data/import:ro" "$digest" start-dev --http-enabled=false --https-certificate-file=/fixture/cert.pem --https-certificate-key-file=/fixture/key.pem --hostname=https://issuer.example.invalid --import-realm
           "$work/venv/bin/python" "$work/probe.py" run "$work"
+          for name in admission.py anchored_vault.py answer_gate.py approval.py approval_client.py backup.py billing_service.py browser_oauth.py catalog.py context_worker.py edge.py entitlement.py external_oauth.py ingest.py journal_catalog.py loop_worker.py planner.py progress_worker.py proposal_worker.py provider_probe.py resource_plan.py review-core.mjs review.css review.html review.js review_assets.py self_service.py session_policy.py staging.py tool_contract.py unified_worker.py vault.py payment_integrity.py billing.py billing_reconcile.py bridge.py r54_keycloak_audience_probe.py r56_keycloak_approval.py; do
+            curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r33/$name" -o "$work/$name"
+          done
+          mkdir -m 700 "$work/runtime"
+          sudo mount -t tmpfs -o "size=64m,noswap,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$work/runtime"
+          # Keep the runtime outside all persistent vault/key/anchor roots.
+          export CTXVYR_TEST_RUNTIME="$work/runtime"
+          "$work/venv/bin/python" "$work/r56_keycloak_approval.py" "$work"
