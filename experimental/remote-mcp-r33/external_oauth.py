@@ -63,7 +63,11 @@ class Settings:
                 if endpoint.netloc != issuer.netloc or endpoint.path in ("", "/") or "//" in endpoint.path:
                     raise ValueError("provider endpoint must match the pinned HTTPS origin")
         if self.introspection is not None:
-            if type(self.introspection_client) is not str or not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", self.introspection_client):
+            if type(self.introspection_client) is not str or not (re.fullmatch(r"[A-Za-z0-9._-]{1,128}", self.introspection_client) or (self.introspection_client == self.resource and len(self.resource) <= 512)):
+                raise ValueError("invalid introspection client")
+            if self.introspection_client == self.resource:
+                https_url(self.introspection_client)
+            elif ":" in self.introspection_client:
                 raise ValueError("invalid introspection client")
             if not isinstance(self.introspection_secret_file, Path) or not self.introspection_secret_file.is_absolute():
                 raise ValueError("private introspection secret file required")
@@ -155,11 +159,18 @@ async def introspection_active(settings, token, claims):
     secret = read_private(settings.introspection_secret_file, 1024).decode("ascii").strip()
     if not re.fullmatch(r"[A-Za-z0-9._~-]{16,512}", secret):
         raise ValueError("invalid introspection secret")
+    form = {"token": token, "token_type_hint": "access_token"}
+    auth = (settings.introspection_client, secret)
+    if settings.introspection_client == settings.resource:
+        # A URI client ID contains a colon; never concatenate it into raw HTTP Basic.
+        # This candidate uses client_secret_post with the pinned TLS endpoint only.
+        form.update(client_id=settings.introspection_client, client_secret=secret)
+        auth = None
     async with httpx.AsyncClient(timeout=5, follow_redirects=False, trust_env=False, verify=provider_tls(settings)) as client:
         async with asyncio.timeout(8):
             async with client.stream(
-                "POST", settings.introspection, auth=(settings.introspection_client, secret),
-                data={"token": token, "token_type_hint": "access_token"},
+                "POST", settings.introspection, auth=auth,
+                data=form,
                 headers={"Accept":"application/json","Accept-Encoding":"identity"},
             ) as response:
                 response.raise_for_status()
