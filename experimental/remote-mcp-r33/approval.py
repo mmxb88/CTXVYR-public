@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import datetime,timezone
+from pathlib import Path
 import json
 import sqlite3
 from urllib.parse import urlsplit
@@ -34,10 +35,20 @@ class ApprovalSettings(Settings):
     def document(self):
         return {"resource":self.resource,"authorization_servers":[self.issuer],"scopes_supported":[SCOPE],"bearer_methods_supported":["header"]}
 
+def provider_pins(settings):
+    return {k:v for k,v in settings.provider_options().items() if k not in ("introspection_client","introspection_secret_file")}
+
 def approval_clients(mcp,settings,mcp_clients,clients):
-    if type(mcp) is not Settings or type(settings) is not ApprovalSettings or mcp.issuer!=settings.issuer or mcp.provider_options()!=settings.provider_options() or urlsplit(mcp.resource).hostname==urlsplit(settings.resource).hostname:raise ValueError("separate approval host, same issuer required")
+    if type(mcp) is not Settings or type(settings) is not ApprovalSettings or mcp.issuer!=settings.issuer or provider_pins(mcp)!=provider_pins(settings) or urlsplit(mcp.resource).hostname==urlsplit(settings.resource).hostname:raise ValueError("separate approval host, same issuer required")
     if not isinstance(clients,(list,tuple,frozenset)) or not 1<=len(clients)<=32 or any(type(c) is not str or not 1<=len(c)<=512 or not c.strip() for c in clients):raise ValueError("approval client allowlist")
     if len(set(clients))!=len(clients) or set(mcp_clients)&set(clients):raise ValueError("disjoint client allowlists required")
+    if settings.introspection is not None:
+        if settings.introspection_client != settings.resource or settings.introspection_client == mcp.introspection_client:
+            raise ValueError("approval introspection must bind its sole audience")
+        if settings.introspection_secret_file == mcp.introspection_secret_file or settings.introspection_secret_file.resolve() == mcp.introspection_secret_file.resolve():
+            raise ValueError("separate introspection secrets required")
+        if {settings.introspection_client,mcp.introspection_client} & (set(mcp_clients)|set(clients)):
+            raise ValueError("introspection and issuing clients must be disjoint")
     return frozenset(clients)
 
 def approve(vault,identity,clients,body,sandbox_price=None):
@@ -129,7 +140,15 @@ def build_approval(mcp_settings,settings,vault,mcp_clients,clients,*,loader=fetc
 
 def load_approval(path,mcp_settings,mcp_clients):
     config=json.loads(read_private(path,8192),object_pairs_hook=unique,parse_constant=fail_constant)
-    if type(config) is not dict or set(config)!={"resource","approved_clients"}:raise ValueError("approval config")
-    settings=ApprovalSettings(mcp_settings.issuer,config["resource"], **mcp_settings.provider_options())
+    fields={"resource","approved_clients"}
+    opts=mcp_settings.provider_options()
+    if mcp_settings.introspection is not None:
+        fields |= {"introspection_client","introspection_secret_file"}
+    if type(config) is not dict or set(config)!=fields:raise ValueError("approval config")
+    if mcp_settings.introspection is not None:
+        if any(type(config[k]) is not str or not config[k] for k in ("introspection_client","introspection_secret_file")):
+            raise ValueError("explicit approval introspection credentials required")
+        opts.update(introspection_client=config["introspection_client"],introspection_secret_file=Path(config["introspection_secret_file"]))
+    settings=ApprovalSettings(mcp_settings.issuer,config["resource"], **opts)
     clients=approval_clients(mcp_settings,settings,mcp_clients,config["approved_clients"])
     return settings,clients
