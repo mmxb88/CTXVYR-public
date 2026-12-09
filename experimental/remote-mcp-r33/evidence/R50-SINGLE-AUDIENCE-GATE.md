@@ -1,0 +1,3 @@
+# R50 — separate single-audience check
+
+Second isolated run preserved the exact single audience in the signed access token and moved the introspection client mapper to introspection output only. Genuine Keycloak returned active=false, and CTXVYR refused the token. This is a negative result, not a regression of the previous successful MCP proof. The approval verifier still requires its one exact signed audience; do not use the MCP dual-audience setup for browser approval and do not disable Keycloak's audience check. A separately bound authenticated introspection/client design or another verified revocation mechanism is required before approval service promotion. No service was exposed or installed.
