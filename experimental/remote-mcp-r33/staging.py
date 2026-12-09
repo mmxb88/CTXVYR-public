@@ -7,20 +7,22 @@ from pathlib import Path
 import resource
 import sys
 import uvicorn
-from external_oauth import Settings, Verifier, https_url
-from provider_probe import unique
+from external_oauth import Settings, Verifier, https_url, introspection_secret, provider_tls
+from provider_probe import unique, invalid_constant
 from vault import read_private
 from anchored_vault import AnchoredVault
 from bridge import build_app
 
 def load(path):
-    config=json.loads(read_private(path,8192),object_pairs_hook=unique)
+    config=json.loads(read_private(path,8192),object_pairs_hook=unique,parse_constant=invalid_constant)
     fields={"issuer","resource","vault","runtime","key_dir","anchor_dir","initial_key_id","approved_clients"}
     if type(config) is not dict or set(config) not in (fields, fields|{"oauth_provider"}):
         raise ValueError("unexpected configuration")
     clients=config["approved_clients"]
     if type(clients) is not list or not 1<=len(clients)<=32 or any(type(x) is not str or not 1<=len(x)<=512 or not x.strip() for x in clients):
         raise ValueError("explicit client allowlist required")
+    if len(set(clients))!=len(clients):
+        raise ValueError("duplicate approved client")
     provider=config.get("oauth_provider")
     opts={}
     if "oauth_provider" in config:
@@ -33,6 +35,12 @@ def load(path):
     if https_url(config["issuer"]).path != "/" and not opts:
         raise ValueError("path issuer requires explicit provider and introspection pins")
     settings=Settings(config["issuer"],config["resource"], **opts)
+    if settings.introspection is not None:
+        if settings.introspection_client in clients:
+            raise ValueError("introspection client cannot issue admitted tokens")
+        introspection_secret(settings)
+    if settings.provider_ca_file is not None:
+        provider_tls(settings)
     vault=AnchoredVault(Path(config["vault"]),Path(config["runtime"]),Path(config["key_dir"]),Path(config["anchor_dir"]),config["initial_key_id"])
     return settings,vault,clients
 
