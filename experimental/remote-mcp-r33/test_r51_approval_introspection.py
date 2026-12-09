@@ -1,5 +1,6 @@
 """R51 synthetic checks; genuine Keycloak qualification is separate."""
 import time
+import json
 from pathlib import Path
 from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import patch
@@ -7,7 +8,7 @@ from urllib.parse import parse_qs
 
 import httpx
 import jwt
-from approval import ApprovalSettings, approval_clients
+from approval import ApprovalSettings, approval_clients, load_approval
 from external_oauth import Settings, Verifier, Refused, introspection_active
 from test_r50_provider import ISS, API, JWKS, INTROSPECT, KEY, PUBLIC
 
@@ -39,6 +40,26 @@ class R51Configuration(TestCase):
             approval_clients(MCP, approval(), ["mcp-client"], [RESOURCE])
         with self.assertRaises(ValueError):
             approval(introspection_client="https://wrong.example.invalid/approval/")
+
+    def test_private_configuration_separate_values(self):
+        config = {"resource": RESOURCE, "approved_clients": ["browser-client"],
+                  "introspection_client": RESOURCE,
+                  "introspection_secret_file": "/var/lib/ctxvyr/approval-secret"}
+        def load(data, mcp_secret, approval_secret):
+            with patch("approval.read_private", return_value=json.dumps(data).encode()), \
+                 patch("vault.read_private", side_effect=[mcp_secret, approval_secret]):
+                return load_approval(Path("/var/lib/ctxvyr/approval.json"), MCP, ["mcp-client"])
+        first = b"synthetic-mcp-secret"
+        second = b"synthetic-approval-secret"
+        settings, clients = load(config, first, second)
+        self.assertEqual(settings.introspection_client, RESOURCE)
+        self.assertEqual(clients, {"browser-client"})
+        for bad in (first, first + b"\n", b"short"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                load(config, first, bad)
+        for key in ("introspection_client", "introspection_secret_file"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                load({k:v for k,v in config.items() if k != key}, first, second)
 
 class R51Introspection(IsolatedAsyncioTestCase):
     async def test_exact_uri_sent_in_form_not_raw_basic(self):
