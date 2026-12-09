@@ -1,0 +1,39 @@
+name: CTXVYR R54 isolated real Keycloak gate
+on:
+  push:
+    branches: [review/remote-mcp-r51-approval-introspection]
+    paths:
+      - 'experimental/remote-mcp-r33/r54_keycloak_audience_probe.py'
+      - '.github/workflows/remote-mcp-r54-provider.yml'
+permissions: {}
+jobs:
+  audience:
+    if: github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - name: Real isolated OAuth audience qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'docker rm -f ctxvyr-r54 >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r33/r54_keycloak_audience_probe.py" -o "$work/probe.py"
+          python3 -m venv "$work/venv"
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/dcd06732ac3cee4173ca60fbacc80e2cbe028e27/experimental/remote-mcp-r3/requirements-linux-cp312.lock" -o "$work/requirements.lock"
+          "$work/venv/bin/python" -m pip install --require-hashes --no-deps --only-binary=:all: -r "$work/requirements.lock"
+          "$work/venv/bin/python" -m pip check
+          "$work/venv/bin/python" "$work/probe.py" prepare "$work"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=issuer.example.invalid' -addext 'subjectAltName=DNS:issuer.example.invalid' -keyout "$work/key.pem" -out "$work/cert.pem" >/dev/null 2>&1
+          echo '127.0.0.1 issuer.example.invalid' | sudo tee -a /etc/hosts >/dev/null
+          image=quay.io/keycloak/keycloak:26.8.2
+          docker pull "$image"
+          digest=$(docker image inspect "$image" --format '{{index .RepoDigests 0}}')
+          echo "Observed image: $digest"
+          mkdir -m 700 "$work/tls" "$work/import"
+          cp "$work/cert.pem" "$work/key.pem" "$work/tls/"
+          cp "$work/realm.json" "$work/import/realm.json"
+          sudo chown -R 1000:0 "$work/tls" "$work/import"
+          docker run -d --name ctxvyr-r54 -p 127.0.0.1:443:8443 -v "$work/tls:/fixture:ro" -v "$work/import:/opt/keycloak/data/import:ro" "$digest" start-dev --http-enabled=false --https-certificate-file=/fixture/cert.pem --https-certificate-key-file=/fixture/key.pem --hostname=https://issuer.example.invalid --import-realm
+          "$work/venv/bin/python" "$work/probe.py" run "$work"
