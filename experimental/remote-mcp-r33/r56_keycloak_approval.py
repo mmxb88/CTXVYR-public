@@ -600,6 +600,58 @@ async def run(root):
                     require(replay.isError is True,"R68 already committed proposal refused")
     require(vault.head()==committed and not vault.workspace_path.exists(),"R68 final read-only integrity")
     print("R68_REAL_PROPOSAL_REVIEW_GATE=PASS; separate OAuth scopes and exact human-review boundary",flush=True)
+    # Both actual launchers run simultaneously against one persistent vault.
+    simultaneous=await mcp_token("alice")
+    next_body=approval_body(pa,"r69-concurrent","r68-proposed",2)
+    manifest=json.loads(next_body["manifest_json"])
+    manifest["events"][0]["key"]="r69-new-claim"
+    next_body["manifest_json"]=json.dumps(manifest,separators=(",",":"))
+    next_body["sha256"]=hashlib.sha256(next_body["manifest_json"].encode()).hexdigest()
+    next_body["confirm"]="APPROVE "+next_body["sha256"]
+    async with staging_process(root,config) as (client,pid_mcp):
+        async with staging_process(root,config,approval_config=approval_config,browser_config=browser_config) as (review,pid_review):
+            require(pid_mcp!=pid_review,"R69 independent concurrent service processes")
+            csrf=await network_login(review,"alice")
+            async def read_context():
+                return await client.post("/mcp/",headers={"Authorization":"Bearer "+simultaneous,
+                    "Accept":"application/json, text/event-stream","MCP-Protocol-Version":"2025-11-25"},
+                    json={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+                        "name":"build_context","arguments":{"project":"work","budget_bytes":4096}}})
+            baseline=vault.head()
+            original=hashlib.sha256(vault.snapshot.read_bytes()).hexdigest()
+            # The parent deliberately holds the same real flock. Neither child may bypass it.
+            with vault.lock():
+                refused_read,refused_write=await asyncio.gather(read_context(),
+                    review.post("/review/commit",json=next_body,headers=headers(csrf)))
+                require(refused_read.status_code==503 and refused_read.headers.get("Retry-After")=="1",
+                    "R69 MCP lock contention refused")
+                require(refused_write.status_code in (403,503),"R69 approval lock contention refused")
+                require(vault.head()==baseline and hashlib.sha256(vault.snapshot.read_bytes()).hexdigest()==original,
+                    "R69 held lock preserved persistent state")
+            session_check=await review.get("/review/session")
+            require(session_check.status_code==200 and session_check.json().get("signed_in") is True,
+                "R69 session recovered after transient lock")
+            # The actual services remain running while the approved change is committed.
+            r=await review.post("/review/commit",json=next_body,headers=headers(csrf))
+            require(r.status_code==200 and r.json().get("cursor")==3 and r.json().get("persisted") is True,
+                "R69 approval recovered after lock release")
+            post_commit=vault.head()
+            require(post_commit["generation"]==baseline["generation"]+1,
+                "R69 exactly one durable generation")
+            r=await read_context()
+            require(r.status_code==200 and r.json()["result"].get("isError") is False,
+                "R69 running MCP recovered without restart")
+            report=r.json()["result"]["structuredContent"]
+            payload=json.loads(report["context_json"])
+            require(report["project"]==pa["id"] and payload["checkpoint"]=="r69-concurrent" and payload["cursor"]==3,
+                "R69 running MCP observed committed checkpoint")
+            r=await review.post("/review/commit",json=next_body,headers=headers(csrf))
+            require(r.status_code==409 and vault.head()==post_commit,
+                "R69 repeated approval did not republish")
+    require(vault.head()==post_commit and not vault.workspace_path.exists(),
+        "R69 concurrent lifetime ended with intact vault and no plaintext workspace")
+    print("R69_CONCURRENT_SERVICES_GATE=PASS; simultaneous loopback HTTPS processes and deterministic cross-process lock",flush=True)
+
 
 
     print("R56_APPROVAL_GATE=PASS; actual ASGI service, real Keycloak TLS, no public deployment",flush=True)
@@ -609,7 +661,7 @@ if __name__=="__main__":
     try:asyncio.run(run(Path(sys.argv[1])))
     except Exception as exc:
         # Diagnostic labels are static and never include credential values.
-        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ","R66 ","R67 ","R68 ")) or exc.args[0] in (
+        if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and (exc.args[0].startswith(("R58 ","R59 ","R60 ","R61 ","R62 ","R66 ","R67 ","R68 ","R69 ")) or exc.args[0] in (
             "application login","pinned authorization URL","provider login form","pinned login form action",
             "provider authenticated user","exact application callback","application callback","application session admitted",
             "owner project created","distinct owner projects","owner-only project listing","actual session token revoked",
