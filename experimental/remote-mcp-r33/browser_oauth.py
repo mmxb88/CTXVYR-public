@@ -166,7 +166,9 @@ class BrowserFlow:
             if len(q)!=len(query) or fields not in ({"code","state"},{"code","state","iss"},{"code","state","iss","session_state"}) or not state or not hmac.compare_digest(state,q["state"]) or q.get("iss",self.settings.issuer)!=self.settings.issuer:raise ValueError("callback mismatch")
             # Keycloak may include an auxiliary OIDC session identifier.
             # It is not an identity, authorization code or local session credential.
-            if "session_state" in q and not re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}",q["session_state"]):
+            # OIDC Session Management defines this value as opaque to the RP.
+            # Accept a bounded printable non-whitespace value and discard it.
+            if "session_state" in q and not re.fullmatch(r"[!-~]{16,256}",q["session_state"]):
                 raise ValueError("invalid provider session identifier")
             record=self.pending.pop(state,None)
             if not record or not 1<=len(q["code"])<=2048 or not q["code"].isascii() or any(ord(c)<33 or ord(c)>126 for c in q["code"]):raise ValueError("invalid callback")
