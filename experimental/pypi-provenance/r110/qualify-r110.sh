@@ -25,7 +25,8 @@ H1=6ce644dacc5795524057473fe1a64cf5d2d8f6e6b4c4f6eb9c19ca3154a06696
 H2=61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4
 printf '%s  %s\n' "$H0" "build-wheelhouse/$OLD" | sha256sum -c -
 cp -- "build-wheelhouse/$OLD" ctxvyr-pypi-check-0428/
-(cd reconstruct; "$B" -I -B "$ROOT/build_r108.py"; cd a; "$B" -I -B -c 'from setuptools import build_meta; build_meta.build_wheel("dist")' > "$W/build-r108.log")
+# R108 used 0600 source files; preserve ZIP mode bits for its approved intermediate.
+(cd reconstruct; umask 077; "$B" -I -B "$ROOT/build_r108.py"; cd a; "$B" -I -B -c 'from setuptools import build_meta; build_meta.build_wheel("dist")' > "$W/build-r108.log")
 MID_PATH="$W/reconstruct/a/dist/$MID"
 printf '%s  %s\n' "$H1" "$MID_PATH" | sha256sum -c -
 for copy in a b; do
