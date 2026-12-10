@@ -49,7 +49,7 @@ jobs:
           unittest.main(verbosity=2)
           PY
           rc=0
-          python3 r73_host_readiness.py > receipt.json || rc=$?
+          python3 r73_host_readiness.py --python312 "$(command -v python3.12)" > receipt.json || rc=$?
           test "$rc" = 2
           python3 - <<'PY'
           import json
@@ -57,6 +57,12 @@ jobs:
           r=json.loads(Path("receipt.json").read_text())
           assert r["status"]=="REVIEW_REQUIRED"
           assert r["checks"]["linux"] is True
+          assert r["checks"]["python312"] is True
+          assert r["checks"]["python312_exit"] == 0
+          assert r["checks"]["python312_version"].startswith("3.12.")
+          assert "docker_client_exit" in r["checks"]
+          assert "docker_local_socket" in r["checks"]
+          assert "docker_server_exit" in r["checks"]
           assert r["checks"]["wsl2_kernel_marker"] is False
           assert "wsl2_kernel_marker" in r["blockers"]
           for key in ("noswap_qualified","provider_qualified","installation_authorized","public_deployment_authorized"):
