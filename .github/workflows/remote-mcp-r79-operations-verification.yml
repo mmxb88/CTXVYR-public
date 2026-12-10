@@ -1,0 +1,101 @@
+name: CTXVYR R79 operations kit offline verification
+on:
+  push:
+    branches: [review/remote-mcp-r51-approval-introspection]
+    paths:
+      - 'experimental/remote-mcp-r33/r79_verify_operations.py'
+      - '.github/workflows/remote-mcp-r79-operations-verification.yml'
+permissions: {}
+jobs:
+  kit:
+    if: github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Assemble immutable review-only operations kit
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          mkdir -p "$work/source/evidence" "$RUNNER_TEMP/ctxvyr-r78"
+          export WORK="$work" OUT="$RUNNER_TEMP/ctxvyr-r78"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,stat,subprocess,zipfile
+          root=pathlib.Path(os.environ["WORK"])/"source"
+          out=pathlib.Path(os.environ["OUT"])
+          sources={
+              "README.md":("3a26c25af9ef380f653b30105dbd0b8067343d49","R78-OPERATIONS-README.md"),
+              "R76-LOCAL-OPERATOR-GATE.md":("21ce97914356db06cc615934000d271f2c8daa43","R76-LOCAL-OPERATOR-GATE.md"),
+              "R65-WSL2-HANDOFF.md":("1052dd408ed730553b53481c3e8fe19a8f999fbf","R65-WSL2-HANDOFF.md"),
+              "service_plan.py":("3178039fb767fe3a4fe7a6a08df2b32e35bc5c8f","service_plan.py"),
+              "r73_host_readiness.py":("88da9a23284c393fe7ae988a0937400c1157b294","r73_host_readiness.py"),
+              "r77_provider_backup.py":("e317ce24cba577d7bc96350b5757f0303a160e14","r77_provider_backup.py"),
+              "evidence/R70-R71-QUALIFIED-HANDOFF.md":("9368d4cd3fc1228cf4af9735214e9a41e7614911","evidence/R70-R71-QUALIFIED-HANDOFF.md"),
+              "evidence/R72-PERSISTENT-PROVIDER.md":("13eae321820cba5cd91f8cae0ac2850171dd6b61","evidence/R72-PERSISTENT-PROVIDER.md"),
+              "evidence/R77-ENCRYPTED-PROVIDER-BACKUP.md":("e9684788badd51e8c4c6911877b3aad7c57f1f90","evidence/R77-ENCRYPTED-PROVIDER-BACKUP.md"),
+          }
+          def sha(data):return hashlib.sha256(data).hexdigest()
+          files={}
+          for name,(commit,source) in sorted(sources.items()):
+              path=root/name
+              subprocess.run(["curl","-fsSL","--max-time","25","--max-filesize","262144",
+                  f"https://raw.githubusercontent.com/mmxb88/CTXVYR-public/{commit}/experimental/remote-mcp-r33/{source}","-o",str(path)],check=True)
+              data=path.read_bytes()
+              assert 0<len(data)<=262144
+              if name.endswith(".py"):compile(data,name,"exec")
+              files[name]=data
+          assert {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}==set(sources)
+          manifest={"schema":"ctxvyr-operations-candidate-v1","installed":False,"public_deployment_authorized":False,
+              "source_candidate_sha256":"2b08c41a231201f5d748d1b9eac4264e4cd8c381b75940e9a2f96d4328e22a98",
+              "files":{n:{"commit":sources[n][0],"source_path":sources[n][1],"bytes":len(d),"sha256":sha(d)} for n,d in files.items()}}
+          files["manifest.json"]=(json.dumps(manifest,sort_keys=True,separators=(",",":"))+"\n").encode()
+          def create(path):
+              with zipfile.ZipFile(path,"x",compression=zipfile.ZIP_STORED) as z:
+                  for n,data in sorted(files.items()):
+                      e=zipfile.ZipInfo(n,(1980,1,1,0,0,0))
+                      e.create_system=3
+                      e.external_attr=(stat.S_IFREG|0o600)<<16
+                      z.writestr(e,data)
+          archive=out/"ctxvyr-r78-operations.zip"
+          create(archive)
+          second=root.parent/"repro.zip"
+          create(second)
+          assert archive.read_bytes()==second.read_bytes()
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.infolist())==len(files) and set(z.namelist())==set(files)
+              assert all(stat.S_IFMT(e.external_attr>>16)==stat.S_IFREG for e in z.infolist())
+              assert all(z.read(n)==data for n,data in files.items())
+          digest=sha(archive.read_bytes())
+          (out/"SHA256.txt").write_text(digest+"  "+archive.name+"\n")
+          (out/"manifest.json").write_bytes(files["manifest.json"])
+          print("R78_OPERATIONS_KIT_GATE=PASS; deterministic kit, exact inventory, no execution or installation")
+          print("R78 archive SHA256: "+digest)
+          PY
+      - name: Verify exact previously qualified R78 bytes and private unpack
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          out="$RUNNER_TEMP/ctxvyr-r78"
+          curl -fsSL "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/$GITHUB_SHA/experimental/remote-mcp-r33/r79_verify_operations.py" -o "$out/verify_operations.py"
+          python3 "$out/verify_operations.py" "$out/ctxvyr-r78-operations.zip" --unpack "$work/unpacked" > "$out/verification.json"
+          test "$(stat -c %a "$work/unpacked")" = 700
+          test "$(stat -c %a "$work/unpacked/evidence")" = 700
+          test -z "$(find "$work/unpacked" -type f ! -perm 600 -print -quit)"
+          test "$(find "$work/unpacked" -type f | wc -l)" = 10
+          if python3 "$out/verify_operations.py" "$out/ctxvyr-r78-operations.zip" --unpack "$work/unpacked"; then exit 1; fi
+          cp "$out/ctxvyr-r78-operations.zip" "$work/tampered.zip"
+          printf x >> "$work/tampered.zip"
+          if python3 "$out/verify_operations.py" "$work/tampered.zip" --unpack "$work/refused"; then exit 1; fi
+          test ! -e "$work/refused"
+          echo 'R79_OPERATIONS_VERIFY_GATE=PASS; independent digest, private extraction, overwrite and tamper refusal'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-r79-verified-operations-candidate
+          path: ${{ runner.temp }}/ctxvyr-r78/
+          if-no-files-found: error
+          retention-days: 14
