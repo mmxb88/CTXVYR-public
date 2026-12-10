@@ -1,0 +1,35 @@
+name: CTXVYR R110 qualification only
+'on':
+  push:
+    branches: [review/ctxvyr-r110-package-qualification]
+    paths:
+      - .github/workflows/qualify-ctxvyr-r110.yml
+      - experimental/pypi-provenance/r110/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ctxvyr-r110-nonpublishing
+  cancel-in-progress: true
+jobs:
+  qualify:
+    if: github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false && github.ref == 'refs/heads/review/ctxvyr-r110-package-qualification'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+      - name: Rebuild exact wheel from approved public seed and validate both SDKs
+        shell: bash
+        env:
+          CTXVYR_R110_WORK: ${{ runner.temp }}/ctxvyr-r110
+        run: |
+          set -euo pipefail
+          bash experimental/pypi-provenance/r110/qualify-r110.sh
+          cd "$CTXVYR_R110_WORK/receipt"
+          sha256sum -- ctxvyr-0.1.0a6.post4-py3-none-any.whl sources.csv
+          echo "No package or artifact uploaded; qualified SHA is in this log." >> "$GITHUB_STEP_SUMMARY"
