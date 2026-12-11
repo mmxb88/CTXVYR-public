@@ -44,7 +44,7 @@ Separate [authenticated retrieval research](https://github.com/mmxb88/CTXVYR/blo
 
 The model-independent Cloud MCP research candidate extends project-scoped retrieval with structured context building, progress and loop diagnosis, resumable project state, answer verification, resource planning and nonpersistent ingestion proposals requiring separate approval. The [pinned R37 qualification kit](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) targets twelve MCP tools with account isolation; qualification to date is synthetic and local, not a public service. Target ecosystems: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM and ERNIE.
 
-**Availability:** the experimental local MIT engine is available. Advanced research components are separate prototypes; the hosted connector and assistant integrations are not yet publicly available.
+**Availability:** the [free local MIT package](#install-the-local-mcp-release) runs over stdio. The [Codex CLI](docs/codex-post4.md) and [Cline](docs/cline-post4.md) guides cover the setups actually tested. A hosted connector and the advanced research prototypes are not part of this release.
 
 ### Install the local MCP release
 
