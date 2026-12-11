@@ -8,6 +8,7 @@
 - [Public repo](https://github.com/mmxb88/CTXVYR-public)
 - [Architecture](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/architecture.md)
 - [Local MIT preview post4](https://pypi.org/project/ctxvyr/0.1.0a6.post4/)
+- [Codex CLI local guide](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/codex-post4.md) - Debian WSL2, four MCP calls on fictional data; not a remote connector.
 - [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md)
 - [Cloud qualification](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/cloud-qualification.md)
 
