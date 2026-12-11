@@ -6,7 +6,9 @@
 uvx ctxvyr==0.1.0a6.post4 mcp
 ```
 
-[Codex CLI local : guide vérifié / verified local guide](codex-post4.md)
+[Codex CLI local : guide vérifié / verified local guide](codex-post4.md) · [Cline local : guide vérifié / verified local guide](cline-post4.md)
+
+[Kit local post4 / Local post4 kit](https://github.com/mmxb88/CTXVYR-public/releases/tag/kit-local-post4-r125)
 
 **EN:** Configure the same command and arguments in your local stdio MCP client. Four tools are expected: `audit`, `describe`, `inspect`, and `lookup`. This preview has no hosted MCP endpoint.
 
