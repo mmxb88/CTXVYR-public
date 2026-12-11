@@ -15,6 +15,10 @@ jobs:
     if: github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      part0: ${{ steps.fixture.outputs.part0 }}
+      part1: ${{ steps.fixture.outputs.part1 }}
+      part2: ${{ steps.fixture.outputs.part2 }}
     steps:
       - name: Check out only the previously qualified public sources
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -35,3 +39,41 @@ jobs:
           cd "$CTXVYR_R110_WORK/receipt"
           printf '%s  %s\n' '61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4' 'ctxvyr-0.1.0a6.post4-py3-none-any.whl' | sha256sum -c -
           echo "Qualification only. No artifact uploaded and no package published." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate and split an inert transfer fixture
+        id: fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64, os
+          # Same byte length as the qualified wheel, but strictly inert zero bytes.
+          raw = bytes(101360)
+          text = base64.b64encode(raw).decode("ascii")
+          assert len(text) == 135148
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              for i, offset in enumerate(range(0, len(text), 60000)):
+                  out.write(f"part{i}={text[offset:offset+60000]}\n")
+          print("INERT_FIXTURE_OUTPUT: 101360 bytes, 3 pieces.")
+          PY
+  verify-transfer:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Verify lossless transfer of the inert fixture, not the wheel
+        shell: bash
+        env:
+          R111_PART_0: ${{ needs.qualify.outputs.part0 }}
+          R111_PART_1: ${{ needs.qualify.outputs.part1 }}
+          R111_PART_2: ${{ needs.qualify.outputs.part2 }}
+        run: |
+          set -euo pipefail
+          test "${#R111_PART_0}" -eq 60000
+          test "${#R111_PART_1}" -eq 60000
+          test "${#R111_PART_2}" -eq 15148
+          x="$RUNNER_TEMP/ctxvyr-r111-inert-fixture.bin"
+          printf '%s%s%s' "$R111_PART_0" "$R111_PART_1" "$R111_PART_2" | base64 --decode > "$x"
+          cmp -- "$x" <(head -c 101360 /dev/zero)
+          echo "R111_NO_ARTIFACT_STORAGE_TRANSFER_FIXTURE=PASS (inert fixture; wheel not transferred)"
