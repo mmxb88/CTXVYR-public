@@ -23,6 +23,26 @@ uvx ctxvyr==0.1.0a6.post4 mcp
 
 **EN:** The exact post4 MIT wheel was tested on native Windows (`win32`, CPython 3.12.10) with official MCP Python SDK 2.3.0 as a `stdio` client. All four tools responded under both MCP 2025-11-25 and 2026-07-28: eight calls, exit 0. The test used only the built-in fictional journal, and no result authorized an action. This does not qualify macOS, IDE clients, or a remote server.
 
+## macOS Apple Silicon
+
+**FR :** La roue MIT exacte **0.1.0a6.post4** a été installée dans un environnement Python 3.12.10 vierge sur **macOS 15, Apple Silicon**. Le banc stdio a négocié MCP **2025-11-25** et appelé `describe`, `inspect`, `audit` et `lookup` sur les données fictives : **4/4**, sortie 0. Aucun compte ni serveur distant n’a été utilisé. [Exécution GitHub Actions](https://github.com/mmxb88/CTXVYR-public/actions/runs/48725185193).
+
+**EN:** The exact **0.1.0a6.post4** MIT wheel was installed in a clean Python 3.12.10 environment on **macOS 15, Apple Silicon**. The stdio smoke test negotiated MCP **2025-11-25** and called `describe`, `inspect`, `audit`, and `lookup` on fictional data: **4/4**, exit 0. No account or remote server was used. [GitHub Actions evidence](https://github.com/mmxb88/CTXVYR-public/actions/runs/48725185193).
+
+**FR :** Depuis la racine de ce dépôt, installe la roue avec le fichier d’empreinte fourni. Utilise un nouveau dossier d’environnement. **EN:** From this repository’s root, install the wheel using the provided hash file. Use a fresh environment path.
+
+```sh
+venv="$HOME/.venvs/ctxvyr-post4"
+test ! -e "$venv" &&
+  python3.12 -m venv "$venv" &&
+  "$venv/bin/python" -m pip install --only-binary=:all: --require-hashes --no-deps -r requirements-pypi-post4.txt &&
+  "$venv/bin/python" -m pip check
+```
+
+Configure ton client **MCP local stdio** avec le chemin absolu de `$venv/bin/ctxvyr` et l’argument `mcp`. Garde les données de démo par défaut, sans configuration ni clé. / In your **local stdio MCP client**, use the absolute path to `$venv/bin/ctxvyr` with the `mcp` argument. Keep the built-in demo data, with no configuration or credentials.
+
+**Périmètre / Scope:** la qualification couvre la roue et le protocole indiqués, pas le kit Windows/Linux sur Mac, les Mac Intel, les clients graphiques, la révision MCP 2026-07-28 sur Mac, ni une intégration distante. / This qualifies the wheel and protocol revision above, not the Windows/Linux kit on Mac, Intel Macs, GUI clients, MCP 2026-07-28 on Mac, or a hosted integration.
+
 [R192 Linux](r192-quickstart.md) is a separate distribution. [Other distributions](start-here.md) · [Autres distributions](start-here.fr.md). The unsigned post1 wheel and its old requirements file are historical, not this release.
 
 Copyright (c) 2026 Maher Daoud Brikci. MIT License.
