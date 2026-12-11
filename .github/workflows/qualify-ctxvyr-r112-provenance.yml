@@ -14,7 +14,6 @@ jobs:
       id-token: write
       attestations: write
     env:
-      CTXVYR_R110_WORK: ${{ runner.temp }}/ctxvyr-r112
       SOURCE_COMMIT: 5ef6cf8de3db1939c0f4eeb090917af8edf14133
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -25,6 +24,8 @@ jobs:
         with:
           python-version: '3.12.16'
       - name: Rebuild and verify the approved local MIT wheel
+        env:
+          CTXVYR_R110_WORK: ${{ runner.temp }}/ctxvyr-r112
         shell: bash
         run: |
           set -euo pipefail
