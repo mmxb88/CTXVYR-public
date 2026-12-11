@@ -8,12 +8,18 @@ uvx ctxvyr==0.1.0a6.post4 mcp
 
 [Codex CLI local : guide vérifié / verified local guide](codex-post4.md)
 
-**EN:** Configure the same command and arguments in your local stdio MCP client. Four tools are expected: `audit`, `describe`, `inspect`, and `lookup`. This preview has no hosted MCP endpoint. Native Windows and macOS qualification is not claimed.
+**EN:** Configure the same command and arguments in your local stdio MCP client. Four tools are expected: `audit`, `describe`, `inspect`, and `lookup`. This preview has no hosted MCP endpoint.
 
 - [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post4/) · [GitHub Release](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4)
 - Wheel SHA-256: `61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4`. [Signed PyPI provenance (PEP 740)](https://pypi.org/integrity/ctxvyr/0.1.0a6.post4/ctxvyr-0.1.0a6.post4-py3-none-any.whl/provenance).
 - To install directly instead of using uvx, in an isolated environment run `python -m pip install --require-hashes --no-deps -r requirements-pypi-post4.txt` from the repository root. Then configure your client to run `ctxvyr mcp` from that environment.
 - [Volunteer feedback / Appel à testeurs](https://github.com/mmxb88/CTXVYR-public/issues/1). Keep data fictional; never post logs, credentials or journal entries.
+
+## Windows natif / Native Windows
+
+**FR :** La roue MIT exacte de post4 a été testée sous Windows natif (`win32`, CPython 3.12.10) avec le SDK Python MCP officiel 2.3.0 comme client en `stdio`. Les quatre outils (`describe`, `inspect`, `audit`, `lookup`) ont répondu sous MCP 2025-11-25 et 2026-07-28 : huit appels, sortie 0. Le test a utilisé exclusivement le journal fictif intégré ; aucune réponse n'autorisait une action. MacOS, les interfaces IDE et le serveur distant ne sont pas qualifiés par ce test.
+
+**EN:** The exact post4 MIT wheel was tested on native Windows (`win32`, CPython 3.12.10) with official MCP Python SDK 2.3.0 as a `stdio` client. All four tools responded under both MCP 2025-11-25 and 2026-07-28: eight calls, exit 0. The test used only the built-in fictional journal, and no result authorized an action. This does not qualify macOS, IDE clients, or a remote server.
 
 [R192 Linux](r192-quickstart.md) is a separate distribution. [Other distributions](start-here.md) · [Autres distributions](start-here.fr.md). The unsigned post1 wheel and its old requirements file are historical, not this release.
 
