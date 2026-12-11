@@ -7,8 +7,8 @@
 - [R121 retrieval research](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json) — 1 million synthetic leaves, 224 exact rows, 24 SDK requests, 4.69 ms median accepted local request. Separate prototype, no model calls.
 - [Public repo](https://github.com/mmxb88/CTXVYR-public)
 - [Architecture](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/architecture.md)
-- [Local engine](https://pypi.org/project/ctxvyr/0.1.0a6.post1/)
+- [Local MIT preview post4](https://pypi.org/project/ctxvyr/0.1.0a6.post4/)
 - [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md)
 - [Cloud qualification](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/cloud-qualification.md)
 
-Research components are separate from published local releases and the hosted connector. No public Cloud MCP, verified assistant integrations or universal performance guarantee.
+Research components are separate from published local releases and the hosted connector. No public Cloud MCP or universal performance guarantee. Only explicit client and platform combinations are verified.

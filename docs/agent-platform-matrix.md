@@ -7,7 +7,7 @@ Target architecture: one model-independent CTXVYR engine and authenticated remot
 | Target | Documented integration route | CTXVYR status |
 | --- | --- | --- |
 | ChatGPT (OpenAI) | Remote MCP plugin and official directory submission | Planned; no deployment, client qualification or listing |
-| Claude (Anthropic) | Remote MCP custom connector; investigate directory eligibility | Planned |
+| Codex CLI (OpenAI) | Local stdio (published MIT wheel) | [Verified on Debian WSL2](codex-post4.md): CLI 0.173.0, four tool calls on fictional data. Not a remote connector. | | Remote MCP custom connector; investigate directory eligibility | Planned |
 | Gemini (Google) | Gemini Apps custom apps / Connected Apps Platform; Gemini CLI MCP | Planned |
 | Qwen (Alibaba) | Qwen Code remote HTTP MCP; Model Studio MCP API | Planned; consumer directory availability unverified |
 | DeepSeek | Official harness MCP client or API function calling via an adapter | Planned; consumer plugin availability unverified |
