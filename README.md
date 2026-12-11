@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Give AI a reliable project state"></p>
 
-<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Website</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Research &amp; architecture</a> · <a href="docs/installation.md">Developers</a></p>
+<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/">Website</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Research &amp; architecture</a> · <a href="docs/installation.md">Developers</a></p>
 
 # AI context intelligence
 
@@ -48,15 +48,15 @@ The model-independent Cloud MCP research candidate extends project-scoped retrie
 
 ### Install the local MCP release
 
-The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post1) describes PyPI `0.1.0a6.post1` over local stdio. Prepare the journal and session JSON using the [synthetic quickstart with recorded MCP exchanges](https://github.com/mmxb88/CTXVYR-public/blob/f26086cb0142a117d08256ec6323095bbd2b8442/docs/freemcp-a6/README.md), then launch:
+**Version `0.1.0a6.post4`** is an MIT-licensed preview for local MCP over stdio, with four tools (`audit`, `describe`, `inspect`, `lookup`). Try it with the bundled fictional data; no account or session file is needed for this preview.
 
 ```sh
-uvx ctxvyr==0.1.0a6.post1 mcp --config /absolute/path/to/session.json
+uvx ctxvyr==0.1.0a6.post4 mcp
 ```
 
-Replace the sample path with your own prepared session JSON. `uvx ctxvyr mcp` alone is incomplete. See [registry and verification status](docs/registry/README.md) for the distinction between the local package and hosted development.
+Use this command from a local MCP client that supports stdio. See the [GitHub release and SHA-256](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4). The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post1) still refers to the earlier `0.1.0a6.post1`. No hosted MCP endpoint is included.
 
-[Architecture](docs/architecture.md) · [Security](docs/security.md) · [Research and product capabilities](docs/product-capabilities.md) · [Python package](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) · [Developer guide](docs/installation.md)
+[Architecture](docs/architecture.md) · [Security](docs/security.md) · [Research and product capabilities](docs/product-capabilities.md) · [Python package](https://pypi.org/project/ctxvyr/0.1.0a6.post4/) · [Developer guide](docs/installation.md)
 
 ---
 
