@@ -16,8 +16,19 @@ def hashed(data,expected):
     return data
 
 
+ENTRY = """
+import sys
+from importlib.metadata import distribution
+d = distribution('ctxvyr')
+entries = [e for e in d.entry_points if e.group == 'console_scripts' and e.name == 'ctxvyr']
+if d.version != '0.1.0a6.post4' or len(entries) != 1 or entries[0].value != 'aco.cli:main':
+    raise SystemExit(2)
+sys.argv = ['ctxvyr','mcp']
+raise SystemExit(entries[0].load()())
+"""
+
 def probe(folder, executable):
-    child=subprocess.Popen([str(executable),"-I","-m","ctxvyr","mcp"],cwd=folder,
+    child=subprocess.Popen([str(executable),"-I","-B","-c",ENTRY],cwd=folder,
         env={"HOME":str(folder),"TMPDIR":str(folder),"PATH":"/usr/bin:/bin","LANG":"en_US.UTF-8"},
         stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding="utf-8")
     lines=queue.Queue()
