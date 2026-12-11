@@ -56,6 +56,8 @@ uvx ctxvyr==0.1.0a6.post4 mcp
 
 [Codex CLI local setup (Debian WSL2, four tools tested)](docs/codex-post4.md)
 
+**Choose your setup:** [Windows/Linux installation kit](https://github.com/mmxb88/CTXVYR-public/releases/tag/kit-local-post4-r125) · [Apple Silicon: tested wheel](docs/installation.md#macos-apple-silicon) · [Cline: Windows + Debian WSL2](docs/cline-post4.md). The Windows/Linux kit was not tested on macOS.
+
 Use this command from a local MCP client that supports stdio. See the [GitHub release and SHA-256](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4). The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4). [Volunteer testing and feedback](https://github.com/mmxb88/CTXVYR-public/issues/1). [Two short demos](docs/demo-post4.md). No hosted MCP endpoint is included.
 
 [Architecture](docs/architecture.md) · [Security](docs/security.md) · [Research and product capabilities](docs/product-capabilities.md) · [Python package](https://pypi.org/project/ctxvyr/0.1.0a6.post4/) · [Developer guide](docs/installation.md)
