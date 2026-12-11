@@ -1,75 +1,18 @@
-# Installation and local integration
+# Installation locale / Local installation
 
-**New to CTXVYR?** [Choose your distribution](start-here.md) · [Guide français](start-here.fr.md). For the Windows graphical demo, follow its separate guide; the PyPI and Linux instructions below are not a Windows demo installation procedure.
-
-## Availability
-
-The experimental public wheel [ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl](../dist/ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl) is available from this repository. Download it and verify the [SHA-256 checksum](../dist/SHA256SUMS.txt) before installation. This is an unsigned research release, not a production-certified package. The renamed distribution is now publicly available on [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post1/).
-
-## R192 — latest Linux preview (GitHub only)
-
-[Download R192](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [Bilingual preparation guide](r192-quickstart.md) · [Qualification and limitations](r192-preview.md).
-
-R192 is a separate multi-component distribution, not the single PyPI wheel below. The pinned 29 third-party wheels were retrieved from PyPI and the 114-file kit reconstructed and installed on Debian WSL2 x86-64 with CPython 3.13.5. Do not install R192 with the single-package commands below.
-
-## Standalone Linux a7 (GitHub only)
-
-[Release notice and archive](https://github.com/mmxb88/CTXVYR-public/tree/main/dist/0.1.0a7-linux). This experimental standalone distribution is intended for Linux x86-64 local evaluation, without the official MCP SDK. It does not replace the PyPI installation below. Download [the ZIP](https://raw.githubusercontent.com/mmxb88/CTXVYR-public/main/dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip), verify its SHA-256 against the release notice, extract locally and follow the bundled bilingual instructions. Use a fresh isolated Python environment and synthetic data only. Windows/macOS, real-model a7 evaluation and production security are not qualified. Do not substitute a7 into the pinned PyPI requirements.
-
-## Requirements
-
-- Python 3.10 or later, subject to qualification of the particular release and platform.
-- A locally available, authenticated distribution and its independently obtained SHA-256 receipt.
-- An isolated Python environment.
-
-The public PyPI a6.post1 wheel has no runtime package dependencies; R192 has its separate pinned dependency set. Native Windows and macOS qualification remains incomplete. Strict trust mode is currently POSIX-only.
-
-## Install from PyPI
-
-In an isolated Python environment:
+**CTXVYR 0.1.0a6.post4** est une préversion locale MIT, gratuite. Dans un client MCP compatible stdio, configure la commande `uvx` et les arguments `ctxvyr==0.1.0a6.post4` et `mcp`. Pour cet essai, conserve les données fictives par défaut. Aucun compte, abonnement ou fichier de session n’est nécessaire.
 
 ```sh
-python -m pip install ctxvyr==0.1.0a6.post1
-ctxvyr --version
+uvx ctxvyr==0.1.0a6.post4 mcp
 ```
 
-The published wheel SHA-256 is `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`. For hash-enforced installation, see [requirements-pypi.txt](../requirements-pypi.txt). Use `python -m pip install --require-hashes --no-deps -r requirements-pypi.txt` from the directory containing that file.
+**EN:** Configure the same command and arguments in your local stdio MCP client. Four tools are expected: `audit`, `describe`, `inspect`, and `lookup`. This preview has no hosted MCP endpoint. Native Windows and macOS qualification is not claimed.
 
-## Install the legacy GitHub wheel
+- [PyPI](https://pypi.org/project/ctxvyr/0.1.0a6.post4/) · [GitHub Release](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4)
+- Wheel SHA-256: `61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4`. [Signed PyPI provenance (PEP 740)](https://pypi.org/integrity/ctxvyr/0.1.0a6.post4/ctxvyr-0.1.0a6.post4-py3-none-any.whl/provenance).
+- To install directly instead of using uvx, in an isolated environment run `python -m pip install --require-hashes --no-deps -r requirements-pypi-post4.txt` from the repository root. Then configure your client to run `ctxvyr mcp` from that environment.
+- [Volunteer feedback / Appel à testeurs](https://github.com/mmxb88/CTXVYR-public/issues/1). Keep data fictional; never post logs, credentials or journal entries.
 
-Create a virtual environment and activate it. On a POSIX shell:
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-```
-
-On Windows PowerShell (standard mode only, subject to platform qualification):
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Verify the wheel against its trusted receipt before installation. From the folder containing the downloaded and verified wheel, use:
-
-```sh
-python -m pip install --no-index --no-deps ai_context_optimizer-0.1.0a6.post1-py3-none-any.whl
-aco --version
-```
-
-The legacy GitHub wheel uses `aco`; the PyPI distribution uses `ctxvyr`.
-
-## Standard local MCP
-
-The current interface requires an existing project journal and valid local session configuration. It does not create the source journal. For the PyPI installation with a prepared configuration (use `aco` instead for the legacy wheel):
-
-```sh
-ctxvyr mcp --config /absolute/session.json
-```
-
-## Experimental strict mode
-
-Strict mode additionally requires a trusted host-managed policy and state directory. It must be explicitly provisioned and must not be silently downgraded to standard mode. Refer to the documentation accompanying the authorized distribution before provisioning; do not recreate missing trust state to bypass revocation.
+[R192 Linux](r192-quickstart.md) is a separate distribution. [Other distributions](start-here.md) · [Autres distributions](start-here.fr.md). The unsigned post1 wheel and its old requirements file are historical, not this release.
 
 Copyright (c) 2026 Maher Daoud Brikci. MIT License.

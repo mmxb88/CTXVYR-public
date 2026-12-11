@@ -54,7 +54,7 @@ Le candidat de recherche Cloud MCP, indépendant des modèles, étend la récup�
 uvx ctxvyr==0.1.0a6.post4 mcp
 ```
 
-Utilise cette commande dans un client MCP local compatible stdio. Consulte la [version GitHub et son SHA-256](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4). La [fiche du registre officiel](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post1) décrit encore l’ancienne version `0.1.0a6.post1`. Cette préversion n’inclut aucun serveur MCP hébergé.
+Utilise cette commande dans un client MCP local compatible stdio. Consulte la [version GitHub et son SHA-256](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4). La [fiche du registre officiel](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4). [Appel à testeurs volontaires](https://github.com/mmxb88/CTXVYR-public/issues/1). Cette préversion n’inclut aucun serveur MCP hébergé.
 
 [Architecture](docs/architecture.md) · [Sécurité](docs/security.md) · [Capacités et recherche](docs/product-capabilities.md) · [Paquet Python](https://pypi.org/project/ctxvyr/0.1.0a6.post4/) · [Guide développeur](docs/installation.md)
 

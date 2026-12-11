@@ -1,3 +1,10 @@
+## Current distribution (2026-12-11 UTC)
+
+[Official registry: 0.1.0a6.post4](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4) · [Installation](../installation.md) · [Volunteer feedback](https://github.com/mmxb88/CTXVYR-public/issues/1).
+VerifyMCP still reports post1 (40/100, scan 10 December); no post4 score, scanner recognition of the PEP 740 provenance or scanner capture of the four tools is confirmed. FreeMCP already has a post1 record; do not submit a duplicate. Piwheels detects post4 but does not mirror the binary-only release.
+
+## Historical records
+
 # Registry publication preparation
 
 **Status (2026-12-07): official MCP Registry entry confirmed for the local PyPI version.** The [public PyPI release](https://pypi.org/project/ctxvyr/0.1.0a6.post1/) contains the expected author, MIT license, ownership marker and wheel checksum `4f84853330eb22b9a3e2c32c8350913d33f2c9b5e7c84243da76a3765924d24a`.
