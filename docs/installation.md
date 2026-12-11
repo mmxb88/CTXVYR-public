@@ -17,6 +17,18 @@ uvx ctxvyr==0.1.0a6.post4 mcp
 - To install directly instead of using uvx, in an isolated environment run `python -m pip install --require-hashes --no-deps -r requirements-pypi-post4.txt` from the repository root. Then configure your client to run `ctxvyr mcp` from that environment.
 - [Volunteer feedback / Appel à testeurs](https://github.com/mmxb88/CTXVYR-public/issues/1). Keep data fictional; never post logs, credentials or journal entries.
 
+## Premier essai sans modifier tes réglages / First test without changing your settings
+
+**FR :** Utilise un profil de test distinct si ton client le permet. Ajoute une seule entrée à la configuration MCP existante, avec un nom non utilisé. Ne remplace pas le fichier complet. Choisis soit `uvx` épinglé (connexion Internet au premier téléchargement), soit le kit et la roue déjà téléchargés (installation hors ligne). Si tu utilises le kit, vérifie l’empreinte du ZIP, puis laisse le script vérifier celle de la roue.
+
+**EN:** Use a separate test profile if your client supports one. Add one entry under an unused name instead of replacing the configuration file. Choose pinned `uvx` (Internet needed for the initial download) or the downloaded kit and wheel (offline installation). If using the kit, verify the ZIP checksum, then let its script check the wheel.
+
+**FR :** Après le démarrage dans le client, vérifie la présence de `audit`, `describe`, `inspect` et `lookup`. Appelle `describe`, puis `lookup` avec `{"keys":["example"]}`. Si le processus reste silencieux dans un terminal, ce n’est pas un verdict : en `stdio`, le client doit envoyer la requête MCP. Ne fournis ni journal réel ni clé.
+
+**EN:** After starting the server in the client, check for `audit`, `describe`, `inspect`, and `lookup`. Call `describe`, then `lookup` with `{"keys":["example"]}`. A quiet process in a terminal does not establish whether it works: the client must send the MCP request over `stdio`. Do not supply a real journal or credentials.
+
+**Retour pilote / Pilot feedback:** [ticket nº 1 / issue #1](https://github.com/mmxb88/CTXVYR-public/issues/1). Indique seulement le système, le client, le nombre d’outils et un éventuel blocage / Share only the OS, client, tools discovered, and any blocker.
+
 ## Windows natif / Native Windows
 
 **FR :** La roue MIT exacte de post4 a été testée sous Windows natif (`win32`, CPython 3.12.10) avec le SDK Python MCP officiel 2.3.0 comme client en `stdio`. Les quatre outils (`describe`, `inspect`, `audit`, `lookup`) ont répondu sous MCP 2025-11-25 et 2026-07-28 : huit appels, sortie 0. Le test a utilisé exclusivement le journal fictif intégré ; aucune réponse n'autorisait une action. MacOS, les interfaces IDE et le serveur distant ne sont pas qualifiés par ce test.
