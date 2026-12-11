@@ -1,0 +1,37 @@
+name: CTXVYR R111 qualification only
+'on':
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/qualify-ctxvyr-r111.yml
+permissions:
+  contents: read
+concurrency:
+  group: ctxvyr-r111-qualification-only
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'mmxb88/CTXVYR-public' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out only the previously qualified public sources
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 5ef6cf8de3db1939c0f4eeb090917af8edf14133
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+      - name: Rebuild exact candidate without OIDC or artifact storage
+        shell: bash
+        env:
+          CTXVYR_R110_WORK: ${{ runner.temp }}/ctxvyr-r111-qualification
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 5ef6cf8de3db1939c0f4eeb090917af8edf14133
+          bash experimental/pypi-provenance/r110/qualify-r110.sh
+          cd "$CTXVYR_R110_WORK/receipt"
+          printf '%s  %s\n' '61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4' 'ctxvyr-0.1.0a6.post4-py3-none-any.whl' | sha256sum -c -
+          echo "Qualification only. No artifact uploaded and no package published." >> "$GITHUB_STEP_SUMMARY"
