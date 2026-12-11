@@ -1,0 +1,95 @@
+# R113: fixed wheel, App dispatch and human approval. No automatic trigger.
+name: CTXVYR protected exact-wheel release
+'on':
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Explicit release permission: RELEASE-CTXVYR-0.1.0a6.post4-61fbaa77'
+        type: string
+        required: true
+permissions: {}
+concurrency:
+  group: ctxvyr-r111-protected-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event.repository.private == false && github.repository == 'mmxb88/CTXVYR-public' && github.actor == 'ctxvyr-release-dispatcher-mmxb88[bot]' && github.triggering_actor == 'ctxvyr-release-dispatcher-mmxb88[bot]' && github.ref == 'refs/tags/v0.1.0a6.post4' && inputs.confirm == 'RELEASE-CTXVYR-0.1.0a6.post4-61fbaa77' && vars.CTXVYR_R112_APPROVED_RELEASE_COMMIT == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      with:
+        ref: 5ef6cf8de3db1939c0f4eeb090917af8edf14133
+        persist-credentials: false
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: 3.12.16
+    - name: Verify exact source tree and build twice without OIDC
+      env:
+        CTXVYR_R110_WORK: ${{ runner.temp }}/ctxvyr-r111
+      shell: bash
+      run: |
+        set -euo pipefail
+        tree='experimental/pypi-provenance/r110'
+        qualified='5ef6cf8de3db1939c0f4eeb090917af8edf14133'
+        test "$(git rev-parse HEAD)" = "$qualified"
+        test "$(git rev-parse "HEAD:$tree")" = 0883a29e2e2ea9b39036df6e1a49d859cfeefd17
+        bash "$tree/qualify-r110.sh"
+        file="$CTXVYR_R110_WORK/receipt/ctxvyr-0.1.0a6.post4-py3-none-any.whl"
+        test "$(stat -c '%s' "$file")" = 101360
+        printf '%s  %s\n' 61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4 "$file" | sha256sum -c -
+  publish:
+    needs: build
+    if: github.event.repository.private == false && github.repository == 'mmxb88/CTXVYR-public' && github.actor == 'ctxvyr-release-dispatcher-mmxb88[bot]' && github.triggering_actor == 'ctxvyr-release-dispatcher-mmxb88[bot]' && github.ref == 'refs/tags/v0.1.0a6.post4' && inputs.confirm == 'RELEASE-CTXVYR-0.1.0a6.post4-61fbaa77' && vars.CTXVYR_R112_APPROVED_RELEASE_COMMIT == github.sha
+    environment: pypi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      attestations: read
+      id-token: write
+    steps:
+    - name: Acquire the separately authorized public exact wheel; reject any other digest
+      shell: bash
+      run: |
+        set -euo pipefail
+        umask 077
+        test ! -e dist
+        mkdir dist
+        wheel=ctxvyr-0.1.0a6.post4-py3-none-any.whl
+        url="https://github.com/mmxb88/CTXVYR-public/releases/download/v0.1.0a6.post4/$wheel"
+        curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 101360 --output "dist/$wheel" "$url"
+        test "$(stat -c '%s' "dist/$wheel")" = 101360
+        test "$(find dist -mindepth 1 | wc -l)" = 1
+        test -f "dist/$wheel" && test ! -L "dist/$wheel"
+        printf '%s  %s\n' 61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4 "dist/$wheel" | sha256sum -c -
+    - name: Verify independent qualification provenance before PyPI
+      env:
+        GH_TOKEN: ${{ github.token }}
+        QUALIFICATION_COMMIT: ${{ vars.CTXVYR_R112_APPROVED_PROVENANCE_COMMIT }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        [[ "$QUALIFICATION_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+        gh attestation verify dist/ctxvyr-0.1.0a6.post4-py3-none-any.whl \
+          --repo mmxb88/CTXVYR-public \
+          --signer-workflow mmxb88/CTXVYR-public/.github/workflows/qualify-ctxvyr-r112-provenance.yml \
+          --source-digest "$QUALIFICATION_COMMIT" \
+          --deny-self-hosted-runners
+        proof="$RUNNER_TEMP/ctxvyr-source-proof.json"
+        gh attestation verify dist/ctxvyr-0.1.0a6.post4-py3-none-any.whl \
+          --repo mmxb88/CTXVYR-public \
+          --signer-workflow mmxb88/CTXVYR-public/.github/workflows/qualify-ctxvyr-r112-provenance.yml \
+          --source-digest "$QUALIFICATION_COMMIT" \
+          --deny-self-hosted-runners \
+          --predicate-type https://github.com/mmxb88/CTXVYR-public/attestations/qualified-source/v1 \
+          --format=json > "$proof"
+        jq -e 'any(.[]; .verificationResult.statement.predicate.sourceCommit == "5ef6cf8de3db1939c0f4eeb090917af8edf14133" and .verificationResult.statement.predicate.recipe == "experimental/pypi-provenance/r110/qualify-r110.sh")' "$proof" >/dev/null
+    - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+      with:
+        packages-dir: dist/
+        attestations: true
+        skip-existing: false
+        verify-metadata: true
