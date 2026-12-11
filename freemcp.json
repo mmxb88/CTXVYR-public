@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "name": "CTXVYR",
+  "description": "Free MIT local MCP preview 0.1.0a6.post4: recover and inspect versioned project constraints from a fictional journal by default. No hosted endpoint.",
+  "repository": "https://github.com/mmxb88/CTXVYR-public",
+  "category": "Development",
+  "transport": "stdio",
+  "installation": {
+    "command": "uvx",
+    "args": [
+      "ctxvyr==0.1.0a6.post4",
+      "mcp"
+    ]
+  },
+  "tools": [
+    {
+      "name": "describe",
+      "description": "Describe the active local session."
+    },
+    {
+      "name": "lookup",
+      "description": "Retrieve exact journal keys and mark missing context."
+    },
+    {
+      "name": "audit",
+      "description": "Review logical findings for the local session."
+    },
+    {
+      "name": "inspect",
+      "description": "Inspect context stability and the review status."
+    }
+  ]
+}

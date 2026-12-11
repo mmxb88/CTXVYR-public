@@ -54,7 +54,7 @@ The model-independent Cloud MCP research candidate extends project-scoped retrie
 uvx ctxvyr==0.1.0a6.post4 mcp
 ```
 
-Use this command from a local MCP client that supports stdio. See the [GitHub release and SHA-256](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4). The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4). [Volunteer testing and feedback](https://github.com/mmxb88/CTXVYR-public/issues/1). No hosted MCP endpoint is included.
+Use this command from a local MCP client that supports stdio. See the [GitHub release and SHA-256](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4). The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4). [Volunteer testing and feedback](https://github.com/mmxb88/CTXVYR-public/issues/1). [Two short demos](docs/demo-post4.md). No hosted MCP endpoint is included.
 
 [Architecture](docs/architecture.md) · [Security](docs/security.md) · [Research and product capabilities](docs/product-capabilities.md) · [Python package](https://pypi.org/project/ctxvyr/0.1.0a6.post4/) · [Developer guide](docs/installation.md)
 
