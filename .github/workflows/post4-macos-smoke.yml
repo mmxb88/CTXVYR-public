@@ -1,0 +1,33 @@
+name: CTXVYR public post4 macOS smoke test
+on:
+  push:
+    branches: [review/ub-post4-macos-smoke]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - name: Read exact candidate, no deployment
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          git clone --quiet --no-checkout https://github.com/mmxb88/CTXVYR-public.git source
+          cd source
+          git checkout --quiet --detach "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - name: Qualify the published wheel with fictional data
+        working-directory: source
+        run: |
+          set -eu
+          if command -v python3.12 >/dev/null 2>&1; then
+            python3.12 -I qualification/post4_macos_smoke.py
+          else
+            for p in "$RUNNER_TOOL_CACHE"/Python/3.12.*/arm64/bin/python3.12; do
+              if test -x "$p"; then exec "$p" -I qualification/post4_macos_smoke.py; fi
+            done
+            echo "Preinstalled CPython 3.12 unavailable"
+            exit 2
+          fi
