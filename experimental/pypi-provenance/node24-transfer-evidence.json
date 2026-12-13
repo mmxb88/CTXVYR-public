@@ -1,0 +1,33 @@
+{
+  "schema": "ctxvyr-node24-transfer-v1",
+  "observed_at": "2026-12-08T15:22:27Z",
+  "qualification_workflow_commit": "e3401bd6adb219498216fbf21e1e0ab4af3d6032",
+  "release_draft_commit": "c959e08e23551449c97fd2876597b0590deacaec",
+  "run_id": 48092619075,
+  "build_job": 147570053335,
+  "transfer_job": 147570416202,
+  "actions": [
+    {
+      "name": "actions/upload-artifact",
+      "version": "7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "runtime": "node24"
+    },
+    {
+      "name": "actions/download-artifact",
+      "version": "7.0.0",
+      "sha": "37930b1c2abaa49bbe596cd826c3c89aef350131",
+      "runtime": "node24"
+    }
+  ],
+  "build_success": true,
+  "transfer_success": true,
+  "artifact_id": 16182637108,
+  "artifact_sha256": "48345178c6e89f4bf879cc21afd170fc5503f5a3dde8e1575530b92208f1f72c",
+  "wheel_sha256": "b2795b9e86b3b04ba7b6d3dc46bd066aad88b0cc0592cb0908f9c758226bca18",
+  "wheel_digest_verified": true,
+  "node20_runtime_warning_observed": false,
+  "remaining_warning": "Download action emitted Node DEP0005 Buffer() deprecation; upstream dependency, not a Node 20 runtime warning.",
+  "pypi_uploaded": false,
+  "publisher_attestation": false
+}
