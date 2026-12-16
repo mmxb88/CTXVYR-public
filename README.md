@@ -87,3 +87,12 @@ Independent products by Maher Daoud-Brikci. Each product has its own availabilit
 - [AEVRIX](https://aevrix-vq0b.onrender.com/) — Typed computational language and execution platform for AI agents; public local MCP distribution, proprietary engine development.
 - [Bastion Agent Defense](https://mmxb88.github.io/Bastion-Agent-Defense/) — Experimental defensive endpoint observation and controls against automated abuse; alpha preview.
 - [AxiomFlux](https://axiomflux-demo.cladgiant2.chatgpt.site/en/) — Experimental swap-quote simulation; no wallet required for the public demo.
+
+
+## Development qualification update — December 16, 2026
+
+**Release boundary:** The installable local stdio preview above remains separate from the unreleased CTXVYR research and service qualification work. **Production deployment is not approved.** The following results are internal laboratory reports, not independently audited product claims or features of the published package.
+
+In the C25 local evaluation, two extractive models answered 24 fictional-log questions per language. Fully correct responses: DistilBERT **7/24 French, 24/24 English**; CamemBERT **10/24 French, 18/24 English**. Each model produced valid JSON for **48/48** responses and recognized **8/8** absence cases across the two languages. French answer completeness remains insufficient; format compliance does not imply factual correctness. No hosted service, production authorization, or real customer payment is established by these tests.
+
+**Next qualification target (C26, planned—not completed):** investigate French extraction failures, test new independent multi-value cases, preserve English and JSON regressions, and close remaining OAuth revocation, network-failure and signed Stripe webhook integration evidence gaps. The C26 target of at least 18/24 fully correct French answers per model is a goal, **not an achieved result**. No production-readiness claim should be inferred.
