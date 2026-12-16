@@ -65,3 +65,12 @@ Utilise cette commande dans un client MCP local compatible stdio. Consulte la [v
 ---
 
 CTXVYR · Créé par **Maher Daoud Brikci** · © 2026 · [MIT](LICENSE)
+
+
+## Point de qualification — 16 décembre 2026
+
+**Périmètre de diffusion :** la préversion locale stdio installable décrite ci-dessus est distincte des travaux de recherche et de qualification du service CTXVYR non publiés. **La mise en production n'est pas autorisée.** Les résultats suivants proviennent de comptes rendus de laboratoire internes : ils ne constituent ni un audit indépendant ni des fonctionnalités garanties du paquet publié.
+
+Lors de l'évaluation locale C25, deux modèles extractifs ont répondu chacun à 24 questions par langue sur des journaux fictifs. Réponses entièrement exactes : DistilBERT **7/24 en français, 24/24 en anglais** ; CamemBERT **10/24 en français, 18/24 en anglais**. Chaque modèle a produit un JSON conforme pour **48/48** réponses et reconnu **8/8** cas d'information absente sur les deux langues. L'exhaustivité en français reste insuffisante ; un JSON valide ne garantit pas une réponse exacte. Ces tests ne prouvent ni l'existence d'un service hébergé qualifié ni un paiement client réel.
+
+**Prochain objectif de qualification (C26, planifié et non exécuté) :** analyser les échecs d'extraction en français, tester de nouveaux cas indépendants à plusieurs valeurs, préserver les régressions anglais/JSON et compléter les preuves sur la révocation OAuth, les pannes réseau et l'intégration des webhooks Stripe signés. Le seuil visé d'au moins 18/24 réponses françaises entièrement exactes par modèle est un **objectif, pas un résultat obtenu**. Aucune admissibilité en production n'en découle.
