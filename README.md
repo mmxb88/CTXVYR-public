@@ -6,6 +6,10 @@
 
 AI assistants can reason over a conversation. **CTXVYR gives them a structured project state to reason from.** It is designed to preserve critical instructions across sessions, reduce redundant context, identify unsupported claims and help agents resume work without silently treating unfinished tasks as completed.
 
+## GitHub pull request handoff pilot
+
+When a colleague resumes a PR after a new commit, CTXVYR Handoff shows the previous revision and the CI evidence available now. This free local MCP preview uses a shared journal on one machine. We are recruiting three teams to measure handoff time and decision accuracy. [Try the team pilot](https://github.com/mmxb88/CTXVYR-MCP-Local/blob/main/handoff/PILOT.md).
+
 ## Why CTXVYR
 
 | Problem | CTXVYR approach |

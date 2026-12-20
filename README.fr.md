@@ -6,6 +6,10 @@
 
 Un assistant IA raisonne à partir d'une conversation. **CTXVYR lui fournit un état de projet structuré sur lequel s'appuyer.** Son objectif : préserver les instructions essentielles entre sessions, réduire le contexte redondant, identifier les affirmations non étayées et reprendre le travail sans considérer les tâches inachevées comme terminées.
 
+## Pilote de reprise des pull requests GitHub
+
+Quand un collègue reprend une PR après un nouveau commit, CTXVYR Handoff affiche la révision précédente et les résultats de CI disponibles sur la révision actuelle. Cette préversion MCP gratuite utilise un journal local partagé sur un même poste. Nous cherchons trois équipes pour mesurer le temps de reprise et la justesse des décisions. [Participer au pilote](https://github.com/mmxb88/CTXVYR-MCP-Local/blob/main/handoff/PILOTE.md).
+
 ## Pourquoi CTXVYR
 
 | Problème | Approche CTXVYR |
