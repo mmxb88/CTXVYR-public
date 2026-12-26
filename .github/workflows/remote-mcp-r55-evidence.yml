@@ -1,0 +1,60 @@
+name: CTXVYR R55 candidate evidence guard
+'on':
+  push:
+    branches: [review/remote-mcp-r55-evidence-inventory]
+    paths:
+      - '.github/workflows/remote-mcp-r55-evidence.yml'
+      - 'docs/remote-mcp-r55-evidence-inventory.md'
+      - 'experimental/remote-mcp-r33/**'
+permissions:
+  contents: read
+jobs:
+  evidence-guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify candidate source and explicit limitations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import ast, hashlib, json, os
+          root = Path("experimental/remote-mcp-r33")
+          names = ["test_r52_browser_introspection.py", "test_r54_staging.py"]
+          report = {"schema": "ctxvyr-r55-evidence-guard-v1", "commit": os.environ["GITHUB_SHA"],
+                    "scope": "static source verification only; NO remote MCP or OAuth provider execution",
+                    "checks": []}
+          for name in names:
+              p = root / name
+              source = p.read_bytes()
+              ast.parse(source, filename=str(p))
+              report["checks"].append({"path": str(p), "sha256": hashlib.sha256(source).hexdigest(),
+                                       "python_syntax": "PASS"})
+          browser = (root / names[0]).read_text()
+          staging = (root / names[1]).read_text()
+          doc = Path("docs/remote-mcp-r55-evidence-inventory.md").read_text()
+          for label, ok in [
+              ("browser_uses_mock_oauth", "httpx.MockTransport" in browser),
+              ("browser_uses_loopback_https", "127.0.0.1" in browser and "ssl_certfile" in browser),
+              ("revocation_test_present", "test_revoked_session_cannot_write" in browser),
+              ("outage_test_present", "test_unavailable_or_malformed_provider_cannot_write" in browser),
+              ("preflight_not_admission", "PREFLIGHT_ONLY" in staging),
+              ("inventory_disclaims_execution", "aucune exécution R55" in doc),
+          ]:
+              report["checks"].append({"check": label, "status": "PASS" if ok else "FAIL"})
+          Path("r55-evidence-guard.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+          print(json.dumps(report, indent=2))
+          if any(x.get("status") == "FAIL" for x in report["checks"]):
+              raise SystemExit(1)
+          PY
+      - name: Evidence digest
+        run: sha256sum r55-evidence-guard.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r55-static-evidence-${{ github.sha }}
+          path: r55-evidence-guard.json
+          retention-days: 7
