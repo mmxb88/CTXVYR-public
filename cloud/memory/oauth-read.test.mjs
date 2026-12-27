@@ -29,7 +29,7 @@ import {relay,receive} from './oauth-read.mjs';
 const issuer='https://identity.example.test',audience=issuer+'/mcp/';
 gateway.MEMORY_OAUTH_ISSUER=issuer;
 const until=Date.now()+60000;
-const window={before:Date.now()-5000,id:'release',resource:audience,after:until};
+const window={before:Date.now()-5000,id:'endurance:'+'c'.repeat(32)+':'+(until-65000)+':'+until,resource:audience,after:until};
 const host={sessionAllowed:async()=>true,eligible:async()=>true};
 const binding={read(req,i){
  assert.equal(req.headers.has('Authorization'),false);
@@ -37,7 +37,7 @@ const binding={read(req,i){
  return receive(req,i,gateway)
 }};
 async function setup(person,tenant){
- const subject='account-'+person,session=crypto.randomUUID();
+ const subject=(person==='first'?'a':'b').repeat(64),session=crypto.randomUUID();
  acl.prepare("INSERT INTO memory_membership VALUES(?,?,'v1',1,?)").run(tenant,person,until);
  acl.prepare("INSERT INTO memory_identity VALUES(?,?,?,?,'v1')").run(issuer,subject,tenant,person);
  const ctx={auth:{scope:['ctxvyr:read'],userId:subject,clientId:'app',audience},props:{account:subject,session,resource:audience,client:'app',windowId:window.id}};
@@ -108,12 +108,28 @@ assert.deepEqual((await Promise.all([decide(a.i,n),decide(a.i,n)])).sort(),[200,
 assert.equal(await send(b.ctx),403);
 assert.equal(await decide(b.i,await open(b.i)),200);
 assert.equal(await decide(a.i,await open(a.i),'deny'),200);
+import {pilotRead} from './pilot-host.mjs';
+async function readPilot(user){
+ const body=JSON.stringify({jsonrpc:'2.0',id:7,method:'tools/call',params:{name:'project_read',arguments:{slot}}});
+ const req=new Request(audience,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer synthetic'},body});
+ let reservations=0;
+ const policy={issuer,sameWindow:id=>id===window.id,ownerEligible:x=>x===user.i.subject,
+  allowed:p=>p.session===user.i.session,reserveRead:(p,raw)=>{
+   reservations++;assert.equal(raw,body);return {state:'ok'}
+  }};
+ const res=await pilotRead(req,user.ctx,{mode:'owner-endurance',id:window.id,end:until},await req.text(),policy,binding);
+ assert.equal(reservations,1);
+ return res.ok?(await res.json()).result.structuredContent.data.project:res.status;
+}
+assert.equal(await readPilot(a),403);
+assert.equal(await readPilot(b),'second');
 assert.equal(await send(a.ctx),403);
 assert.equal(await decide(a.i,await open(a.i)),200);
 assert.deepEqual((await send(a.ctx)).result.tools.map(x=>x.name),['project_list','project_read','project_plan']);
+assert.equal(await readPilot(a),'first');
 for(const user of [a,b]){
  const project=(await send(user.ctx,'read',{slot})).result.structuredContent.data.project;
- assert.equal('account-'+project,user.ctx.auth.userId);
+ assert.equal((project==='first'?'a':'b').repeat(64),user.ctx.auth.userId);
  for(const op of ['update','create','remove'])assert.equal((await send(user.ctx,op,{slot})).error.code,-32602)
 }
 const budget={model:'gpt-6.1-terra',max_tokens:1000,max_usd:1};
@@ -149,3 +165,4 @@ delete gateway.MEMORY_OAUTH_ISSUER;
 assert.equal(await send(b.ctx),404);
 db.close();acl.close();
 console.log('OAuth host contract: two synthetic identities, local Python plan, scoped reads, session loss and in-flight revocation passed');
+

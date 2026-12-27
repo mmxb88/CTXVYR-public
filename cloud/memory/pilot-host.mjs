@@ -3,7 +3,7 @@ const deny=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'
 
 // Inside the verified OAuth apiHandler only. Pass the exact body already read
 // by the host. This route owns the one quota reservation for that body.
-// All policy callbacks must return literal booleans. Never mount as public fetch.
+// Use the native reservation receipt. Other checks require literal booleans. Never mount as public fetch.
 export async function pilotRead(request,ctx,window,body,policy,binding){
  try{
   const {id,end,mode}=window;
@@ -24,10 +24,45 @@ export async function pilotRead(request,ctx,window,body,policy,binding){
   };
   const clean=new Request(request.url,{method:'POST',headers:request.headers,body});
   return await relay(clean,verified,bounds,authority,{async read(req,identity){
-   if(await policy.reserveRead(verified.props,body)!==true)return deny(429);
+   const reservation=await policy.reserveRead(verified.props,body);
+   if(reservation?.state==='invalid')return deny(400);
+   if(reservation?.state==='refused')return deny(401);
+   if(reservation?.state==='quota'){
+    const response=deny(429);
+    if(Number.isSafeInteger(reservation.retryAfter)&&reservation.retryAfter>0)
+     response.headers.set('Retry-After',String(reservation.retryAfter));
+    return response;
+   }
+   if(reservation?.state!=='ok')return deny(503);
    if(Date.now()>=end||await authority.sessionAllowed(verified.props)!==true||
       await authority.eligible(identity.subject)!==true||Date.now()>=end)return deny(403);
    return binding.read(req,identity);
+  }});
+ }catch{return deny(503)}
+}
+
+// Call inside apiHandler for the dedicated memory route before its normal
+// reservation. The host supplies its existing window and owner checks.
+export async function ownerMemoryRead(request,ctx,window,body,env,samePilotWindow,seedFor){
+ try{
+  const account=ctx.auth.userId;
+  if(typeof account!=='string'||!/^[a-f0-9]{64}$/.test(account)||ctx.props.account!==account)return deny(401);
+  const authority=env.AUTH.getByName(account);
+  const policy={
+   issuer:env.PILOT_ISSUER,
+   sameWindow:id=>id===window.id&&samePilotWindow(env,window)===true,
+   ownerEligible:async id=>id===account&&!!(await seedFor(env,id)),
+   allowed:p=>authority.allowed(p),
+   reserveRead:(p,raw)=>authority.reserveRead(p,raw)
+  };
+  const props=structuredClone(ctx.props);
+  return await pilotRead(request,ctx,window,body,policy,{async read(req,identity){
+   const snap=await authority.snapshot(props);
+   if(!snap?.generation||!snap.digest)return deny(401);
+   const response=await env.MEMORY_READ.read(req,identity);
+   const bytes=await response.arrayBuffer();
+   if(await authority.current(props,snap.generation,snap.digest)!==true)return deny(401);
+   return new Response(bytes.byteLength?bytes:null,{status:response.status,headers:response.headers});
   }});
  }catch{return deny(503)}
 }
