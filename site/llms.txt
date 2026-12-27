@@ -1,12 +1,14 @@
 # CTXVYR — Agent Reliability Platform
 
-> Model-independent project memory, agent handoff, completion auditing, watchdog diagnostics, context optimization and evidence verification. Free experimental local MCP preview; advanced modules and hosted MCP remain in private qualification.
+> Model-independent project memory, agent handoff, completion auditing, watchdog diagnostics, context optimization and evidence verification. Free experimental local MCP preview and an anonymous public Cloud context beta. Persistent advanced modules remain in private qualification.
 
 - [English](https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/)
 - [Français](https://ctxvyr-engine.maherdaoudbricki.workers.dev/)
 - [Current qualification and limitations](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-reliability-2026-12-27.md)
+- [Public cloud context beta](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/)
+- MCP endpoint: https://ctxvyr-mcp.maherdaoudbricki.workers.dev/mcp (Streamable HTTP, no sign-in)
 - [Public repository](https://github.com/mmxb88/CTXVYR-public)
 - [Install local preview](https://pypi.org/project/ctxvyr/0.1.0a6.post4/)
 - [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4)
 
-No public hosted service, universal accuracy, production security or cost savings guarantee.
+Public beta: one build_project_context tool, caller-supplied non-sensitive data only, temporary journal. No claim of public directory approval, universal accuracy, production security or cost savings guarantee.
