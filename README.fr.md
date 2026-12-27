@@ -6,6 +6,8 @@
 
 Un assistant IA raisonne à partir d'une conversation. **CTXVYR lui fournit un état de projet structuré sur lequel s'appuyer.** Son objectif : préserver les instructions essentielles entre sessions, réduire le contexte redondant, identifier les affirmations non étayées et reprendre le travail sans considérer les tâches inachevées comme terminées.
 
+[Exécuter le moteur de contexte Python](cloud/native/) · Testé dans Claude avec des données fournies à l’appel. Accès cloud privé et journal temporaire.
+
 ## Six modules en développement
 
 - **Agent Memory** — Mémoire durable des objectifs, contraintes, décisions et preuves.

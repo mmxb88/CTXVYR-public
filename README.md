@@ -6,6 +6,8 @@
 
 AI assistants can reason over a conversation. **CTXVYR gives them a structured project state to reason from.** It is designed to preserve critical instructions across sessions, reduce redundant context, identify unsupported claims and help agents resume work without silently treating unfinished tasks as completed.
 
+[Run the native Python context engine](cloud/native/) · Tested in Claude with caller-supplied project data. Private cloud access, temporary journal.
+
 ## Six modules under development
 
 - **Agent Memory** — Persistent project goals, constraints, decisions and evidence.
