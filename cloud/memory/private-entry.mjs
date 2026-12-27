@@ -15,3 +15,8 @@ import {receive} from './oauth-read.mjs';
 export class OAuthMemoryRead extends WorkerEntrypoint {
  async read(request,identity){return receive(request,identity,this.env)}
 }
+
+import {readConsent} from './read-consent.mjs';
+export class ReadConsent extends WorkerEntrypoint {
+ async renderOrDecide(request,context){return readConsent(request,this.env,context)}
+}

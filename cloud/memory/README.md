@@ -82,3 +82,17 @@ Apply access.sql in AUTH. memory_oauth_read connects a verified issuer, audience
 The bridge checks permissions again after reading the request and after tool execution. A changed membership or revoked session suppresses delivery. This does not cancel work already in progress. Writes are excluded, even when the same principal has an independent write grant.
 
 Run node cloud/memory/oauth-read.test.mjs with Node 24 and Python 3. Local tests include two synthetic accounts, real local Python planning, cross-account revision rejection, denied write tools, release checks, session loss and revocation during execution. Separate synthetic D1 queries checked access flags, wrong session, expiration, revocation and cleanup. Live provider login and host integration are still pending.
+
+## Consentement de lecture / Read consent
+
+Le composant privé ReadConsent associe une identité déjà approuvée à un espace. Il ne crée aucun compte. Le formulaire en français et en anglais nomme le client, le compte, l’organisation et les échéances. Un refus retire le droit de lecture de cette session pour ce client. Les modifications nécessitent une autorisation distincte.
+
+### Integration contract
+
+Apply access.sql to AUTH. Provision memory_identity only after independent verification of issuer, subject, organization, principal and membership generation. Each issuer and subject resolves to a single prelinked workspace. No automatic signup or account discovery. Delete a mapping to revoke its grants and discard pending requests. Never reassign a principal to another person.
+
+Use the named ReadConsent binding behind the trusted interactive host on /memory/read. On both GET and POST verify the live login, current entitlement, client, scope and release window. Derive issuer, subject, audience, session, client, window and until from the validated session. Include a separate browserSession (opaque random server session identifier, at least 32 characters) and language en or fr. Pass these as the second argument of renderOrDecide(request, context). Do not accept that context from browser parameters. The response uses same-origin form submission. Preserve security headers.
+
+The response deadline is at most five minutes. Read access ends within one hour of opening and is bounded by membership and session deadlines. Reopening replaces the pending challenge. Logout must also invalidate pending challenges and revoke grants at the host. The browser form does not issue OAuth tokens or grant write access.
+
+Tests on 2026-12-27 used synthetic accounts in oauth-read.test.mjs through the form, relay, gateway and Python planner. Separate D1 checks exercised approval, replay, denial and cleanup. No production identity was enrolled. The private deployment has no configured host origin or issuer and requires real provider integration before use.

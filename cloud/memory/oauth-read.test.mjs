@@ -39,11 +39,11 @@ const binding={read(req,i){
 async function setup(person,tenant){
  const subject='account-'+person,session=crypto.randomUUID();
  acl.prepare("INSERT INTO memory_membership VALUES(?,?,'v1',1,?)").run(tenant,person,until);
- acl.prepare("INSERT INTO memory_oauth_read VALUES(?,?,?,?,?,?,?,?,?,?,?,?,0)").run(issuer,audience,'app',subject,session,window.id,tenant,person,'v1',crypto.randomUUID(),Date.now(),until);
+ acl.prepare("INSERT INTO memory_identity VALUES(?,?,?,?,'v1')").run(issuer,subject,tenant,person);
  const ctx={auth:{scope:['ctxvyr:read'],userId:subject,clientId:'app',audience},props:{account:subject,session,resource:audience,client:'app',windowId:window.id}};
  const {revision}=await run(env,{tenant,principal:person,memoryEnabled:true,expiresAt:until},'create',{slot:'atlas',data:{project:person,objective:'Ship',constraints:[],notes:[]}});
  assert.ok(revision);
- return {ctx,revision}
+ return {ctx,revision,i:{issuer,audience,subject,session,until,client:'app',window:window.id,browserSession:crypto.randomUUID(),language:person==='first'?'fr':'en'}}
 }
 const a=await setup('first','company1'),b=await setup('second','company2');
 const send=async(ctx,name,args={},authority=host,link=binding)=>{
@@ -52,6 +52,35 @@ const send=async(ctx,name,args={},authority=host,link=binding)=>{
  return res.ok?await res.json():res.status
 };
 const slot='atlas';
+import {readConsent} from './read-consent.mjs';
+const origin='https://app.example.test',url=origin+'/memory/read';
+gateway.CONSENT_HOST_ORIGIN=origin;
+async function open(i){
+ const res=await readConsent(new Request(url,{headers:{'Sec-Fetch-Site':'same-origin','Sec-Fetch-Mode':'navigate'}}),gateway,i);
+ if(!res.ok)return res.status;
+ const html=await res.text();
+ assert.ok(!html.includes(i.browserSession)&&!html.includes(i.session));
+ assert.match(html,i.language==='en'?/Allow read access/:/Autoriser la lecture/);
+ return html.match(/name="nonce" value="([^"]+)"/)[1]
+}
+async function decide(i,nonce,choice='allow',site=origin,extra=''){
+ const res=await readConsent(new Request(url,{method:'POST',headers:{Origin:site,'Sec-Fetch-Site':'same-origin','Content-Type':'application/x-www-form-urlencoded'},body:'nonce='+nonce+'&decision='+choice+extra}),gateway,i);
+ return res.status
+}
+assert.equal(await open({...a.i,subject:'unknown'}),403);
+assert.equal(await send(a.ctx),403);
+const old=await open(a.i),n=await open(a.i);
+assert.equal(await decide(a.i,old),409);
+assert.equal(await decide(b.i,n),409);
+assert.equal(await decide({...a.i,browserSession:crypto.randomUUID()},n),409);
+assert.equal(await decide(a.i,n,'allow','https://wrong.invalid'),403);
+assert.equal(await decide(a.i,n,'allow',origin,'&subject=bob'),400);
+assert.deepEqual((await Promise.all([decide(a.i,n),decide(a.i,n)])).sort(),[200,409]);
+assert.equal(await send(b.ctx),403);
+assert.equal(await decide(b.i,await open(b.i)),200);
+assert.equal(await decide(a.i,await open(a.i),'deny'),200);
+assert.equal(await send(a.ctx),403);
+assert.equal(await decide(a.i,await open(a.i)),200);
 assert.deepEqual((await send(a.ctx)).result.tools.map(x=>x.name),['project_list','project_read','project_plan']);
 for(const user of [a,b]){
  const project=(await send(user.ctx,'read',{slot})).result.structuredContent.data.project;
@@ -80,6 +109,13 @@ gateway.PROJECTS.execute=async(...args)=>{
 assert.equal(await send(a.ctx,'read',{slot}),403);
 assert.equal(await send(a.ctx),403);
 assert.equal((await send(b.ctx)).result.tools.length,3);
+const pending=await open(b.i);
+acl.prepare('DELETE FROM memory_identity WHERE subject=?').run(b.i.subject);
+assert.equal(await decide(b.i,pending),409);
+assert.equal(await send(b.ctx),403);
+const changed=await open(a.i);
+acl.exec("UPDATE memory_membership SET generation='new'");
+assert.equal(await decide(a.i,changed),409);
 delete gateway.MEMORY_OAUTH_ISSUER;
 assert.equal(await send(b.ctx),404);
 db.close();acl.close();
