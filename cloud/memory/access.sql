@@ -13,3 +13,11 @@ CREATE TABLE IF NOT EXISTS memory_access (
  CHECK(expires>issued AND expires-issued<=3600000),
  FOREIGN KEY (tenant,principal) REFERENCES memory_membership(tenant,principal) ON DELETE CASCADE
 ) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS memory_confirmation (
+ grant_digest TEXT NOT NULL REFERENCES memory_access(digest) ON DELETE CASCADE,
+ operation_digest TEXT NOT NULL,
+ approved_at INTEGER NOT NULL,
+ deadline INTEGER NOT NULL,
+ PRIMARY KEY(grant_digest,operation_digest),
+ CHECK(deadline > approved_at AND deadline-approved_at <= 300000)
+) WITHOUT ROWID;

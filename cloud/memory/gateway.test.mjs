@@ -1,3 +1,4 @@
+import {approve} from './confirmation.mjs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
@@ -22,7 +23,7 @@ acl.exec(readFileSync(new URL('access.sql',import.meta.url),'utf8'));
 const resource='https://memory.internal/mcp';
 const gateway={MEMORY_RESOURCE:resource,AUTH:{prepare(sql){
  const st=acl.prepare(sql);
- return {bind:(a,b,c)=>({first:()=>st.get({'?1':a,'?2':b,'?3':c})})}
+ return {bind:(...params)=>({first:()=>st.get(Object.fromEntries(params.map((v,i)=>['?'+(i+1),v])))})}
 }},PROJECTS:{execute:(...args)=>run(env,...args)}};
 const hash=t=>createHash('sha256').update(t).digest('hex');
 function issue(tenant,principal,permissions=[1,1,1],aud=resource,time=Date.now()){
@@ -46,18 +47,36 @@ assert.equal((await send(ro,'tools/list')).result.tools.length,3);
 const slot='atlas',data={"project":"Atlas","objective":"Launch a website","constraints":["No ads"],"notes":["Try blue"]};
 assert.equal((await send(ro,'tools/call',{name:'project_create',arguments:{slot,data}})).error.code,-32602);
 assert.equal((await call(a,'create',{slot,data,principal:'p2'})).error,'invalid');
-const {revision}=await call(a,'create',{slot,data});
+const confirm=(token,op,args,tenant='org1',principal='p1')=>approve(gateway.AUTH,{digest:hash(token),resource,tenant,principal,generation:'v1',client_id:'test'},op,args);
+assert.equal(await confirm(ro,'create',{slot,data}),false);
+assert.equal((await call(a,'create',{slot,data})).error,'confirmation_required');
+assert.ok(await confirm(a,'create',{slot,data}));
+assert.equal((await call(a,'create',{slot,data:{...data,objective:'Different'}})).error,'confirmation_required');
+assert.equal((await call(b,'create',{slot,data})).error,'confirmation_required');
+const pair=await Promise.all([1,2].map(()=>call(a,'create',{slot,data})));
+assert.equal(pair.filter(r=>r.error==='confirmation_required').length,1);
+const {revision}=pair.find(r=>r.revision);
 assert.ok(revision);
 assert.deepEqual((await call(ro,'read',{slot})).data,data);
 for(const t of [b,c]){
  assert.equal((await call(t,'read',{slot})).error,'not_found');
+ assert.ok(await confirm(t,'remove',{slot,revision},t===b?'org2':'org1',t===c?'p2':'p1'));
  assert.equal((await call(t,'remove',{slot,revision})).error,'conflict');
 }
 const budget={model:'claude-sonnet-4-6',max_tokens:84,max_usd:1,reserve_tokens:14};
 assert.equal((await call(ro,'plan',{slot,revision,budget})).result.input_tokens,70);
+assert.ok(await confirm(a,'update',{slot,revision,data}));
+assert.equal((await call(a,'update',{slot,revision:'other',data})).error,'confirmation_required');
+assert.equal((await call(a,'remove',{slot,revision})).error,'confirmation_required');
 const updated=await call(a,'update',{slot,revision,data});
 assert.ok(updated.revision!==revision);
+assert.ok(await confirm(a,'remove',{slot,revision}));
 assert.equal((await call(a,'remove',{slot,revision})).error,'conflict');
+assert.equal((await call(a,'remove',{slot,revision})).error,'confirmation_required');
+assert.ok(await confirm(a,'remove',{slot,revision:updated.revision}));
+acl.exec('UPDATE memory_confirmation SET approved_at=1,deadline=2');
+assert.equal((await call(a,'remove',{slot,revision:updated.revision})).error,'confirmation_required');
+assert.ok(await confirm(a,'remove',{slot,revision:updated.revision}));
 assert.ok((await call(a,'remove',{slot,revision:updated.revision})).removed);
 acl.prepare('UPDATE memory_access SET revoked=1 WHERE digest=?').run(hash(a));
 assert.equal(await send(a,'tools/list'),401);

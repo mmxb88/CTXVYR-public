@@ -39,3 +39,15 @@ The gateway is a private resource server. No OAuth login, consent UI, token issu
 - The future trusted issuer must validate client, identity, membership, entitlement and consent. Issue random opaque credentials with at least 256 bits of entropy, encode as unpadded base64url, and store only the lowercase SHA-256 hex digest. Timestamps are Unix milliseconds. Lifetime is at most one hour. Rotate membership generation on reauthorization to prevent stale access. Keep grants and bearer credentials out of logs.
 - Each request resolves live membership and grant status. Read allows listing, reading and planning. Write allows create and revision-checked replacement. Delete is separate. Revocation blocks subsequent requests. An operation already authorized can finish. Client-side confirmation is still needed for destructive actions.
 - Run `node cloud/memory/gateway.test.mjs` and `node cloud/memory/memory.test.mjs`. Tests use synthetic credentials in ephemeral SQLite, local service bindings and the real Python planner. Synthetic D1 queries separately validated audience, expiry, revocation and cleanup. Deployed service binding configuration was verified. Live end-to-end login with separate accounts remains pending.
+
+## Confirmation des changements · 27 décembre 2026
+
+La passerelle privée exige désormais un accord ponctuel pour créer, modifier ou supprimer un projet. La lecture et la planification conservent leurs permissions distinctes. La table memory_confirmation est ajoutée par access.sql dans AUTH. Aucun outil MCP ni point HTTP ne délivre cet accord. Le parcours de consentement humain et la connexion OAuth restent à raccorder. Les écritures restent donc fermées aux utilisateurs.
+
+### Internal integration
+
+Only the independently authenticated host may call approve after showing the exact proposed operation and receiving a fresh human decision. Derive digest, tenant, principal, resource, generation and client_id from the trusted session and grant. Never populate this identity from agent data. Approval stores a fingerprint rather than project text. It expires within five minutes or earlier at the membership or grant deadline. Repeated approval of the same operation replaces its deadline without stacking permissions.
+
+The gateway consumes a matching approval with one conditional DELETE RETURNING that checks current grant and membership. A mismatched operation leaves the approved operation untouched. Consumption occurs before dispatch. A conflict, disconnect or storage failure can spend the approval. Read back the current revision and obtain new consent before any retry. Authorization and the eventual project write occur in separate databases. Revocation after authorization does not guarantee cancellation of in-flight work.
+
+Test with Node 24 and Python 3 using gateway.test.mjs, gateway-delayed-body.test.mjs and memory.test.mjs. Tests use ephemeral synthetic approvals. D1 SQL checks separately verified mismatch, single consumption, expiration and revocation. The private Worker has no public route for human approval.

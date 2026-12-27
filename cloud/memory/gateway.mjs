@@ -1,3 +1,4 @@
+import {fingerprint,consume} from './confirmation.mjs';
 // Private resource server. No token issuance or user-supplied identity.
 const lookup=`SELECT a.tenant,a.principal,a.generation,a.client_id,a.can_read,a.can_write,a.can_delete,
  min(a.expires,m.valid_until) AS expiresAt
@@ -75,6 +76,13 @@ export async function handle(req,env){
   if(m.method!=='tools/call')return rpc({error:{code:-32601,message:'Method not found'}});
   const operation=visible.find(([op])=>m.params?.name==='project_'+op);
   if(!operation)return rpc({error:{code:-32602,message:'Tool unavailable'}});
+  if(operation[1]!=='read'){
+   const fp=await fingerprint(operation[0],m.params.arguments,{...auth,resource});
+   const reject=error=>ok({isError:true,structuredContent:{error},content:[{type:'text',text:JSON.stringify({error})}]});
+   if(!fp)return reject('invalid');
+   if(!await consume(env.AUTH,{...auth,digest,resource},operation[0],fp))return reject('confirmation_required');
+   if(auth.expiresAt<=Date.now())return denied();
+  }
   const session={tenant:auth.tenant,principal:auth.principal,expiresAt:auth.expiresAt,memoryEnabled:true};
   const result=await env.PROJECTS.execute(session,operation[0],m.params.arguments??{});
   return ok({isError:!!result.error,structuredContent:result,content:[{type:'text',text:JSON.stringify(result)}]})

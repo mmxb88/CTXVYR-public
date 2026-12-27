@@ -1,3 +1,4 @@
+import {approve} from './confirmation.mjs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
@@ -30,6 +31,7 @@ for(const [label,change,expected,expectedCalls] of scenarios){
  let firstLookup,bodyController,lookups=0,calls=0;
  const ready=new Promise(resolve=>firstLookup=resolve);
  const env={MEMORY_RESOURCE:resource,AUTH:{prepare(sql){const st=acl.prepare(sql);return {bind(...args){return {first(){const row=st.get(Object.fromEntries(args.map((v,i)=>['?'+(i+1),v])));if(++lookups===1)firstLookup();return row}}}}}},PROJECTS:{execute(...args){calls++;return run(memory,...args)}}};
+ assert.ok(await approve(adapter(acl),{digest,resource,tenant:'org',principal:'user',generation:'v1',client_id:'client'},'create',{slot:'case',data}));
  const stream=new ReadableStream({start(c){bodyController=c}});
  const request=new Request(resource,{method:'POST',duplex:'half',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:stream});
  const pending=handle(request,env);
