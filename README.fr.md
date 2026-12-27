@@ -4,6 +4,8 @@
 
 # CTXVYR — Plateforme de fiabilité des agents IA
 
+**[MCP v2 en bêta publique](docs/mcp-v2.md)** — Le serveur applique les limites estimées en tokens et en USD au texte à copier. [Tester le moteur sur Cloudflare](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2).
+
 **[Planifier un budget dans Studio](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/?v=4)** — Fixez une limite de tokens et un montant en USD par demande. Studio estime le texte à copier, instruction comprise, et retire des notes facultatives si nécessaire. Le tarif de référence et le volume mensuel servent à simuler le coût des entrées API. Le décompte local est approximatif et commun aux modèles. Les réponses, outils, abonnements et historiques sont exclus. Le serveur MCP conserve son paramètre `budget_bytes`.
 
 Un assistant IA raisonne à partir d'une conversation. **CTXVYR lui fournit un état de projet structuré sur lequel s'appuyer.** Son objectif : préserver les instructions essentielles entre sessions, réduire le contexte redondant, identifier les affirmations non étayées et reprendre le travail sans considérer les tâches inachevées comme terminées.
