@@ -28,3 +28,14 @@ Create and update return a new opaque revision. Concurrent writes compare the pr
 Bind MEMORY to a dedicated D1 database after applying schema.sql, PLANNER to the CTXVYR public Worker, and use worker.mjs as the entry module. Keep deployments private. Run `node cloud/memory/memory.test.mjs` with Node 24 and Python 3. The integration test uses SQLite in memory, the actual public Worker code and the Python core with local binding substitutes.
 
 On 2026-12-27 synthetic D1 queries tested tenant and principal filters, revision conflicts and deletion. The synthetic table returned to zero rows. The deployed RPC chain still needs a trusted authenticated gateway and end-to-end multi-account verification. No production customer data should be stored during qualification.
+
+## Private gateway qualification · 2026-12-27
+
+La passerelle privée contrôle les droits par compte et par organisation à chaque requête. Les six outils project_list, project_read, project_plan, project_create, project_update et project_remove restent absents du MCP public. Aucun compte réel n’a été activé. La connexion OAuth du pilote propriétaire est inchangée.
+
+The gateway is a private resource server. No OAuth login, consent UI, token issuer or refresh flow is provided here. Its internal audience is not an installation URL. Do not forward third-party OAuth tokens. Never issue grants by editing user-supplied MCP arguments.
+
+- Keep workers.dev, preview URLs and public routes disabled. Bind PROJECTS to the ProjectMemory named entrypoint. Use a separate D1 AUTH database provisioned with access.sql. MEMORY_RESOURCE must match the internal request URL and grant audience exactly.
+- The future trusted issuer must validate client, identity, membership, entitlement and consent. Issue random opaque credentials with at least 256 bits of entropy, encode as unpadded base64url, and store only the lowercase SHA-256 hex digest. Timestamps are Unix milliseconds. Lifetime is at most one hour. Rotate membership generation on reauthorization to prevent stale access. Keep grants and bearer credentials out of logs.
+- Each request resolves live membership and grant status. Read allows listing, reading and planning. Write allows create and revision-checked replacement. Delete is separate. Revocation blocks subsequent requests. An operation already authorized can finish. Client-side confirmation is still needed for destructive actions.
+- Run `node cloud/memory/gateway.test.mjs` and `node cloud/memory/memory.test.mjs`. Tests use synthetic credentials in ephemeral SQLite, local service bindings and the real Python planner. Synthetic D1 queries separately validated audience, expiry, revocation and cleanup. Deployed service binding configuration was verified. Live end-to-end login with separate accounts remains pending.
