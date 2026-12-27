@@ -6,7 +6,16 @@
 
 Un assistant IA raisonne à partir d'une conversation. **CTXVYR lui fournit un état de projet structuré sur lequel s'appuyer.** Son objectif : préserver les instructions essentielles entre sessions, réduire le contexte redondant, identifier les affirmations non étayées et reprendre le travail sans considérer les tâches inachevées comme terminées.
 
-[Exécuter le moteur de contexte Python](cloud/native/) · Testé dans Claude avec des données fournies à l’appel. Accès cloud privé et journal temporaire.
+
+## Essayer CTXVYR sans compte
+
+[Tester le moteur public](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/) · [Confidentialité](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/privacy) · [Code Python](cloud/native/)
+
+Dans un client MCP compatible, ajoutez **CTXVYR** comme serveur HTTP distant sans authentification. Utilisez uniquement des données non sensibles.
+
+`https://ctxvyr-mcp.maherdaoudbricki.workers.dev/mcp`
+
+Demandez à `build_project_context` de conserver l’objectif et les contraintes d’un projet dans un budget en octets. Les notes sont facultatives. Le journal est temporaire. Cette bêta publique ne donne aucun accès aux données du propriétaire. L’ajout manuel est distinct de la publication en annuaire.
 
 ## Six modules en développement
 

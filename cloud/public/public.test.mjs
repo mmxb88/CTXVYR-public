@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import app from './public.mjs';
+const limit=async()=>({success:true});
+const env={RATE:{limit},COMPUTE_LIMIT:{limit},NATIVE_CONTEXT:{getByName:n=>{assert.equal(n,'public-v1');return {fetch:async()=>Response.json({context_bytes:1229})}}}};
+const send=(m,h={})=>app.fetch(new Request('https://example.org/mcp',{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify({jsonrpc:'2.0',id:1,...m})}),env);
+const rpc=async m=>(await send(m)).json();
+assert.equal((await rpc({method:'tools/list'})).result.tools.length,1);
+assert.equal((await rpc({method:'initialize'})).result.serverInfo.name,'CTXVYR');
+assert.equal((await send({method:'notifications/initialized',id:undefined})).status,202);
+assert.equal((await send({method:'ping'},{Origin:'https://other.invalid'})).status,403);
+assert.equal((await send({method:'ping',extra:'x'.repeat(24576)})).status,413);
+assert.equal((await rpc({method:'tools/call',params:{name:'verify_manifest_claims'}})).error.code,-32602);
+assert.equal((await rpc({method:'tools/call',params:{name:'build_project_context',arguments:{}}})).result.isError,false);
+env.RATE.limit=async()=>({success:false});
+assert.equal((await send({method:'tools/list'})).status,429);
+console.log('8 checks passed');

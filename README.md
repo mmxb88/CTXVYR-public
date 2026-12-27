@@ -6,7 +6,16 @@
 
 AI assistants can reason over a conversation. **CTXVYR gives them a structured project state to reason from.** It is designed to preserve critical instructions across sessions, reduce redundant context, identify unsupported claims and help agents resume work without silently treating unfinished tasks as completed.
 
-[Run the native Python context engine](cloud/native/) · Tested in Claude with caller-supplied project data. Private cloud access, temporary journal.
+
+## Try CTXVYR without an account
+
+[Run the public example](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/) · [Privacy](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/privacy) · [Python source](cloud/native/)
+
+Add **CTXVYR** as a remote HTTP MCP server without authentication in a compatible client. Send non-sensitive data only.
+
+`https://ctxvyr-mcp.maherdaoudbricki.workers.dev/mcp`
+
+Use `build_project_context` to fit project objectives, constraints and optional notes within a byte budget. The journal is temporary. This public beta has no access to owner records. Manual installation does not imply a directory listing.
 
 ## Six modules under development
 
