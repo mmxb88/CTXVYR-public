@@ -64,3 +64,21 @@ Private staging only. The Cloudflare main module is private-entry.mjs. The defau
 4. A new challenge replaces the previous one. The browser sends only a nonce and a decision. The D1 trigger creates an approval only on a valid initial allow. A denied or stale decision cannot be replayed. Approval expires within five minutes of opening or sooner at session, grant or membership expiry. Revoke the linked grant on logout. Never retry a mutation blindly.
 
 Run node cloud/memory/review.test.mjs with Node 24 and Python 3. The test uses synthetic sessions, HTML responses and SQLite. The D1 test exercised issuance, approval, replay, reopening, rejection and cleanup. An authenticated browser session and real provider account flow still need qualification.
+
+## OAuth read bridge · 2026-12-27
+
+Le composant privé OAuthMemoryRead traite uniquement project_list, project_read et project_plan. La liaison avec le fournisseur réel reste désactivée. Les deux identités de test sont fictives. La présence du droit de lecture du pilote ne suffit pas pour accéder aux projets. Un accord de lecture distinct doit être enregistré pour cette session et cette organisation.
+
+### Trust boundary
+
+The relay in oauth-read.mjs is an adapter for an already authenticated provider apiHandler. It does not authenticate browser requests, mint access tokens or register clients. Only the verified host may provide ctx.auth, ctx.props, the trusted release window, sessionAllowed and eligible callbacks and the private service binding. Never reconstruct these fields from tool arguments. Preserve all existing provider policy checks, including the pilot owner restriction. Only call the relay on the dedicated memory request path after selecting the correct resource. Do not consume the same request stream twice.
+
+The host must enforce the external API audience, client consent, release limits, entitlement, logout and session revocation. The relay forwards the body and selected MCP headers. No upstream authorization header or cookie is forwarded. The separate private entrypoint requires an exact HTTPS issuer configured as MEMORY_OAUTH_ISSUER and its /mcp/ audience. Without that setting the entrypoint returns 404. The default bearer gateway remains separate.
+
+### Consent and access
+
+Apply access.sql in AUTH. memory_oauth_read connects a verified issuer, audience, client, subject, session and release window to one membership generation. A trusted interactive host must obtain independent memory read consent before enrollment. Use a new unique consent ID and a deadline within one hour, bounded by session validity. Revoke the row on logout or withdrawal. There is no anonymous enrollment route. The operation confirmation screen for changes does not grant read consent.
+
+The bridge checks permissions again after reading the request and after tool execution. A changed membership or revoked session suppresses delivery. This does not cancel work already in progress. Writes are excluded, even when the same principal has an independent write grant.
+
+Run node cloud/memory/oauth-read.test.mjs with Node 24 and Python 3. Local tests include two synthetic accounts, real local Python planning, cross-account revision rejection, denied write tools, release checks, session loss and revocation during execution. Separate synthetic D1 queries checked access flags, wrong session, expiration, revocation and cleanup. Live provider login and host integration are still pending.

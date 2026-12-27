@@ -10,3 +10,8 @@ export class ConsentReview extends WorkerEntrypoint {
   return review(request,this.env.AUTH,origin,context)
  }
 }
+
+import {receive} from './oauth-read.mjs';
+export class OAuthMemoryRead extends WorkerEntrypoint {
+ async read(request,identity){return receive(request,identity,this.env)}
+}

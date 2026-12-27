@@ -49,6 +49,19 @@ export async function handle(req,env){
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(bearer[1]));
   const digest=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
   const resolveGrant=()=>env.AUTH.prepare(lookup).bind(digest,resource,Date.now()).first();
+  return await dispatch(req,env,resolveGrant,digest,resource,denied)
+ }catch{return reply(null,503)}
+}
+export async function serveRead(req,env,resolve){
+ if(req.url!==env.MEMORY_RESOURCE||req.method!=='POST'||req.headers.has('Origin'))return reply(null,403);
+ const readOnly=async()=>{
+  const row=await resolve();
+  return row&&row.can_read===1?{...row,can_write:0,can_delete:0}:null
+ };
+ return dispatch(req,env,readOnly,null,env.MEMORY_RESOURCE,()=>reply(null,403))
+}
+async function dispatch(req,env,resolveGrant,digest,resource,denied){
+ try{
   const initial=await resolveGrant();
   if(!initial||initial.expiresAt<=Date.now())return denied();
   if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||''))return reply(null,415);
@@ -61,8 +74,9 @@ export async function handle(req,env){
   // A slow request body is not an authorized operation. Check live policy again
   // after parsing and before dispatch, rejecting any changed grant snapshot.
   const auth=await resolveGrant();
-  if(!auth||auth.expiresAt<=Date.now()||
-   ['tenant','principal','generation','client_id','can_read','can_write','can_delete','expiresAt'].some(k=>auth[k]!==initial[k]))return denied();
+  const changed=auth=>!auth||auth.expiresAt<=Date.now()||
+   ['consent_id','tenant','principal','generation','client_id','can_read','can_write','can_delete','expiresAt'].some(k=>auth[k]!==initial[k]);
+  if(changed(auth))return denied();
   if(!('id' in m))return reply(null,202);
   if(!Number.isSafeInteger(m.id)&&typeof m.id!=='string')return reply(null,400);
   const rpc=payload=>reply({jsonrpc:'2.0',id:m.id,...payload});
@@ -85,6 +99,7 @@ export async function handle(req,env){
   }
   const session={tenant:auth.tenant,principal:auth.principal,expiresAt:auth.expiresAt,memoryEnabled:true};
   const result=await env.PROJECTS.execute(session,operation[0],m.params.arguments??{});
+  if(!digest&&changed(await resolveGrant()))return denied();
   return ok({isError:!!result.error,structuredContent:result,content:[{type:'text',text:JSON.stringify(result)}]})
  }catch{return reply(null,503)}
 }

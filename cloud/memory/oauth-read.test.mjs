@@ -1,0 +1,86 @@
+
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {run} from './memory.mjs';
+import planner from '../public/public.mjs';
+const db=new DatabaseSync(':memory:');
+db.exec(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
+const limit=async()=>({success:true});
+const bindings={RATE:{limit},COMPUTE_LIMIT:{limit},NATIVE_CONTEXT:{getByName:()=>({fetch:async(_,req)=>new Response(execFileSync('python3',['-c','import sys,json; from core import compute;print(json.dumps(compute(json.load(sys.stdin))))'],{cwd:new URL('../native/',import.meta.url),input:req.body}))})}};
+const env={MEMORY:{prepare(sql){
+ const st=db.prepare(sql);
+ return {bind(...args){
+  const p=Object.fromEntries(args.map((x,i)=>['?'+(i+1),x]));
+  return {first:()=>st.get(p),all:()=>({results:st.all(p)})}
+ }}
+}},PLANNER:{fetch:(url,init)=>planner.fetch(new Request(url,init),bindings)}};
+
+
+const acl=new DatabaseSync(':memory:');
+acl.exec(readFileSync(new URL('access.sql',import.meta.url),'utf8'));
+const resource='https://memory.internal/mcp';
+const gateway={MEMORY_RESOURCE:resource,AUTH:{prepare(sql){
+ const st=acl.prepare(sql);
+ return {bind:(...params)=>({first:()=>st.get(Object.fromEntries(params.map((v,i)=>['?'+(i+1),v])))})}
+}},PROJECTS:{execute:(...args)=>run(env,...args)}};
+import {relay,receive} from './oauth-read.mjs';
+const issuer='https://identity.example.test',audience=issuer+'/mcp/';
+gateway.MEMORY_OAUTH_ISSUER=issuer;
+const until=Date.now()+60000;
+const window={before:Date.now()-5000,id:'release',resource:audience,after:until};
+const host={sessionAllowed:async()=>true,eligible:async()=>true};
+const binding={read(req,i){
+ assert.equal(req.headers.has('Authorization'),false);
+ assert.equal(req.headers.has('Cookie'),false);
+ return receive(req,i,gateway)
+}};
+async function setup(person,tenant){
+ const subject='account-'+person,session=crypto.randomUUID();
+ acl.prepare("INSERT INTO memory_membership VALUES(?,?,'v1',1,?)").run(tenant,person,until);
+ acl.prepare("INSERT INTO memory_oauth_read VALUES(?,?,?,?,?,?,?,?,?,?,?,?,0)").run(issuer,audience,'app',subject,session,window.id,tenant,person,'v1',crypto.randomUUID(),Date.now(),until);
+ const ctx={auth:{scope:['ctxvyr:read'],userId:subject,clientId:'app',audience},props:{account:subject,session,resource:audience,client:'app',windowId:window.id}};
+ const {revision}=await run(env,{tenant,principal:person,memoryEnabled:true,expiresAt:until},'create',{slot:'atlas',data:{project:person,objective:'Ship',constraints:[],notes:[]}});
+ assert.ok(revision);
+ return {ctx,revision}
+}
+const a=await setup('first','company1'),b=await setup('second','company2');
+const send=async(ctx,name,args={},authority=host,link=binding)=>{
+ const req=new Request(audience,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer synthetic',Cookie:'test=fixture'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:name?'tools/call':'tools/list',params:name?{name:'project_'+name,arguments:args}:{}})});
+ const res=await relay(req,ctx,window,authority,link);
+ return res.ok?await res.json():res.status
+};
+const slot='atlas';
+assert.deepEqual((await send(a.ctx)).result.tools.map(x=>x.name),['project_list','project_read','project_plan']);
+for(const user of [a,b]){
+ const project=(await send(user.ctx,'read',{slot})).result.structuredContent.data.project;
+ assert.equal('account-'+project,user.ctx.auth.userId);
+ for(const op of ['update','create','remove'])assert.equal((await send(user.ctx,op,{slot})).error.code,-32602)
+}
+const budget={model:'gpt-6.1-terra',max_tokens:1000,max_usd:1};
+assert.ok((await send(a.ctx,'plan',{slot,revision:a.revision,budget})).result.structuredContent.result.prompt.includes('first'));
+assert.equal((await send(b.ctx,'plan',{slot,revision:a.revision,budget})).result.structuredContent.error,'conflict');
+for(const props of [{session:'different'},{client:'fake'},{resource:issuer},{account:'other'},{windowId:'other'}]){
+ assert.ok([401,403].includes(await send({...a.ctx,props:{...a.ctx.props,...props}})))
+}
+window.before=Date.now()+30000;
+assert.equal(await send(a.ctx),401);
+window.before=Date.now()-5000;
+assert.equal(await send({...a.ctx,auth:{...a.ctx.auth,scope:[]}}),401);
+assert.equal(await send(a.ctx,'read',{slot},{...host,eligible:async()=>false}),403);
+let checks=0;
+assert.equal(await send(a.ctx,'read',{slot},{...host,sessionAllowed:async()=>++checks===1}),403);
+const execute=gateway.PROJECTS.execute;
+gateway.PROJECTS.execute=async(...args)=>{
+ const result=await execute(...args);
+ acl.prepare("UPDATE memory_oauth_read SET revoked=1 WHERE principal='first'").run();
+ return result
+};
+assert.equal(await send(a.ctx,'read',{slot}),403);
+assert.equal(await send(a.ctx),403);
+assert.equal((await send(b.ctx)).result.tools.length,3);
+delete gateway.MEMORY_OAUTH_ISSUER;
+assert.equal(await send(b.ctx),404);
+db.close();acl.close();
+console.log('OAuth host contract: two synthetic identities, local Python plan, scoped reads, session loss and in-flight revocation passed');

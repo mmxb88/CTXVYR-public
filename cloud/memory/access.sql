@@ -46,3 +46,14 @@ BEGIN
  INSERT INTO memory_confirmation(grant_digest,operation_digest,approved_at,deadline)
  VALUES(NEW.grant_digest,NEW.operation_digest,NEW.decided_at,NEW.deadline);
 END;
+
+CREATE TABLE IF NOT EXISTS memory_oauth_read (
+ issuer TEXT NOT NULL, audience TEXT NOT NULL, client_id TEXT NOT NULL,
+ subject TEXT NOT NULL, session_id TEXT NOT NULL, window_id TEXT NOT NULL,
+ tenant TEXT NOT NULL, principal TEXT NOT NULL, generation TEXT NOT NULL,
+ consent_id TEXT NOT NULL UNIQUE, granted INTEGER NOT NULL, expires INTEGER NOT NULL,
+ revoked INTEGER NOT NULL DEFAULT 0 CHECK(revoked IN (0,1)),
+ PRIMARY KEY(issuer,audience,client_id,subject,session_id,window_id),
+ FOREIGN KEY(tenant,principal) REFERENCES memory_membership(tenant,principal) ON DELETE CASCADE,
+ CHECK(expires>granted AND expires-granted<=3600000)
+) WITHOUT ROWID;
