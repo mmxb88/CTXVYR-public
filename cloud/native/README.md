@@ -12,4 +12,6 @@ La passerelle authentifiée appelle le Durable Object privé. Le module context-
 
 ## 2026-12-27
 
-Claude + Python • 1,229 / 1,300 bytes • 5 entries • 0 omitted • checkpoint `4fb417f2b6fca3da799cd63ecf06cdc6434fe3bb460677313052a8559b58b543`. ChatGPT and Gemini native calls remain unverified.
+ChatGPT Web + Claude + Python • 1,229 / 1,300 bytes • 5 entries • 0 omitted • checkpoint `4fb417f2b6fca3da799cd63ecf06cdc6434fe3bb460677313052a8559b58b543`. ChatGPT Web and Claude both called build_project_context through the private Cloudflare gateway with the CASE input from test_core.py. Both matched the local checkpoint. Gemini remains unverified.
+
+Dans ChatGPT web et Claude, la mention @CTXVYR a permis d’appeler build_project_context avec les paramètres CASE du test Python. Les cinq entrées et l’empreinte concordent avec le calcul local. Cet essai ne valide ni Gemini ni la mémoire entre sessions.
