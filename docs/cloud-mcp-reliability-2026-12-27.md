@@ -1,0 +1,15 @@
+# CTXVYR Cloud MCP — reliability update / fiabilité (2026-12-27)
+
+## English
+- The independent public beta remains stateless and requires no account. Its v2 budget controls use estimated tokens and input cost; this is not a payment cap.
+- A separate owner-only cloud qualification instance reached its fixed daily request allowance. The counter included both protocol initialization/discovery and substantive tool requests. The correction separates these categories, preserves historical usage, and retains bounded daily and short-window abuse controls with retry guidance.
+- After code-only deployment, the installed ChatGPT connector successfully verified two synthetic manifest claims with evidence, and built a four-entry context within a 1,300-byte budget (1,110 bytes). Six targeted local checks covered existing quota debt, technical/business separation, malformed requests, expiry, re-login, revocation, and gateway dispatch. The deployed configuration and existing data were preserved. These are owner-only qualification results, not customer availability or measured savings.
+- Codex v2 private memory remains separately closed. A private integration candidate linked three read-only operations to the existing admitted product identity and commercial entitlement using two synthetic organizations. Production multi-user OAuth, commercial usage and billing qualification, write/deletion authorization and native Claude/Gemini client validation remain open.
+
+## Français
+- La bêta publique indépendante reste temporaire et sans compte. Les estimations de jetons et de coût d’entrée v2 ne constituent pas un plafond de facturation.
+- Une instance cloud de qualification réservée au propriétaire avait atteint son quota journalier, qui comptait les requêtes d’initialisation et de découverte avec les appels métier. Le correctif sépare ces catégories, conserve l’historique et maintient des limites journalières et de courte durée avec indication de délai.
+- Après un déploiement limité au code, le connecteur ChatGPT installé a vérifié deux affirmations fictives avec preuve et construit un contexte de quatre entrées de 1 110 octets sur un budget de 1 300. Six tests locaux ciblés couvrent le quota historique, la séparation des appels, les requêtes invalides, l’expiration, la reconnexion, la révocation et le transit de la passerelle. Configuration et données inchangées. Ces résultats de qualification propriétaire ne démontrent ni disponibilité commerciale ni économies clients.
+- La mémoire privée v2 de Codex demeure fermée. Un candidat privé a relié trois opérations en lecture à l’identité et aux droits commerciaux existants, avec deux organisations fictives. Restent à qualifier : OAuth multi-utilisateurs en conditions réelles, consommation et facturation, autorisation d’écriture/suppression et clients Claude/Gemini.
+
+No private source bundle, credentials, account identifiers or customer records are published here. / Aucun moteur privé, identifiant, secret ni donnée client n’est publié ici.

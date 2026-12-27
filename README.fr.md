@@ -38,6 +38,8 @@ Les modules avancés sont distincts des quatre outils de la préversion locale. 
 
 [Methods and limitations / Méthode et limites](docs/agent-reliability-2026-12-27.md)
 
+[Fiabilité MCP Cloud — correction vérifiée, mémoire privée et limites](docs/cloud-mcp-reliability-2026-12-27.md)
+
 
 ## Pilote de reprise des pull requests GitHub
 

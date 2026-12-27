@@ -38,6 +38,8 @@ The advanced modules are distinct from the four-tool local release. Closed quali
 
 [Methods and limitations / Méthode et limites](docs/agent-reliability-2026-12-27.md)
 
+[Cloud MCP reliability update — verified owner-only recovery, private memory and limits](docs/cloud-mcp-reliability-2026-12-27.md)
+
 
 ## GitHub pull request handoff pilot
 
