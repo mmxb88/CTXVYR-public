@@ -19,7 +19,7 @@ export async function fingerprint(op,args,identity){
  return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
 }
 
-const live=` FROM memory_access a JOIN memory_membership m
+export const live=` FROM memory_access a JOIN memory_membership m
  ON a.tenant=m.tenant AND a.principal=m.principal AND a.generation=m.generation
  WHERE a.digest=?1 AND a.audience=?2 AND a.tenant=?3 AND a.principal=?4
  AND a.generation=?5 AND a.client_id=?6 AND a.issued<=?7 AND a.expires>?7

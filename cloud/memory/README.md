@@ -51,3 +51,16 @@ Only the independently authenticated host may call approve after showing the exa
 The gateway consumes a matching approval with one conditional DELETE RETURNING that checks current grant and membership. A mismatched operation leaves the approved operation untouched. Consumption occurs before dispatch. A conflict, disconnect or storage failure can spend the approval. Read back the current revision and obtain new consent before any retry. Authorization and the eventual project write occur in separate databases. Revocation after authorization does not guarantee cancellation of in-flight work.
 
 Test with Node 24 and Python 3 using gateway.test.mjs, gateway-delayed-body.test.mjs and memory.test.mjs. Tests use ephemeral synthetic approvals. D1 SQL checks separately verified mismatch, single consumption, expiration and revocation. The private Worker has no public route for human approval.
+
+## Écran de consentement privé / Private consent screen
+
+Le formulaire bilingue affiche le compte, le client, l’organisation, l’emplacement et, selon le cas, la révision et le contenu proposé. Seule une décision explicite crée un accord. La modification reste une opération distincte. Un nouveau formulaire pour la même opération invalide le précédent et son accord éventuel. Le rechargement est donc à éviter après confirmation.
+
+Private staging only. The Cloudflare main module is private-entry.mjs. The default export remains the MCP gateway. Only a trusted interactive host should bind the ConsentReview named entrypoint. It returns 404 while CONSENT_HOST_ORIGIN is unset. No public login, authorization server or account enrollment is included.
+
+1. Apply access.sql to AUTH. Keep the memory database separate. Configure an exact HTTPS origin only after authenticating the host. Do not expose the entrypoint to agents.
+2. For both GET and POST on /memory/confirm the host must independently verify the current human session, membership, entitlements and client grant. Retrieve the immutable operation from trusted server state. Never accept identity, session, origin or operation data from form fields.
+3. Call renderOrDecide(request, context) through the private binding with the original browser request. Context contains identity (digest, resource, tenant, principal, generation, client_id), session (server-side random session identifier), expiresAt (epoch milliseconds), op, args and language (fr or en). Same-origin navigation and form submission are required. Preserve the response security headers.
+4. A new challenge replaces the previous one. The browser sends only a nonce and a decision. The D1 trigger creates an approval only on a valid initial allow. A denied or stale decision cannot be replayed. Approval expires within five minutes of opening or sooner at session, grant or membership expiry. Revoke the linked grant on logout. Never retry a mutation blindly.
+
+Run node cloud/memory/review.test.mjs with Node 24 and Python 3. The test uses synthetic sessions, HTML responses and SQLite. The D1 test exercised issuance, approval, replay, reopening, rejection and cleanup. An authenticated browser session and real provider account flow still need qualification.

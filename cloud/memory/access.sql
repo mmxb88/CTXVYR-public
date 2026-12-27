@@ -21,3 +21,28 @@ CREATE TABLE IF NOT EXISTS memory_confirmation (
  PRIMARY KEY(grant_digest,operation_digest),
  CHECK(deadline > approved_at AND deadline-approved_at <= 300000)
 ) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS memory_review (
+ grant_digest TEXT NOT NULL REFERENCES memory_access(digest) ON DELETE CASCADE,
+ operation_digest TEXT NOT NULL,
+ challenge TEXT NOT NULL,
+ started INTEGER NOT NULL,
+ deadline INTEGER NOT NULL,
+ decision INTEGER CHECK(decision IN (0,1)),
+ decided_at INTEGER,
+ PRIMARY KEY(grant_digest,operation_digest),
+ CHECK(deadline>started AND deadline-started<=300000)
+) WITHOUT ROWID;
+CREATE TRIGGER IF NOT EXISTS memory_review_reset_insert AFTER INSERT ON memory_review
+BEGIN
+ DELETE FROM memory_confirmation WHERE grant_digest=NEW.grant_digest AND operation_digest=NEW.operation_digest;
+END;
+CREATE TRIGGER IF NOT EXISTS memory_review_reset_update AFTER UPDATE OF challenge ON memory_review
+BEGIN
+ DELETE FROM memory_confirmation WHERE grant_digest=NEW.grant_digest AND operation_digest=NEW.operation_digest;
+END;
+CREATE TRIGGER IF NOT EXISTS memory_review_decide AFTER UPDATE OF decision ON memory_review
+WHEN OLD.decision IS NULL AND NEW.decision=1 AND NEW.decided_at>=NEW.started AND NEW.decided_at<NEW.deadline
+BEGIN
+ INSERT INTO memory_confirmation(grant_digest,operation_digest,approved_at,deadline)
+ VALUES(NEW.grant_digest,NEW.operation_digest,NEW.decided_at,NEW.deadline);
+END;
