@@ -1,0 +1,290 @@
+{
+  "compare_project_claims": {
+    "project": "Atlas",
+    "checkpoint": "595c5acf904a9903e34f285432185c32152e4ba31908744aae602fd0e4f4a9ba",
+    "action_authorized": false,
+    "evidence_verified": false,
+    "snapshot_only": true,
+    "claims": {
+      "schema": "aco-contradictions-v1",
+      "project": "Atlas",
+      "checkpoint": "595c5acf904a9903e34f285432185c32152e4ba31908744aae602fd0e4f4a9ba",
+      "cursor": 2,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "disagreements": [
+        {
+          "scope": "release",
+          "subject": "Atlas",
+          "predicate": "color",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "blue",
+              "claims": [
+                {
+                  "id": "claim:1",
+                  "key": "claim:1",
+                  "kind": "hypothesis",
+                  "source": "doc1",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "red",
+              "claims": [
+                {
+                  "id": "claim:0",
+                  "key": "claim:0",
+                  "kind": "hypothesis",
+                  "source": "doc0",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        }
+      ],
+      "excluded": []
+    }
+  },
+  "review_project_tasks": {
+    "project": "Atlas",
+    "checkpoint": "3e26696aa1385b7003c1dfc7ba760494ba74f8665c91d205ea453f0060e2a880",
+    "action_authorized": false,
+    "evidence_verified": false,
+    "snapshot_only": true,
+    "progress": {
+      "schema": "aco-progress-v1",
+      "project": "Atlas",
+      "checkpoint": "3e26696aa1385b7003c1dfc7ba760494ba74f8665c91d205ea453f0060e2a880",
+      "cursor": 3,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "critical_ids": [
+        "goal"
+      ],
+      "tasks": [
+        {
+          "key": "task:build",
+          "id": "task:build",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "pending",
+          "reasons": [],
+          "ready_for_review": true
+        },
+        {
+          "key": "task:ship",
+          "id": "task:ship",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "blocked",
+          "reasons": [
+            "dependency_incomplete:task:build"
+          ],
+          "ready_for_review": false
+        }
+      ]
+    }
+  },
+  "detect_action_loops": {
+    "project": "Atlas",
+    "checkpoint": "cdfdf2a04981e4447535d54423db7eda095662b3d0645ce26e157d8daad68992",
+    "action_authorized": false,
+    "evidence_verified": false,
+    "snapshot_only": true,
+    "progress": {
+      "schema": "aco-progress-v1",
+      "project": "Atlas",
+      "checkpoint": "cdfdf2a04981e4447535d54423db7eda095662b3d0645ce26e157d8daad68992",
+      "cursor": 7,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "critical_ids": [
+        "goal"
+      ],
+      "tasks": [
+        {
+          "key": "task:build",
+          "id": "task:build",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "pending",
+          "reasons": [],
+          "ready_for_review": true
+        },
+        {
+          "key": "task:ship",
+          "id": "task:ship",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "blocked",
+          "reasons": [
+            "dependency_incomplete:task:build"
+          ],
+          "ready_for_review": false
+        }
+      ]
+    },
+    "loops": {
+      "schema": "aco-anti-loop-v1",
+      "project": "Atlas",
+      "checkpoint": "cdfdf2a04981e4447535d54423db7eda095662b3d0645ce26e157d8daad68992",
+      "cursor": 7,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "limits": {
+        "max_attempts": 8,
+        "max_stagnant": 4,
+        "max_cycle_period": 4,
+        "max_receipts": 16
+      },
+      "items": [
+        {
+          "task": "task:build",
+          "effective": "pending",
+          "status": "review_required",
+          "attempts_recorded": 4,
+          "stagnant_attempts": 4,
+          "structural_progress_credits": 0,
+          "cycle_period": 2,
+          "signals": [
+            "stagnation_limit_reached",
+            "action_cycle"
+          ]
+        },
+        {
+          "task": "task:ship",
+          "effective": "blocked",
+          "status": "task_unavailable",
+          "attempts_recorded": 0,
+          "stagnant_attempts": 0,
+          "structural_progress_credits": 0,
+          "cycle_period": null,
+          "signals": []
+        }
+      ],
+      "action_authorized": false
+    }
+  },
+  "audit_project_state": {
+    "project": "Atlas",
+    "checkpoint": "60c349a397d55db502c2a7fc78808840c528d12a226a61d926cedea955a5695e",
+    "action_authorized": false,
+    "evidence_verified": false,
+    "snapshot_only": true,
+    "claims": {
+      "schema": "aco-contradictions-v1",
+      "project": "Atlas",
+      "checkpoint": "60c349a397d55db502c2a7fc78808840c528d12a226a61d926cedea955a5695e",
+      "cursor": 9,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "disagreements": [
+        {
+          "scope": "release",
+          "subject": "Atlas",
+          "predicate": "color",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "blue",
+              "claims": [
+                {
+                  "id": "claim:1",
+                  "key": "claim:1",
+                  "kind": "hypothesis",
+                  "source": "doc1",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "red",
+              "claims": [
+                {
+                  "id": "claim:0",
+                  "key": "claim:0",
+                  "kind": "hypothesis",
+                  "source": "doc0",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        }
+      ],
+      "excluded": []
+    },
+    "progress": {
+      "schema": "aco-progress-v1",
+      "project": "Atlas",
+      "checkpoint": "60c349a397d55db502c2a7fc78808840c528d12a226a61d926cedea955a5695e",
+      "cursor": 9,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "critical_ids": [
+        "goal"
+      ],
+      "tasks": [
+        {
+          "key": "task:build",
+          "id": "task:build",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "pending",
+          "reasons": [],
+          "ready_for_review": true
+        },
+        {
+          "key": "task:ship",
+          "id": "task:ship",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "blocked",
+          "reasons": [
+            "dependency_incomplete:task:build"
+          ],
+          "ready_for_review": false
+        }
+      ]
+    },
+    "loops": {
+      "schema": "aco-anti-loop-v1",
+      "project": "Atlas",
+      "checkpoint": "60c349a397d55db502c2a7fc78808840c528d12a226a61d926cedea955a5695e",
+      "cursor": 9,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "limits": {
+        "max_attempts": 8,
+        "max_stagnant": 4,
+        "max_cycle_period": 4,
+        "max_receipts": 16
+      },
+      "items": [
+        {
+          "task": "task:build",
+          "effective": "pending",
+          "status": "review_required",
+          "attempts_recorded": 4,
+          "stagnant_attempts": 4,
+          "structural_progress_credits": 0,
+          "cycle_period": 2,
+          "signals": [
+            "stagnation_limit_reached",
+            "action_cycle"
+          ]
+        },
+        {
+          "task": "task:ship",
+          "effective": "blocked",
+          "status": "task_unavailable",
+          "attempts_recorded": 0,
+          "stagnant_attempts": 0,
+          "structural_progress_credits": 0,
+          "cycle_period": null,
+          "signals": []
+        }
+      ],
+      "action_authorized": false
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 # CTXVYR — Agent Reliability Platform
 
+**[Five MCP v2 tools](docs/mcp-v2.md)** — Plan a prompt, compare structured claims, review dependencies, detect repeated actions or run one combined audit. [Test on Cloudflare](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2?v=6).
+
 **[MCP v2 public beta](docs/mcp-v2.md)** — The server applies estimated token and USD targets to the generated prompt. [Run live Cloudflare checks](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2).
 
 **[Plan a budget in Studio](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/?v=4)** — Set token and USD limits per request. Studio estimates the full prompt including instructions and drops optional notes as needed. Model rates and monthly volume simulate API input cost. The local heuristic is shared across models and cannot guarantee billing limits. Output, tools, subscriptions and history are excluded. The MCP server retains its `budget_bytes` parameter.

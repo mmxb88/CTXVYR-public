@@ -1,10 +1,21 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {runInNewContext} from 'node:vm';
+import {readFileSync} from 'node:fs';
+const fixtures=JSON.parse(readFileSync(new URL('inspection.fixture.json',import.meta.url),'utf8'));
 import app from './public.mjs';
 const limit=async()=>({success:true});
 let runs=0;
-const env={RATE:{limit},COMPUTE_LIMIT:{limit},NATIVE_CONTEXT:{getByName:()=>({fetch:async(_,req)=>{
+const env={RATE:{limit},COMPUTE_LIMIT:{limit},NATIVE_CONTEXT:{getByName:()=>({fetch:async(url,req)=>{
+ if(url.endsWith('/inspect')){
+  const {name}=JSON.parse(req.body);
+  // Recorded native response for public transport tests, never used by the Worker.
+  if(!process.env.CTXVYR_INSPECTION_NATIVE)return Response.json(fixtures[name]);
+  const code='import sys,json; from inspection import inspect_snapshot; q=json.load(sys.stdin); print(json.dumps(inspect_snapshot(q["name"],q["arguments"])))';
+  const actual=JSON.parse(execFileSync('python3',['-c',code],{cwd:process.env.CTXVYR_INSPECTION_NATIVE,input:req.body}));
+  assert.deepEqual(actual,fixtures[name]);
+  return Response.json(actual)
+ }
  runs++;
  return new Response(execFileSync('python3',['-c','import sys,json; from core import compute;print(json.dumps(compute(json.load(sys.stdin))))'],{cwd:process.env.CTXVYR_NATIVE||new URL('../native/',import.meta.url),input:req.body}))
 }})}};
@@ -12,7 +23,7 @@ const fetch=(p,opts)=>app.fetch(new Request('https://example.org'+p,opts),env);
 const button={},status={};
 runInNewContext(await (await fetch('/v2/check.js')).text(),{fetch,AbortSignal,document:{querySelector:s=>s==='button'?button:status}});
 await button.onclick();
-assert.equal(status.textContent.split('✓').length,9,status.textContent);
+assert.equal(status.textContent.split('✓').length,13,status.textContent);
 const base={project:'Test',objective:'Évaluer 🎯',constraints:['Budget fixe'],notes:['test','test'],max_tokens:999,max_usd:1,model:'gpt-6.1-terra'};
 async function call(extra,path='/v2/mcp'){
  const params={name:'build_project_context',arguments:{...base,...extra}};

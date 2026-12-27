@@ -1,6 +1,6 @@
 # CTXVYR MCP v2 · Public beta
 
-[Run eight live checks / Lancer huit contrôles](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2)
+[Run twelve live checks / Lancer douze contrôles](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2)
 
 **FR** — Ajoutez `https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2/mcp` comme serveur MCP distant sans authentification. Le moteur préserve l’objectif et les contraintes et sélectionne des notes dans le budget estimé du texte à copier. Envoyez seulement des données non sensibles. Le tarif ne déclenche aucun achat. La version historique `/mcp` garde son interface en octets.
 
@@ -50,7 +50,7 @@ Read `result.structuredContent` or parse the identical JSON in `result.content[0
 
 ## Tests
 
-From cloud/public run `node planner.test.mjs` with Node 22+ and Python 3 available. The adapter exercises the Worker against the local Python core. The live check page uses synthetic inputs and shares production rate limits.
+From cloud/public run `node planner.test.mjs` with Node 22+ and Python 3 available. Budget tests use the local Python core. Diagnostic transport tests replay recorded native responses. Set CTXVYR_INSPECTION_NATIVE to the private native source directory to run those projections and compare every field. The public Worker always calls the cloud engine. The live check page uses synthetic inputs and shares production rate limits.
 
 ## Réserve et vérification / Reserve and verification
 
@@ -63,3 +63,83 @@ EN — Set an optional integer `reserve_tokens` from 0 to 1000000. Effective cap
 Private deployments only, behind separate authentication and access controls: keep provider verification off unless users consent to sharing the selected prompt with the chosen provider. Never enable on the anonymous public service. The private flag is `CTXVYR_PRIVATE_COUNTING=enabled`. Use secret bindings OPENAI_COUNT_KEY, CLAUDE_COUNT_KEY or GEMINI_COUNT_KEY, never tool arguments. Check pricing and model availability before activation. No live provider credentials were used in testing.
 
 `count_mode: "provider"` requests one independent check of the locally selected prompt. It does not run generation. The private response separates provider_input_tokens and provider_input_usd from the original local estimates. Verification refers to the provider response, not billing. A provider can count request formatting and return an estimate. An overrun withholds the prompt and returns provider_budget_exceeded. Missing counters, rate limits and failures return errors without a silent fallback. No custom model URLs are accepted.
+
+## Read-only diagnostics / Diagnostics en lecture seule
+
+Sur `/v2/mcp`, quatre outils complètent `build_project_context`. Ils analysent les données structurées de la requête. Les preuves sont déclaratives. Les résultats n'autorisent aucune action. Chaque requête utilise son propre journal temporaire.
+
+| Tool | Required arguments | Interpretation |
+| --- | --- | --- |
+| compare_project_claims | project, claims | Distinct literal strings at the same scope, subject and predicate are unresolved disagreements. |
+| review_project_tasks | project, objective, tasks | Missing dependencies block work. Cycles and completion without evidence return tool errors. |
+| detect_action_loops | project, objective, tasks, attempts | Exact repeated action suffixes with periods 1–4. Attempts refer to the same fixed task state. |
+| audit_project_state | All five fields | All three projections share the same checkpoint. |
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "audit_project_state",
+    "arguments": {
+      "project": "Atlas",
+      "objective": "Ship",
+      "claims": [
+        {
+          "scope": "release",
+          "subject": "Atlas",
+          "predicate": "color",
+          "value": "red",
+          "source": "doc0"
+        },
+        {
+          "scope": "release",
+          "subject": "Atlas",
+          "predicate": "color",
+          "value": "blue",
+          "source": "doc1"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "build",
+          "status": "pending",
+          "depends_on": []
+        },
+        {
+          "id": "ship",
+          "status": "pending",
+          "depends_on": [
+            "build"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "task": "build",
+          "action": "a"
+        },
+        {
+          "task": "build",
+          "action": "b"
+        },
+        {
+          "task": "build",
+          "action": "a"
+        },
+        {
+          "task": "build",
+          "action": "b"
+        }
+      ]
+    }
+  }
+}
+```
+
+Expected results include one unresolved disagreement, a blocked shipment and a repeating period of two on build. The engine does not infer truth or actual progress across requests. Its fixed-snapshot stagnation counter cannot detect progress between historical attempts. Evidence strings up to 512 characters label caller-supported assertions and cannot certify a claim. Use non-sensitive inputs only.
+
+Limits are 24 claims, 16 tasks, 16 attempts and 24,576 request bytes. Task IDs are unique ASCII letters, digits, underscores or hyphens up to 48 characters. Each task declares pending, in_progress, blocked or complete. A complete task requires an evidence string. Reference dependencies and attempts by task ID. The original /mcp interface remains unchanged.
+
+On 2026-12-27 the live check page passed 12 checks. Private Python tests covered 100 seeded acyclic graphs and 16 cyclic graphs against expected states. These tests do not measure semantic accuracy on free text or certify client directory support.

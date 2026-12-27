@@ -1,5 +1,5 @@
 // Private resource server. No token issuance or user-supplied identity.
-const lookup=`SELECT a.tenant,a.principal,a.can_read,a.can_write,a.can_delete,
+const lookup=`SELECT a.tenant,a.principal,a.generation,a.client_id,a.can_read,a.can_write,a.can_delete,
  min(a.expires,m.valid_until) AS expiresAt
  FROM memory_access a JOIN memory_membership m
  ON a.tenant=m.tenant AND a.principal=m.principal AND a.generation=m.generation
@@ -47,8 +47,9 @@ export async function handle(req,env){
  try{
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(bearer[1]));
   const digest=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
-  const auth=await env.AUTH.prepare(lookup).bind(digest,resource,Date.now()).first();
-  if(!auth||auth.expiresAt<=Date.now())return denied();
+  const resolveGrant=()=>env.AUTH.prepare(lookup).bind(digest,resource,Date.now()).first();
+  const initial=await resolveGrant();
+  if(!initial||initial.expiresAt<=Date.now())return denied();
   if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||''))return reply(null,415);
   if(req.headers.has('MCP-Protocol-Version')&&!versions.includes(req.headers.get('MCP-Protocol-Version')))return reply(null,400);
   if(!req.body||Number(req.headers.get('Content-Length'))>24576)return reply(null,413);
@@ -56,6 +57,11 @@ export async function handle(req,env){
   try{m=await read(req)}catch{return reply({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}},400)}
   if(m===null)return reply(null,413);
   if(m?.jsonrpc!=='2.0'||typeof m.method!=='string')return reply(null,400);
+  // A slow request body is not an authorized operation. Check live policy again
+  // after parsing and before dispatch, rejecting any changed grant snapshot.
+  const auth=await resolveGrant();
+  if(!auth||auth.expiresAt<=Date.now()||
+   ['tenant','principal','generation','client_id','can_read','can_write','can_delete','expiresAt'].some(k=>auth[k]!==initial[k]))return denied();
   if(!('id' in m))return reply(null,202);
   if(!Number.isSafeInteger(m.id)&&typeof m.id!=='string')return reply(null,400);
   const rpc=payload=>reply({jsonrpc:'2.0',id:m.id,...payload});
