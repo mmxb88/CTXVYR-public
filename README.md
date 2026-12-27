@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Give AI a reliable project state"></p>
 
-<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/">Website</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Research &amp; architecture</a> · <a href="docs/installation.md">Developers</a></p>
+<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/">Website</a> · <a href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio">Try the context builder</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Research &amp; architecture</a> · <a href="docs/installation.md">Developers</a></p>
 
 # CTXVYR — Agent Reliability Platform
 

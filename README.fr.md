@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Un état de projet fiable pour l’IA"></p>
 
-<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Site officiel</a> · <a href="README.md">English</a> · <a href="docs/product-capabilities.md">Recherche et architecture</a> · <a href="docs/installation.md">Développeurs</a></p>
+<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Site officiel</a> · <a href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio">Essayer l’atelier de contexte</a> · <a href="README.md">English</a> · <a href="docs/product-capabilities.md">Recherche et architecture</a> · <a href="docs/installation.md">Développeurs</a></p>
 
 # CTXVYR — Plateforme de fiabilité des agents IA
 
