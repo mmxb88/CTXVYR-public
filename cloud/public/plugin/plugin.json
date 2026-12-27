@@ -1,0 +1,25 @@
+{
+  "name": "ctxvyr",
+  "version": "1.0.0",
+  "description": "Build compact project context",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CTXVYR",
+        "shortDescription": "Build compact project context",
+        "developerName": "Maher Daoud Brikci",
+        "category": "Productivity",
+        "longDescription": "Prepare a structured handoff for an AI assistant from a project objective, constraints and optional notes. CTXVYR fits entries within a byte budget and reports when the required context is too large. For non-sensitive inputs only. No persistent memory, external retrieval or account required.",
+        "websiteURL": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/",
+        "supportURL": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/support",
+        "termsOfServiceURL": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/terms",
+        "privacyPolicyURL": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/privacy",
+        "defaultPrompt": [
+          "Fit my project objective and constraints into 2,000 bytes and tell me which notes were omitted."
+        ],
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      }
+    }
+  }
+}

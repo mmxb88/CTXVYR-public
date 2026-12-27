@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "ctxvyr": {
+      "type": "streamable-http",
+      "url": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}
