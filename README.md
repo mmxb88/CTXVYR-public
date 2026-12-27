@@ -2,9 +2,27 @@
 
 <p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/">Website</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Research &amp; architecture</a> · <a href="docs/installation.md">Developers</a></p>
 
-# AI context intelligence
+# CTXVYR — Agent Reliability Platform
 
 AI assistants can reason over a conversation. **CTXVYR gives them a structured project state to reason from.** It is designed to preserve critical instructions across sessions, reduce redundant context, identify unsupported claims and help agents resume work without silently treating unfinished tasks as completed.
+
+## Six modules under development
+
+- **Agent Memory** — Persistent project goals, constraints, decisions and evidence.
+- **Agent Handoff** — Resume work from recorded revisions and dependencies.
+- **Completion Auditor** — Distinguishes confirmed, failed, obsolete and unconfirmed work.
+- **Agent Watchdog** — Diagnoses repetition and stagnation from recorded attempts; no automatic interruption.
+- **Context Optimizer** — Selects context within a budget; a private candidate refuses delivery if required evidence is missing.
+- **Evidence & Claim Verification** — Checks structured claims against evidence; abstains when evidence is insufficient.
+
+The advanced modules are distinct from the four-tool local release. Closed qualification is not public availability.
+
+## Latest qualification — December 27, 2026
+
+12 fictional-data first-use journeys in French and English, across six sectors, executed in a closed cloud; 36 result fingerprints matched and six expected refusals. All 12 journeys were also replayed in a local browser. In a separate 84-case experiment, at 4,096 bytes, the engine retained required items with 63–77% fewer bytes than the reference context. A private adapter admitted 38 cases and refused 46 incomplete or over-constrained cases without delivering incomplete context. These are not measured customer token or cost savings, or production qualification.
+
+[Methods and limitations / Méthode et limites](docs/agent-reliability-2026-12-27.md)
+
 
 ## GitHub pull request handoff pilot
 
@@ -46,7 +64,7 @@ Separate [authenticated retrieval research](https://github.com/mmxb88/CTXVYR/blo
 - **Engineering:** maintain constraints, dependencies and verified project progress across sessions.
 - **AI agents:** retrieve only authorized project context and keep data distinct from action authority.
 
-The model-independent Cloud MCP research candidate extends project-scoped retrieval with structured context building, progress and loop diagnosis, resumable project state, answer verification, resource planning and nonpersistent ingestion proposals requiring separate approval. The [pinned R37 qualification kit](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) targets twelve MCP tools with account isolation; qualification to date is synthetic and local, not a public service. Target ecosystems: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM and ERNIE.
+The model-independent Cloud MCP research candidate extends project-scoped retrieval with structured context building, progress and loop diagnosis, resumable project state, answer verification, resource planning and nonpersistent ingestion proposals requiring separate approval. The [pinned R37 qualification kit](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) targets twelve MCP tools with account isolation; this kit was qualified locally on synthetic data; separate newer closed cloud experiments are not a public service. Target ecosystems: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM and ERNIE.
 
 **Availability:** the [free local MIT package](#install-the-local-mcp-release) runs over stdio. The [Codex CLI](docs/codex-post4.md) and [Cline](docs/cline-post4.md) guides cover the setups actually tested. A hosted connector and the advanced research prototypes are not part of this release.
 
@@ -100,3 +118,5 @@ Independent products by Maher Daoud-Brikci. Each product has its own availabilit
 In the C25 local evaluation, two extractive models answered 24 fictional-log questions per language. Fully correct responses: DistilBERT **7/24 French, 24/24 English**; CamemBERT **10/24 French, 18/24 English**. Each model produced valid JSON for **48/48** responses and recognized **8/8** absence cases across the two languages. French answer completeness remains insufficient; format compliance does not imply factual correctness. No hosted service, production authorization, or real customer payment is established by these tests.
 
 **Subsequent internal work (C26–C31.1):** The C26 French neural target was not achieved. Later testing identified a query-recognition bottleneck. A separate, unreleased structured-query prototype reached **24/24 correct decisions in French and 24/24 in English** on an independent frozen laboratory set (C29); free-form language remains unqualified. Two private clean installations and Keycloak identity/authorization checks were reported in C30, but no independent human operator, remote MCP service, or production deployment was qualified. C31.1's identity-provider outage test stopped before Keycloak was ready, so outage/restart and in-flight recovery remain unverified. These prototype results are **not features of the published post4 package**. No private source, evidence bundle, or test kit is offered for download.
+
+- [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) — historical local preview / préversion locale historique.

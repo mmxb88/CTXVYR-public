@@ -2,9 +2,27 @@
 
 <p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev">Site officiel</a> · <a href="README.md">English</a> · <a href="docs/product-capabilities.md">Recherche et architecture</a> · <a href="docs/installation.md">Développeurs</a></p>
 
-# Intelligence du contexte pour l'IA
+# CTXVYR — Plateforme de fiabilité des agents IA
 
 Un assistant IA raisonne à partir d'une conversation. **CTXVYR lui fournit un état de projet structuré sur lequel s'appuyer.** Son objectif : préserver les instructions essentielles entre sessions, réduire le contexte redondant, identifier les affirmations non étayées et reprendre le travail sans considérer les tâches inachevées comme terminées.
+
+## Six modules en développement
+
+- **Agent Memory** — Mémoire durable des objectifs, contraintes, décisions et preuves.
+- **Agent Handoff** — Reprise vérifiable à partir de révisions et de dépendances enregistrées.
+- **Completion Auditor** — Distingue travail confirmé, échoué, obsolète et non confirmé.
+- **Agent Watchdog** — Diagnostic des répétitions et de la stagnation à partir des tentatives enregistrées ; aucune interruption automatique.
+- **Context Optimizer** — Sélectionne le contexte sous budget ; un candidat privé refuse la transmission si des preuves requises manquent.
+- **Evidence & Claim Verification** — Vérifie les affirmations structurées face aux preuves ; s’abstient quand elles sont insuffisantes.
+
+Les modules avancés sont distincts des quatre outils de la préversion locale. Qualification fermée ne signifie pas accès public.
+
+## Dernière qualification — 27 décembre 2026
+
+12 parcours sur données fictives, en français et en anglais, dans six secteurs, exécutés dans un cloud fermé ; 36 empreintes de résultats concordantes et six refus attendus. Les 12 parcours ont aussi été rejoués dans un navigateur local. Dans une expérience distincte (84 cas), à 4 096 octets, le moteur a conservé les éléments requis avec 63–77 % d’octets en moins que le contexte de référence. Un adaptateur privé a accepté 38 cas et refusé 46 cas incomplets ou trop contraints, sans transmettre de contexte incomplet. Ce ne sont ni des économies de tokens ou de coûts mesurés chez un client, ni une qualification de production.
+
+[Methods and limitations / Méthode et limites](docs/agent-reliability-2026-12-27.md)
+
 
 ## Pilote de reprise des pull requests GitHub
 
@@ -46,7 +64,7 @@ Une [recherche distincte sur la récupération authentifiée](https://github.com
 - **Ingénierie :** maintenir les contraintes, dépendances et progrès vérifiés entre sessions.
 - **Agents IA :** récupérer uniquement le contexte autorisé et séparer les données de l'autorisation d'agir.
 
-Le candidat de recherche Cloud MCP, indépendant des modèles, étend la récupération par projet à la construction de contexte structuré, au suivi de progression, au diagnostic des boucles, à la reprise de projet, à la vérification des réponses, à la planification des ressources et aux propositions d'ingestion non persistantes nécessitant une approbation distincte. Le [kit de qualification R37 épinglé](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) cible douze outils MCP avec isolation des comptes ; la qualification à ce jour est locale et synthétique, et non celle d'un service public. Écosystèmes visés : ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM et ERNIE.
+Le candidat de recherche Cloud MCP, indépendant des modèles, étend la récupération par projet à la construction de contexte structuré, au suivi de progression, au diagnostic des boucles, à la reprise de projet, à la vérification des réponses, à la planification des ressources et aux propositions d'ingestion non persistantes nécessitant une approbation distincte. Le [kit de qualification R37 épinglé](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) cible douze outils MCP avec isolation des comptes ; ce kit a été qualifié localement sur données synthétiques ; les essais Cloud fermés plus récents sont distincts d’un service public. Écosystèmes visés : ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM et ERNIE.
 
 **Disponibilité :** le [paquet local MIT gratuit](docs/installation.md) fonctionne via stdio. Les guides [Codex CLI](docs/codex-post4.md) et [Cline](docs/cline-post4.md) décrivent les configurations réellement testées. Le connecteur hébergé et les prototypes de recherche avancés ne font pas partie de cette version.
 
@@ -78,3 +96,5 @@ CTXVYR · Créé par **Maher Daoud Brikci** · © 2026 · [MIT](LICENSE)
 Lors de l'évaluation locale C25, deux modèles extractifs ont répondu chacun à 24 questions par langue sur des journaux fictifs. Réponses entièrement exactes : DistilBERT **7/24 en français, 24/24 en anglais** ; CamemBERT **10/24 en français, 18/24 en anglais**. Chaque modèle a produit un JSON conforme pour **48/48** réponses et reconnu **8/8** cas d'information absente sur les deux langues. L'exhaustivité en français reste insuffisante ; un JSON valide ne garantit pas une réponse exacte. Ces tests ne prouvent ni l'existence d'un service hébergé qualifié ni un paiement client réel.
 
 **Travaux internes ultérieurs (C26–C31.1) :** le seuil neuronal français visé en C26 n'a pas été atteint. Les essais suivants ont révélé un blocage de reconnaissance des requêtes. Un prototype distinct de requêtes structurées, non publié, a obtenu **24/24 décisions correctes en français et 24/24 en anglais** sur un corpus de laboratoire indépendant et gelé (C29) ; la compréhension libre n'est pas qualifiée. Deux installations privées propres et des contrôles d'identité et d'autorisation Keycloak ont été rapportés en C30, sans validation par un second opérateur humain ni service MCP distant. En C31.1, l'essai de panne du fournisseur d'identité s'est arrêté avant que Keycloak soit prêt : panne, redémarrage et reprise des requêtes restent non qualifiés. **Ces résultats ne sont pas des fonctions du paquet public post4.** Aucune source privée, archive de preuves ou trousse d'essai n'est proposée au téléchargement.
+
+- [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) — historical local preview / préversion locale historique.

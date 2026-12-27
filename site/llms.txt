@@ -1,14 +1,12 @@
-# CTXVYR
+# CTXVYR — Agent Reliability Platform
 
-> Context intelligence for AI: structured project state, critical constraint preservation, budgeted retrieval, evidence diagnostics and verified recovery. Created by Maher Daoud Brikci. Local experimental MIT engine available; Cloud MCP in development.
+> Model-independent project memory, agent handoff, completion auditing, watchdog diagnostics, context optimization and evidence verification. Free experimental local MCP preview; advanced modules and hosted MCP remain in private qualification.
 
-- [Product and source map](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/product-capabilities.md)
-- [R66 model experiment](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/paired-holdout/r66-complete-result.json) — 24 synthetic cases per arm; plain 4/24 correct, resolved 24/24; 5241 vs 2674 input tokens. Scope-specific, not a general guarantee.
-- [R121 retrieval research](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json) — 1 million synthetic leaves, 224 exact rows, 24 SDK requests, 4.69 ms median accepted local request. Separate prototype, no model calls.
-- [Public repo](https://github.com/mmxb88/CTXVYR-public)
-- [Architecture](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/architecture.md)
-- [Local engine](https://pypi.org/project/ctxvyr/0.1.0a6.post1/)
-- [Security](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/security.md)
-- [Cloud qualification](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/cloud-qualification.md)
+- [English](https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/)
+- [Français](https://ctxvyr-engine.maherdaoudbricki.workers.dev/)
+- [Current qualification and limitations](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-reliability-2026-12-27.md)
+- [Public repository](https://github.com/mmxb88/CTXVYR-public)
+- [Install local preview](https://pypi.org/project/ctxvyr/0.1.0a6.post4/)
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4)
 
-Research components are separate from published local releases and the hosted connector. No public Cloud MCP, verified assistant integrations or universal performance guarantee.
+No public hosted service, universal accuracy, production security or cost savings guarantee.
