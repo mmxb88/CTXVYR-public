@@ -1,6 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const dict={
+reserve:['Réserve de tokens à déduire du plafond','Tokens to reserve from the limit'],
+session:['Estimations de cette session','Session estimates'],clear:['Réinitialiser','Reset totals'],
+temporary:['Calculs réussis dans cet onglet, y compris les essais répétés. Totaux effacés au rechargement. Aucune facture réelle.','Successful calculations in this tab, including retries. Reloading clears totals. No actual charges.'],
+runs:['Calculs','Calculations'],avoided:['Tokens écartés','Tokens omitted'],cost:['Coût simulé','Simulated cost'],diff:['Écart simulé','Simulated difference'],
 plan:['Budget par demande','Per-request budget'],model:['Modèle de référence','Reference model'],custom:['Tarif personnalisé','Custom rate'],tokens:['Limite de tokens','Token limit'],cash:['Plafond en $ US','USD limit'],rate:['$ US / million de tokens','USD / million tokens'],volume:['Demandes / mois','Requests / month'],
 scope:['Estimation du texte à copier uniquement. Hors réponses, historique, outils, cache et abonnements. Aucun appel payant.','Estimated for the copied AI prompt only. Excludes output, history, tools, caching and subscriptions. No paid calls.'],
 method:['Méthode et tarifs','Method and pricing'],explain:['Tarifs API standard en contexte court au 27 décembre 2026. Estimation locale commune aux modèles, environ 4 lettres latines par token, chiffres par groupes de 3, ponctuation et autres caractères séparés. Le décompte réel peut différer. Aucun plafond de facturation garanti.','Standard short-context API rates as of Dec 27, 2026. Shared local estimate using approximately 4 Latin letters per token, digits in groups of 3, punctuation and other characters separately. Actual counts may vary. No guaranteed billing cap.'],
@@ -49,11 +53,16 @@ function selectPrompt(x,y,limit){
  const omitted=x.notes.filter((_,i)=>!ids.has(String(1+x.constraints.length+i)));
  return {...view,before,omitted}
 }
+let totals={runs:0,tokens:0,avoided:0,cost:0,diff:0};
+function stats(){
+ $('stats').textContent=t('runs')+' · '+totals.runs+'   /   '+totals.tokens+' tokens\n'+t('avoided')+' · '+totals.avoided+'\n'+t('cost')+' · '+money(totals.cost)+'   /   '+t('diff')+' · '+money(totals.diff)
+}
+$('clear').onclick=()=>{for(const k in totals)totals[k]=0;stats()};
 function settings(){
  const rate=Math.round(Number($('rate').value)*1000);
  const cash=Math.round(Number($('cash').value)*1e9);
  const tokens=Number($('tokens').value);
- return {rate,cash,tokens,volume:Number($('volume').value),limit:Math.min(tokens,Math.floor(cash/rate))}
+ const reserve=Number($('reserve').value||0);return {reserve,rate,cash,tokens,volume:Number($('volume').value),limit:Math.max(0,Math.min(tokens,Math.floor(cash/rate))-reserve)}
 }
 function money(n){return (n/1e9).toLocaleString(lang?'en-US':'fr-CA',{minimumFractionDigits:2,maximumFractionDigits:9})+' USD'}
 $('model').onchange=()=>{
@@ -63,6 +72,7 @@ $('model').onchange=()=>{
  reset()
 };
 function render(){
+ stats();
  document.documentElement.lang=lang?'en':'fr';$('lang').textContent=lang?'Français':'English';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  const r=$('result'),s=$('summary');r.replaceChildren();$('tools').replaceChildren();$('go').disabled=state==='loading';
@@ -70,23 +80,26 @@ function render(){
  const {y,x}=state;
  if(y.error){s.textContent=t('min')+' · '+y.minimum_bytes+' '+t('bytes');
  if(y.minimum_bytes<=16384)btn('retry',()=>{$('budget').value=y.minimum_bytes;$('form').requestSubmit()});else add(r,'p',t('large'));btn('edit',edit);return}
- const {rate,limit,volume,cash,tokens}=settings(),view=selectPrompt(x,y,limit);
+ const {rate,limit,volume,cash,tokens,reserve}=settings(),view=selectPrompt(x,y,limit);
  if(view.minimum){
-  s.textContent=t('low')+' · '+view.minimum+' tokens · '+money(view.minimum*rate);
-  btn('adjust',()=>{$(tokens<view.minimum?'tokens':'cash').focus()});return
+  s.textContent=t('low')+' · '+(view.minimum+reserve)+' tokens · '+money((view.minimum+reserve)*rate);
+  btn('adjust',()=>{$(reserve?'reserve':tokens<view.minimum?'tokens':'cash').focus()});return
  }
  const {count,before,omitted,groups,summary,promptText}=view;
  s.textContent=t('estimated')+' · '+count+' / '+limit+' tokens';
  const bar=add(r,'progress','');bar.max=limit;bar.value=count;bar.setAttribute('aria-label',t('tokens'));
  add(r,'strong',money(count*rate)+' / '+money(cash));
  const delta=before-count;
+ if(!state.recorded){
+  state.recorded=true;totals.runs++;totals.tokens+=count;totals.avoided+=delta;totals.cost+=count*rate;totals.diff+=delta*rate;stats()
+ }
  add(r,'p',t('before')+' · '+before+' tokens · '+money(before*rate)+'\n'+t('after')+' · '+count+' tokens · '+money(count*rate)+'\n'+t('saving')+' · '+money(delta*rate*volume)+' ('+(100*delta/before).toFixed(1)+' %)');
  add(r,'small',t('scope'));add(r,'h3',y.context.project);
  for(const [k,values] of groups){
   add(r,'h3',t(k));const list=add(r,'ul','');for(const v of values)add(list,'li',v)
  }
  add(r,'h3',t('missing')+' · '+omitted.length);if(omitted.length){const list=add(r,'ul','');omitted.forEach(v=>add(list,'li',v))}
- const d=add(r,'details','');add(d,'summary',t('json'));const json=JSON.stringify({prompt:promptText,estimate:{model:$('model').selectedOptions[0].textContent,usd_per_million:rate/1000,input_tokens:count,input_usd:count*rate/1e9,original_tokens:before,omitted:omitted.length},engine_bytes:y.context_bytes},null,2);add(d,'pre',json).id='details';
+ const d=add(r,'details','');add(d,'summary',t('json'));const json=JSON.stringify({prompt:promptText,estimate:{reserve_tokens:reserve,model:$('model').selectedOptions[0].textContent,usd_per_million:rate/1000,input_tokens:count,input_usd:count*rate/1e9,original_tokens:before,omitted:omitted.length},engine_bytes:y.context_bytes},null,2);add(d,'pre',json).id='details';
  add(r,'p',t('guide'));
  function clipboardButton(label,success,text){
   const button=btn(label,async()=>{

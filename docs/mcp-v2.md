@@ -1,6 +1,6 @@
 # CTXVYR MCP v2 · Public beta
 
-[Run six live checks / Lancer six contrôles](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2)
+[Run eight live checks / Lancer huit contrôles](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2)
 
 **FR** — Ajoutez `https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2/mcp` comme serveur MCP distant sans authentification. Le moteur préserve l’objectif et les contraintes et sélectionne des notes dans le budget estimé du texte à copier. Envoyez seulement des données non sensibles. Le tarif ne déclenche aucun achat. La version historique `/mcp` garde son interface en octets.
 
@@ -51,3 +51,15 @@ Read `result.structuredContent` or parse the identical JSON in `result.content[0
 ## Tests
 
 From cloud/public run `node planner.test.mjs` with Node 22+ and Python 3 available. The adapter exercises the Worker against the local Python core. The live check page uses synthetic inputs and shares production rate limits.
+
+## Réserve et vérification / Reserve and verification
+
+FR — `reserve_tokens` est facultatif et vaut zéro par défaut. Le moteur soustrait la réserve du plus petit des deux plafonds convertis en tokens. Pour 84 tokens et une réserve de 14, il reste au plus 70 tokens estimés. Les minima incluent la réserve. Les totaux de Studio sont des simulations par calcul réussi, effacées quand la page est rechargée.
+
+Le service public utilise `count_mode: "local"`. Le mode `provider` y renvoie `counter_unavailable` sans transmettre de texte à un tiers. Les adaptateurs ont été testés avec des réponses simulées uniquement.
+
+EN — Set an optional integer `reserve_tokens` from 0 to 1000000. Effective capacity is max(0, min(token cap, affordable tokens) − reserve). The reserve is a planning margin, not measured consumption. Studio totals include successful repeated computations, not paid usage.
+
+Private deployments only, behind separate authentication and access controls: keep provider verification off unless users consent to sharing the selected prompt with the chosen provider. Never enable on the anonymous public service. The private flag is `CTXVYR_PRIVATE_COUNTING=enabled`. Use secret bindings OPENAI_COUNT_KEY, CLAUDE_COUNT_KEY or GEMINI_COUNT_KEY, never tool arguments. Check pricing and model availability before activation. No live provider credentials were used in testing.
+
+`count_mode: "provider"` requests one independent check of the locally selected prompt. It does not run generation. The private response separates provider_input_tokens and provider_input_usd from the original local estimates. Verification refers to the provider response, not billing. A provider can count request formatting and return an estimate. An overrun withholds the prompt and returns provider_budget_exceeded. Missing counters, rate limits and failures return errors without a silent fallback. No custom model URLs are accepted.
