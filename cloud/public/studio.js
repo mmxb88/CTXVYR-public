@@ -1,6 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const dict={
+plan:['Budget par demande','Per-request budget'],model:['Modèle de référence','Reference model'],custom:['Tarif personnalisé','Custom rate'],tokens:['Limite de tokens','Token limit'],cash:['Plafond en $ US','USD limit'],rate:['$ US / million de tokens','USD / million tokens'],volume:['Demandes / mois','Requests / month'],
+scope:['Estimation du texte à copier uniquement. Hors réponses, historique, outils, cache et abonnements. Aucun appel payant.','Estimated for the copied AI prompt only. Excludes output, history, tools, caching and subscriptions. No paid calls.'],
+method:['Méthode et tarifs','Method and pricing'],explain:['Tarifs API standard en contexte court au 27 décembre 2026. Estimation locale commune aux modèles, environ 4 lettres latines par token, chiffres par groupes de 3, ponctuation et autres caractères séparés. Le décompte réel peut différer. Aucun plafond de facturation garanti.','Standard short-context API rates as of Dec 27, 2026. Shared local estimate using approximately 4 Latin letters per token, digits in groups of 3, punctuation and other characters separately. Actual counts may vary. No guaranteed billing cap.'],
+advanced:['Options techniques','Technical settings'],before:['Avant sélection','Before selection'],after:['Après sélection','After selection'],saving:['Économie estimée par mois','Estimated monthly savings'],low:['Minimum estimé pour conserver l’objectif et les contraintes','Estimated minimum to keep the objective and constraints'],adjust:['Modifier mes limites','Edit limits'],estimated:['Estimation','Estimate'],
 preview:['Voir le texte pour l’IA','Preview AI prompt'],prompt:['Copier pour une IA','Copy for AI'],
 ready:['Instruction copiée','Prompt copied'],
 guide:['Collez le texte copié dans ChatGPT, Claude ou Gemini. Seuls les éléments retenus seront copiés.','Paste the copied text into ChatGPT, Claude or Gemini. Only included items will be copied.'],
@@ -15,6 +19,49 @@ const t=k=>dict[k][lang];
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 function btn(k,fn){const b=add($('tools'),'button',t(k));b.onclick=fn;return b}
 function edit(){$('form').focus();$('form').scrollIntoView({block:'start'})}
+// Local planning estimate. Prices in thousandths of USD per million,
+// so one token costs an integer number of billionths of a dollar.
+function estimate(text){
+ const parts=text.match(/\p{Script=Latin}+|[0-9]+| +|\n|./gu)||[];
+ return parts.reduce((n,v)=>n+(/^\p{Script=Latin}/u.test(v)?Math.ceil(v.length/4):/^\d/.test(v)?Math.ceil(v.length/3):v[0]===' '?Math.floor(v.length/4):1),0)
+}
+function compose(project,entries){
+ const lines=[project],groups=[];
+ for(const [k,kind] of [['goal','objective'],['rules','constraint'],['kept','hypothesis']]){
+  const values=entries.filter(e=>e.kind===kind).map(e=>e.value);
+  if(values.length){groups.push([k,values]);lines.push('',t(k),...values.map(v=>'- '+v))}
+ }
+ const summary=lines.join('\n'),promptText=t('task')+'\n\n'+summary;
+ return {groups,summary,promptText,count:estimate(promptText)}
+}
+function selectPrompt(x,y,limit){
+ const {entries,project}=y.context;
+ const fixed=entries.filter(e=>e.kind!=='hypothesis');
+ const all=x.notes.map(value=>({kind:'hypothesis',value}));
+ const before=compose(project,fixed.concat(all)).count;
+ let chosen=fixed,view=compose(project,fixed);
+ if(view.count>limit)return {minimum:view.count};
+ for(const note of entries.filter(e=>e.kind==='hypothesis')){
+  const next=compose(project,chosen.concat(note));
+  if(next.count<=limit){chosen=chosen.concat(note);view=next}
+ }
+ const ids=new Set(chosen.map(e=>e.id));
+ const omitted=x.notes.filter((_,i)=>!ids.has(String(1+x.constraints.length+i)));
+ return {...view,before,omitted}
+}
+function settings(){
+ const rate=Math.round(Number($('rate').value)*1000);
+ const cash=Math.round(Number($('cash').value)*1e9);
+ const tokens=Number($('tokens').value);
+ return {rate,cash,tokens,volume:Number($('volume').value),limit:Math.min(tokens,Math.floor(cash/rate))}
+}
+function money(n){return (n/1e9).toLocaleString(lang?'en-US':'fr-CA',{minimumFractionDigits:2,maximumFractionDigits:9})+' USD'}
+$('model').onchange=()=>{
+ const preset=Number($('model').value);
+ $('rate').readOnly=!!preset;
+ if(preset)$('rate').value=preset;
+ reset()
+};
 function render(){
  document.documentElement.lang=lang?'en':'fr';$('lang').textContent=lang?'Français':'English';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -23,16 +70,23 @@ function render(){
  const {y,x}=state;
  if(y.error){s.textContent=t('min')+' · '+y.minimum_bytes+' '+t('bytes');
  if(y.minimum_bytes<=16384)btn('retry',()=>{$('budget').value=y.minimum_bytes;$('form').requestSubmit()});else add(r,'p',t('large'));btn('edit',edit);return}
- s.textContent=y.context_bytes+' / '+x.budget_bytes+' '+t('bytes');
- const bar=add(r,'progress','');bar.max=x.budget_bytes;bar.value=y.context_bytes;bar.setAttribute('aria-label',t('budget'));
- add(r,'small',t('caption'));const entries=y.context.entries;
- const used=new Set(entries.map(e=>e.id)),omitted=x.notes.filter((_,i)=>!used.has(String(1+x.constraints.length+i)));
- const lines=[y.context.project];add(r,'h3',y.context.project);
- for(const [k,kind] of [['goal','objective'],['rules','constraint'],['kept','hypothesis']]){
- const values=entries.filter(e=>e.kind===kind).map(e=>e.value);if(!values.length)continue;
- add(r,'h3',t(k));lines.push('',t(k));const list=add(r,'ul','');for(const v of values){add(list,'li',v);lines.push('- '+v)}}
+ const {rate,limit,volume,cash,tokens}=settings(),view=selectPrompt(x,y,limit);
+ if(view.minimum){
+  s.textContent=t('low')+' · '+view.minimum+' tokens · '+money(view.minimum*rate);
+  btn('adjust',()=>{$(tokens<view.minimum?'tokens':'cash').focus()});return
+ }
+ const {count,before,omitted,groups,summary,promptText}=view;
+ s.textContent=t('estimated')+' · '+count+' / '+limit+' tokens';
+ const bar=add(r,'progress','');bar.max=limit;bar.value=count;bar.setAttribute('aria-label',t('tokens'));
+ add(r,'strong',money(count*rate)+' / '+money(cash));
+ const delta=before-count;
+ add(r,'p',t('before')+' · '+before+' tokens · '+money(before*rate)+'\n'+t('after')+' · '+count+' tokens · '+money(count*rate)+'\n'+t('saving')+' · '+money(delta*rate*volume)+' ('+(100*delta/before).toFixed(1)+' %)');
+ add(r,'small',t('scope'));add(r,'h3',y.context.project);
+ for(const [k,values] of groups){
+  add(r,'h3',t(k));const list=add(r,'ul','');for(const v of values)add(list,'li',v)
+ }
  add(r,'h3',t('missing')+' · '+omitted.length);if(omitted.length){const list=add(r,'ul','');omitted.forEach(v=>add(list,'li',v))}
- const d=add(r,'details','');add(d,'summary',t('json'));const json=JSON.stringify(y,null,2);add(d,'pre',json).id='details';
+ const d=add(r,'details','');add(d,'summary',t('json'));const json=JSON.stringify({prompt:promptText,estimate:{model:$('model').selectedOptions[0].textContent,usd_per_million:rate/1000,input_tokens:count,input_usd:count*rate/1e9,original_tokens:before,omitted:omitted.length},engine_bytes:y.context_bytes},null,2);add(d,'pre',json).id='details';
  add(r,'p',t('guide'));
  function clipboardButton(label,success,text){
   const button=btn(label,async()=>{
@@ -46,13 +100,12 @@ function render(){
    }
   })
  }
- const summary=lines.join('\n');
- const promptText=t('task')+'\n\n'+summary;
+
  const preview=add(r,'details','');add(preview,'summary',t('preview'));
  const pre=add(preview,'pre',promptText);pre.style.whiteSpace='pre-wrap';pre.style.userSelect='all';
  clipboardButton('prompt','ready',promptText);
  clipboardButton('copy','copied',summary);
- if(omitted.length&&x.budget_bytes<16384)btn('more',()=>{$('budget').value=16384;$('form').requestSubmit()});
+ if(y.omitted&&x.budget_bytes<16384)btn('more',()=>{$('budget').value=16384;$('form').requestSubmit()});
  btn('edit',edit);
  btn('download',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='ctxvyr-context.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})
 }
@@ -60,7 +113,7 @@ function reset(){seq++;state=null;render()}
 $('lang').onclick=()=>{lang=1-lang;render()};
 $('form').oninput=reset;
 $('example').onclick=()=>{if(['project','goal','rules','notes'].some(id=>$(id).value)&&!confirm(t('confirm')))return;
- ['project','goal','rules','notes','budget'].forEach((id,i)=>$(id).value=(lang?['Atlas','Launch a website','No ads','Try blue',700]:['Atlas','Lancer un site','Sans publicité','Tester le bleu',700])[i]);reset()};
+ ['project','goal','rules','notes','budget'].forEach((id,i)=>$(id).value=(lang?['Atlas','Launch a website','No ads','Try blue',16384]:['Atlas','Lancer un site','Sans publicité','Tester le bleu',16384])[i]);reset()};
 const rows=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
 $('form').onsubmit=async e=>{
  e.preventDefault();const id=++seq;

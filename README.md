@@ -4,6 +4,8 @@
 
 # CTXVYR — Agent Reliability Platform
 
+**[Plan a budget in Studio](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/?v=4)** — Set token and USD limits per request. Studio estimates the full prompt including instructions and drops optional notes as needed. Model rates and monthly volume simulate API input cost. The local heuristic is shared across models and cannot guarantee billing limits. Output, tools, subscriptions and history are excluded. The MCP server retains its `budget_bytes` parameter.
+
 AI assistants can reason over a conversation. **CTXVYR gives them a structured project state to reason from.** It is designed to preserve critical instructions across sessions, reduce redundant context, identify unsupported claims and help agents resume work without silently treating unfinished tasks as completed.
 
 
