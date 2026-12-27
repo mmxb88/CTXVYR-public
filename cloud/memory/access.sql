@@ -88,3 +88,30 @@ CREATE TRIGGER IF NOT EXISTS memory_identity_immutable BEFORE UPDATE ON memory_i
 BEGIN SELECT RAISE(ABORT,'Replace the mapping after revocation'); END;
 CREATE TRIGGER IF NOT EXISTS memory_identity_revoke AFTER DELETE ON memory_identity
 BEGIN UPDATE memory_oauth_read SET revoked=1 WHERE issuer=OLD.issuer AND subject=OLD.subject; END;
+
+CREATE TABLE IF NOT EXISTS memory_logout (
+ issuer TEXT NOT NULL, subject TEXT NOT NULL, session_id TEXT NOT NULL, ended INTEGER NOT NULL,
+ PRIMARY KEY(issuer,subject,session_id)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS memory_enrollment (
+ issuer TEXT NOT NULL, subject TEXT NOT NULL, client_id TEXT NOT NULL, session_id TEXT NOT NULL, window_id TEXT NOT NULL,
+ challenge TEXT NOT NULL, workspace TEXT NOT NULL, opened INTEGER NOT NULL, deadline INTEGER NOT NULL,
+ expires INTEGER NOT NULL, entitled_until INTEGER NOT NULL, decision INTEGER CHECK(decision IN (0,1)), decided INTEGER,
+ PRIMARY KEY(issuer,subject,client_id,session_id,window_id),
+ CHECK(opened<deadline AND deadline<=opened+300000 AND deadline<=expires AND expires<=opened+3600000 AND expires<=entitled_until)
+) WITHOUT ROWID;
+CREATE TRIGGER IF NOT EXISTS memory_logout_close AFTER INSERT ON memory_logout
+BEGIN
+ UPDATE memory_oauth_read SET revoked=1 WHERE issuer=NEW.issuer AND subject=NEW.subject AND session_id=NEW.session_id;
+ DELETE FROM memory_read_request WHERE issuer=NEW.issuer AND subject=NEW.subject AND session_id=NEW.session_id;
+ DELETE FROM memory_enrollment WHERE issuer=NEW.issuer AND subject=NEW.subject AND session_id=NEW.session_id;
+END;
+CREATE TRIGGER IF NOT EXISTS memory_enrollment_activate AFTER UPDATE OF decision ON memory_enrollment
+WHEN OLD.decision IS NULL AND NEW.decision=1 AND NEW.decided>=NEW.opened AND NEW.decided<NEW.deadline
+BEGIN
+ INSERT INTO memory_membership VALUES(NEW.workspace,NEW.workspace,NEW.challenge,1,NEW.entitled_until);
+ INSERT INTO memory_identity VALUES(NEW.issuer,NEW.subject,NEW.workspace,NEW.workspace,NEW.challenge);
+ INSERT INTO memory_oauth_read VALUES(NEW.issuer,NEW.issuer||'/mcp/',NEW.client_id,NEW.subject,NEW.session_id,NEW.window_id,
+ NEW.workspace,NEW.workspace,NEW.challenge,NEW.challenge,NEW.decided,NEW.expires,0);
+ DELETE FROM memory_enrollment WHERE issuer=NEW.issuer AND subject=NEW.subject AND challenge<>NEW.challenge;
+END;

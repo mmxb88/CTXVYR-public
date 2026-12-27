@@ -52,7 +52,7 @@ const send=async(ctx,name,args={},authority=host,link=binding)=>{
  return res.ok?await res.json():res.status
 };
 const slot='atlas';
-import {readConsent} from './read-consent.mjs';
+import {readConsent,closeSession} from './read-consent.mjs';
 const origin='https://app.example.test',url=origin+'/memory/read';
 gateway.CONSENT_HOST_ORIGIN=origin;
 async function open(i){
@@ -60,7 +60,7 @@ async function open(i){
  if(!res.ok)return res.status;
  const html=await res.text();
  assert.ok(!html.includes(i.browserSession)&&!html.includes(i.session));
- assert.match(html,i.language==='en'?/Allow read access/:/Autoriser la lecture/);
+ assert.match(html,i.language==='en'?/Allow read access/:/Autoriser la lecture|Créer et autoriser/);
  return html.match(/name="nonce" value="([^"]+)"/)[1]
 }
 async function decide(i,nonce,choice='allow',site=origin,extra=''){
@@ -69,6 +69,35 @@ async function decide(i,nonce,choice='allow',site=origin,extra=''){
 }
 assert.equal(await open({...a.i,subject:'unknown'}),403);
 assert.equal(await send(a.ctx),403);
+const fresh={...a.i,subject:'personal-demo',session:crypto.randomUUID(),allowPersonal:true,entitledUntil:until};
+const ctxFor=i=>({auth:{...a.ctx.auth,userId:i.subject},props:{...a.ctx.props,account:i.subject,session:i.session}});
+assert.equal(await open(fresh),403);
+gateway.PERSONAL_ENROLLMENT='enabled';
+const count=()=>acl.prepare("SELECT count(*) AS n FROM memory_identity WHERE subject='personal-demo'").get().n;
+assert.equal(await decide(fresh,await open(fresh),'deny'),200);
+assert.equal(count(),0);
+const next={...fresh,session:crypto.randomUUID()};
+const n1=await open(fresh),n2=await open(next);
+assert.equal(count(),0);
+assert.equal(await decide(fresh,n1),200);
+assert.equal(await decide(next,n2),409);
+assert.equal(count(),1);
+assert.deepEqual((await send(ctxFor(fresh),'list',{})).result.structuredContent.items,[]);
+const pendingLogout=await open(fresh);
+assert.ok(await closeSession(gateway,fresh));
+assert.ok(await closeSession(gateway,fresh));
+assert.equal(await decide(fresh,pendingLogout),409);
+assert.equal(await open(fresh),403);
+assert.equal(await send(ctxFor(fresh)),403);
+assert.equal(await decide(next,await open(next)),200);
+assert.equal(count(),1);
+assert.equal((await send(ctxFor(next))).result.tools.length,3);
+const waiting={...fresh,subject:'aborted',session:crypto.randomUUID()};
+const pendingFirst=await open(waiting);
+await closeSession(gateway,waiting);
+assert.equal(await decide(waiting,pendingFirst),409);
+assert.equal(await open(waiting),403);
+delete gateway.PERSONAL_ENROLLMENT;
 const old=await open(a.i),n=await open(a.i);
 assert.equal(await decide(a.i,old),409);
 assert.equal(await decide(b.i,n),409);

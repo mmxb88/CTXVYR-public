@@ -85,7 +85,7 @@ Run node cloud/memory/oauth-read.test.mjs with Node 24 and Python 3. Local tests
 
 ## Consentement de lecture / Read consent
 
-Le composant privé ReadConsent associe une identité déjà approuvée à un espace. Il ne crée aucun compte. Le formulaire en français et en anglais nomme le client, le compte, l’organisation et les échéances. Un refus retire le droit de lecture de cette session pour ce client. Les modifications nécessitent une autorisation distincte.
+Le composant privé ReadConsent associe une identité déjà approuvée à un espace. Par défaut, il exige un compte déjà associé. Le formulaire en français et en anglais nomme le client, le compte, l’organisation et les échéances. Un refus retire le droit de lecture de cette session pour ce client. Les modifications nécessitent une autorisation distincte.
 
 ### Integration contract
 
@@ -96,3 +96,13 @@ Use the named ReadConsent binding behind the trusted interactive host on /memory
 The response deadline is at most five minutes. Read access ends within one hour of opening and is bounded by membership and session deadlines. Reopening replaces the pending challenge. Logout must also invalidate pending challenges and revoke grants at the host. The browser form does not issue OAuth tokens or grant write access.
 
 Tests on 2026-12-27 used synthetic accounts in oauth-read.test.mjs through the form, relay, gateway and Python planner. Separate D1 checks exercised approval, replay, denial and cleanup. No production identity was enrolled. The private deployment has no configured host origin or issuer and requires real provider integration before use.
+
+## Espace personnel et déconnexion / Personal workspace and logout
+
+Le premier accord peut créer un espace personnel vide uniquement si le serveur d’identité a confirmé le droit de création. Le refus ne crée aucun espace. Une nouvelle session retrouve le même espace après consentement. Une association existante désactivée ou expirée empêche la création d’un espace de remplacement. La déconnexion retire les droits de lecture de cette session sans supprimer les projets.
+
+Private qualification only. Apply access.sql before using ReadConsent. Keep PERSONAL_ENROLLMENT unset unless the trusted host verifies the identity and explicit personal entitlement for every request. The host must pass allowPersonal=true and the same server-derived entitledUntil in epoch milliseconds on both requests. Browser and MCP fields must never determine entitlement. With PERSONAL_ENROLLMENT=enabled a previously unlinked subject may consent to one empty workspace. A D1 trigger creates the membership, identity and read-only grant atomically on approval. Concurrent challenges for this identity are removed. Membership renewal is separate.
+
+After invalidating the upstream session, the host must call ReadConsent.logout with verified issuer, subject and session. This operation is idempotent. It revokes linked OAuth reads and cancels pending read and enrollment decisions. A logout marker prevents reuse of this session. Use unique session IDs. No automatic removal of logout markers is enabled. This operation does not revoke unrelated credentials or delete project data.
+
+Test coverage includes two pending first-use forms, rejection, replay, logout during enrollment and subsequent login with a fresh synthetic session. Separate Cloudflare D1 checks verified creation, replay refusal, revocation and cleanup. Live provider registration and logout are not wired. No real customer was enrolled.
