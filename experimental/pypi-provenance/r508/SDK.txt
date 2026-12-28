@@ -1,0 +1,1 @@
+MCP SDK 1.29.0: negotiation 2025-11-25; 4/4 actual calls; 4/4 tool schemas

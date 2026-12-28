@@ -1,0 +1,756 @@
+{
+  "base_sha256": "61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4",
+  "candidate_sha256": "29840ad59581d1205b4901d0a485e9ffd7311e0460be174d45476d8968b597d4",
+  "checks": 233,
+  "jsonschema": "4.26.0",
+  "protocols": {
+    "2025-06-18": {
+      "actual_output_examples": {
+        "audit": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "conflict_reviews": [],
+          "cursor": 1,
+          "disagreements": [],
+          "issues": [],
+          "matched_rules": [],
+          "project": "ctxvyr-synthetic-quickstart",
+          "quarantined": [],
+          "review_receipts_persisted": false,
+          "schema": "aco-logic-audit-v2",
+          "status": "no_detected_issue",
+          "syntactic_matches": [],
+          "truth_verified": false
+        },
+        "describe": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "cursor": 1,
+          "project": "ctxvyr-synthetic-quickstart",
+          "resume_token": "c369afaa204cc30afd6ff6a7a99e532f87d519ec41f11b81e2013e5c8c121fd4",
+          "schema": "aco-sdk-session-v1",
+          "truth_verified": false
+        },
+        "inspect": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "cursor": 1,
+          "logic": {
+            "action_authorized": false,
+            "as_of": "2026-01-02T00:00:00.000000Z",
+            "checkpoint": "synthetic-quickstart-v1",
+            "conflict_reviews": [],
+            "cursor": 1,
+            "disagreements": [],
+            "issues": [],
+            "matched_rules": [],
+            "project": "ctxvyr-synthetic-quickstart",
+            "quarantined": [],
+            "review_receipts_persisted": false,
+            "schema": "aco-logic-audit-v2",
+            "status": "no_detected_issue",
+            "syntactic_matches": [],
+            "truth_verified": false
+          },
+          "project": "ctxvyr-synthetic-quickstart",
+          "resume_token": "c369afaa204cc30afd6ff6a7a99e532f87d519ec41f11b81e2013e5c8c121fd4",
+          "schema": "aco-sdk-inspection-v1",
+          "stability": {
+            "action_authorized": false,
+            "as_of": "2026-01-02T00:00:00.000000Z",
+            "checkpoint": "synthetic-quickstart-v1",
+            "context": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "entries": [
+                {
+                  "at": "2026-01-01T00:00:00.000000Z",
+                  "evidence": [],
+                  "expires": null,
+                  "id": "sample-1",
+                  "key": "example",
+                  "kind": "constraint",
+                  "source": "synthetic-quickstart",
+                  "supersedes": null,
+                  "value": "Fictional quickstart data only; configure a local journal for real use.",
+                  "version": 1
+                }
+              ],
+              "omitted_count": 0,
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-context-v1",
+              "unsupported_count": 0
+            },
+            "contradictions": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "disagreements": [],
+              "excluded": [],
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-contradictions-v1"
+            },
+            "cursor": 1,
+            "history_digest": "2529a0b77ac0cf5a123c223cbcfa4ad6a54f1090e27b2795c5acaa8d3500a902",
+            "loops": {
+              "action_authorized": false,
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "items": [],
+              "limits": {
+                "max_attempts": 10,
+                "max_cycle_period": 3,
+                "max_receipts": 64,
+                "max_stagnant": 3
+              },
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-anti-loop-v1"
+            },
+            "progress": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "critical_ids": [
+                "sample-1"
+              ],
+              "cursor": 1,
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-progress-v1",
+              "tasks": []
+            },
+            "project": "ctxvyr-synthetic-quickstart",
+            "reasons": [
+              "no_active_objective",
+              "no_tasks"
+            ],
+            "reflection": {
+              "action_authorized": false,
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "excluded": [],
+              "items": [],
+              "max_attempts_per_issue": 3,
+              "max_proposals": 8,
+              "project": "ctxvyr-synthetic-quickstart",
+              "proposals": 0,
+              "schema": "aco-reflection-v1"
+            },
+            "schema": "aco-stability-v1",
+            "status": "review_required",
+            "truth_verified": false
+          },
+          "status": "review_required",
+          "truth_verified": false
+        },
+        "lookup": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "complete_context": false,
+          "cursor": 1,
+          "decoded_rows": 1,
+          "entries": [
+            {
+              "at": "2026-01-01T00:00:00.000000Z",
+              "evidence": [],
+              "expires": null,
+              "id": "sample-1",
+              "key": "example",
+              "kind": "constraint",
+              "source": "synthetic-quickstart",
+              "supersedes": null,
+              "value": "Fictional quickstart data only; configure a local journal for real use.",
+              "version": 1
+            }
+          ],
+          "input_bytes": 340,
+          "project": "ctxvyr-synthetic-quickstart",
+          "schema": "aco-retrieval-v1",
+          "statuses": [
+            {
+              "key": "example",
+              "status": "available"
+            },
+            {
+              "key": "unknown",
+              "status": "missing"
+            }
+          ]
+        }
+      },
+      "error_examples": {
+        "10": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "11": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "12": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "13": {
+          "code": -32602,
+          "message": "Unexpected arguments"
+        },
+        "14": {
+          "code": -32602,
+          "message": "Unexpected arguments"
+        },
+        "15": {
+          "code": -32602,
+          "message": "Unknown tool"
+        },
+        "16": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "7": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "8": {
+          "code": -32602,
+          "message": "Unexpected arguments"
+        }
+      },
+      "metadata_tools": [
+        "describe",
+        "lookup",
+        "audit",
+        "inspect"
+      ],
+      "responses": 17
+    },
+    "2025-11-25": {
+      "actual_output_examples": {
+        "audit": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "conflict_reviews": [],
+          "cursor": 1,
+          "disagreements": [],
+          "issues": [],
+          "matched_rules": [],
+          "project": "ctxvyr-synthetic-quickstart",
+          "quarantined": [],
+          "review_receipts_persisted": false,
+          "schema": "aco-logic-audit-v2",
+          "status": "no_detected_issue",
+          "syntactic_matches": [],
+          "truth_verified": false
+        },
+        "describe": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "cursor": 1,
+          "project": "ctxvyr-synthetic-quickstart",
+          "resume_token": "565125a723f286249c7048fdfcd84adb21a16942d8755ad2d92007edfd786342",
+          "schema": "aco-sdk-session-v1",
+          "truth_verified": false
+        },
+        "inspect": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "cursor": 1,
+          "logic": {
+            "action_authorized": false,
+            "as_of": "2026-01-02T00:00:00.000000Z",
+            "checkpoint": "synthetic-quickstart-v1",
+            "conflict_reviews": [],
+            "cursor": 1,
+            "disagreements": [],
+            "issues": [],
+            "matched_rules": [],
+            "project": "ctxvyr-synthetic-quickstart",
+            "quarantined": [],
+            "review_receipts_persisted": false,
+            "schema": "aco-logic-audit-v2",
+            "status": "no_detected_issue",
+            "syntactic_matches": [],
+            "truth_verified": false
+          },
+          "project": "ctxvyr-synthetic-quickstart",
+          "resume_token": "565125a723f286249c7048fdfcd84adb21a16942d8755ad2d92007edfd786342",
+          "schema": "aco-sdk-inspection-v1",
+          "stability": {
+            "action_authorized": false,
+            "as_of": "2026-01-02T00:00:00.000000Z",
+            "checkpoint": "synthetic-quickstart-v1",
+            "context": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "entries": [
+                {
+                  "at": "2026-01-01T00:00:00.000000Z",
+                  "evidence": [],
+                  "expires": null,
+                  "id": "sample-1",
+                  "key": "example",
+                  "kind": "constraint",
+                  "source": "synthetic-quickstart",
+                  "supersedes": null,
+                  "value": "Fictional quickstart data only; configure a local journal for real use.",
+                  "version": 1
+                }
+              ],
+              "omitted_count": 0,
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-context-v1",
+              "unsupported_count": 0
+            },
+            "contradictions": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "disagreements": [],
+              "excluded": [],
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-contradictions-v1"
+            },
+            "cursor": 1,
+            "history_digest": "2529a0b77ac0cf5a123c223cbcfa4ad6a54f1090e27b2795c5acaa8d3500a902",
+            "loops": {
+              "action_authorized": false,
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "items": [],
+              "limits": {
+                "max_attempts": 10,
+                "max_cycle_period": 3,
+                "max_receipts": 64,
+                "max_stagnant": 3
+              },
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-anti-loop-v1"
+            },
+            "progress": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "critical_ids": [
+                "sample-1"
+              ],
+              "cursor": 1,
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-progress-v1",
+              "tasks": []
+            },
+            "project": "ctxvyr-synthetic-quickstart",
+            "reasons": [
+              "no_active_objective",
+              "no_tasks"
+            ],
+            "reflection": {
+              "action_authorized": false,
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "excluded": [],
+              "items": [],
+              "max_attempts_per_issue": 3,
+              "max_proposals": 8,
+              "project": "ctxvyr-synthetic-quickstart",
+              "proposals": 0,
+              "schema": "aco-reflection-v1"
+            },
+            "schema": "aco-stability-v1",
+            "status": "review_required",
+            "truth_verified": false
+          },
+          "status": "review_required",
+          "truth_verified": false
+        },
+        "lookup": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "complete_context": false,
+          "cursor": 1,
+          "decoded_rows": 1,
+          "entries": [
+            {
+              "at": "2026-01-01T00:00:00.000000Z",
+              "evidence": [],
+              "expires": null,
+              "id": "sample-1",
+              "key": "example",
+              "kind": "constraint",
+              "source": "synthetic-quickstart",
+              "supersedes": null,
+              "value": "Fictional quickstart data only; configure a local journal for real use.",
+              "version": 1
+            }
+          ],
+          "input_bytes": 340,
+          "project": "ctxvyr-synthetic-quickstart",
+          "schema": "aco-retrieval-v1",
+          "statuses": [
+            {
+              "key": "example",
+              "status": "available"
+            },
+            {
+              "key": "unknown",
+              "status": "missing"
+            }
+          ]
+        }
+      },
+      "error_examples": {
+        "10": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "11": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "12": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "13": {
+          "code": -32602,
+          "message": "Unexpected arguments"
+        },
+        "14": {
+          "code": -32602,
+          "message": "Unexpected arguments"
+        },
+        "15": {
+          "code": -32602,
+          "message": "Unknown tool"
+        },
+        "16": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "7": {
+          "code": -32602,
+          "message": "Invalid lookup keys"
+        },
+        "8": {
+          "code": -32602,
+          "message": "Unexpected arguments"
+        }
+      },
+      "metadata_tools": [
+        "describe",
+        "lookup",
+        "audit",
+        "inspect"
+      ],
+      "responses": 17
+    },
+    "2026-07-28": {
+      "actual_output_examples": {
+        "audit": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "conflict_reviews": [],
+          "cursor": 1,
+          "disagreements": [],
+          "issues": [],
+          "matched_rules": [],
+          "project": "ctxvyr-synthetic-quickstart",
+          "quarantined": [],
+          "review_receipts_persisted": false,
+          "schema": "aco-logic-audit-v2",
+          "status": "no_detected_issue",
+          "syntactic_matches": [],
+          "truth_verified": false
+        },
+        "describe": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "cursor": 1,
+          "project": "ctxvyr-synthetic-quickstart",
+          "resume_token": "774f7650f45deffa17e662d34cbb48ea33fdfc1824c156bf6177222af1ffe9ef",
+          "schema": "aco-sdk-session-v1",
+          "truth_verified": false
+        },
+        "inspect": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "cursor": 1,
+          "logic": {
+            "action_authorized": false,
+            "as_of": "2026-01-02T00:00:00.000000Z",
+            "checkpoint": "synthetic-quickstart-v1",
+            "conflict_reviews": [],
+            "cursor": 1,
+            "disagreements": [],
+            "issues": [],
+            "matched_rules": [],
+            "project": "ctxvyr-synthetic-quickstart",
+            "quarantined": [],
+            "review_receipts_persisted": false,
+            "schema": "aco-logic-audit-v2",
+            "status": "no_detected_issue",
+            "syntactic_matches": [],
+            "truth_verified": false
+          },
+          "project": "ctxvyr-synthetic-quickstart",
+          "resume_token": "774f7650f45deffa17e662d34cbb48ea33fdfc1824c156bf6177222af1ffe9ef",
+          "schema": "aco-sdk-inspection-v1",
+          "stability": {
+            "action_authorized": false,
+            "as_of": "2026-01-02T00:00:00.000000Z",
+            "checkpoint": "synthetic-quickstart-v1",
+            "context": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "entries": [
+                {
+                  "at": "2026-01-01T00:00:00.000000Z",
+                  "evidence": [],
+                  "expires": null,
+                  "id": "sample-1",
+                  "key": "example",
+                  "kind": "constraint",
+                  "source": "synthetic-quickstart",
+                  "supersedes": null,
+                  "value": "Fictional quickstart data only; configure a local journal for real use.",
+                  "version": 1
+                }
+              ],
+              "omitted_count": 0,
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-context-v1",
+              "unsupported_count": 0
+            },
+            "contradictions": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "disagreements": [],
+              "excluded": [],
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-contradictions-v1"
+            },
+            "cursor": 1,
+            "history_digest": "2529a0b77ac0cf5a123c223cbcfa4ad6a54f1090e27b2795c5acaa8d3500a902",
+            "loops": {
+              "action_authorized": false,
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "items": [],
+              "limits": {
+                "max_attempts": 10,
+                "max_cycle_period": 3,
+                "max_receipts": 64,
+                "max_stagnant": 3
+              },
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-anti-loop-v1"
+            },
+            "progress": {
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "critical_ids": [
+                "sample-1"
+              ],
+              "cursor": 1,
+              "project": "ctxvyr-synthetic-quickstart",
+              "schema": "aco-progress-v1",
+              "tasks": []
+            },
+            "project": "ctxvyr-synthetic-quickstart",
+            "reasons": [
+              "no_active_objective",
+              "no_tasks"
+            ],
+            "reflection": {
+              "action_authorized": false,
+              "as_of": "2026-01-02T00:00:00.000000Z",
+              "checkpoint": "synthetic-quickstart-v1",
+              "cursor": 1,
+              "excluded": [],
+              "items": [],
+              "max_attempts_per_issue": 3,
+              "max_proposals": 8,
+              "project": "ctxvyr-synthetic-quickstart",
+              "proposals": 0,
+              "schema": "aco-reflection-v1"
+            },
+            "schema": "aco-stability-v1",
+            "status": "review_required",
+            "truth_verified": false
+          },
+          "status": "review_required",
+          "truth_verified": false
+        },
+        "lookup": {
+          "action_authorized": false,
+          "as_of": "2026-01-02T00:00:00.000000Z",
+          "checkpoint": "synthetic-quickstart-v1",
+          "complete_context": false,
+          "cursor": 1,
+          "decoded_rows": 1,
+          "entries": [
+            {
+              "at": "2026-01-01T00:00:00.000000Z",
+              "evidence": [],
+              "expires": null,
+              "id": "sample-1",
+              "key": "example",
+              "kind": "constraint",
+              "source": "synthetic-quickstart",
+              "supersedes": null,
+              "value": "Fictional quickstart data only; configure a local journal for real use.",
+              "version": 1
+            }
+          ],
+          "input_bytes": 340,
+          "project": "ctxvyr-synthetic-quickstart",
+          "schema": "aco-retrieval-v1",
+          "statuses": [
+            {
+              "key": "example",
+              "status": "available"
+            },
+            {
+              "key": "unknown",
+              "status": "missing"
+            }
+          ]
+        }
+      },
+      "error_examples": {
+        "10": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Invalid lookup keys"
+        },
+        "11": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Invalid lookup keys"
+        },
+        "12": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Invalid lookup keys"
+        },
+        "13": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Unexpected arguments"
+        },
+        "14": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Unexpected arguments"
+        },
+        "15": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Unknown tool"
+        },
+        "16": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Invalid lookup keys"
+        },
+        "7": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Invalid lookup keys"
+        },
+        "8": {
+          "code": -32602,
+          "data": {
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "ctxvyr",
+                "version": "0.1.0a6.post5"
+              }
+            }
+          },
+          "message": "Unexpected arguments"
+        }
+      },
+      "metadata_tools": [
+        "describe",
+        "lookup",
+        "audit",
+        "inspect"
+      ],
+      "responses": 17
+    }
+  },
+  "python": "3.12.16"
+}
