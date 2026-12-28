@@ -36,7 +36,8 @@ Rather than sending an entire conversation back to a model, CTXVYR selects relev
 | **Combined project audit** | Run claim, task and loop diagnostics against one structured snapshot | Available |
 | **Private project memory** | Store and retrieve scoped project revisions in Cloudflare D1, with owner identity, consent and quotas | Staged owner-only implementation; not anonymous beta |
 | **Agent handoff and recovery** | Resume from revisions, dependencies and recorded evidence | Local pilot / research |
-| **Identity and consent controls** | Bind authorized reads to an OAuth identity, client, session, membership and explicit consent; recheck permissions | Staged owner-only implementation; not public qualification |\n| **Policy and evidence controls** | Bound retrieval, validate provenance and refuse incomplete critical context | Research / private qualification |
+| **Identity and consent controls** | Bind authorized reads to an OAuth identity, client, session, membership and explicit consent; recheck permissions | Staged owner-only implementation; not public qualification |
+| **Policy and evidence controls** | Bound retrieval, validate provenance and refuse incomplete critical context | Research / private qualification |
 
 CTXVYR is a **context and verification layer**, not a replacement for an LLM, an autonomous execution environment, or a guarantee that an agent's answer is correct.
 
@@ -76,7 +77,8 @@ The following figures are **maintainer-reported, bounded experiments**, not inde
 | **Input token reduction** | **5,241 → 2,674 (−49.0%)** | Same controlled paired experiment; not a universal customer cost reduction |
 | **Exact indexed retrieval** | **224 rows across 24 SDK requests** | Research index with 1 million synthetic leaves; no LLM calls |
 | **Accepted-request retrieval latency** | **4.69 ms median** | Local accepted requests only; excludes index construction, refusals and end-to-end cloud latency |
-| **First-use scenario coverage** | **12/12 synthetic journeys replayed** | Six sectors, French/English, closed-cloud and local-browser qualification; not external user acceptance testing |\n| **Owner-only cloud recovery** | **1,110 / 1,300 bytes** in one successful context call | Installed ChatGPT connector after quota-handling correction; not a public SLA |
+| **First-use scenario coverage** | **12/12 synthetic journeys replayed** | Six sectors, French/English, closed-cloud and local-browser qualification; not external user acceptance testing |
+| **Owner-only cloud recovery** | **1,110 / 1,300 bytes** in one successful context call | Installed ChatGPT connector after quota-handling correction; not a public SLA |
 
 **Interpretation matters.** Byte savings are not token savings; estimated token/USD budgets are not provider billing guarantees; local retrieval latency is not remote agent response time. The controlled answer experiment does not establish general model accuracy.
 
