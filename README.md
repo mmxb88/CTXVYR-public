@@ -129,18 +129,29 @@ CTXVYR is discoverable through the [official MCP registry](https://registry.mode
 
 ## Independent directory references
 
+### Platform-provided badges
+
 [![Listed on FreeMCP](https://freemcp.in/badges/listed.svg)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
+[![AllMCPs listing badge](https://allmcps.com/api/badge/ctxvyr)](https://allmcps.com/mcp/ctxvyr?verify=a7e59575-a087-4c40-a0d4-5e091821495c)
 
-[![AllMCPs Verified](https://allmcps.com/api/badge/ctxvyr)](https://allmcps.com/mcp/ctxvyr?verify=a7e59575-a087-4c40-a0d4-5e091821495c)
+### Other public listings
 
-- [Official Product Hunt launch](https://www.producthunt.com/posts/ctxvyr) — R192 Linux preview, launched December 8, 2026.
+The labels below are **navigation links, not certification or verification badges**. Third-party directories may display outdated local-release information.
 
-- [PyPI package](https://pypi.org/project/ctxvyr/) and [piwheels package index](https://www.piwheels.org/project/ctxvyr/).
-- [VerifyMCP automated assessment](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) — includes incomplete checks; not a security certification.
-- [Toolpulse registry index](https://toolpulse.avanciq.com/servers/p/119/) — registry identifier `io.github.mmxb88/ctxvyr`.
-- [Product Hunt launch dashboard](https://hunted.space/dashboard/ctxvyr) — independent launch tracking.
+[![Official MCP Registry](https://img.shields.io/badge/MCP-Official_Registry-555?logoColor=white)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4)
+[![PyPI](https://img.shields.io/pypi/v/ctxvyr?label=PyPI)](https://pypi.org/project/ctxvyr/)
+[![piwheels](https://img.shields.io/badge/piwheels-Package_Index-555)](https://www.piwheels.org/project/ctxvyr/)
+[![Product Hunt](https://img.shields.io/badge/Product_Hunt-Launch-555)](https://www.producthunt.com/posts/ctxvyr)
+[![Hunted.space](https://img.shields.io/badge/Hunted.space-Launch_Tracker-555)](https://hunted.space/dashboard/ctxvyr)
+[![FreeMCP directory](https://img.shields.io/badge/FreeMCP-Directory-555)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
+[![VerifyMCP](https://img.shields.io/badge/VerifyMCP-Assessment-555)](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr)
+[![Toolpulse](https://img.shields.io/badge/Toolpulse-Registry_Index-555)](https://toolpulse.avanciq.com/servers/p/119/)
+[![getmcpindex](https://img.shields.io/badge/getmcpindex-Directory-555)](https://getmcpindex.com/s/io-github-mmxb88-ctxvyr)
+[![M8ven](https://img.shields.io/badge/M8ven-Trust_Index-555)](https://m8ven.ai/mcp/mmxb88/ctxvyr-public)
+[![Idea Card](https://img.shields.io/badge/Idea_Card-MCP_Roundup-555)](https://ideacard.app/2026-12-05/mcp.html)
+[![FirstSited](https://img.shields.io/badge/FirstSited-Website_Snapshot-555)](https://firstsited.com/launch/9xfy4plq/ctxvyr)
 
-Directory entries describe the published local package or launch preview, not a qualified hosted MCP integration.
+**Important:** Listings, assessments and directory labels are not independent production, availability or security certifications. The public Python/stdio preview, hosted Cloudflare beta and private research modules have different qualification boundaries. See [capabilities](docs/product-capabilities.md) and [security](docs/security.md).
 
 ## Related products by the same author
 
