@@ -1,133 +1,162 @@
-<p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Give AI a reliable project state"></p>
+<p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Reliable context for AI agents"></p>
 
-<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/">Website</a> · <a href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio">Try the context builder</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Research &amp; architecture</a> · <a href="docs/installation.md">Developers</a></p>
+<p align="center"><strong>Reliable context. Verifiable decisions. Controlled agent execution.</strong></p>
+<p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/">Website</a> · <a href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/">Interactive Studio</a> · <a href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2">Live MCP v2 demo</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Technical documentation</a></p>
 
-# CTXVYR — Agent Reliability Platform
+# CTXVYR — Context and Reliability Infrastructure for AI Agents
 
-**[Five MCP v2 tools](docs/mcp-v2.md)** — Plan a prompt, compare structured claims, review dependencies, detect repeated actions or run one combined audit. [Test on Cloudflare](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2?v=6).
+**CTXVYR is a Model Context Protocol (MCP) engine that turns project information into bounded, structured and inspectable context for AI assistants.** It helps agents retain objectives and constraints, detect inconsistent claims, identify blocked tasks, recognize repeated actions and avoid reporting unsupported completion.
 
-**[MCP v2 public beta](docs/mcp-v2.md)** — The server applies estimated token and USD targets to the generated prompt. [Run live Cloudflare checks](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2).
+Rather than sending an entire conversation back to a model, CTXVYR selects relevant information under explicit constraints. Its reliability tools analyze *declared structured evidence*; they do not independently prove that a real-world action occurred.
 
-**[Plan a budget in Studio](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/?v=4)** — Set token and USD limits per request. Studio estimates the full prompt including instructions and drops optional notes as needed. Model rates and monthly volume simulate API input cost. The local heuristic is shared across models and cannot guarantee billing limits. Output, tools, subscriptions and history are excluded. The MCP server retains its `budget_bytes` parameter.
+> **Availability:** A public, anonymous **Cloudflare MCP v2 beta** offers five read-only tools and a browser demo. A separate MIT-licensed **local stdio preview** offers four tools. Persistent private memory, authenticated owner workflows and advanced recovery are separately qualified or staged capabilities—not features promised to anonymous beta users.
 
-AI assistants can reason over a conversation. **CTXVYR gives them a structured project state to reason from.** It is designed to preserve critical instructions across sessions, reduce redundant context, identify unsupported claims and help agents resume work without silently treating unfinished tasks as completed.
+## Explore CTXVYR
 
+| Start here | Best for | Access |
+| --- | --- | --- |
+| **[Interactive Studio](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/)** | Explore context selection and estimated token/USD budgets in a browser | Public beta |
+| **[MCP v2 live demo](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2)** | Try context planning and four reliability diagnostics with synthetic inputs | Public beta |
+| **[Remote MCP v2](docs/mcp-v2.md)** | Connect a compatible Streamable HTTP MCP client | Public beta |
+| **[Local Python release](#local-mcp-preview)** | Run a four-tool stdio MCP server on your computer | MIT preview |
+| **[Architecture and research](docs/product-capabilities.md)** | Examine design, evidence, assumptions and limits | Documentation |
 
-## Try CTXVYR without an account
+**Do not submit secrets, personal records or confidential project data to the anonymous public beta.** Its journal is temporary and does not provide persistent personal memory.
 
-[Run the public example](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/) · [Privacy](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/privacy) · [Python source](cloud/native/)
+## What CTXVYR does
 
-Add **CTXVYR** as a remote HTTP MCP server without authentication in a compatible client. Send non-sensitive data only.
+| Capability | Benefit | Public v2 beta |
+| --- | --- | --- |
+| **Context planning** | Preserve a project objective and required constraints while selecting optional notes under an estimated prompt budget | Available |
+| **Claim comparison** | Identify conflicting structured assertions about the same subject and scope | Available |
+| **Dependency review** | Detect missing dependencies, cycles and unsupported task completion | Available |
+| **Loop diagnostics** | Detect repeated action patterns in a declared sequence of attempts | Available |
+| **Combined project audit** | Run claim, task and loop diagnostics against one structured snapshot | Available |
+| **Persistent agent memory** | Recover authorized project state across sessions with consent and isolation | Private/staged; not anonymous beta |
+| **Agent handoff and recovery** | Resume from revisions, dependencies and recorded evidence | Local pilot / research |
+| **Policy and evidence controls** | Bound retrieval, validate provenance and refuse incomplete critical context | Research / private qualification |
 
-`https://ctxvyr-mcp.maherdaoudbricki.workers.dev/mcp`
+CTXVYR is a **context and verification layer**, not a replacement for an LLM, an autonomous execution environment, or a guarantee that an agent's answer is correct.
 
-Use `build_project_context` to fit project objectives, constraints and optional notes within a byte budget. The journal is temporary. This public beta has no access to owner records. Manual installation does not imply a directory listing.
+<img src="assets/readme/brand/lifecycle.svg" width="100%" alt="CTXVYR lifecycle: project state, context selection and evidence control">
 
-## Six modules under development
+## Demonstrated results
 
-- **Agent Memory** — Persistent project goals, constraints, decisions and evidence.
-- **Agent Handoff** — Resume work from recorded revisions and dependencies.
-- **Completion Auditor** — Distinguishes confirmed, failed, obsolete and unconfirmed work.
-- **Agent Watchdog** — Diagnoses repetition and stagnation from recorded attempts; no automatic interruption.
-- **Context Optimizer** — Selects context within a budget; a private candidate refuses delivery if required evidence is missing.
-- **Evidence & Claim Verification** — Checks structured claims against evidence; abstains when evidence is insufficient.
+The following figures are **maintainer-reported, bounded experiments**, not independently audited production SLAs. They describe different test setups and must not be combined into a single performance claim.
 
-The advanced modules are distinct from the four-tool local release. Closed qualification is not public availability.
+| Measurement | Observed result | Experimental scope |
+| --- | --- | --- |
+| **Context size reduction** | **63–77% fewer bytes** | 84 synthetic cases; 4,096-byte setting; required items preserved in the reported complete cases; no model calls |
+| **Structured answer correctness** | **24/24 vs 4/24** correct accepted answers | Paired 24-case experiment per arm with local SmolLM2-360M and deterministic resolution |
+| **Input token reduction** | **5,241 → 2,674 (−49.0%)** | Same controlled paired experiment; not a universal customer cost reduction |
+| **Exact indexed retrieval** | **224 rows across 24 SDK requests** | Research index with 1 million synthetic leaves; no LLM calls |
+| **Accepted-request retrieval latency** | **4.69 ms median** | Local accepted requests only; excludes index construction, refusals and end-to-end cloud latency |
+| **First-use scenario coverage** | **12/12 synthetic journeys replayed** | Six sectors, French/English, closed-cloud and local-browser qualification; not external user acceptance testing |
 
-## Latest qualification — December 27, 2026
+**Interpretation matters.** Byte savings are not token savings; estimated token/USD budgets are not provider billing guarantees; local retrieval latency is not remote agent response time. The controlled answer experiment does not establish general model accuracy.
 
-12 fictional-data first-use journeys in French and English, across six sectors, executed in a closed cloud; 36 result fingerprints matched and six expected refusals. All 12 journeys were also replayed in a local browser. In a separate 84-case experiment, at 4,096 bytes, the engine retained required items with 63–77% fewer bytes than the reference context. A private adapter admitted 38 cases and refused 46 incomplete or over-constrained cases without delivering incomplete context. These are not measured customer token or cost savings, or production qualification.
+**Evidence:** [Context and first-use methodology](docs/agent-reliability-2026-12-27.md) · [Controlled model experiment](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/paired-holdout/r66-complete-result.json) · [Indexed retrieval experiment](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json) · [Research boundaries](docs/product-capabilities.md).
 
-[Methods and limitations / Méthode et limites](docs/agent-reliability-2026-12-27.md)
+## Get started in minutes
 
-[Cloud MCP reliability update — verified owner-only recovery, private memory and limits](docs/cloud-mcp-reliability-2026-12-27.md)
+### Option A — Try it in your browser
 
+1. Open **[CTXVYR Studio](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/)**.
+2. Enter a fictional project objective, mandatory constraints and optional notes.
+3. Set an estimated token and USD budget, then inspect the selected context and omitted notes.
+4. Open the **[MCP v2 live checks](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2)** to explore contradictions, dependencies and action loops.
 
-## GitHub pull request handoff pilot
+Studio estimates the *generated prompt*, not the complete provider request or its eventual bill. The model choice determines a pricing assumption; the public heuristic is not a provider tokenizer.
 
-When a colleague resumes a PR after a new commit, CTXVYR Handoff shows the previous revision and the CI evidence available now. This free local MCP preview uses a shared journal on one machine. We are recruiting three teams to measure handoff time and decision accuracy. [Try the team pilot](https://github.com/mmxb88/CTXVYR-MCP-Local/blob/main/handoff/PILOT.md).
+### Option B — Connect a remote MCP client
 
-## Why CTXVYR
+Configure a client that supports **MCP Streamable HTTP** with this server URL:
 
-| Problem | CTXVYR approach |
-| --- | --- |
-| Critical instructions disappear as context grows | Preserve goals, constraints and required evidence; refuse a budget that cannot contain them. |
-| Repeated history consumes context | Select relevant project knowledge deterministically under explicit limits. |
-| The assistant confuses assumptions with facts | Track provenance, revisions, expiration and structured contradictions. |
-| A task is marked complete without proof | Require evidence and dependency revisions in structured task records; flag stale completion. |
-| The model repeats failed work | Diagnose recurring attempts and stagnation from recorded receipts. |
+```text
+https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2/mcp
+```
 
-<img src="assets/readme/brand/lifecycle.svg" width="100%" alt="The context intelligence layer: project state, context selection, evidence control">
+After connecting, invoke `build_project_context` with fictional data:
 
-## Beyond memory
+```json
+{
+  "project": "Atlas",
+  "objective": "Launch a documentation website",
+  "constraints": ["No paid services", "English and French"],
+  "notes": ["Use a simple navigation structure"],
+  "language": "en",
+  "max_tokens": 1000,
+  "max_usd": 0.01
+}
+```
 
-CTXVYR's research direction combines **context optimization, cognitive integrity and controlled retrieval**. Its separate structured-answer validator compares model outputs with exact journal values and rejects wrong, missing or duplicated values, rather than silently repairing them. Its adaptive planner explores bounded multi-key requests; authenticated segmented retrieval explores verifiable knowledge access at scale.
+The server returns selected context, estimates and diagnostics according to the requested tool. It may refuse a budget that cannot preserve required information. **Do not silently raise a rejected budget.** Read the returned structured content and any error code before using the generated prompt.
 
-## Research outcomes that matter
+The v2 endpoint differs from the historical `/mcp` endpoint, whose `budget_bytes` interface remains separate. Client support and authentication behavior vary; a manual endpoint URL is not evidence of official listing in every AI application.
 
-|  | Plain context | Resolved context |
-| --- | ---: | ---: |
-| Correct accepted answers | 4/24 | **24/24** |
-| Incorrect accepted answers | 20/24 | **0/24** |
-| Input tokens | 5,241 | **2,674 (−49.0%)** |
+**[Complete tool schemas, examples, error handling and limits](docs/mcp-v2.md)**
 
-[R66 controlled experiment](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/paired-holdout/r66-complete-result.json) — 24 synthetic cases per arm, one real local SmolLM2-360M model, across four domains. Resolved context includes deterministic resolution. These are observed outcomes for this experiment, not guaranteed accuracy, savings or a released Cloud benchmark.
+### Option C — Local MCP preview
 
-Separate [authenticated retrieval research](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json) exercised **1 million synthetic indexed leaves**, returning 224 exact rows in 24 official SDK requests, with a reported median of **4.69 ms** for accepted local requests. No model calls; excludes index construction and refused requests. Not end-to-end assistant or cloud latency.
-
-[Methods, source code and limitations](docs/product-capabilities.md)
-
-## One context layer for AI workflows
-
-- **Research:** keep hypotheses distinct from supported facts and preserve evidence.
-- **Engineering:** maintain constraints, dependencies and verified project progress across sessions.
-- **AI agents:** retrieve only authorized project context and keep data distinct from action authority.
-
-The model-independent Cloud MCP research candidate extends project-scoped retrieval with structured context building, progress and loop diagnosis, resumable project state, answer verification, resource planning and nonpersistent ingestion proposals requiring separate approval. The [pinned R37 qualification kit](https://github.com/mmxb88/CTXVYR-public/blob/aceccc4236247d43d6d73f4b7f20c4c49bb8a240/experimental/remote-mcp-r37/README.md) targets twelve MCP tools with account isolation; this kit was qualified locally on synthetic data; separate newer closed cloud experiments are not a public service. Target ecosystems: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM and ERNIE.
-
-**Availability:** the [free local MIT package](#install-the-local-mcp-release) runs over stdio. The [Codex CLI](docs/codex-post4.md) and [Cline](docs/cline-post4.md) guides cover the setups actually tested. A hosted connector and the advanced research prototypes are not part of this release.
-
-### Install the local MCP release
-
-**Version `0.1.0a6.post4`** is an MIT-licensed preview for local MCP over stdio, with four tools (`audit`, `describe`, `inspect`, `lookup`). Try it with the bundled fictional data; no account or session file is needed for this preview.
+Install the pinned MIT-licensed stdio release:
 
 ```sh
 uvx ctxvyr==0.1.0a6.post4 mcp
 ```
 
-[Codex CLI local setup (Debian WSL2, four tools tested)](docs/codex-post4.md)
+This **local preview exposes `audit`, `describe`, `inspect` and `lookup`**, not the five remote v2 tools or private persistent-memory features.
 
-**Choose your setup:** [Windows/Linux installation kit](https://github.com/mmxb88/CTXVYR-public/releases/tag/kit-local-post4-r125) · [Apple Silicon: tested wheel](docs/installation.md#macos-apple-silicon) · [Cline: Windows + Debian WSL2](docs/cline-post4.md). The Windows/Linux kit was not tested on macOS.
+[Installation guide](docs/installation.md) · [Codex CLI example](docs/codex-post4.md) · [Cline example](docs/cline-post4.md) · [Release and checksums](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4)
 
-Use this command from a local MCP client that supports stdio. See the [GitHub release and SHA-256](https://github.com/mmxb88/CTXVYR-public/releases/tag/v0.1.0a6.post4). The [official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4). [Volunteer testing and feedback](https://github.com/mmxb88/CTXVYR-public/issues/1). [Two short demos](docs/demo-post4.md). No hosted MCP endpoint is included.
+## Where it fits
 
-[Architecture](docs/architecture.md) · [Security](docs/security.md) · [Research and product capabilities](docs/product-capabilities.md) · [Python package](https://pypi.org/project/ctxvyr/0.1.0a6.post4/) · [Developer guide](docs/installation.md)
+**Software engineering:** carry forward requirements, dependency status and evidence when work changes hands.
 
----
+**Research:** distinguish hypotheses, sources, unresolved contradictions and supported findings.
 
-CTXVYR · Created by **Maher Daoud Brikci** · © 2026 · [MIT](LICENSE)
+**Enterprise AI workflows:** structure project context and review permissions before exposing private state; the owner-specific identity and consent workflows are not part of anonymous access.
 
-## Public discovery and listing status (December 28, 2026)
+**Long-running agents:** diagnose repeated actions and stale completion claims from supplied task records, without pretending that CTXVYR itself has executed or interrupted the agent.
 
-CTXVYR is discoverable through the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4), [PyPI](https://pypi.org/project/ctxvyr/), [Product Hunt](https://www.producthunt.com/posts/ctxvyr), and independent directories. **These entries primarily index the local Python/stdio release or a historical launch snapshot; they do not certify the hosted Cloudflare beta or the private research modules.** Some directories refresh infrequently.
+## Design principles
 
-| Public reference | What it represents |
+1. **Required context first.** Objectives, constraints and mandatory evidence must not disappear merely to satisfy a small budget.
+2. **Explicit uncertainty.** Conflicts and missing evidence remain visible rather than being silently reconciled.
+3. **Separation of data and authority.** Retrieved project content is data, not permission to execute an action.
+4. **Bounded and inspectable computation.** Limits, refusals, checkpoints and selection behavior should be explainable.
+5. **Scoped access.** Private memory requires identity, consent and access controls, not just possession of a public MCP URL.
+6. **Reproducible evaluation.** Report test inputs, denominators, baselines, environment and exclusions with performance claims.
+
+[Architecture](docs/architecture.md) · [Security](docs/security.md) · [Research methods](docs/product-capabilities.md) · [Cloud reliability and qualification limits](docs/cloud-mcp-reliability-2026-12-27.md)
+
+## Product roadmap
+
+This is a **directional roadmap, not a delivery commitment**. A feature is considered generally available only after its public access path, permissions, documentation and operational qualification are verified.
+
+| Horizon | Focus | Exit criteria |
+| --- | --- | --- |
+| **Now — Public beta** | Context planning, estimated token/USD budgets, structured claim/task/loop diagnostics, accessible examples | Stable public endpoints, documented limits and reproducible checks |
+| **Next — Private workspace** | Opt-in persistent project memory, identity-bound consent, authorized retrieval, revisions and handoff | Tenant isolation, revocation, recovery and end-to-end security qualification |
+| **Next — Agent operations** | Evidence-backed completion auditing, watchdog diagnostics, controlled ingestion and recovery | Tested refusal behavior, dependency freshness and observable audit trails |
+| **Later — Commercial platform** | Self-service onboarding, administration, usage controls, billing and integrations | Production readiness review, support procedures, real-user validation and measured reliability |
+
+The roadmap does **not** imply that subscription billing, production SLAs or cross-client integrations are live today.
+
+## Documentation
+
+| Topic | Reference |
 | --- | --- |
-| [getmcpindex](https://getmcpindex.com/s/io-github-mmxb88-ctxvyr) | MCP registry mirror; local four-tool metadata |
-| [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) | Historical local release, documentation and evidence links |
-| [M8ven Trust Index](https://m8ven.ai/mcp/mmxb88/ctxvyr-public) | Third-party code snapshot and provisional trust grade; not a certification |
-| [VerifyMCP](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) | Automated checks with incomplete coverage; not a security endorsement |
-| [Toolpulse](https://toolpulse.avanciq.com/s/io-github-mmxb88-ctxvyr-f1c4d3/) | Public registry metadata monitoring; not a live test of the Cloudflare service |
-| [Hunted.space](https://hunted.space/dashboard/ctxvyr) | Historical Product Hunt launch analytics |
-| [piwheels](https://www.piwheels.org/project/ctxvyr/) | Python package index mirror |
-| [Idea Card](https://ideacard.app/2026-12-05/mcp.html) | Dated MCP registry roundup |
-| [FirstSited](https://firstsited.com/launch/9xfy4plq/ctxvyr) | Dated website snapshot, not a current security audit |
+| Remote MCP v2 API and usage | [MCP v2](docs/mcp-v2.md) |
+| Setup and compatibility | [Installation](docs/installation.md) |
+| System design | [Architecture](docs/architecture.md) |
+| Trust and security boundaries | [Security](docs/security.md) |
+| Experimental evidence and methodology | [Product capabilities](docs/product-capabilities.md) |
+| Cloud qualification and recovery | [Cloud reliability](docs/cloud-mcp-reliability-2026-12-27.md) |
+| Reproducible first-use evaluation | [Agent reliability](docs/agent-reliability-2026-12-27.md) |
 
-**Which CTXVYR should I use?** For the hosted, account-free *public beta*, start with the [Cloudflare example and MCP endpoint](#try-ctxvyr-without-an-account) and share no sensitive information. For a local, MIT-licensed four-tool MCP preview, use the [pinned PyPI installation](#install-the-local-mcp-release). For advanced agent memory, handoff, watchdog and evidence controls, consult [capabilities and qualification boundaries](docs/product-capabilities.md); internal test results are not promises of public production access.
+For questions and feedback, use [GitHub Issues](https://github.com/mmxb88/CTXVYR-public/issues).
 
-**For directory maintainers:** Please distinguish the local stdio package (`ctxvyr==0.1.0a6.post4`) from the remote Cloudflare public beta and avoid inferring authentication, availability, security certification or tool parity from either listing. Verify current endpoint behavior and published evidence before updating your metadata.
-
-## Independent directory references
+## Public directories
 
 ### Platform-provided badges
 
@@ -153,22 +182,6 @@ The labels below are **navigation links, not certification or verification badge
 
 **Important:** Listings, assessments and directory labels are not independent production, availability or security certifications. The public Python/stdio preview, hosted Cloudflare beta and private research modules have different qualification boundaries. See [capabilities](docs/product-capabilities.md) and [security](docs/security.md).
 
-## Related products by the same author
+---
 
-Independent products by Maher Daoud-Brikci. Each product has its own availability, licensing and qualification boundaries; no integration or shared production assurance is implied.
-
-- [QryptPath](https://mmxb88.github.io/QryptPath/) — Cryptographic inventory review and post-quantum migration planning; local evaluation pilot.
-- [AEVRIX](https://aevrix-vq0b.onrender.com/) — Typed computational language and execution platform for AI agents; public local MCP distribution, proprietary engine development.
-- [Bastion Agent Defense](https://mmxb88.github.io/Bastion-Agent-Defense/) — Experimental defensive endpoint observation and controls against automated abuse; alpha preview.
-- [AxiomFlux](https://axiomflux-demo.cladgiant2.chatgpt.site/en/) — Experimental swap-quote simulation; no wallet required for the public demo.
-
-
-## Development qualification update — December 16, 2026
-
-**Release boundary:** The installable local stdio preview above remains separate from the unreleased CTXVYR research and service qualification work. **Production deployment is not approved.** The following results are internal laboratory reports, not independently audited product claims or features of the published package.
-
-In the C25 local evaluation, two extractive models answered 24 fictional-log questions per language. Fully correct responses: DistilBERT **7/24 French, 24/24 English**; CamemBERT **10/24 French, 18/24 English**. Each model produced valid JSON for **48/48** responses and recognized **8/8** absence cases across the two languages. French answer completeness remains insufficient; format compliance does not imply factual correctness. No hosted service, production authorization, or real customer payment is established by these tests.
-
-**Subsequent internal work (C26–C31.1):** The C26 French neural target was not achieved. Later testing identified a query-recognition bottleneck. A separate, unreleased structured-query prototype reached **24/24 correct decisions in French and 24/24 in English** on an independent frozen laboratory set (C29); free-form language remains unqualified. Two private clean installations and Keycloak identity/authorization checks were reported in C30, but no independent human operator, remote MCP service, or production deployment was qualified. C31.1's identity-provider outage test stopped before Keycloak was ready, so outage/restart and in-flight recovery remain unverified. These prototype results are **not features of the published post4 package**. No private source, evidence bundle, or test kit is offered for download.
-
-- [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) — historical local preview / préversion locale historique.
+<p align="center"><strong>CTXVYR</strong> · Built by Maher Daoud Brikci · © 2026 · <a href="LICENSE">MIT-licensed local preview</a></p>
