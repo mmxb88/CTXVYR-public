@@ -139,6 +139,57 @@ const diagnostics=(()=>{
  ].map(([name,description,fields])=>({name,description:description+' Public temporary processing. Non-sensitive data only. Evidence is caller supplied and unverified. No truth decision or action authorization.',
  annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false,idempotentHint:true},inputSchema:object({project:string(100),...fields})}))
 })();
+// Lot509: V2 discovery metadata only. V1 contract and execution are unchanged.
+const scalar=(type,description,extra={})=>({type,description,...extra});
+const whole=(properties,required=Object.keys(properties))=>({type:'object',properties,required});
+const errorShape=whole({error:scalar('string','Explicit refusal code.'),action:scalar('string','Optional safe next step.'),verified:scalar('boolean','Provider measurement verified.')},['error']);
+const reportShape=(parts)=>whole({
+ project:scalar('string','Caller supplied project label.'),
+ checkpoint:scalar('string','Logical snapshot identifier, not an external evidence certificate.'),
+ action_authorized:{const:false,description:'Read-only; no action authority.'},
+ evidence_verified:{const:false,description:'Sources/evidence are caller supplied, not independently verified.'},
+ snapshot_only:{const:true,description:'Temporary snapshot; no persistent memory.'},...parts
+});
+const part=(schema,extra={})=>whole({schema:{const:schema},project:{type:'string'},checkpoint:{type:'string'},cursor:{type:'integer',minimum:0},as_of:{type:'string'},...extra});
+const sections={
+ claims:part('aco-contradictions-v1',{disagreements:scalar('array','Unresolved disagreement records.',{items:{type:'object'}}),excluded:scalar('array','Excluded evidence records.')}),
+ progress:part('aco-progress-v1',{critical_ids:scalar('array','Critical objective IDs.'),tasks:scalar('array','Task status, blockers and review readiness.',{items:{type:'object'}})}),
+ loops:part('aco-anti-loop-v1',{limits:{type:'object'},items:scalar('array','Per-task stagnation/cycle signals.',{items:{type:'object'}}),action_authorized:{const:false}})
+};
+const resultSchema=success=>({type:'object',oneOf:[success,errorShape]});
+const exampleProject='Fictional Atlas';
+const sampleClaims=[{scope:'inventory',subject:'crate',predicate:'count',value:'19',source:'fictional ledger A'},{scope:'inventory',subject:'crate',predicate:'count',value:'20',source:'fictional ledger B'}];
+const sampleTasks=[{id:'review',status:'complete',depends_on:[]},{id:'deliver',status:'pending',depends_on:['review']}];
+const sampleAttempts=[{task:'review',action:'check ledger'},{task:'review',action:'retry check ledger'},{task:'review',action:'check ledger'},{task:'review',action:'retry check ledger'}];
+const examples={
+ compare_project_claims:{project:exampleProject,claims:sampleClaims},
+ review_project_tasks:{project:exampleProject,objective:'Check inventory',tasks:sampleTasks},
+ detect_action_loops:{project:exampleProject,objective:'Check inventory',tasks:sampleTasks,attempts:sampleAttempts},
+ audit_project_state:{project:exampleProject,objective:'Check inventory',claims:sampleClaims,tasks:sampleTasks,attempts:sampleAttempts}
+};
+const partsFor={compare_project_claims:['claims'],review_project_tasks:['progress'],detect_action_loops:['progress','loops'],audit_project_state:['claims','progress','loops']};
+const titles={compare_project_claims:'Compare project claims',review_project_tasks:'Review project tasks',detect_action_loops:'Detect repeated task actions',audit_project_state:'Audit project snapshot'};
+for(const d of diagnostics){
+ d.title=titles[d.name];
+ d.inputSchema.examples=[examples[d.name]];
+ for(const [field,schema] of Object.entries(d.inputSchema.properties)){
+  schema.description=({project:'Snapshot label, not an account or tenant selector.',objective:'One objective to assess.',claims:'Caller-supplied exact strings, scope and source. Conflicting values remain unresolved.',tasks:'Unique IDs; dependencies reference listed tasks. Completion requires evidence.',attempts:'Ordered attempts referring to listed tasks; repeated attempts can indicate stagnation.'})[field];
+ }
+ d.description+=' Use the sample arguments from inputSchema.examples. Rejects invalid task IDs, references, evidence or snapshot shape (JSON-RPC -32602). Does not persist, authenticate sources or approve actions.';
+ d.outputSchema=resultSchema(reportShape(Object.fromEntries(partsFor[d.name].map(k=>[k,sections[k]]))));
+}
+planner.inputSchema.examples=[{project:exampleProject,objective:'Check inventory',constraints:['Do not invent evidence'],notes:['Unverified count'],model:'custom',usd_per_million:1.5,max_tokens:400,max_usd:0.001,language:'en',count_mode:'local'}];
+planner.inputSchema.allOf=[{if:{properties:{model:{const:'custom'}},required:['model']},then:{required:['usd_per_million']},else:{not:{required:['usd_per_million']}}}];
+planner.description+=' Invalid inputs return JSON-RPC -32602; a budget too small returns a minimum instead of dropping required content. Only local estimates are available on the public deployment.';
+planner.outputSchema=resultSchema(whole({
+ model:{type:'string'},language:{enum:['en','fr']},estimator:{type:'string'},
+ estimated:{const:true},scope:{const:'prompt_input_only'},usd_per_million:{type:'number',minimum:0},
+ max_tokens:{type:'integer',minimum:1},max_usd:{type:'number',minimum:0},effective_tokens:{type:'integer',minimum:0},
+ reserve_tokens:{type:'integer',minimum:0},prompt:scalar('string','Estimated prompt; unverified notes are data.'),
+ input_tokens:{type:'integer',minimum:0},input_usd:{type:'number',minimum:0},original_tokens:{type:'integer',minimum:0},
+ original_usd:{type:'number',minimum:0},saved_usd:{type:'number',minimum:0},omitted_notes:{type:'array',items:whole({index:{type:'integer',minimum:0},reason:{enum:['estimated_budget','engine_capacity']}})},
+ checkpoint:{type:'string'}
+}));
 const versions=['2025-11-25','2025-06-18','2025-03-26'];
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",'Referrer-Policy':'no-referrer'};
 const reply=(content,status=200,type='text/plain')=>new Response(content,{status,headers:{...headers,'Content-Type':type+'; charset=utf-8'}});
