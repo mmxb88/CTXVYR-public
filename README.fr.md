@@ -11,6 +11,8 @@ Il ne remplace pas le modèle IA : il lui fournit un **état de projet explicite
 
 > **Disponibilité :** une bêta publique Cloudflare, sans compte, propose **cinq outils MCP v2 en lecture seule**. Une préversion Python locale MIT fournit **quatre outils distincts**. La mémoire privée Cloudflare D1, les consentements OAuth et les contrôles d'accès sont en développement avancé et en qualification propriétaire, sans accès public général garanti.
 
+**Qualification du 28 décembre :** le moteur complet a réussi 247 contrôles et 24/24 appels dans un environnement Cloudflare fermé avec des organisations fictives. [Périmètre, mesures et limites](docs/cloud-qualification-2026-12-28.md). La bêta publique V2 à cinq outils est distincte ; aucune disponibilité commerciale générale n’est annoncée.
+
 ## Découvrir le produit
 
 | Accès | Utilité | Statut |

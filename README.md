@@ -11,6 +11,8 @@ Rather than sending an entire conversation back to a model, CTXVYR selects relev
 
 > **Availability:** A public, anonymous **Cloudflare MCP v2 beta** offers five read-only tools and a browser demo. A separate MIT-licensed **local stdio preview** offers four tools. Private D1-backed project memory, OAuth-bound consent, scoped read access and owner quotas have progressed through staged implementations and owner-only tests; they are **not** features promised to anonymous beta users or a generally available production service.
 
+**December 28 qualification:** the complete engine passed 247 checks and 24/24 engine calls in a closed Cloudflare environment with fictional organizations. [Scope, measurements and limits](docs/cloud-qualification-2026-12-28.md). The five-tool public V2 beta is separate; not a general-availability claim.
+
 ## Explore CTXVYR
 
 | Start here | Best for | Access |
