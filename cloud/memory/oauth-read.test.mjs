@@ -154,6 +154,39 @@ gateway.PROJECTS.execute=async(...args)=>{
 assert.equal(await send(a.ctx,'read',{slot}),403);
 assert.equal(await send(a.ctx),403);
 assert.equal((await send(b.ctx)).result.tools.length,3);
+import {ownerConsent} from './pilot-consent.mjs';
+const interactive={...gateway,CONSENT_HOST_ORIGIN:issuer};
+const authWindow={id:window.id,end:until,mode:'owner-endurance'};
+let browser={props:b.ctx.props,scope:b.ctx.auth.scope,expiresAt:until,entitledUntil:until,browserSession:b.i.browserSession};
+let lost=false;
+const service={PILOT_ISSUER:issuer,AUTH:{getByName:id=>({allowed:p=>id===p.account})},
+ MEMORY_CONSENT:{async renderOrDecide(req,i){
+  assert.equal(req.headers.has('Cookie'),false);
+  const res=await readConsent(req,interactive,i);
+  if(lost)browser=null;
+  return res
+ },logout:i=>closeSession(interactive,i)}};
+async function screen(nonce){
+ const headers={Cookie:'session=synthetic','Sec-Fetch-Site':'same-origin','Sec-Fetch-Mode':'navigate'};
+ if(nonce)Object.assign(headers,{Origin:issuer,'Content-Type':'application/x-www-form-urlencoded'});
+ return ownerConsent(new Request(issuer+'/memory/read',{headers,method:nonce?'POST':'GET',
+  body:nonce?'decision=allow&nonce='+nonce:undefined}),service,()=>browser,()=>authWindow,()=>true);
+}
+const challenge=async()=> (await (await screen()).text()).match(/name="nonce" value="([^"]+)"/)[1];
+const firstNonce=await challenge();
+browser.expiresAt=Date.now()-1;
+assert.equal((await screen(firstNonce)).status,403);
+browser.expiresAt=until;
+assert.equal((await screen(firstNonce)).status,200);
+assert.equal((await screen(firstNonce)).status,409);
+assert.equal(await readPilot(b),'second');
+browser.props={...b.ctx.props,session:crypto.randomUUID()};
+const alternate={...b,ctx:{...b.ctx,props:browser.props},i:{...b.i,session:browser.props.session}};
+const secondNonce=await challenge();
+lost=true;
+assert.equal((await screen(secondNonce)).status,403);
+assert.equal(await readPilot(alternate),403);
+assert.equal(await readPilot(b),'second');
 const pending=await open(b.i);
 acl.prepare('DELETE FROM memory_identity WHERE subject=?').run(b.i.subject);
 assert.equal(await decide(b.i,pending),409);
