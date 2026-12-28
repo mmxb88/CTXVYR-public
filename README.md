@@ -1,15 +1,15 @@
 <p align="center"><img src="assets/readme/brand/hero.svg" width="100%" alt="CTXVYR — Reliable context for AI agents"></p>
 
-<p align="center"><strong>Reliable context. Verifiable decisions. Controlled agent execution.</strong></p>
+<p align="center"><strong>Project memory. Evidence-aware context. Safer AI-agent workflows.</strong></p>
 <p align="center"><a href="https://ctxvyr-engine.maherdaoudbricki.workers.dev/en/">Website</a> · <a href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/">Interactive Studio</a> · <a href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2">Live MCP v2 demo</a> · <a href="README.fr.md">Français</a> · <a href="docs/product-capabilities.md">Technical documentation</a></p>
 
 # CTXVYR — Context and Reliability Infrastructure for AI Agents
 
-**CTXVYR is a Model Context Protocol (MCP) engine that turns project information into bounded, structured and inspectable context for AI assistants.** It helps agents retain objectives and constraints, detect inconsistent claims, identify blocked tasks, recognize repeated actions and avoid reporting unsupported completion.
+**CTXVYR is a cloud-capable Model Context Protocol (MCP) engine for reliable AI-agent project context.** It combines a publicly accessible context planner and structured diagnostics with a separately controlled, identity-aware private-memory architecture. It helps agents retain objectives and constraints, detect inconsistent claims, identify blocked tasks, recognize repeated actions and avoid reporting unsupported completion.
 
 Rather than sending an entire conversation back to a model, CTXVYR selects relevant information under explicit constraints. Its reliability tools analyze *declared structured evidence*; they do not independently prove that a real-world action occurred.
 
-> **Availability:** A public, anonymous **Cloudflare MCP v2 beta** offers five read-only tools and a browser demo. A separate MIT-licensed **local stdio preview** offers four tools. Persistent private memory, authenticated owner workflows and advanced recovery are separately qualified or staged capabilities—not features promised to anonymous beta users.
+> **Availability:** A public, anonymous **Cloudflare MCP v2 beta** offers five read-only tools and a browser demo. A separate MIT-licensed **local stdio preview** offers four tools. Private D1-backed project memory, OAuth-bound consent, scoped read access and owner quotas have progressed through staged implementations and owner-only tests; they are **not** features promised to anonymous beta users or a generally available production service.
 
 ## Explore CTXVYR
 
@@ -32,13 +32,36 @@ Rather than sending an entire conversation back to a model, CTXVYR selects relev
 | **Dependency review** | Detect missing dependencies, cycles and unsupported task completion | Available |
 | **Loop diagnostics** | Detect repeated action patterns in a declared sequence of attempts | Available |
 | **Combined project audit** | Run claim, task and loop diagnostics against one structured snapshot | Available |
-| **Persistent agent memory** | Recover authorized project state across sessions with consent and isolation | Private/staged; not anonymous beta |
+| **Private project memory** | Store and retrieve scoped project revisions in Cloudflare D1, with owner identity, consent and quotas | Staged owner-only implementation; not anonymous beta |
 | **Agent handoff and recovery** | Resume from revisions, dependencies and recorded evidence | Local pilot / research |
-| **Policy and evidence controls** | Bound retrieval, validate provenance and refuse incomplete critical context | Research / private qualification |
+| **Identity and consent controls** | Bind authorized reads to an OAuth identity, client, session, membership and explicit consent; recheck permissions | Staged owner-only implementation; not public qualification |\n| **Policy and evidence controls** | Bound retrieval, validate provenance and refuse incomplete critical context | Research / private qualification |
 
 CTXVYR is a **context and verification layer**, not a replacement for an LLM, an autonomous execution environment, or a guarantee that an agent's answer is correct.
 
 <img src="assets/readme/brand/lifecycle.svg" width="100%" alt="CTXVYR lifecycle: project state, context selection and evidence control">
+
+## How the cloud architecture works
+
+```text
+AI assistant / MCP client
+        |
+        v
+Cloudflare MCP gateway
+        |
+        +--> Public context planner + read-only diagnostics
+        |      |--> token/USD estimates
+        |      |--> conflicts, dependencies, loops
+        |      +--> explicit refusal when constraints cannot be met
+        |
+        +--> Separate private owner workflow (staged)
+               |--> OAuth identity + session-bound consent
+               |--> membership and quota checks
+               +--> scoped Cloudflare D1 project memory
+```
+
+The **public path is temporary and anonymous**. The **private path is separately gated**; the presence of implementation code or an owner-only test does not establish general access. The gateway is designed to keep project data distinct from execution authority and to recheck access around sensitive reads. No autonomous agent action is implied.
+
+**Cross-client evidence:** a pinned synthetic context case was exercised through ChatGPT and Claude with matching native context checkpoints; this is not certification of every MCP client or every feature. [Cloud qualification and limitations](docs/cloud-mcp-reliability-2026-12-27.md).
 
 ## Demonstrated results
 
@@ -51,7 +74,7 @@ The following figures are **maintainer-reported, bounded experiments**, not inde
 | **Input token reduction** | **5,241 → 2,674 (−49.0%)** | Same controlled paired experiment; not a universal customer cost reduction |
 | **Exact indexed retrieval** | **224 rows across 24 SDK requests** | Research index with 1 million synthetic leaves; no LLM calls |
 | **Accepted-request retrieval latency** | **4.69 ms median** | Local accepted requests only; excludes index construction, refusals and end-to-end cloud latency |
-| **First-use scenario coverage** | **12/12 synthetic journeys replayed** | Six sectors, French/English, closed-cloud and local-browser qualification; not external user acceptance testing |
+| **First-use scenario coverage** | **12/12 synthetic journeys replayed** | Six sectors, French/English, closed-cloud and local-browser qualification; not external user acceptance testing |\n| **Owner-only cloud recovery** | **1,110 / 1,300 bytes** in one successful context call | Installed ChatGPT connector after quota-handling correction; not a public SLA |
 
 **Interpretation matters.** Byte savings are not token savings; estimated token/USD budgets are not provider billing guarantees; local retrieval latency is not remote agent response time. The controlled answer experiment does not establish general model accuracy.
 
@@ -136,9 +159,9 @@ This is a **directional roadmap, not a delivery commitment**. A feature is consi
 | Horizon | Focus | Exit criteria |
 | --- | --- | --- |
 | **Now — Public beta** | Context planning, estimated token/USD budgets, structured claim/task/loop diagnostics, accessible examples | Stable public endpoints, documented limits and reproducible checks |
-| **Next — Private workspace** | Opt-in persistent project memory, identity-bound consent, authorized retrieval, revisions and handoff | Tenant isolation, revocation, recovery and end-to-end security qualification |
+| **Next — Private workspace** | Complete staged D1 memory, OAuth-bound consent, authorized retrieval, revisions and handoff | Real multi-user enrollment, tenant isolation, revocation, recovery and end-to-end client security qualification |
 | **Next — Agent operations** | Evidence-backed completion auditing, watchdog diagnostics, controlled ingestion and recovery | Tested refusal behavior, dependency freshness and observable audit trails |
-| **Later — Commercial platform** | Self-service onboarding, administration, usage controls, billing and integrations | Production readiness review, support procedures, real-user validation and measured reliability |
+| **Later — Commercial platform** | Self-service onboarding, administration, usage controls, billing and integrations | Production readiness review, support procedures, real-user validation and measured reliability; Stripe Test is not live billing |
 
 The roadmap does **not** imply that subscription billing, production SLAs or cross-client integrations are live today.
 
