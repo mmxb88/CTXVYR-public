@@ -13,7 +13,7 @@ Rather than sending an entire conversation back to a model, CTXVYR selects relev
 
 **December 28 qualification:** the complete engine passed 247 checks and 24/24 engine calls in a closed Cloudflare environment with fictional organizations. [Scope, measurements and limits](docs/cloud-qualification-2026-12-28.md). The five-tool public V2 beta is separate; not a general-availability claim.
 
-A later thirteen-role closed-cloud run exercised 24/24 engine calls and all 13 advertised tool names across fictional organizations. Two independent OAuth revocation trials passed 12/12 checks each; a bounded receipt-clock correction was verified on three additional fictional callbacks. The complete paid lifecycle and real-client qualification remain separate gates. A fresh corrected thirteen-role test then passed both fictional enrollments, but a native handoff call was refused (HTTP 403). That refusal is under investigation; no full lifecycle success is claimed.
+The latest uninstrumented thirteen-role closed Cloudflare run passed **324/324 checks, all 11 lifecycle stages and 24/24 timed engine calls** across two fictional organizations. It exercised all six modules, 13 tool names, D1 consent and isolation, signed synthetic renewal events, cancellation, logout and denial of revoked OAuth tokens. All temporary resources were removed. Earlier intermittent HTTP 401/403 refusals remain documented; they did not recur in this run. Real identity-provider, Stripe Test and external MCP-client qualification remain distinct prerequisites; no customer payment or general availability is claimed.
 
 ## Explore CTXVYR
 
