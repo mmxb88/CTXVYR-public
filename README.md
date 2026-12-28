@@ -15,6 +15,8 @@ Rather than sending an entire conversation back to a model, CTXVYR selects relev
 
 The latest uninstrumented thirteen-role closed Cloudflare run passed **324/324 checks, all 11 lifecycle stages and 24/24 timed engine calls** across two fictional organizations. It exercised all six modules, 13 tool names, D1 consent and isolation, signed synthetic renewal events, cancellation, logout and denial of revoked OAuth tokens. All temporary resources were removed. Earlier intermittent HTTP 401/403 refusals remain documented; they did not recur in this run. Real identity-provider, Stripe Test and external MCP-client qualification remain distinct prerequisites; no customer payment or general availability is claimed.
 
+**Public V2 verification (28 December, 23:42 UTC):** the deployed public browser check completed all 12 checks, covering the five actual read-only tools, token/cost estimates, minimum budget, disabled provider counting, and both V2 route aliases. [Run the same fictional-data check](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2). This is live browser-to-cloud behavior, not independent ChatGPT/Claude/Gemini V2 compatibility or a private-memory qualification. An earlier independent client received HTTP 403/1010; that limitation remains.
+
 ## Explore CTXVYR
 
 | Start here | Best for | Access |

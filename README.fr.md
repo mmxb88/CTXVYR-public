@@ -15,6 +15,8 @@ Il ne remplace pas le modèle IA : il lui fournit un **état de projet explicite
 
 Le dernier essai Cloudflare fermé à treize rôles, sur le moteur exact sans instrumentation, a réussi **324/324 contrôles, les 11 étapes du cycle et 24/24 appels moteur chronométrés** entre deux organisations fictives. Il a exercé les six modules, 13 outils annoncés, le consentement et l’isolation D1, les renouvellements signés fictifs, l’annulation, la déconnexion et le refus des jetons OAuth révoqués. Les ressources temporaires ont toutes été retirées. Les refus intermittents HTTP 401/403 antérieurs restent documentés ; ils ne se sont pas reproduits dans cet essai. Les vrais fournisseurs d’identité, Stripe Test et les clients MCP externes restent à qualifier séparément ; aucun paiement client ni ouverture commerciale n’est annoncé.
 
+**Vérification publique V2 (28 décembre, 23 h 42 UTC) :** le contrôle navigateur du serveur public déployé a réussi les 12 vérifications, couvrant les cinq outils consultatifs réels, les estimations tokens/coûts, le budget minimal, le comptage fournisseur désactivé et les deux alias V2. [Relancer le même contrôle sur données fictives](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2). Il s’agit d’un appel réel navigateur-vers-cloud, pas d’une validation indépendante de ChatGPT, Claude ou Gemini sur V2 ni de la mémoire privée. Le refus HTTP 403/1010 d’un autre client reste documenté.
+
 ## Découvrir le produit
 
 | Accès | Utilité | Statut |
