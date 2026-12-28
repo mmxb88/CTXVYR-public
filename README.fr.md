@@ -138,6 +138,7 @@ La feuille de route n'est pas une promesse de date. Les essais Stripe Test ne co
 
 [![Listed on FreeMCP](https://freemcp.in/badges/listed.svg)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
 [![AllMCPs listing badge](https://allmcps.com/api/badge/ctxvyr)](https://allmcps.com/mcp/ctxvyr?verify=a7e59575-a087-4c40-a0d4-5e091821495c)
+[![M8ven Score](https://m8ven.ai/badge/mcp/mmxb88/ctxvyr-public)](https://m8ven.ai/mcp/mmxb88/ctxvyr-public?s=readme)
 
 [Registre MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4) · [PyPI](https://pypi.org/project/ctxvyr/) · [Product Hunt](https://www.producthunt.com/posts/ctxvyr) · [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) · [VerifyMCP](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) · [Toolpulse](https://toolpulse.avanciq.com/servers/p/119/)
 
