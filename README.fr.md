@@ -13,6 +13,8 @@ Il ne remplace pas le modèle IA : il lui fournit un **état de projet explicite
 
 **Qualification du 28 décembre :** le moteur complet a réussi 247 contrôles et 24/24 appels dans un environnement Cloudflare fermé avec des organisations fictives. [Périmètre, mesures et limites](docs/cloud-qualification-2026-12-28.md). La bêta publique V2 à cinq outils est distincte ; aucune disponibilité commerciale générale n’est annoncée.
 
+Un essai cloud fermé ultérieur à treize rôles a exercé 24 appels moteur sur 24 et les 13 outils annoncés entre organisations fictives. Deux essais OAuth indépendants de révocation ont réussi 12 contrôles sur 12 chacun ; une correction bornée d’horloge des reçus a été vérifiée sur trois callbacks fictifs supplémentaires. Le cycle commercial complet et les essais de véritables clients restent des jalons distincts. Un nouvel essai corrigé à treize rôles a ensuite réussi les deux inscriptions fictives, puis un appel de transfert natif a été refusé (HTTP 403). Ce refus reste à analyser ; aucune réussite du cycle complet n’est annoncée.
+
 ## Découvrir le produit
 
 | Accès | Utilité | Statut |
