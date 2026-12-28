@@ -186,6 +186,7 @@ For questions and feedback, use [GitHub Issues](https://github.com/mmxb88/CTXVYR
 [![Listed on FreeMCP](https://freemcp.in/badges/listed.svg)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
 [![AllMCPs listing badge](https://allmcps.com/api/badge/ctxvyr)](https://allmcps.com/mcp/ctxvyr?verify=a7e59575-a087-4c40-a0d4-5e091821495c)
 [![M8ven Score](https://m8ven.ai/badge/mcp/mmxb88/ctxvyr-public)](https://m8ven.ai/mcp/mmxb88/ctxvyr-public?s=readme)
+[![Listed on getmcpindex](https://getmcpindex.com/badge/listed/io-github-mmxb88-ctxvyr.svg)](https://getmcpindex.com/s/io-github-mmxb88-ctxvyr)
 
 ### Other public listings
 
