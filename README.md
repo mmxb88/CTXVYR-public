@@ -129,6 +129,8 @@ CTXVYR is discoverable through the [official MCP registry](https://registry.mode
 
 ## Independent directory references
 
+[![Listed on FreeMCP](https://freemcp.in/badges/listed.svg)](https://freemcp.in/servers/mmxb88-ctxvyr-public)
+
 [![AllMCPs Verified](https://allmcps.com/api/badge/ctxvyr)](https://allmcps.com/mcp/ctxvyr?verify=a7e59575-a087-4c40-a0d4-5e091821495c)
 
 - [Official Product Hunt launch](https://www.producthunt.com/posts/ctxvyr) — R192 Linux preview, launched December 8, 2026.
