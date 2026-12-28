@@ -107,6 +107,26 @@ Use this command from a local MCP client that supports stdio. See the [GitHub re
 
 CTXVYR · Created by **Maher Daoud Brikci** · © 2026 · [MIT](LICENSE)
 
+## Public discovery and listing status (December 28, 2026)
+
+CTXVYR is discoverable through the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4), [PyPI](https://pypi.org/project/ctxvyr/), [Product Hunt](https://www.producthunt.com/posts/ctxvyr), and independent directories. **These entries primarily index the local Python/stdio release or a historical launch snapshot; they do not certify the hosted Cloudflare beta or the private research modules.** Some directories refresh infrequently.
+
+| Public reference | What it represents |
+| --- | --- |
+| [getmcpindex](https://getmcpindex.com/s/io-github-mmxb88-ctxvyr) | MCP registry mirror; local four-tool metadata |
+| [FreeMCP](https://freemcp.in/servers/mmxb88-ctxvyr-public) | Historical local release, documentation and evidence links |
+| [M8ven Trust Index](https://m8ven.ai/mcp/mmxb88/ctxvyr-public) | Third-party code snapshot and provisional trust grade; not a certification |
+| [VerifyMCP](https://verifymcp.io/servers/mmxb88-ctxvyr/ctxvyr) | Automated checks with incomplete coverage; not a security endorsement |
+| [Toolpulse](https://toolpulse.avanciq.com/s/io-github-mmxb88-ctxvyr-f1c4d3/) | Public registry metadata monitoring; not a live test of the Cloudflare service |
+| [Hunted.space](https://hunted.space/dashboard/ctxvyr) | Historical Product Hunt launch analytics |
+| [piwheels](https://www.piwheels.org/project/ctxvyr/) | Python package index mirror |
+| [Idea Card](https://ideacard.app/2026-12-05/mcp.html) | Dated MCP registry roundup |
+| [FirstSited](https://firstsited.com/launch/9xfy4plq/ctxvyr) | Dated website snapshot, not a current security audit |
+
+**Which CTXVYR should I use?** For the hosted, account-free *public beta*, start with the [Cloudflare example and MCP endpoint](#try-ctxvyr-without-an-account) and share no sensitive information. For a local, MIT-licensed four-tool MCP preview, use the [pinned PyPI installation](#install-the-local-mcp-release). For advanced agent memory, handoff, watchdog and evidence controls, consult [capabilities and qualification boundaries](docs/product-capabilities.md); internal test results are not promises of public production access.
+
+**For directory maintainers:** Please distinguish the local stdio package (`ctxvyr==0.1.0a6.post4`) from the remote Cloudflare public beta and avoid inferring authentication, availability, security certification or tool parity from either listing. Verify current endpoint behavior and published evidence before updating your metadata.
+
 ## Independent directory references
 
 [![AllMCPs Verified](https://allmcps.com/api/badge/ctxvyr)](https://allmcps.com/mcp/ctxvyr?verify=a7e59575-a087-4c40-a0d4-5e091821495c)
