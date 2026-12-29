@@ -6,9 +6,10 @@
 - [Français](https://ctxvyr-engine.maherdaoudbricki.workers.dev/)
 - [Current qualification and limitations](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-reliability-2026-12-27.md)
 - [Public cloud context beta](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/)
-- MCP endpoint: https://ctxvyr-mcp.maherdaoudbricki.workers.dev/mcp (Streamable HTTP, no sign-in)
+- Public V2 MCP endpoint: https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2/mcp (Streamable HTTP, no sign-in)
+- Legacy public context endpoint: https://ctxvyr-mcp.maherdaoudbricki.workers.dev/mcp
 - [Public repository](https://github.com/mmxb88/CTXVYR-public)
 - [Install local preview](https://pypi.org/project/ctxvyr/0.1.0a6.post4/)
 - [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Fctxvyr/versions/0.1.0a6.post4)
 
-Public beta: one build_project_context tool, caller-supplied non-sensitive data only, temporary journal. No claim of public directory approval, universal accuracy, production security or cost savings guarantee.
+Public V2 beta: five read-only tools, caller-supplied fictional or non-sensitive data only, temporary context. Advanced authenticated memory and commercial onboarding are in private qualification. December 29 owner-only Stripe Test and workspace registration succeeded; native MCP access and commercial readiness remain unqualified. No claim of public directory approval, universal accuracy, production security or cost savings guarantee.
