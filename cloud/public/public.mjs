@@ -139,6 +139,59 @@ const diagnostics=(()=>{
  ].map(([name,description,fields])=>({name,description:description+' Public temporary processing. Non-sensitive data only. Evidence is caller supplied and unverified. No truth decision or action authorization.',
  annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false,idempotentHint:true},inputSchema:object({project:string(100),...fields})}))
 })();
+// Lot548: discovery metadata for five V2 tools only; execution and V1 untouched.
+const desc=(type,description,extra={})=>({type,description,...extra});
+const shape=(properties,required=Object.keys(properties))=>({type:'object',additionalProperties:false,properties,required});
+const str=(description)=>desc('string',description);
+const strings=(description)=>desc('array',description,{items:{type:'string'}});
+const nonneg={type:'integer',minimum:0};
+const falseFlag={const:false};
+const report=(extra)=>shape({project:str('Caller-supplied snapshot label.'),checkpoint:str('Logical snapshot hash, not external verification.'),action_authorized:falseFlag,evidence_verified:falseFlag,snapshot_only:{const:true},...extra});
+const section=(schema,extra)=>shape({schema:{const:schema},project:{type:'string'},checkpoint:{type:'string'},cursor:nonneg,as_of:{type:'string'},...extra});
+const status={enum:['pending','in_progress','blocked','complete']};
+const effective={enum:['pending','in_progress','blocked','complete','review_required']};
+const evidenceClaim=shape({id:{type:'string'},key:{type:'string'},kind:{enum:['fact','hypothesis']},source:{type:'string'},evidence_ids:strings('Caller-supplied proof references, not independently authenticated.')});
+const alt=shape({value:{type:'string'},claims:{type:'array',items:evidenceClaim}});
+const disagreement=shape({scope:{type:'string'},subject:{type:'string'},predicate:{type:'string'},category:{enum:['hypothesis_disagreement','hypothesis_review','fact_conflict']},alternatives:{type:'array',minItems:2,items:alt},resolution:{const:'unresolved'}});
+const sections={
+ claims:section('aco-contradictions-v1',{disagreements:{type:'array',items:disagreement},excluded:{type:'array',items:shape({id:{type:'string'},reason:{enum:['expired','evidence_unavailable']}})}}),
+ progress:section('aco-progress-v1',{critical_ids:strings('Critical objective IDs.'),tasks:{type:'array',items:shape({key:{type:'string'},id:{type:'string'},objective:{type:'string'},declared:status,effective,reasons:strings('Reasons for blocking or review.'),ready_for_review:{type:'boolean'}})}}),
+ loops:section('aco-anti-loop-v1',{limits:shape({max_attempts:nonneg,max_stagnant:nonneg,max_cycle_period:nonneg,max_receipts:nonneg}),items:{type:'array',items:shape({task:{type:'string'},effective,status:{enum:['task_complete','task_unavailable','review_required','no_loop_signal']},attempts_recorded:nonneg,stagnant_attempts:nonneg,structural_progress_credits:nonneg,cycle_period:{type:['integer','null'],minimum:1},signals:strings('Advisory repeated-action or stagnation signals.')})},action_authorized:falseFlag})
+};
+const taskErrors=[
+ shape({error:{const:'completion_evidence_required'},task:str('Task ID requiring evidence.'),action_authorized:falseFlag}),
+ shape({error:{const:'cyclic_dependencies'},action_authorized:falseFlag})
+];
+const schemaOf=(success,errors=[])=>({type:'object',oneOf:[success,...errors]});
+const exampleProject='Fictional Atlas';
+const sampleClaims=[{scope:'inventory',subject:'crate',predicate:'count',value:'19',source:'fictional ledger A'},{scope:'inventory',subject:'crate',predicate:'count',value:'20',source:'fictional ledger B'}];
+const sampleTasks=[{id:'review',status:'complete',depends_on:[],evidence:'Fictional test receipt reviewed; not independently verified.'},{id:'deliver',status:'pending',depends_on:['review']}];
+const sampleAttempts=[{task:'deliver',action:'check ledger'},{task:'deliver',action:'retry check ledger'},{task:'deliver',action:'check ledger'},{task:'deliver',action:'retry check ledger'}];
+const examples={
+ compare_project_claims:{project:exampleProject,claims:sampleClaims},
+ review_project_tasks:{project:exampleProject,objective:'Check inventory',tasks:sampleTasks},
+ detect_action_loops:{project:exampleProject,objective:'Check inventory',tasks:sampleTasks,attempts:sampleAttempts},
+ audit_project_state:{project:exampleProject,objective:'Check inventory',claims:sampleClaims,tasks:sampleTasks,attempts:sampleAttempts}
+};
+const partsFor={compare_project_claims:['claims'],review_project_tasks:['progress'],detect_action_loops:['progress','loops'],audit_project_state:['claims','progress','loops']};
+const titles={compare_project_claims:'Compare project claims',review_project_tasks:'Review project tasks',detect_action_loops:'Detect repeated task actions',audit_project_state:'Audit project snapshot'};
+for(const d of diagnostics){
+ d.title=titles[d.name];d.inputSchema.examples=[examples[d.name]];
+ for(const [field,schema] of Object.entries(d.inputSchema.properties)){
+  schema.description=({project:'Snapshot label, not an account or tenant selector.',objective:'One objective to assess.',claims:'Caller-supplied exact strings, scope and source. Conflicting values remain unresolved.',tasks:'Unique IDs. Missing dependencies are blockers; complete tasks without evidence produce a refusal.',attempts:'Ordered attempts reference listed tasks; repetition can indicate stagnation.'})[field];
+ }
+ d.description+=' See inputSchema.examples for a fictional valid input. Invalid fields or references can return JSON-RPC -32602; missing completion evidence and cyclic dependencies return explicit business refusals. No persistence, source authentication or action authority.';
+ d.outputSchema=schemaOf(report(Object.fromEntries(partsFor[d.name].map(k=>[k,sections[k]]))),d.name==='compare_project_claims'?[]:taskErrors);
+}
+planner.inputSchema.examples=[{project:exampleProject,objective:'Check inventory',constraints:['Do not invent evidence'],notes:['Unverified count'],model:'custom',usd_per_million:1.5,max_tokens:400,max_usd:0.001,language:'en',count_mode:'local'}];
+planner.inputSchema.allOf=[{if:{properties:{model:{const:'custom'}},required:['model']},then:{required:['usd_per_million']},else:{not:{required:['usd_per_million']}}}];
+planner.description+=' Invalid inputs return JSON-RPC -32602. Insufficient budget returns the minimum instead of omitting required content. Only local token estimates are available publicly.';
+const plannerMeta={model:{type:'string'},language:{enum:['en','fr']},estimator:{const:'ctxvyr-local-v1'},estimated:{const:true},scope:{const:'prompt_input_only'},usd_per_million:{type:'number',minimum:0},max_tokens:{type:'integer',minimum:1},max_usd:{type:'number',minimum:0},effective_tokens:nonneg,reserve_tokens:nonneg};
+planner.outputSchema=schemaOf(shape({...plannerMeta,prompt:str('Estimated prompt, unverified notes remain data.'),input_tokens:nonneg,input_usd:{type:'number',minimum:0},original_tokens:nonneg,original_usd:{type:'number',minimum:0},saved_usd:{type:'number',minimum:0},omitted_notes:{type:'array',items:shape({index:nonneg,reason:{enum:['estimated_budget','engine_capacity']}})},checkpoint:{type:'string'}}),[
+ shape({error:{const:'counter_unavailable'},verified:{const:false},model:{type:'string'}}),
+ shape({...plannerMeta,error:{const:'critical_budget_exceeded'},minimum_tokens:nonneg,minimum_usd:{type:'number',minimum:0},action:{type:'string'}}),
+ shape({...plannerMeta,error:{const:'engine_capacity_exceeded'},minimum_bytes:nonneg,action:{type:'string'}})
+]);
 const versions=['2025-11-25','2025-06-18','2025-03-26'];
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",'Referrer-Policy':'no-referrer'};
 const reply=(content,status=200,type='text/plain')=>new Response(content,{status,headers:{...headers,'Content-Type':type+'; charset=utf-8'}});
