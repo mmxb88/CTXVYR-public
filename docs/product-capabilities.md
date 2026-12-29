@@ -29,7 +29,11 @@ Resolved used 49.0% fewer input tokens than plain. The arms differ in supplied c
 
 [R121 source receipt](https://github.com/mmxb88/CTXVYR/blob/fec97edb17304f6d1e0daaace903b040ad57bfbb/experiments/a7-r5/adaptive-mcp-r121/r121-million-autonomous-result.json): a separate segmented Merkle prototype on a frozen synthetic fixture with 1,000,000 leaves and 1,000,032 events, 32 segments. Official SDK 1.30.0, protocol 2025-06-18, 24 requests over four sessions, 224 exact rows, reported 4.688 ms median accepted-request latency. No model calls. Short local workload; excludes refused reads, construction, and long-term load; not cloud latency, generalized speed or full-file integrity guarantee. Independent audit and trusted pins are prerequisites. Checkpoint recovery was on a disposable copied fixture.
 
-## Release boundaries
+## Current product status (29 December 2026)
+
+The historical research above is not the same as the deployed public V2 beta or the closed commercial qualification. The public V2 beta has five consultative tools and separate browser/SDK test evidence; the full six-module engine is still gated. A real owner-only GitHub/Stripe Test enrollment and signed checkout verification succeeded, with a zero-amount trial invoice; authenticated native MCP rights, private-memory linkage, real-client qualification and paid customer onboarding are not yet proven. See [the scoped, dated qualification report](cloud-qualification-2026-12-28.md) and [local native performance work](local-engine-performance-2026-12-29.md). No public full-engine release or real customer payment is claimed.
+
+## Historical release boundaries (7 December 2026)
 
 The public local alpha and separate R192 preview are available. Advanced adaptive planning, abstention, Merkle scale and recovery are research tracks, not automatically packaged in the PyPI alpha or hosted connector. Remote MCP implements five read-only tools with scoped staging security; actual OAuth provider, stable public HTTPS and assistant connections remain pending. See [Cloud qualification](cloud-qualification.md), [local developer documentation](installation.md) and [research repository](https://github.com/mmxb88/CTXVYR).
 
