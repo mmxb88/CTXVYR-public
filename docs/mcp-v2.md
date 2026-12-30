@@ -251,3 +251,54 @@ Run `node --test cloud/public/input-validation.test.mjs`. To additionally run
 semantic integration checks against an authorized native source checkout, set
 `CTXVYR_INSPECTION_NATIVE` to its directory. That native module is not bundled
 with this transport test; otherwise the semantic test is explicitly skipped.
+
+## Python clients and Cloudflare 403 / 1010
+
+On `workers.dev`, Cloudflare checks the client before invoking the Worker. Some
+library defaults, including Python `urllib`'s default User-Agent, can receive
+HTTP 403 / Error 1010. A valid MCP payload alone does not prevent that rejection.
+Cloudflare documents using a descriptive **application** User-Agent; identifying
+your application does not require impersonating a browser or changing security
+settings. See [Cloudflare's workers.dev guidance](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/#browser-integrity-check-on-workersdev).
+
+For a Python integration, replace `your-app` and its URL with your own identity:
+
+```python
+import urllib.request
+request = urllib.request.Request(
+    "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2/mcp",
+    data=b'{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
+    headers={
+        "User-Agent": "your-app/1.0 (+https://your-app.example)",
+        "Content-Type": "application/json",
+        "Accept": "application/json, text/event-stream",
+        "MCP-Protocol-Version": "2025-11-25",
+    },
+)
+```
+
+With Python MCP SDK 1.29.0, pass that same application identity using the
+`headers` argument to `mcp.client.streamable_http.streamablehttp_client`.
+Use `ClientSession.initialize()` before invoking tools; the SDK manages
+initialization notifications and protocol headers.
+
+Reproduce the public checks using fixed fictional data:
+
+```sh
+python cloud/public/smoke.py --output /tmp/ctxvyr-http.json
+python cloud/public/sdk_smoke.py --output /tmp/ctxvyr-sdk.json
+```
+
+The first script uses only Python's standard library; the second requires the
+Python MCP SDK and its HTTP dependencies. Both stop on the first failure, without
+retries, credentials or paid model calls. A successful run establishes those
+clients' access at that time, not universal access from every assistant or
+network. If 403/1010 persists, keep the error and Cloudflare Ray ID for diagnosis;
+do not repeatedly retry or disable protections. HTTP 429 is a separate quota
+response and must not be diagnosed as 1010.
+
+If the SDK fails before connecting with “socksio package is not installed”, the
+local environment has a SOCKS proxy but lacks HTTPX's optional SOCKS dependency.
+Install `httpx[socks]` in that test environment (or add `socksio` to the existing
+HTTPX installation). This is a local dependency issue, distinct from a remote
+403. Keep the configured proxy; do not disable it to make a test pass.

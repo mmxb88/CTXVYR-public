@@ -1,0 +1,236 @@
+{
+  "started_at": "2026-12-30T23:37:11.381574+00:00",
+  "endpoint": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev",
+  "user_agent": "CTXVYR-Public-Smoke/1.0 (+https://github.com/mmxb88/CTXVYR-public)",
+  "data": "fictional",
+  "retries": 0,
+  "status": "passed",
+  "passed": 24,
+  "checks": [
+    "initialize /mcp",
+    "catalog /mcp",
+    "GET 405 /mcp",
+    "field error /mcp",
+    "initialize /mcp/",
+    "catalog /mcp/",
+    "GET 405 /mcp/",
+    "field error /mcp/",
+    "initialize /v2/mcp",
+    "catalog /v2/mcp",
+    "GET 405 /v2/mcp",
+    "field error /v2/mcp",
+    "initialize /v2/mcp/",
+    "catalog /v2/mcp/",
+    "GET 405 /v2/mcp/",
+    "field error /v2/mcp/",
+    "live context budget",
+    "live compare_project_claims",
+    "live review_project_tasks",
+    "live detect_action_loops",
+    "live audit_project_state",
+    "completion without proof refused",
+    "website /",
+    "website /en/"
+  ],
+  "requests": [
+    {
+      "path": "/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 4801,
+      "cf_ray": "a724df140d747c43-LAX"
+    },
+    {
+      "path": "/mcp",
+      "method": "POST",
+      "http_status": 202,
+      "elapsed_ms": 6343,
+      "cf_ray": "a724df3b99be7c43-LAX"
+    },
+    {
+      "path": "/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 5338,
+      "cf_ray": "a724df5cecee7c43-LAX"
+    },
+    {
+      "path": "/mcp",
+      "method": "GET",
+      "http_status": 405,
+      "elapsed_ms": 4208,
+      "cf_ray": "a724df776cbd7c43-LAX"
+    },
+    {
+      "path": "/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3187,
+      "cf_ray": "a724df8b39b97c43-LAX"
+    },
+    {
+      "path": "/mcp/",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3366,
+      "cf_ray": "a724dfa03c157c43-LAX"
+    },
+    {
+      "path": "/mcp/",
+      "method": "POST",
+      "http_status": 202,
+      "elapsed_ms": 3497,
+      "cf_ray": "a724dfb63f177c43-LAX"
+    },
+    {
+      "path": "/mcp/",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3769,
+      "cf_ray": "a724dfcdadb77c43-LAX"
+    },
+    {
+      "path": "/mcp/",
+      "method": "GET",
+      "http_status": 405,
+      "elapsed_ms": 3237,
+      "cf_ray": "a724dfe1ca107c43-LAX"
+    },
+    {
+      "path": "/mcp/",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3227,
+      "cf_ray": "a724dff638567c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3519,
+      "cf_ray": "a724e00c0f0f7c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 202,
+      "elapsed_ms": 3567,
+      "cf_ray": "a724e02259157c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 4004,
+      "cf_ray": "a724e03b289e7c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "GET",
+      "http_status": 405,
+      "elapsed_ms": 4961,
+      "cf_ray": "a724e05a5a957c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3962,
+      "cf_ray": "a724e07349947c43-LAX"
+    },
+    {
+      "path": "/v2/mcp/",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 4415,
+      "cf_ray": "a724e08eea8c7c43-LAX"
+    },
+    {
+      "path": "/v2/mcp/",
+      "method": "POST",
+      "http_status": 202,
+      "elapsed_ms": 4386,
+      "cf_ray": "a724e0aa48487c43-LAX"
+    },
+    {
+      "path": "/v2/mcp/",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3191,
+      "cf_ray": "a724e0bdf90c7c43-LAX"
+    },
+    {
+      "path": "/v2/mcp/",
+      "method": "GET",
+      "http_status": 405,
+      "elapsed_ms": 3459,
+      "cf_ray": "a724e0d3e8d17c43-LAX"
+    },
+    {
+      "path": "/v2/mcp/",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3794,
+      "cf_ray": "a724e0eb9d517c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3981,
+      "cf_ray": "a724e1023a527c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3281,
+      "cf_ray": "a724e116ba097c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3216,
+      "cf_ray": "a724e12cbc2c7c43-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 4008,
+      "cf_ray": "a724e1459fe31b49-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3691,
+      "cf_ray": "a724e15cce5d1b49-LAX"
+    },
+    {
+      "path": "/v2/mcp",
+      "method": "POST",
+      "http_status": 200,
+      "elapsed_ms": 3264,
+      "cf_ray": "a724e1713f6c7c43-LAX"
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "http_status": 200,
+      "elapsed_ms": 4397,
+      "cf_ray": "a724e18cb9ac1b49-LAX"
+    },
+    {
+      "path": "/en/",
+      "method": "GET",
+      "http_status": 200,
+      "elapsed_ms": 3308,
+      "cf_ray": "a724e1a12fe61b49-LAX"
+    }
+  ],
+  "finished_at": "2026-12-30T23:39:00.761779+00:00",
+  "server_source_commit": "af2216cdf124d016b7b8e4158adc078702c4f124",
+  "server_source_readback": "matched tested local public.mjs during verification"
+}
