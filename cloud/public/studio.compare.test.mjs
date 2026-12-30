@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';import test from 'node:test';import {readFileSync} from 'node:fs';import{runInNewContext}from'node:vm';
 const source=readFileSync(new URL('studio.js',import.meta.url),'utf8');
 class El{value='';files=[];children=[];style={};hidden=false;append(el){this.children.push(el)}replaceChildren(){this.children=[]}setAttribute(){}focus(){}scrollIntoView(){}click(){this.clicked=true}}
-function harness(){
+function harness(search = "", browserLanguage = "en-CA"){
  const nodes={},downloads=[],calls=[];const el=id=>nodes[id]??=new El();
  for(const [id,value]of Object.entries({project:'Atlas',goal:'Ship a usable product',rules:'Budget free\nRead only',notes:'A\nA\nB',task:'Review blockers',model:'custom',tokens:'1000',cash:'1',rate:'2',reserve:'10',volume:'100'}))el(id).value=value;
  const document={documentElement:{},getElementById:el,querySelectorAll:()=>[],createElement:tag=>Object.assign(new El(),{tag})};
- const navigator={language:'en-CA'};const fetch=async(...a)=>{calls.push(a);throw Error('unexpected network')};const context={document,navigator,fetch,TextEncoder,AbortController,innerWidth:400,Blob,URL:{createObjectURL:blob=>{downloads.push(blob);return'blob:x'},revokeObjectURL(){}},confirm:()=>true,setTimeout:()=>1,clearTimeout(){}};
+ const navigator={language:browserLanguage};const fetch=async(...a)=>{calls.push(a);throw Error('unexpected network')};const context={document,navigator,location:{search},URLSearchParams,fetch,TextEncoder,AbortController,innerWidth:400,Blob,URL:{createObjectURL:blob=>{downloads.push(blob);return'blob:x'},revokeObjectURL(){}},confirm:()=>true,setTimeout:()=>1,clearTimeout(){}};
  const helpers=runInNewContext(source+'\n({projectFromForm,strictProjectJSON,compareProjects,listChanges,getComparison:()=>comparison})',context);
  const model=()=>JSON.parse(JSON.stringify(helpers.projectFromForm()));
  async function compare(text,size=new TextEncoder().encode(text).length){el('compare-file').files=[{size,text:async()=>text}];await el('compare-file').onchange()}
@@ -43,4 +43,10 @@ test('file selection races, form changes, close and locale reset invalidate comp
 test('exact JSON scanner handles valid escaped string and surrogate pairs',()=>{
  const h=harness(),p=h.model();p.inputs.objective='é 🌎 \u0000 "quoted" \\';const text=JSON.stringify(p);assert.deepEqual(JSON.parse(JSON.stringify(h.helpers.strictProjectJSON(text))),p);
  const duplicate=text.replace('"objective":','"obje\\u0063tive":"other","objective":');assert.throws(()=>h.helpers.strictProjectJSON(duplicate));
+});
+
+test('explicit locale follows landing page; unsupported locale falls back to browser',()=>{
+ for(const [search,browser,expected] of [['?lang=en','fr-CA','en'],['?lang=fr','en-CA','fr'],['','fr-CA','fr'],['','en-CA','en'],['?lang=xx','fr-CA','fr'],['?lang=xx','en-CA','en']]){
+  const h=harness(search,browser);assert.equal(h.model().language,expected);assert.equal(h.calls.length,0);
+ }
 });

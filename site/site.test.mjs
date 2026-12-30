@@ -12,7 +12,7 @@ test('both locales serve exact assets, V2 onboarding and all advertised tools',a
   const r=get(path);const html=await r.text();assert.equal(html,readFileSync(new URL(file,import.meta.url),'utf8'));assert.match(html,new RegExp(`<html lang="${lang}"`));
   assert.equal((html.match(/<h1>/g)||[]).length,1);assert.match(html,/id="mcp-endpoint">https:\/\/ctxvyr-mcp.maherdaoudbricki.workers.dev\/v2\/mcp<\/code>/);
   for(const tool of tools)assert.ok(html.includes(`<code>${tool.name}</code>`),tool.name);
-  for(const route of ['/studio','/v2'])assert.ok(html.includes(`href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev${route}"`));
+  for(const route of [`/studio?lang=${lang}`,'/v2'])assert.ok(html.includes(`href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev${route}"`));
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
   for(const [,id] of html.matchAll(/href="#([^"\s]+)"/g))assert.ok(ids.includes(id),id);
   assert.match(html,/<script src="\/site.js\?v=20261230-mcp1" defer>/);assert.equal(get(path,'HEAD').body,null);
