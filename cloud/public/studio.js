@@ -33,6 +33,17 @@ const dict = {
  exportProject: ['Exporter le projet', 'Export project'], importProject: ['Recharger un projet', 'Load a project'],
  localFile: ['Le fichier contient toutes vos notes, même celles écartées. Recharger un projet reste local jusqu’à « Préparer le contexte ». Relisez la tâche importée avant de l’envoyer.', 'The file contains all notes, including omitted ones. Loading stays local until you choose “Build context”. Review the imported task before sending it.'],
  imported: ['Projet rechargé. Relisez les champs puis préparez le contexte.', 'Project loaded. Review the fields, then build context.'], exported: ['Projet exporté avec toutes ses notes.', 'Project exported with all its notes.'],
+ compareProject: ['Comparer avec un projet sauvegardé', 'Compare with a saved project'],
+ compareTitle: ['Évolution locale du projet', 'Local project changes'],
+ compareLocal: ['Comparaison déclarative : aucune preuve de réalisation ni autorisation. Les deux versions restent dans cet onglet; aucune donnée n’est envoyée.', 'Comparison of declared content, not evidence of completion or authority. Both versions stay in this tab; nothing is sent.'],
+ compareDownload: ['Télécharger les différences', 'Download changes'], compareClose: ['Fermer', 'Close'],
+ compareSame: ['Aucun changement dans les champs comparés.', 'No change in the compared fields.'],
+ compareDifferent: ['Les noms des projets diffèrent. Aucune comparaison n’est effectuée.', 'Project names differ. No comparison is performed.'],
+ compareDone: ['Comparaison prête. Le projet actuel est inchangé.', 'Comparison ready. The current project is unchanged.'],
+ compareStale: ['Comparaison annulée : le projet a changé pendant la lecture.', 'Comparison cancelled: the project changed while reading.'],
+ compareOld: ['Avant', 'Before'], compareNew: ['Maintenant', 'Now'],
+ compareAdded: ['Ajouté', 'Added'], compareRemoved: ['Retiré', 'Removed'], compareOrder: ['Ordre des entrées modifié.', 'Entry order changed.'],
+ compareLang: ['Langue', 'Language'], compareUnset: ['Non défini', 'Not set'],
  importError: ['Fichier de projet CTXVYR invalide ou trop volumineux. Vos champs sont conservés.', 'Invalid or oversized CTXVYR project file. Your fields are unchanged.'],
  importStale: ['Chargement annulé : le projet a été modifié pendant la lecture du fichier.', 'Load cancelled: the project changed while the file was being read.'],
  confirm: ['Remplacer les champs du projet actuel ?', 'Replace the current project fields?'],
@@ -42,7 +53,7 @@ const dict = {
 };
 const SCHEMA = 'ctxvyr-studio-project-v1', MAX_PROJECT_BYTES = 131072;
 const rates = {'gpt-6.1-terra': 1, 'claude-sonnet-4-6': 3, 'gemini-4-carbon': 4};
-let lang = navigator.language.startsWith('fr') ? 0 : 1, seq = 0, state = null, active = null, importSeq = 0;
+let lang = navigator.language.startsWith('fr') ? 0 : 1, seq = 0, state = null, active = null, importSeq = 0, compareSeq = 0, comparison = null;
 let totals = {runs: 0, tokens: 0, avoided: 0, cost: 0, diff: 0};
 const t = key => dict[key][lang];
 const size = text => new TextEncoder().encode(text).length;
@@ -68,6 +79,79 @@ function validateProject(p) {
  if (b.model === 'custom' ? !amount(b.usd_per_million, 1000, 10000) || b.usd_per_million < 0.001 : b.usd_per_million !== undefined) throw Error('rate');
  if (!Number.isSafeInteger(p.requests_per_month) || p.requests_per_month < 1 || p.requests_per_month > 1000000 || size(JSON.stringify(p)) > MAX_PROJECT_BYTES) throw Error('volume');
  return p;
+}
+// Refuse ambiguous imported JSON (including escaped duplicate keys).
+// Never interpret user content as code or an instruction.
+function strictProjectJSON(text) {
+ if (typeof text !== 'string' || size(text) > MAX_PROJECT_BYTES) throw Error('size');
+ let i = 0, visited = 0;
+ const ws = () => { while (i < text.length && /[ \n\r\t]/.test(text[i])) i++; };
+ const str = () => {
+  const m = /^"(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/.exec(text.slice(i));
+  if (!m) throw Error('string');
+  i += m[0].length; return JSON.parse(m[0]);
+ };
+ function value(depth) {
+  if (depth > 8 || ++visited > 512) throw Error('structure bound');
+  ws(); const c = text[i];
+  if (c === '{') {
+   i++; ws(); const keys = new Set(); if (text[i] === '}') { i++; return; }
+   for (;;) {
+    ws(); const k = str(); if (keys.has(k)) throw Error('duplicate key'); keys.add(k);
+    ws(); if (text[i++] !== ':') throw Error('colon'); value(depth + 1);
+    ws(); const end = text[i++]; if (end === '}') return; if (end !== ',') throw Error('comma');
+   }
+  }
+  if (c === '[') {
+   i++; ws(); if (text[i] === ']') { i++; return; }
+   for (;;) { value(depth + 1); ws(); const end = text[i++]; if (end === ']') return; if (end !== ',') throw Error('comma'); }
+  }
+  if (c === '"') { str(); return; }
+  const m = /^(?:true|false|null|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/.exec(text.slice(i));
+  if (!m) throw Error('value'); i += m[0].length;
+ }
+ value(0); ws(); if (i !== text.length) throw Error('trailing');
+ return validateProject(JSON.parse(text));
+}
+function listChanges(before, after) {
+ const count = values => { const m = new Map(); for (const v of values) m.set(v, (m.get(v) || 0) + 1); return m; };
+ const a = count(before), b = count(after), added = [], removed = [];
+ for (const [v, n] of b) if (n > (a.get(v) || 0)) added.push({value: v, count: n - (a.get(v) || 0)});
+ for (const [v, n] of a) if (n > (b.get(v) || 0)) removed.push({value: v, count: n - (b.get(v) || 0)});
+ // Compare only common occurrences, including duplicates: insertion alone
+ // is not a reorder. Preserve exact original/current order when changed.
+ const common = new Map([...a].filter(([v])=>b.has(v)).map(([v,n])=>[v,Math.min(n,b.get(v))]));
+ const shared = values => { const used = new Map(); return values.filter(v=>{ const n=(used.get(v)||0)+1; used.set(v,n);return n<=(common.get(v)||0);}); };
+ const reordered = JSON.stringify(shared(before)) !== JSON.stringify(shared(after));
+ const changed = added.length || removed.length || reordered;
+ return {added, removed, reordered, ...(changed?{before:[...before],after:[...after]}:{})};
+}
+function compareProjects(previous, current) {
+ const a = validateProject(previous), b = validateProject(current);
+ if (a.inputs.project !== b.inputs.project) return null;
+ const fields = [], compare = (key, before, after) => { if (before !== after) fields.push({key, before: before ?? null, after: after ?? null}); };
+ compare('goal', a.inputs.objective, b.inputs.objective); compare('task', a.inputs.task, b.inputs.task); compare('compareLang', a.language, b.language);
+ for (const [key, field] of Object.entries({model: 'model', tokens: 'max_tokens', cash: 'max_usd', reserve: 'reserve_tokens', rate: 'usd_per_million'})) compare(key, a.budget[field], b.budget[field]);
+ compare('volume', a.requests_per_month, b.requests_per_month);
+ return {schema: 'ctxvyr-studio-local-comparison-v1', project: b.inputs.project, fields, constraints: listChanges(a.inputs.constraints,b.inputs.constraints), notes: listChanges(a.inputs.notes,b.inputs.notes), independent_evidence: false, action_authorized: false};
+}
+function clearComparison() {
+ comparison = null; compareSeq++; $('compare-output').replaceChildren(); $('compare-panel').hidden = true;
+}
+function renderComparison(result) {
+ const host = $('compare-output'); host.replaceChildren(); $('compare-panel').hidden = false;
+ const changed = result.fields.length || [result.constraints,result.notes].some(x=>x.added.length||x.removed.length||x.reordered);
+ if (!changed) add(host,'p',t('compareSame'));
+ for (const row of result.fields) {
+  add(host,'h3',t(row.key)); add(host,'pre',t('compareOld')+': '+(row.before??t('compareUnset'))+'\n'+t('compareNew')+': '+(row.after??t('compareUnset')));
+ }
+ for (const [key, list] of [['rules',result.constraints],['notes',result.notes]]) {
+  if (!list.added.length && !list.removed.length && !list.reordered) continue;
+  add(host,'h3',t(key));const ul=add(host,'ul','');
+  for (const x of list.removed) add(ul,'li',t('compareRemoved')+' ('+x.count+') — '+x.value);
+  for (const x of list.added) add(ul,'li',t('compareAdded')+' ('+x.count+') — '+x.value);
+  if (list.reordered) { add(host,'p',t('compareOrder'));add(host,'pre',t('compareOld')+': '+list.before.join(' → ')+'\n'+t('compareNew')+': '+list.after.join(' → ')); }
+ }
 }
 function projectFromForm() {
  const inputs = {project: $('project').value, objective: $('goal').value, constraints: rows('rules'), notes: rows('notes')};
@@ -137,7 +221,7 @@ function render() {
  clipboardButton('copy', 'copied', summary);
  btn('edit', edit); btn('download', () => download(json, 'ctxvyr-context.json'));
 }
-function reset() { seq++; active?.abort(); active = null; state = null; notice(''); render(); }
+function reset() { seq++; active?.abort(); active = null; state = null; clearComparison(); notice(''); render(); }
 $('form').oninput = reset;
 $('model').onchange = () => { setModel(); reset(); };
 $('lang').onclick = () => { lang = 1 - lang; reset(); };
@@ -161,13 +245,31 @@ $('project-file').onchange = async () => {
   if (file.size > MAX_PROJECT_BYTES) throw Error('size');
   const text = await file.text();
   if (size(text) > MAX_PROJECT_BYTES) throw Error('size');
-  const p = validateProject(JSON.parse(text));
+  const p = strictProjectJSON(text);
   if (request !== importSeq) return;
   if (generation !== seq) { notice('importStale'); return; }
   if (['project', 'goal', 'rules', 'notes', 'task'].some(id => $(id).value) && !confirm(t('confirm'))) return;
   applyProject(p); notice('imported'); edit();
  } catch { if (request === importSeq) notice('importError'); }
 };
+$('compare-project').onclick = () => { clearComparison(); notice(''); $('compare-file').click(); };
+$('compare-file').onchange = async () => {
+ const file = $('compare-file').files[0], generation = seq, request = ++compareSeq;
+ $('compare-file').value = ''; comparison = null; $('compare-panel').hidden = true; if (!file) return;
+ let current;
+ try { current = projectFromForm(); } catch { notice('invalid'); return; }
+ try {
+  if (file.size > MAX_PROJECT_BYTES) throw Error('size');
+  const text = await file.text(), previous = strictProjectJSON(text);
+  if (request !== compareSeq) return;
+  if (generation !== seq) { notice('compareStale'); return; }
+  const result = compareProjects(previous, current);
+  if (!result) { notice('compareDifferent'); return; }
+  comparison = result; renderComparison(result); notice('compareDone');
+ } catch { if (request === compareSeq) notice('importError'); }
+};
+$('download-comparison').onclick = () => { if (comparison) download(JSON.stringify(comparison,null,2),'ctxvyr-project-changes.json'); };
+$('close-comparison').onclick = () => { clearComparison(); notice(''); };
 function validateResult(y, p) {
  const b = p.budget, x = p.inputs;
  if (!y || typeof y !== 'object' || y.model !== b.model || y.language !== p.language || y.max_tokens !== b.max_tokens || y.max_usd !== b.max_usd || y.reserve_tokens !== b.reserve_tokens || y.estimated !== true || y.scope !== 'prompt_input_only') throw Error('response');

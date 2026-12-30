@@ -95,6 +95,8 @@ Résultats **rapportés par le mainteneur**, obtenus dans des protocoles distinc
 
 Ouvrez [Studio](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/studio/), saisissez un **projet fictif**, son objectif, ses contraintes et des notes facultatives. Définissez un budget en tokens et USD. Examinez les notes retenues, les exclusions et les estimations. Testez ensuite les [diagnostics MCP v2](https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2).
 
+**Comparer les révisions localement :** sélectionnez un ancien projet JSON exporté pour comparer l'objectif, la tâche, la langue, les budgets, les notes ajoutées/retirées et leur ordre. Aucune application automatique, transmission, mémoire cloud ou preuve indépendante de complétion ; l'export de la comparaison reste à votre initiative.
+
 ### 2. Depuis un client MCP distant
 
 Dans un client compatible **Streamable HTTP**, ajoutez cette adresse :

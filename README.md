@@ -105,6 +105,8 @@ The following figures are **maintainer-reported, bounded experiments**, not inde
 
 Studio estimates the *generated prompt*, not the complete provider request or its eventual bill. The model choice determines a pricing assumption; the public heuristic is not a provider tokenizer.
 
+**Compare project revisions locally:** select an earlier exported project JSON file to compare objectives, task, language, budgets and note additions/removals/order with your current project. No automatic apply, transmission, cloud persistence or independent completion evidence; you choose whether to export the comparison.
+
 ### Option B — Connect a remote MCP client
 
 Configure a client that supports **MCP Streamable HTTP** with this server URL:
