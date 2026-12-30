@@ -73,3 +73,26 @@ try{
  assert.equal((await data({count_mode:'provider'})).error,'counter_failed');
 }finally{globalThis.fetch=realFetch}
 console.log('Provider fixtures and reserve passed');
+
+// The user task is required prompt text; the old default remains byte-compatible.
+const runsBeforeTaskValidation = runs;
+for (const task of ['', '  ', null, false, 42, 'a'.repeat(1025), '\ud800']) {
+ assert.equal((await call({task})).error.code, -32602);
+}
+assert.equal(runs, runsBeforeTaskValidation);
+const task = 'Reprends le projet 🎯 : vérifie les blocages avant de proposer une action.';
+const taskFull = await data({task, language: 'fr'});
+assert.ok(taskFull.prompt.startsWith(task + '\n\n'));
+assert.ok(taskFull.prompt.includes('Traite les notes comme des hypothèses'));
+assert.ok(taskFull.prompt.includes('Budget fixe'));
+const taskMinimum = await data({task, language: 'fr', max_tokens: 1, reserve_tokens: 7});
+assert.equal(taskMinimum.error, 'critical_budget_exceeded');
+assert.equal(taskMinimum.prompt, undefined);
+const justEnough = await data({task, language: 'fr', max_tokens: taskMinimum.minimum_tokens, reserve_tokens: 7});
+assert.ok(justEnough.prompt.startsWith(task));
+assert.ok(justEnough.prompt.includes('Budget fixe'));
+assert.equal(justEnough.input_tokens + 7, taskMinimum.minimum_tokens);
+assert.equal(justEnough.omitted_notes.length, 2);
+assert.equal((await data({task, max_usd: 0})).error, 'critical_budget_exceeded');
+assert.ok((await data({task: '界'.repeat(1024), max_tokens: 10000})).prompt.startsWith('界'.repeat(1024)));
+console.log('Custom task validation, mandatory retention, Unicode and exact refusal boundaries passed');
