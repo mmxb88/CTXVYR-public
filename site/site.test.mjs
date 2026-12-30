@@ -15,7 +15,7 @@ test('both locales serve exact assets, V2 onboarding and all advertised tools',a
   for(const route of ['/studio','/v2'])assert.ok(html.includes(`href="https://ctxvyr-mcp.maherdaoudbricki.workers.dev${route}"`));
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
   for(const [,id] of html.matchAll(/href="#([^"\s]+)"/g))assert.ok(ids.includes(id),id);
-  assert.match(html,/<script src="\/site.js" defer>/);assert.equal(get(path,'HEAD').body,null);
+  assert.match(html,/<script src="\/site.js\?v=20261230-mcp1" defer>/);assert.equal(get(path,'HEAD').body,null);
   assert.ok(r.headers.get('Content-Security-Policy').includes("script-src 'self'"));
  }
 });
