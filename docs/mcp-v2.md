@@ -204,3 +204,23 @@ Expected results include one unresolved disagreement, a blocked shipment and a r
 Limits are 24 claims, 16 tasks, 16 attempts and 24,576 request bytes. Task IDs are unique ASCII letters, digits, underscores or hyphens up to 48 characters. Each task declares pending, in_progress, blocked or complete. A complete task requires an evidence string. Reference dependencies and attempts by task ID. The original /mcp interface remains unchanged.
 
 On 2026-12-27 the live check page passed 12 checks. Private Python tests covered 100 seeded acyclic graphs and 16 cyclic graphs against expected states. These tests do not measure semantic accuracy on free text or certify client directory support.
+
+## Transport validation
+
+The public V1 and V2 aliases accept POST messages and return JSON. GET returns
+405 with `Allow: POST` because this deployment offers no server event stream.
+Origin validation also applies to unsupported methods. Requests with non-object
+`params`, non-object tool arguments or a tools-list cursor receive `-32602`
+without calling the native engine. The catalog is returned in one page.
+Valid notifications receive empty HTTP 202; malformed notification parameters
+and unsolicited client responses receive empty HTTP 400. There are no
+server-initiated requests to correlate. Rate denial remains HTTP 429; unavailable
+or malformed quota-service responses fail closed with HTTP 503.
+
+Run `node --test cloud/public/protocol.test.mjs` for the four-alias regression
+suite. It covers framing, IDs, versions, parameters, notifications, methods,
+Origin, UTF-8, streamed size limits and unavailable quota bindings. This is a
+transport regression suite, not a claim of complete MCP conformance.
+
+References: [MCP transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+and [message definitions](https://modelcontextprotocol.io/specification/2025-11-25/basic).
