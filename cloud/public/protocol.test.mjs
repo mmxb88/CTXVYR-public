@@ -56,7 +56,7 @@ for(const path of paths){
  test(`${path}: limit service failure is contained and closed`,async()=>{
   for(const binding of ['RATE','COMPUTE_LIMIT'])for(const result of ['throw',null,{}, {success:false}, {success:true}]){
    const {env,send,calls}=harness();env[binding].limit=async()=>{if(result==='throw')throw Error('private diagnostic');return result};
-   const args=path.includes('v2')?{project:'Demo',objective:'Test',constraints:[],notes:[],max_tokens:200,max_usd:1,model:'custom',usd_per_million:1}:{};
+   const args=path.includes('v2')?{project:'Demo',objective:'Test',constraints:[],notes:[],max_tokens:200,max_usd:1,model:'custom',usd_per_million:1}:{project:'Demo',objective:'Test',constraints:[],notes:[],budget_bytes:1600};
    const r=await send(path,{jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'build_project_context',arguments:args}});
    if(result?.success===true)continue;
    assert.equal(r.status,result?.success===false?429:503);assert.equal(await r.text(),'');assert.equal(calls.native,0);

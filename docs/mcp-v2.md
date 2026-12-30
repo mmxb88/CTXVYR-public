@@ -224,3 +224,30 @@ transport regression suite, not a claim of complete MCP conformance.
 
 References: [MCP transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
 and [message definitions](https://modelcontextprotocol.io/specification/2025-11-25/basic).
+
+### Actionable V1 and diagnostic input errors
+
+V1 context inputs and the four V2 diagnostic inputs are checked against their
+server-owned schemas before the native compute quota is consumed. Errors keep
+`-32602` for compatibility and add `error.data` with a tool name, JSON Pointer
+`path` and stable `reason`. For example, a duplicate task ID returns:
+
+```json
+{"code":-32602,"message":"Invalid input: /tasks/1/id (duplicate_task_id)","data":{"tool":"review_project_tasks","path":"/tasks/1/id","reason":"duplicate_task_id"}}
+```
+
+Values and unexpected field names are not echoed. Whitespace-only strings and
+unpaired Unicode surrogates are rejected consistently with the native engine;
+length limits count Unicode code points. Unknown attempt task IDs and duplicate
+task IDs/dependencies are rejected early. Missing external dependencies still
+produce a native blocked-task result. Cycles and absent completion evidence
+remain native semantic refusals, not automatic corrections.
+
+This preserves the native compute allowance on invalid requests; the ordinary
+request rate limit still applies. V2 context planning retains its existing
+budget-specific validator. No quota increase or new storage is introduced.
+
+Run `node --test cloud/public/input-validation.test.mjs`. To additionally run
+semantic integration checks against an authorized native source checkout, set
+`CTXVYR_INSPECTION_NATIVE` to its directory. That native module is not bundled
+with this transport test; otherwise the semantic test is explicitly skipped.
