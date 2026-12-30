@@ -8,3 +8,19 @@ No backend, checkout change, new tracking or paid service. Supporter membership 
 
 ## Product intelligence refresh (2026-12-07)
 The current site highlights core mechanisms and scoped R66 and R121 research outcomes. See [product capability map](product-capabilities.md). These are measured research results, not product-wide guarantees. Previous presentation preserved in commit d743dcf731a859989a5edc9c98ba4786f59ca207. Cloudflare deployment is separate from GitHub publication.
+
+## Public-beta onboarding refresh (2026-12-30)
+
+FR/EN now start with the usable context builder, public diagnostic examples and
+the five-tool `/v2/mcp` connection. Copying the URL requires a button click and
+reports clipboard denial without claiming success. Language navigation uses
+ordinary links. Private modules are labeled individually; dated qualification
+receipts remain available in expandable archives. The already-published Lot656
+owner qualification text is preserved from the live Worker.
+
+`site/worker.mjs` is the deployed embedded-asset implementation. Rebuild it with
+`node site/embed-site.mjs`; `node site/embed-site.mjs --check` detects stale assets.
+Run `node --test site/site.test.mjs` to check both locales, copy success/failure,
+routes, source parity and advertised names against the actual MCP tool catalog.
+The existing asset-based wrangler configuration is a separate deployment route;
+do not assume running it publishes this embedded Worker.

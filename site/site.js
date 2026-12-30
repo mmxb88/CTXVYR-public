@@ -1,1 +1,16 @@
-"use strict";(()=>{const b=document.getElementById("language");let lang="fr";function apply(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[lang=fr],[lang=en]").forEach(el=>{if(el!==document.documentElement)el.hidden=el.lang!==next});b.textContent=next==="fr"?"EN":"FR";b.setAttribute("aria-label",next==="fr"?"Switch to English":"Passer au français");document.title=next==="fr"?"CTXVYR — Infrastructure de contexte pour l’IA":"CTXVYR — Context infrastructure for AI";}b.addEventListener("click",()=>apply(lang==="fr"?"en":"fr"));})();
+'use strict';
+// Language selection uses ordinary / and /en/ links and works without JavaScript.
+for (const button of document.querySelectorAll('[data-copy]')) {
+ button.addEventListener('click', async () => {
+  const value = document.getElementById(button.dataset.copy);
+  const status = document.getElementById('copy-status');
+  if (!value || !status) return;
+  const french = document.documentElement.lang === 'fr';
+  try {
+   await navigator.clipboard.writeText(value.textContent.trim());
+   status.textContent = french ? 'Adresse MCP copiée.' : 'MCP URL copied.';
+  } catch {
+   status.textContent = french ? 'Copie indisponible. Sélectionnez et copiez l’adresse affichée.' : 'Copy unavailable. Select and copy the URL shown above.';
+  }
+ });
+}
