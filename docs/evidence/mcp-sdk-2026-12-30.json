@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-12-30T23:39:06.596300+00:00",
+  "endpoint": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2/mcp",
+  "user_agent": "CTXVYR-SDK-Smoke/1.0 (+https://github.com/mmxb88/CTXVYR-public)",
+  "mcp_version": "1.29.0",
+  "httpx_version": "0.28.1",
+  "checks": [],
+  "retries": 0,
+  "data": "fictional",
+  "status": "failed",
+  "error": "Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`.",
+  "passed": 0,
+  "finished_at": "2026-12-30T23:39:06.623550+00:00"
+}

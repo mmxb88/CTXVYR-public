@@ -55,3 +55,37 @@ Resolving that client access restriction remains an interoperability item.
 A final additional browser navigation during the first release verification was
 not executed because automatic approval review hit its usage limit. The FR/EN
 copy actions and Studio example described above had already completed.
+
+## Follow-up resolved: descriptive Python client identity
+
+The previous default-urllib 403/1010 is reproduced by a documented Cloudflare
+behavior: Browser Integrity Check on the Cloudflare-managed `workers.dev` zone
+can reject default library User-Agent headers before the Worker runs. Cloudflare
+recommends identifying the application with a descriptive User-Agent:
+https://developers.cloudflare.com/workers/configuration/routing/workers-dev/#browser-integrity-check-on-workersdev
+
+The new reproducible clients identify themselves as `CTXVYR-Public-Smoke/1.0`
+and `CTXVYR-SDK-Smoke/1.0`, with the public repository URL. They do not impersonate
+a browser, change protections, create infrastructure or raise quotas.
+
+- Standard-library HTTP client: **24/24 checks passed**, 28 HTTP requests, no
+  retries. Covers initialization/notifications/catalogs on all four aliases,
+  GET 405 responses, exact field errors, all five V2 tools, refusal of completion
+  without proof, and FR/EN website connection text and versioned assets.
+  [HTTP receipt](evidence/mcp-http-2026-12-30.json).
+- Official Python MCP SDK **1.29.0**, HTTPX **0.28.1**: **9/9 checks passed**.
+  Covers initialization, the five-tool catalog, all five tools, structured/text
+  parity, field-error delivery and a semantic completion refusal.
+  [SDK receipt](evidence/mcp-sdk-proxy-ready-2026-12-30.json).
+- The first SDK launch stopped locally before any network activity because the
+  environment's SOCKS proxy required the missing `socksio` dependency. Installing
+  `socksio 1.0.0` resolved that local setup issue; the successful run is recorded
+  separately. [Initial local failure](evidence/mcp-sdk-2026-12-30.json).
+- Source readback during verification matched the deployed gateway from
+  `af2216cdf124d016b7b8e4158adc078702c4f124`; request and compute limits stayed
+  unchanged. This follow-up changes client examples, tests and documentation;
+  it does not require another Worker deployment.
+
+These results close the previously blocked test for these explicitly identified
+Python clients. They do not establish universal access for every client,
+network or hosted assistant, nor open the authenticated private engine.
