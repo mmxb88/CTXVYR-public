@@ -13,3 +13,5 @@
 - [Cloud qualification](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/cloud-qualification.md)
 
 Research components are separate from published local releases and the hosted connector. No public Cloud MCP or universal performance guarantee. Only explicit client and platform combinations are verified.
+
+- [Owner-only authenticated MCP qualification, December 30](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/cloud-owner-qualification-2026-12-30.md): two real read-only tools in two ChatGPT interfaces, four successful calls; not a public release.
