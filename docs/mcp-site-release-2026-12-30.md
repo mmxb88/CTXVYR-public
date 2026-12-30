@@ -35,5 +35,23 @@ unknown attempt references, duplicate legacy notes and native semantic refusals.
 The current native source also passed the planner integration suite. Native
 source copies used for verification are not republished in this change.
 
-Deployment and verification of this follow-up must be established from its own
-receipt; the earlier live checks above do not qualify an undeployed candidate.
+Follow-up published in PR #8:
+https://github.com/mmxb88/CTXVYR-public/pull/8
+
+- Merge: `af2216cdf124d016b7b8e4158adc078702c4f124`.
+- Cloudflare deployment receipt: `c3642e9668294f409e9427983bb6f863`.
+- Deployment timestamp: 2026-12-30 23:23:13 UTC.
+- Post-deployment source readback: exact match to the tested gateway.
+- Bindings and 60-request / 30-compute per-minute limits unchanged.
+
+A direct Python HTTP smoke test stopped at its first `tools/list` request to
+`/mcp`: Cloudflare returned HTTP 403 / Error 1010 before the Worker. No retries,
+header impersonation or security-policy changes were made. None of that smoke
+run's planned checks passed. The earlier browser-based 12/12 checks qualify the
+first deployment only; the follow-up is supported by native local integration,
+regression tests and deployed source parity, not a new external-client success.
+Resolving that client access restriction remains an interoperability item.
+
+A final additional browser navigation during the first release verification was
+not executed because automatic approval review hit its usage limit. The FR/EN
+copy actions and Studio example described above had already completed.
