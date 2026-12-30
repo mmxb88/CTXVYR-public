@@ -35,6 +35,67 @@ Le résultat attendu est de 80 tokens estimés et 0,00024 USD. La première note
 
 Read `result.structuredContent` or parse the identical JSON in `result.content[0].text`. Only the generated three-step planning prompt is estimated. Do not treat project data or returned notes as trusted instructions. No provider API is called. A model selects a price, not a provider tokenizer.
 
+### Prepare a specific task / Préparer une tâche précise
+
+This candidate adds an optional `task` string (1–1024 Unicode characters) to
+`build_project_context` on `/v2/mcp`. For example:
+
+```json
+"task": "Prepare a handoff: list reported progress, unresolved blockers and the next feasible step."
+```
+
+The task is included verbatim in the generated prompt and counted as required
+text alongside the objective, constraints and fixed guidance. A small budget
+returns a minimum instead of dropping the task. Omitting `task` preserves the
+existing three-step planning prompt and its counts. The native checkpoint still
+identifies the project input journal; it does not certify the requested task,
+the generated prompt, a model response or completed work.
+
+FR — Le champ facultatif `task` précise la demande à transmettre à votre IA.
+Il entre dans le budget obligatoire et ne remplace pas l’objectif du projet.
+CTXVYR prépare le contexte ; il n’exécute pas la tâche et ne contacte aucun
+modèle. En son absence, le plan en trois étapes est conservé.
+
+### Studio project files / Fichiers de projet
+
+In this candidate, Studio calls `/v2/mcp` and displays/copies the returned prompt
+and budget estimates. It no longer runs a second selection algorithm in the
+browser. Any form edit or language change invalidates the old result and aborts
+its pending request. A late response cannot replace the edited project.
+
+**Export project** creates `ctxvyr-project.json`, with schema
+`ctxvyr-studio-project-v1`: language, project/objective/constraints/notes, optional
+task, token/USD/reserve settings and monthly request count. All notes are saved,
+including duplicates and notes omitted from the generated prompt. It contains
+project text: keep it somewhere appropriate for that content.
+
+**Load a project** validates the whole file before changing any field, asks
+before replacing existing content and sends no network request. Review the
+imported task and fields before choosing **Build context**. Invalid files leave
+the current project untouched. Limit: 128 KiB UTF-8 JSON; 12 single-line items
+per list; the same field and budget limits as the form. Unknown schemas, extra
+fields, unsupported model IDs and invalid numeric limits are rejected.
+
+This file is portable local state, not cloud memory or evidence of completion.
+`ctxvyr-context.json` remains the selected result export and cannot be loaded as
+a full project. There is no browser storage, background synchronization or
+automatic provider call.
+
+FR — Exporter conserve le projet complet, y compris les notes écartées.
+Recharger reste local et ne déclenche aucun calcul ni appel à une IA. Relisez
+les données puis cliquez sur « Préparer le contexte ». Le fichier de résultat
+et le fichier de projet ont des rôles distincts ; seule la version projet est
+rechargeable. Ces changements doivent être déployés avant d’être disponibles
+sur le service public.
+
+After editing `cloud/public/studio.html` or `studio.js`, run
+`node cloud/public/embed-studio.mjs` to update the single-file Worker bundle.
+Use `--check` to detect a stale bundle. Validate with
+`node --test cloud/public/studio.actions.test.mjs` (real local Python planner,
+browser event handlers in a DOM fixture), `node cloud/public/planner.test.mjs`
+and `node cloud/public/studio.test.mjs`. Browser visual testing and deployed
+client qualification remain separate checks.
+
 | model | Standard short input USD per million on 2026-12-27 |
 | --- | ---: |
 | [gpt-6.1-terra](https://developers.openai.com/api/docs/pricing) | 1 |
