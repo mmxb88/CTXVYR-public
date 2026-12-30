@@ -10,7 +10,7 @@ assert.equal((await send({method:'notifications/initialized',id:undefined})).sta
 assert.equal((await send({method:'ping'},{Origin:'https://other.invalid'})).status,403);
 assert.equal((await send({method:'ping',extra:'x'.repeat(24576)})).status,413);
 assert.equal((await rpc({method:'tools/call',params:{name:'verify_manifest_claims'}})).error.code,-32602);
-assert.equal((await rpc({method:'tools/call',params:{name:'build_project_context',arguments:{}}})).result.isError,false);
+assert.equal((await rpc({method:'tools/call',params:{name:'build_project_context',arguments:{project:'Demo',objective:'Test',constraints:[],notes:[],budget_bytes:1600}}})).result.isError,false);
 env.RATE.limit=async()=>({success:false});
 assert.equal((await send({method:'tools/list'})).status,429);
 console.log('8 checks passed');

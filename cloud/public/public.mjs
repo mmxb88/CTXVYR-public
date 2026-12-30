@@ -147,6 +147,50 @@ const versions=['2025-11-25','2025-06-18','2025-03-26'];
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",'Referrer-Policy':'no-referrer'};
 const reply=(content,status=200,type='text/plain',extra={})=>new Response(content,{status,headers:{...headers,'Content-Type':type+'; charset=utf-8',...extra}});
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+// Validate the bounded V1 and diagnostic schemas before consuming native compute.
+// Only these server-owned schemas are accepted; native semantic checks remain authoritative.
+function inputIssue(schema,value,path=''){
+ const issue=reason=>({path,reason});
+ if(schema.enum&&!schema.enum.includes(value))return issue('invalid_choice');
+ if(schema.type==='object'){
+  if(!object(value))return issue('expected_object');
+  for(const key of schema.required||[])if(!Object.hasOwn(value,key))return {path:path+'/'+key,reason:'required'};
+  if(schema.additionalProperties===false&&Object.keys(value).some(k=>!Object.hasOwn(schema.properties,k)))return issue('unexpected_field');
+  for(const [key,child] of Object.entries(schema.properties))if(Object.hasOwn(value,key)){
+   const error=inputIssue(child,value[key],path+'/'+key);if(error)return error;
+  }
+ }else if(schema.type==='array'){
+  if(!Array.isArray(value))return issue('expected_array');
+  if(schema.minItems!==undefined&&value.length<schema.minItems)return issue('too_few_items');
+  if(schema.maxItems!==undefined&&value.length>schema.maxItems)return issue('too_many_items');
+  for(let i=0;i<value.length;i++){const error=inputIssue(schema.items,value[i],path+'/'+i);if(error)return error;}
+  // All unique arrays in these schemas contain strings.
+  if(schema.uniqueItems&&new Set(value).size!==value.length)return issue('duplicate_item');
+ }else if(schema.type==='string'){
+  if(typeof value!=='string')return issue('expected_string');
+  if(!value.trim())return issue('empty_text');
+  if(/[\uD800-\uDFFF]/u.test(value))return issue('invalid_unicode');
+  const length=[...value].length;
+  if(schema.minLength!==undefined&&length<schema.minLength)return issue('text_too_short');
+  if(schema.maxLength!==undefined&&length>schema.maxLength)return issue('text_too_long');
+  if(schema.pattern&&new RegExp(schema.pattern,'u').exec(value)?.[0]!==value)return issue('invalid_format');
+ }else if(schema.type==='integer'){
+  if(!Number.isSafeInteger(value))return issue('expected_integer');
+  if(value<schema.minimum||value>schema.maximum)return issue('out_of_range');
+ }else throw Error('Unsupported server input schema');
+ return null;
+}
+function snapshotIssue(args){
+ if(!args.tasks)return null;
+ const ids=new Set();
+ for(let i=0;i<args.tasks.length;i++){
+  const id=args.tasks[i].id;
+  if(ids.has(id))return {path:'/tasks/'+i+'/id',reason:'duplicate_task_id'};
+  ids.add(id);
+ }
+ for(let i=0;i<(args.attempts||[]).length;i++)if(!ids.has(args.attempts[i].task))return {path:'/attempts/'+i+'/task',reason:'unknown_task'};
+ return null;
+}
 async function limited(binding,key){
  try{const result=await binding.limit({key});if(result?.success===true)return null;if(result?.success===false)return reply(null,429);}
  catch{}
@@ -184,7 +228,7 @@ export default {async fetch(req,env){
  const rateResponse=await limited(env.RATE,ip);if(rateResponse)return rateResponse;
  let id=null,m;
  const rpc=x=>reply(JSON.stringify({jsonrpc:'2.0',id,...x}),200,'application/json');
- const error=(code,message)=>rpc({error:{code,message}});
+ const error=(code,message,data)=>rpc({error:{code,message,...(data===undefined?{}:{data})}});
  try{
   let raw=new Uint8Array(24576),size=0;
   for await(const chunk of req.body){if(chunk.length+size>raw.length)return reply(null,413);raw.set(chunk,size);size+=chunk.length}
@@ -206,8 +250,13 @@ export default {async fetch(req,env){
   return ok({tools:v2?[planner,...diagnostics]:[tool]});
  }
  if(m.method!=='tools/call')return error(-32601,'Method not found');
- const inspect=v2&&diagnostics.some(t=>t.name===m.params?.name);
+ const diagnostic=v2?diagnostics.find(t=>t.name===m.params?.name):undefined;
+ const inspect=!!diagnostic;
  if((!inspect&&m.params?.name!==tool.name)||!object(m.params?.arguments))return error(-32602,'Invalid tool or arguments');
+ if(!v2||inspect){
+  const issue=inputIssue((diagnostic||tool).inputSchema,m.params.arguments)||(inspect?snapshotIssue(m.params.arguments):null);
+  if(issue)return error(-32602,'Invalid input: '+(issue.path||'/')+' ('+issue.reason+')',{tool:m.params.name,...issue});
+ }
  const config=v2&&!inspect?prepare(m.params.arguments):null;
  if(v2&&!inspect&&!config)return error(-32602,'Invalid project or budget. Use max_tokens, max_usd and a listed model. Only custom requires usd_per_million.');
  if(config?.count_mode==='provider'&&(env.CTXVYR_PRIVATE_COUNTING!=='enabled'||config.model==='custom')){
