@@ -340,3 +340,20 @@ support increments of 0.001 USD per million input tokens. Custom models require
 custom rate (`custom_model_only`). Error messages do not echo supplied values
 or unknown field names. A valid but insufficient budget still returns the
 existing `critical_budget_exceeded` tool result with its minimum requirements.
+
+### Interactive project audit
+
+Open https://ctxvyr-mcp.maherdaoudbricki.workers.dev/audit (English: `?lang=en`).
+Load the fictional Atlas example, edit its JSON snapshot and submit to the real
+`audit_project_state` tool. Cards show disagreements, blocked dependencies and
+repeated attempts. Full results remain expandable and exportable as JSON.
+Editing the snapshot cancels the pending request and invalidates the old result;
+changing language preserves a completed result without another compute call.
+No automatic submission, persistence, account or paid model call is introduced.
+The page uses the same MCP limits and reports field errors. Only non-sensitive
+data should be submitted. It does not verify evidence or authorize execution.
+
+Maintain `cloud/public/audit.html` and `audit.js`, then run
+`node cloud/public/embed-audit.mjs` to rebuild the embedded Worker routes.
+`node --test cloud/public/audit.test.mjs` exercises the page against the actual
+Worker handler with fixed native fixtures, including stale-response protection.
