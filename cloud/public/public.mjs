@@ -143,6 +143,60 @@ const diagnostics=(()=>{
  ].map(([name,description,fields])=>({name,description:description+' Public temporary processing. Non-sensitive data only. Evidence is caller supplied and unverified. No truth decision or action authorization.',
  annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false,idempotentHint:true},inputSchema:object({project:string(100),...fields})}))
 })();
+// Compact, deterministic review pointers. Never evidence verification or execution advice.
+function summarizeDiagnostic(name,data,project){
+ if(!object(data))throw Error('diagnostic');
+ if(data.error)return data;
+ if(data.project!==project||data.action_authorized!==false||data.evidence_verified!==false||data.snapshot_only!==true)throw Error('diagnostic scope');
+ const summary={scope:'caller_snapshot',evidence_verified:false,action_authorized:false,counts:{},review_items:[],review_limit:8,omitted_review_items:0};
+ const queue=[];
+ const hasClaims=['compare_project_claims','audit_project_state'].includes(name);
+ const hasTasks=name!=='compare_project_claims';
+ const hasLoops=['detect_action_loops','audit_project_state'].includes(name);
+ if(hasClaims){
+  const rows=data.claims?.disagreements;
+  if(!Array.isArray(rows))throw Error('claims');
+  summary.counts.unresolved_claim_groups=0;
+  rows.forEach((row,i)=>{
+   if(!object(row)||typeof row.resolution!=='string')throw Error('claim');
+   if(row.resolution==='unresolved'){
+    summary.counts.unresolved_claim_groups++;
+    queue.push({kind:'claim_disagreement',path:'/claims/disagreements/'+i});
+   }
+  });
+ }
+ const loopTasks=new Set();
+ if(hasLoops){
+  const rows=data.loops?.items;
+  if(!Array.isArray(rows))throw Error('loops');
+  summary.counts.tasks_needing_loop_review=0;
+  rows.forEach((row,i)=>{
+   if(!object(row)||typeof row.task!=='string'||typeof row.status!=='string')throw Error('loop');
+   if(row.status==='review_required'){
+    summary.counts.tasks_needing_loop_review++;loopTasks.add(row.task);
+    queue.push({kind:'repeated_attempts',path:'/loops/items/'+i,task:row.task});
+   }
+  });
+ }
+ if(hasTasks){
+  const rows=data.progress?.tasks;
+  if(!Array.isArray(rows))throw Error('tasks');
+  const states=new Map();summary.counts.ready_for_review_tasks=0;
+  const ready=[];
+  rows.forEach((row,i)=>{
+   if(!object(row)||typeof row.key!=='string'||typeof row.effective!=='string'||typeof row.ready_for_review!=='boolean')throw Error('task');
+   states.set(row.effective,(states.get(row.effective)||0)+1);
+   if(row.ready_for_review)summary.counts.ready_for_review_tasks++;
+   if(row.effective==='blocked')queue.push({kind:'blocked_task',path:'/progress/tasks/'+i,task:row.key});
+   else if(row.ready_for_review&&row.effective!=='complete'&&!loopTasks.has(row.key))ready.push({kind:'task_review',path:'/progress/tasks/'+i,task:row.key});
+  });
+  summary.counts.task_states=Object.fromEntries([...states].sort(([a],[b])=>a<b?-1:a>b?1:0));
+  queue.push(...ready);
+ }
+ summary.review_items=queue.slice(0,summary.review_limit);
+ summary.omitted_review_items=Math.max(0,queue.length-summary.review_limit);
+ return {...data,summary};
+}
 const versions=['2025-11-25','2025-06-18','2025-03-26'];
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",'Referrer-Policy':'no-referrer'};
 const reply=(content,status=200,type='text/plain',extra={})=>new Response(content,{status,headers:{...headers,'Content-Type':type+'; charset=utf-8',...extra}});
@@ -270,7 +324,7 @@ export default {async fetch(req,env){
   const response=await env.NATIVE_CONTEXT.getByName('inspection-v1').fetch('https://context.internal/inspect',{method:'POST',body:payload,headers:{'Content-Type':'application/json'}});
   if(response.status===400)return error(-32602,'Invalid snapshot. Check required fields, unique task IDs, status, evidence and attempt references.');
   if(!response.ok)return error(-32603,'Diagnostic unavailable');
-  const data=await response.json();
+  const data=summarizeDiagnostic(m.params.name,await response.json(),m.params.arguments.project);
   return ok({isError:!!data.error,structuredContent:data,content:[{type:'text',text:JSON.stringify(data)}]})
  }
  const r=await env.NATIVE_CONTEXT.getByName('public-v1').fetch('https://context.internal/compute',{method:'POST',body:JSON.stringify(v2?config.input:m.params.arguments),headers:{'Content-Type':'application/json'}});

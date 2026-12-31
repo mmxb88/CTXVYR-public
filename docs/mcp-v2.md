@@ -302,3 +302,21 @@ local environment has a SOCKS proxy but lacks HTTPX's optional SOCKS dependency.
 Install `httpx[socks]` in that test environment (or add `socksio` to the existing
 HTTPX installation). This is a local dependency issue, distinct from a remote
 403. Keep the configured proxy; do not disable it to make a test pass.
+
+### Diagnostic review summary
+
+The four diagnostic tools add a `summary` object to successful results. Original
+claims, progress, loops and checkpoint remain unchanged. Counts cover only the
+sections evaluated by that tool. `review_items` contains at most eight JSON
+Pointers into the complete result: unresolved claims, repeated attempts, blocked
+tasks, then other tasks ready for review. `omitted_review_items` reports the
+remaining items; counts always cover the complete result. Completed tasks are
+counted but never suggested for repetition.
+
+For example, a combined audit may return
+`{"kind":"blocked_task","path":"/progress/tasks/0","task":"task:release"}`.
+Resolve the pointer against the original result to examine its reasons. These
+are review pointers, not execution instructions or a severity ranking.
+`scope` is `caller_snapshot`; `evidence_verified` and `action_authorized` remain
+false. An empty queue is not proof of completion. Semantic refusals have no
+fabricated summary. No memory, model calls, or new authorization is introduced.
