@@ -21,7 +21,7 @@ class Element {
 }
 const allow = async () => ({success: true});
 const env = {RATE: {limit: allow}, COMPUTE_LIMIT: {limit: allow}, NATIVE_CONTEXT: {getByName: () => ({fetch: async (_, req) => Response.json(JSON.parse(execFileSync('python3', ['-c', 'import sys,json;from core import compute;print(json.dumps(compute(json.load(sys.stdin))))'], {cwd: new URL('../native/', import.meta.url), input: req.body})))})}};
-function harness() {
+function harness(location) {
  const nodes = {}, calls = [], downloads = [], copied = [];
  const el = id => nodes[id] ??= new Element();
  for (const [id, value] of Object.entries({project: 'Atlas', goal: 'Launch a website', rules: 'No paid services\nFrench and English', notes: 'Try blue\nTry blue', task: 'Prepare the next task with a checklist.', model: 'custom', tokens: '1000', cash: '1', rate: '2', reserve: '0', volume: '100'})) el(id).value = value;
@@ -34,7 +34,7 @@ function harness() {
   return app.fetch(new Request('https://example.org' + path, options), env);
  };
  // Download timers do not need wall-clock waiting; request deadlines are cleared.
- const context = {document, navigator, fetch, TextEncoder, AbortController, innerWidth: 400, Blob,
+ const context = {document, navigator, fetch, location, URLSearchParams, TextEncoder, AbortController, innerWidth: 400, Blob,
   URL: {createObjectURL: blob => {downloads.push(blob); return 'blob:fixture';}, revokeObjectURL() {}},
   confirm: () => accept, setTimeout: () => 1, clearTimeout() {}};
  const helpers = runInNewContext(source + '\n({projectFromForm,validateProject,applyProject,validateResult,render,getState:()=>state})', context);
@@ -138,4 +138,10 @@ test('French task, non-Latin values, numeric note order and reserve use API resu
  assert.ok(y.prompt.indexOf('note-9!') < y.prompt.indexOf('note-10!'));
  assert.ok(y.prompt.includes('Préparer الموقع 🎯'));
  assert.ok(h.button('Copier pour une IA'));
+});
+
+test('resume entry prefills the handoff without network requests and honors English',async()=>{
+ const h=harness({pathname:'/resume',search:'?lang=en'});
+ assert.match(h.el('task').value,/Prepare a project handoff/);assert.equal(h.calls.length,0);
+ await h.submit();assert.ok(h.helpers.getState().y.prompt.startsWith(h.el('task').value));
 });

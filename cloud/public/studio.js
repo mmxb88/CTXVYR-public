@@ -318,4 +318,12 @@ $('form').onsubmit = async event => {
  } catch (err) { if (seq === id) state = typeof err === 'string' && Object.hasOwn(dict, err) ? err : 'error'; }
  finally { clearTimeout(timer); if (active === controller) active = null; if (seq === id) render(); }
 };
+// Dedicated handoff entry: no submission or storage on page load.
+if(typeof location!=='undefined'&&location.pathname==='/resume'){
+ lang=new URLSearchParams(location.search).get('lang')==='en'?1:0;
+ dict.title=['Reprendre mon projet','Resume my project'];
+ dict.intro=['1. Décrivez où vous en êtes. 2. Préparez le contexte. 3. Copiez-le dans votre assistant. Exportez votre projet pour le reprendre plus tard.','1. Describe your progress. 2. Build the context. 3. Copy it into your assistant. Export your project to resume later.'];
+ dict.notes=['Avancement, blocages et points à vérifier — une note par ligne','Progress, blockers and points to verify — one note per line'];
+ $('task').value=t('resumeTask');
+}
 setModel(); render();

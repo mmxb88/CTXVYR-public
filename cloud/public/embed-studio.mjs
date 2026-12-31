@@ -5,6 +5,7 @@ const worker = new URL('public.mjs', import.meta.url);
 const original = readFileSync(worker, 'utf8');
 let source = original;
 for (const [prefix, file, type] of [
+ ["  if(p==='/resume')return reply(", 'studio.html', 'text/html'],
  ["  if(p==='/studio'||p==='/studio/')return reply(", 'studio.html', 'text/html'],
  ["  if(p==='/studio.js')return reply(", 'studio.js', 'application/javascript']
 ]) {
