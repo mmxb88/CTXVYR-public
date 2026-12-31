@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+const fixtures=JSON.parse(readFileSync(new URL('inspection.fixture.json',import.meta.url),'utf8'));
 import app from './public.mjs';
 const base={project:'Atlas',objective:'Launch',tasks:[{id:'build',status:'pending',depends_on:[]},{id:'ship',status:'pending',depends_on:['build']}],attempts:[{task:'build',action:'test'}],claims:[{scope:'release',subject:'Atlas',predicate:'color',value:'blue',source:'notes'}]};
 const select=name=>Object.fromEntries(Object.entries(structuredClone(base)).filter(([k])=>k==='project'||(k==='claims'?['compare_project_claims','audit_project_state'].includes(name):k==='attempts'?['detect_action_loops','audit_project_state'].includes(name):name!=='compare_project_claims')));
@@ -8,7 +10,10 @@ function setup(){
  const calls={compute:0,native:0};
  const env={RATE:{limit:async()=>({success:true})},COMPUTE_LIMIT:{limit:async()=>{calls.compute++;return {success:true}}},NATIVE_CONTEXT:{getByName:()=>({fetch:async(url,req)=>{
   calls.native++;
-  if(!process.env.CTXVYR_INSPECTION_NATIVE)return Response.json({snapshot_only:true,action_authorized:false});
+  if(!process.env.CTXVYR_INSPECTION_NATIVE){
+   if(url.endsWith('/compute'))return Response.json({context_bytes:1});
+   const q=JSON.parse(req.body),data=structuredClone(fixtures[q.name]);data.project=q.arguments.project;return Response.json(data);
+  }
   const python=url.endsWith('/compute')?'from core import compute; q=json.load(sys.stdin); result=compute(q)':'from inspection import inspect_snapshot; q=json.load(sys.stdin); result=inspect_snapshot(q["name"],q["arguments"])';
   return new Response(execFileSync('python3',['-c','import sys,json; '+python+';print(json.dumps(result))'],{cwd:process.env.CTXVYR_INSPECTION_NATIVE,input:req.body}));
  }})}};

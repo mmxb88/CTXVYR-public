@@ -47,6 +47,15 @@ async def run(report):
                     require('No paid action' in data['prompt'] and data['input_tokens']<=1000,'Budget mismatch')
                 else:
                     require(data['action_authorized'] is False and data['evidence_verified'] is False and data['snapshot_only'] is True,'Scope mismatch')
+                if name!='build_project_context':
+                    summary=data['summary']
+                    require(summary['scope']=='caller_snapshot' and summary['action_authorized'] is False and summary['evidence_verified'] is False,'Summary scope mismatch')
+                    require(len(summary['review_items'])<=8 and summary['omitted_review_items']>=0,'Summary bounds mismatch')
+                    for item in summary['review_items']:
+                        target=data
+                        for key in item['path'].lstrip('/').split('/'):
+                            target=target[int(key)] if isinstance(target,list) else target[key]
+                        require(isinstance(target,dict),'Summary pointer mismatch')
                 report['checks'].append('SDK '+name)
                 print('PASS SDK',name,flush=True)
             bad={'project':'SDK Fixture','objective':'Review','tasks':[
