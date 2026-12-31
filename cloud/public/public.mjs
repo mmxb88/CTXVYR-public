@@ -193,8 +193,23 @@ function summarizeDiagnostic(name,data,project){
   summary.counts.task_states=Object.fromEntries([...states].sort(([a],[b])=>a<b?-1:a>b?1:0));
   queue.push(...ready);
  }
- summary.review_items=queue.slice(0,summary.review_limit);
- summary.omitted_review_items=Math.max(0,queue.length-summary.review_limit);
+ // Round-robin categories so a large claim set cannot hide task blockers or loops.
+ const kinds=['claim_disagreement','repeated_attempts','blocked_task','task_review'];
+ const groups=kinds.map(kind=>queue.filter(item=>item.kind===kind));
+ summary.review_items=[];
+ for(let index=0;summary.review_items.length<summary.review_limit;index++){
+  let added=false;
+  for(const group of groups){
+   if(group[index]&&summary.review_items.length<summary.review_limit){summary.review_items.push(group[index]);added=true;}
+  }
+  if(!added)break;
+ }
+ summary.omitted_by_kind={};
+ for(let i=0;i<kinds.length;i++){
+  const omitted=groups[i].length-summary.review_items.filter(item=>item.kind===kinds[i]).length;
+  if(omitted)summary.omitted_by_kind[kinds[i]]=omitted;
+ }
+ summary.omitted_review_items=queue.length-summary.review_items.length;
  return {...data,summary};
 }
 const versions=['2025-11-25','2025-06-18','2025-03-26'];
