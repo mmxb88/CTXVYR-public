@@ -357,3 +357,15 @@ Maintain `cloud/public/audit.html` and `audit.js`, then run
 `node cloud/public/embed-audit.mjs` to rebuild the embedded Worker routes.
 `node --test cloud/public/audit.test.mjs` exercises the page against the actual
 Worker handler with fixed native fixtures, including stale-response protection.
+
+### Optional lexical note selection (candidate)
+
+`note_selection: "lexical_relevance"` ranks native-retained notes by unique
+keyword overlap with the objective and optional task. Case and accents are
+normalized; ties preserve input order. This is a deterministic lexical heuristic,
+not semantic understanding or evidence validation. Default `input_order` preserves
+existing behavior. Objective and constraints remain mandatory; budgets remain
+unchanged. Notes that do not fit are skipped. `selected_note_indices` reports the
+selected original indices in output order; omissions retain their existing reasons.
+Notes excluded by native byte capacity cannot be recovered by this ranking.
+Candidate is tested locally; deployment is not implied by repository publication.
