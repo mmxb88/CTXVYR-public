@@ -43,6 +43,7 @@ const planner={...tool,title:'Plan context within token and USD targets',
  properties:{
  project:tool.inputSchema.properties.project,objective:tool.inputSchema.properties.objective,
  constraints:items,notes:items,language:{type:'string',enum:['en','fr'],default:'en'},
+ note_selection:{type:'string',enum:['input_order','lexical_relevance'],default:'input_order',description:'Optional deterministic keyword overlap with objective and task. Not semantic relevance or evidence verification. Ties preserve input order.'},
  task:{type:'string',minLength:1,maxLength:1024,description:'Optional user task for the receiving AI. Preserved and counted as required prompt text. Omit for the default three-step plan.'},
  reserve_tokens:{type:'integer',minimum:0,maximum:1000000,default:0,description:'Hold back tokens from the smaller of the USD and token ceilings.'},
  count_mode:{type:'string',enum:['local','provider'],default:'local',description:'Provider requires private deployment and explicit consent to transmit the generated prompt. Public service supports local only.'},
@@ -68,7 +69,7 @@ function prepare(a){
  const cash=units(max_usd,1e9,1000);
  const rate=model==='custom'?units(usd_per_million,1000,10000):Object.hasOwn(plans,model)&&usd_per_million===undefined?plans[model]:null;
  if(!rate||cash===null)return;
- return {input:{project,objective,constraints,notes,budget_bytes:16384},task,language,model,rate,cash,max_tokens,reserve_tokens,count_mode,limit:Math.max(0,Math.min(max_tokens,Math.floor(cash/rate))-reserve_tokens)}
+ return {input:{project,objective,constraints,notes,budget_bytes:16384},note_selection:a.note_selection||'input_order',task,language,model,rate,cash,max_tokens,reserve_tokens,count_mode,limit:Math.max(0,Math.min(max_tokens,Math.floor(cash/rate))-reserve_tokens)}
 }
 function plan(config,y){
  const {language,model,rate,cash,max_tokens,limit,input}=config;
@@ -97,7 +98,14 @@ function selectPrompt(x,y,limit){
  const before=compose(project,fixed.concat(all)).count;
  let chosen=fixed,view=compose(project,fixed);
  if(view.count>limit)return {minimum:view.count};
- for(const note of entries.filter(e=>e.kind==='hypothesis')){
+ const candidates=entries.filter(e=>e.kind==='hypothesis');
+ if(config.note_selection==='lexical_relevance'){
+  const words=text=>new Set((text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[]));
+  const query=words(x.objective+' '+(config.task||''));
+  const score=note=>[...words(note.value)].filter(word=>query.has(word)).length;
+  candidates.sort((a,b)=>score(b)-score(a)||Number(a.id)-Number(b.id));
+ }
+ for(const note of candidates){
   const next=compose(project,chosen.concat(note));
   if(next.count<=limit){chosen=chosen.concat(note);view=next}
  }
@@ -123,7 +131,7 @@ function selectPrompt(x,y,limit){
  input.notes.forEach((_,index)=>{
   if(!v.ids.has(String(index+start)))omitted_notes.push({index,reason:seen.has(index+start)?'estimated_budget':'engine_capacity'})
  });
- return {...meta,prompt:v.promptText,input_tokens:v.count,input_usd:v.count*rate/1e9,original_tokens:v.before,original_usd:v.before*rate/1e9,saved_usd:(v.before-v.count)*rate/1e9,omitted_notes,checkpoint:y.context.checkpoint}
+ return {...meta,prompt:v.promptText,input_tokens:v.count,input_usd:v.count*rate/1e9,original_tokens:v.before,original_usd:v.before*rate/1e9,saved_usd:(v.before-v.count)*rate/1e9,omitted_notes,note_selection:config.note_selection||'input_order',selected_note_indices:[...v.ids].map(Number).filter(i=>i>=start).map(i=>i-start),checkpoint:y.context.checkpoint}
 }
 const diagnostics=(()=>{
  const string=(maxLength=256)=>({type:'string',minLength:1,maxLength});
