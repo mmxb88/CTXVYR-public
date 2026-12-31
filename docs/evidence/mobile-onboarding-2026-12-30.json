@@ -1,0 +1,155 @@
+{
+  "base_commit": "eb8f966bf04cbacb5ec9bf98b940bb1a85f5b872",
+  "observed_live_landing": {
+    "browser": "Chrome/159.0.8154.113",
+    "raw_receipt_sha256": "1538309effd18857bc03fd6a2ff60b440ca9cfb3774d979ccd73f81ae761f370",
+    "results": [
+      {
+        "lang": "fr",
+        "width": 390,
+        "height": 844,
+        "touchEmulation": true,
+        "documentStatus": 200,
+        "viewport": 390,
+        "bodyWidth": 390,
+        "heading": "Donnez à votre IA le contexte qui compte.",
+        "screenshotSha256": "4cc49250747813793db7ebfd213e45d3f6f7782decab8a45cb2bfc5873776d8f",
+        "overflow": []
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "height": 844,
+        "touchEmulation": true,
+        "documentStatus": 200,
+        "viewport": 390,
+        "bodyWidth": 390,
+        "heading": "Give your AI the context that matters.",
+        "screenshotSha256": "ec1d1dec6e301aaef601e86b285eaa0df63e8cf5ac7b546e4a3be1209de21f59",
+        "overflow": []
+      },
+      {
+        "lang": "fr",
+        "width": 320,
+        "height": 720,
+        "touchEmulation": true,
+        "documentStatus": 200,
+        "viewport": 320,
+        "bodyWidth": 320,
+        "heading": "Donnez à votre IA le contexte qui compte.",
+        "screenshotSha256": "2c57a2782e9261c599bac99bc14dc3b8e9632c9c0ef6a246f35ac087f7203fda",
+        "overflow": []
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "height": 900,
+        "touchEmulation": false,
+        "documentStatus": 200,
+        "viewport": 1440,
+        "bodyWidth": 1425,
+        "heading": "Give your AI the context that matters.",
+        "screenshotSha256": "878f34e9209bf0dd4a1aaad151b9f751f931acbea107d1ed1950173c7964405c",
+        "overflow": []
+      }
+    ]
+  },
+  "observed_live_navigation": {
+    "browser": "Chrome/159.0.8154.113",
+    "raw_receipt_sha256": "82aa8cc018c0c1d99a4681fb2afb71f2bdcc6b9d8bd0260bf4c28460f7a778ca",
+    "results": [
+      {
+        "lang": "fr",
+        "width": 390,
+        "height": 844,
+        "touchEmulation": true,
+        "documentStatus": 200,
+        "viewport": 390,
+        "bodyWidth": 390,
+        "heading": "Donnez à votre IA le contexte qui compte.",
+        "screenshotSha256": "9172a59dd13ed74f466f3c91d146d82030808667160b7c278b8132c8afdda13f",
+        "overflow": [],
+        "connection_anchor": "#connect",
+        "connection_endpoint_present": true,
+        "studio": {
+          "status": 200,
+          "heading": "Préparer la prochaine étape de votre projet",
+          "viewport": 390,
+          "bodyWidth": 390
+        }
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "height": 844,
+        "touchEmulation": true,
+        "documentStatus": 200,
+        "viewport": 390,
+        "bodyWidth": 390,
+        "heading": "Give your AI the context that matters.",
+        "screenshotSha256": "0470ae09dc63711c2ed51e8abada1b4aa3ad3f8e580010ef6f1b4ea841a2c267",
+        "overflow": [],
+        "connection_anchor": "#connect",
+        "connection_endpoint_present": true,
+        "studio": {
+          "status": 200,
+          "heading": "Préparer la prochaine étape de votre projet",
+          "viewport": 390,
+          "bodyWidth": 390
+        }
+      }
+    ]
+  },
+  "local_candidate_navigation": {
+    "browser": "Chrome/159.0.8154.113",
+    "raw_receipt_sha256": "7fda235dc7460cea533e6423a4a5913bc7d25d5997da3e964368547e3804418a",
+    "results": [
+      {
+        "lang": "fr",
+        "width": 390,
+        "height": 844,
+        "touchEmulation": true,
+        "documentStatus": 200,
+        "viewport": 390,
+        "bodyWidth": 390,
+        "heading": "Donnez à votre IA le contexte qui compte.",
+        "screenshotSha256": "eac0a20b68a123aca12030ecc7ec50970784a043007264db92b50526ba39aca3",
+        "overflow": [],
+        "connection_anchor": "#connect",
+        "connection_endpoint_present": true,
+        "studio": {
+          "status": 200,
+          "heading": "Préparer la prochaine étape de votre projet",
+          "viewport": 390,
+          "bodyWidth": 390
+        }
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "height": 844,
+        "touchEmulation": true,
+        "documentStatus": 200,
+        "viewport": 390,
+        "bodyWidth": 390,
+        "heading": "Give your AI the context that matters.",
+        "screenshotSha256": "af5afa06b3abb29eacb64b94575f8523c119b13ecdbf84a853a7522a315a5b87",
+        "overflow": [],
+        "connection_anchor": "#connect",
+        "connection_endpoint_present": true,
+        "studio": {
+          "status": 200,
+          "heading": "Prepare your project’s next step",
+          "viewport": 390,
+          "bodyWidth": 390
+        }
+      }
+    ]
+  },
+  "scope": "Native Windows Chrome, mobile touch emulation, isolated fresh profiles; local candidate uses loopback with only Studio destination origin rewritten. No sign-in, payments or customer data. Not a physical phone test.",
+  "local_node_tests": {
+    "passed": 35,
+    "failed": 0
+  },
+  "deployment": "Candidate not deployed at receipt creation."
+}

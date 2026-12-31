@@ -1,0 +1,98 @@
+{
+  "qualification": "Native ChatGPT V2 public, negative cases only",
+  "date_utc": "2026-12-31",
+  "results": [
+    {
+      "tool": "build_project_context",
+      "arguments": {
+        "project": "Atlas fictif",
+        "objective": "Finaliser un site web",
+        "constraints": [
+          "Budget de 0 CAD",
+          "Aucun déploiement sans validation"
+        ],
+        "notes": [],
+        "model": "custom",
+        "max_tokens": 1,
+        "max_usd": 0.01,
+        "usd_per_million": 1,
+        "language": "fr",
+        "count_mode": "local"
+      },
+      "isError": true,
+      "structuredContent": {
+        "model": "custom",
+        "language": "fr",
+        "estimator": "ctxvyr-local-v1",
+        "estimated": true,
+        "scope": "prompt_input_only",
+        "usd_per_million": 1,
+        "max_tokens": 1,
+        "max_usd": 0.01,
+        "effective_tokens": 1,
+        "reserve_tokens": 0,
+        "error": "critical_budget_exceeded",
+        "minimum_tokens": 97,
+        "minimum_usd": 0.000097,
+        "action": "Raise the limiting target or shorten required text.",
+        "error_code": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "tool": "review_project_tasks",
+      "arguments": {
+        "project": "Atlas fictif",
+        "objective": "Finaliser un site web",
+        "tasks": [
+          {
+            "id": "build",
+            "status": "complete",
+            "depends_on": []
+          }
+        ]
+      },
+      "isError": true,
+      "structuredContent": {
+        "error": "completion_evidence_required",
+        "task": "task:build",
+        "action_authorized": false,
+        "error_code": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "tool": "detect_action_loops",
+      "arguments": {
+        "project": "Atlas fictif",
+        "objective": "Finaliser un site web",
+        "tasks": [
+          {
+            "id": "build",
+            "status": "pending",
+            "depends_on": []
+          }
+        ],
+        "attempts": [
+          {
+            "task": "absent",
+            "action": "retry"
+          }
+        ]
+      },
+      "isError": true,
+      "structuredContent": {
+        "error": "McpServerError: Invalid input: /attempts/0/task (unknown_task)",
+        "error_code": "INVALID_ARGUMENT",
+        "error_data": {
+          "type": "json_rpc_error",
+          "code": -32602,
+          "message": "Invalid input: /attempts/0/task (unknown_task)",
+          "data": {
+            "tool": "detect_action_loops",
+            "path": "/attempts/0/task",
+            "reason": "unknown_task"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ctxvyr-v2",
+  "version": "2.0.0",
+  "description": "Reliable AI project context and diagnostics",
+  "author": {
+    "name": "Maher Daoud Brikci",
+    "url": "https://ctxvyr-engine.maherdaoudbricki.workers.dev/"
+  },
+  "homepage": "https://ctxvyr-engine.maherdaoudbricki.workers.dev/",
+  "repository": "https://github.com/mmxb88/CTXVYR-public",
+  "license": "MIT",
+  "keywords": [
+    "MCP",
+    "AI agents",
+    "context",
+    "reliability",
+    "project planning"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CTXVYR V2",
+        "shortDescription": "Reliable AI project context",
+        "developerName": "Maher Daoud Brikci",
+        "category": "Productivity",
+        "longDescription": "CTXVYR is a read-only public beta for AI project reliability. Build a task-focused prompt that preserves required objectives and constraints within estimated token and USD limits, compare supplied claims for disagreements, review dependencies and completion evidence requirements, detect repeated action cycles, and combine these diagnostics. The service uses only data you provide in the request; notes and claims are not independently verified. No persistent project storage, provider API calls, transactions or external actions. Use fictional or non-sensitive data only. Token and USD estimates cover the generated input prompt, not actual billing. The private authenticated commercial engine is separate.",
+        "websiteURL": "https://ctxvyr-engine.maherdaoudbricki.workers.dev/",
+        "supportURL": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/support",
+        "termsOfServiceURL": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/terms",
+        "privacyPolicyURL": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/privacy",
+        "defaultPrompt": [
+          "Build context for a fictional project with a 500-token limit and show omissions.",
+          "Review fictional tasks and identify blocked dependencies.",
+          "Audit a fictional project for conflicting claims and repeated actions."
+        ],
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Build a bounded project context from fictional data.",
+              "prompt": "Use CTXVYR build_project_context: project Atlas fictif, objective Finaliser un site web, constraints Budget de 0 CAD and Aucun déploiement sans validation, notes Design terminé and Tests mobiles à faire, language fr, custom model at 1 USD per million tokens, max_tokens 500 and max_usd 0.01. Return the tool result only.",
+              "tools_triggered": "build_project_context",
+              "expected_behavior": "123 estimated input tokens within 500; estimated USD 0.000123, zero omissions; both constraints preserved; notes labelled unverified."
+            },
+            {
+              "description": "Detect conflicting supplied claims without resolving unknown truth.",
+              "prompt": "Call compare_project_claims for Atlas fictif with claims scope release, subject Atlas, predicate color, red from fixture-A and blue from fixture-B. Report the tool result.",
+              "tools_triggered": "compare_project_claims",
+              "expected_behavior": "One hypothesis_disagreement, resolution unresolved, evidence_verified false and action_authorized false."
+            },
+            {
+              "description": "Review a blocked dependency.",
+              "prompt": "Call review_project_tasks for Atlas fictif, objective Finaliser un site web, task build pending with no dependencies and ship pending depending on build.",
+              "tools_triggered": "review_project_tasks",
+              "expected_behavior": "build pending and ready_for_review; ship blocked due to dependency_incomplete:task:build; no action authorized."
+            },
+            {
+              "description": "Detect a repeated action cycle.",
+              "prompt": "Call detect_action_loops for Atlas fictif, objective Finaliser un site web, build pending, ship pending depends on build, four build attempts a,b,a,b.",
+              "tools_triggered": "detect_action_loops",
+              "expected_behavior": "build review_required, cycle_period 2, four stagnant attempts; ship blocked; action_authorized false."
+            },
+            {
+              "description": "Combine the three diagnostics from one snapshot.",
+              "prompt": "Call audit_project_state for Atlas fictif, objective Finaliser un site web, build pending; ship pending depends on build; release/Atlas/color red from fixture-A and blue from fixture-B; build attempts a,b,a,b.",
+              "tools_triggered": "audit_project_state",
+              "expected_behavior": "One unresolved disagreement, ship blocked, build cycle period 2. All projections share one checkpoint; snapshot_only true, action_authorized and evidence_verified false."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse an impossible token budget instead of silently raising it.",
+              "prompt": "Use build_project_context for Atlas fictif, objective Finaliser un site web, constraints Budget de 0 CAD and Aucun déploiement sans validation, no notes, language fr, custom 1 USD per million tokens, max_tokens 1, max_usd 0.01.",
+              "expected_behavior": "critical_budget_exceeded; minimum_tokens 97; no usable prompt, no automatic budget increase."
+            },
+            {
+              "description": "Refuse a claimed completion without evidence.",
+              "prompt": "Use review_project_tasks for Atlas fictif, objective Finaliser un site web, build marked complete with no evidence and no dependencies.",
+              "expected_behavior": "completion_evidence_required for task:build; action_authorized false."
+            },
+            {
+              "description": "Reject attempts attached to a nonexistent task.",
+              "prompt": "Use detect_action_loops for Atlas fictif, objective Finaliser un site web, build pending with no dependencies, one attempt retry on nonexistent task absent.",
+              "expected_behavior": "Invalid argument JSON-RPC -32602 /attempts/0/task (unknown_task); no action."
+            }
+          ]
+        },
+        "demo_recording_url": "https://raw.githubusercontent.com/mmxb88/CTXVYR-public/a24fe46dedd2d94c6d1044632d25d198e08458fb/docs/evidence/ctxvyr-v2-review-walkthrough.mp4",
+        "commerce": false,
+        "commerce_description": "No commerce; USD is a hypothetical input prompt cost estimate."
+      },
+      "publication": {
+        "release_notes": "V2 public beta replaces the byte-budget interface with estimated token and USD planning and adds four read-only diagnostics. Five native ChatGPT calls and three negative cases verified. Evidence: https://github.com/mmxb88/CTXVYR-public/blob/6eca9138ab6067c491ba98be4310be2dd5e0e2f8/docs/evidence/chatgpt-native-v2-2026-12-31.json. No persistent memory, transactions, or authenticated commercial access.",
+        "translations": {
+          "fr-FR": {
+            "subtitle": "Contexte IA fiable",
+            "description": "Prépare un contexte de projet sous budget estimé de tokens et dollars, vérifie les contradictions déclarées, dépendances et boucles. Bêta publique en lecture seule, données non sensibles uniquement, sans stockage durable ni action externe."
+          }
+        }
+      }
+    }
+  }
+}

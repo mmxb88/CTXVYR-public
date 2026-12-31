@@ -53,7 +53,8 @@ const dict = {
 };
 const SCHEMA = 'ctxvyr-studio-project-v1', MAX_PROJECT_BYTES = 131072;
 const rates = {'gpt-6.1-terra': 1, 'claude-sonnet-4-6': 3, 'gemini-4-carbon': 4};
-let lang = navigator.language.startsWith('fr') ? 0 : 1, seq = 0, state = null, active = null, importSeq = 0, compareSeq = 0, comparison = null;
+const requestedLanguage = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('lang');
+let lang = requestedLanguage === 'fr' ? 0 : requestedLanguage === 'en' ? 1 : navigator.language.startsWith('fr') ? 0 : 1, seq = 0, state = null, active = null, importSeq = 0, compareSeq = 0, comparison = null;
 let totals = {runs: 0, tokens: 0, avoided: 0, cost: 0, diff: 0};
 const t = key => dict[key][lang];
 const size = text => new TextEncoder().encode(text).length;
