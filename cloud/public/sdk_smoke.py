@@ -67,6 +67,13 @@ async def run(report):
             else:
                 raise RuntimeError('SDK accepted duplicate task IDs')
             report['checks'].append('SDK receives precise field error')
+            try:
+                await session.call_tool('build_project_context',{**inputs['build_project_context'],'max_tokens':0})
+            except McpError as exc:
+                require(exc.error.code==-32602 and exc.error.data=={'tool':'build_project_context','path':'/max_tokens','reason':'out_of_range'},'SDK lost planner field feedback')
+            else:
+                raise RuntimeError('SDK accepted invalid token ceiling')
+            report['checks'].append('SDK receives planner budget field error')
             bad['tasks']=[{'id':'a','status':'complete','depends_on':[]}]
             result=await session.call_tool('review_project_tasks',bad)
             require(result.isError and result.structuredContent['error']=='completion_evidence_required','SDK lost semantic refusal')
