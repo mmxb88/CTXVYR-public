@@ -36,7 +36,9 @@ test('bounded queue keeps full counts and reports omitted review items',async()=
  const result=(await call('audit_project_state',data)).result.structuredContent;
  assert.equal(result.summary.counts.unresolved_claim_groups,24);assert.equal(result.summary.review_items.length,8);
  assert.equal(result.summary.omitted_review_items,18); // 24 claims + one loop + one blocked task.
- assert.ok(result.summary.review_items.every(i=>i.kind==='claim_disagreement'));
+ assert.deepEqual(result.summary.review_items.slice(0,3).map(i=>i.kind),['claim_disagreement','repeated_attempts','blocked_task']);
+ assert.equal(result.summary.review_items.filter(i=>i.kind==='claim_disagreement').length,6);
+ assert.deepEqual(result.summary.omitted_by_kind,{claim_disagreement:18});
  assert.equal(result.claims.disagreements.length,24);
 });
 test('completed tasks are counted without a suggestion to repeat them',async()=>{
@@ -63,4 +65,27 @@ test('inconsistent native scope or missing sections fail closed',async()=>{
   const result=await call('review_project_tasks',{...fixtures.review_project_tasks,...patch});
   assert.equal(result.error.code,-32603);assert.equal(result.result,undefined);
  }
+});
+
+test('every present category remains visible and omissions reconcile',async()=>{
+ const data=structuredClone(fixtures.audit_project_state);
+ data.claims.disagreements=Array.from({length:12},()=>structuredClone(data.claims.disagreements[0]));
+ data.progress.tasks.push({key:'task:extra',effective:'pending',ready_for_review:true});
+ const first=(await call('audit_project_state',data)).result.structuredContent.summary;
+ const second=(await call('audit_project_state',data)).result.structuredContent.summary;
+ assert.deepEqual(first,second);
+ assert.deepEqual(first.review_items.slice(0,4).map(x=>x.kind),['claim_disagreement','repeated_attempts','blocked_task','task_review']);
+ assert.equal(new Set(first.review_items.map(x=>x.path)).size,8);
+ assert.equal(Object.values(first.omitted_by_kind).reduce((a,b)=>a+b,0),first.omitted_review_items);
+ assert.equal(first.omitted_review_items,7);
+});
+test('single category preserves native order without unnecessary omission',async()=>{
+ const data=structuredClone(fixtures.compare_project_claims);
+ data.claims.disagreements=Array.from({length:9},()=>structuredClone(data.claims.disagreements[0]));
+ const s=(await call('compare_project_claims',data)).result.structuredContent.summary;
+ assert.deepEqual(s.review_items.map(x=>x.path),Array.from({length:8},(_,i)=>'/claims/disagreements/'+i));
+ assert.deepEqual(s.omitted_by_kind,{claim_disagreement:1});
+ data.claims.disagreements.length=2;
+ const small=(await call('compare_project_claims',data)).result.structuredContent.summary;
+ assert.deepEqual(small.omitted_by_kind,{});assert.equal(small.omitted_review_items,0);
 });

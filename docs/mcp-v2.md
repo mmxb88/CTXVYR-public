@@ -308,9 +308,13 @@ HTTPX installation). This is a local dependency issue, distinct from a remote
 The four diagnostic tools add a `summary` object to successful results. Original
 claims, progress, loops and checkpoint remain unchanged. Counts cover only the
 sections evaluated by that tool. `review_items` contains at most eight JSON
-Pointers into the complete result: unresolved claims, repeated attempts, blocked
-tasks, then other tasks ready for review. `omitted_review_items` reports the
-remaining items; counts always cover the complete result. Completed tasks are
+Pointers into the complete result. Selection cycles through unresolved claims,
+repeated attempts, blocked tasks and other tasks ready for review, taking one
+from each nonempty category per round. This keeps every present category visible
+even when one category is large; native ordering is preserved within a category. `omitted_review_items` reports the
+remaining items, and `omitted_by_kind` gives the omitted count for each affected
+category. Categories without omissions are absent from that map. Counts always
+cover the complete result. Completed tasks are
 counted but never suggested for repetition.
 
 For example, a combined audit may return
