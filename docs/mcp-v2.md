@@ -358,7 +358,7 @@ Maintain `cloud/public/audit.html` and `audit.js`, then run
 `node --test cloud/public/audit.test.mjs` exercises the page against the actual
 Worker handler with fixed native fixtures, including stale-response protection.
 
-### Optional lexical note selection (candidate)
+### Optional lexical note selection
 
 `note_selection: "lexical_relevance"` ranks native-retained notes by unique
 keyword overlap with the objective and optional task. Case and accents are
@@ -368,4 +368,4 @@ existing behavior. Objective and constraints remain mandatory; budgets remain
 unchanged. Notes that do not fit are skipped. `selected_note_indices` reports the
 selected original indices in output order; omissions retain their existing reasons.
 Notes excluded by native byte capacity cannot be recovered by this ranking.
-Candidate is tested locally; deployment is not implied by repository publication.
+Published through PR #15. Deployment abf6e4d77b544acda0dd7a8ccbf99994. A real HTTP call confirmed selected indices [1, 0], 102 estimated tokens, and preserved constraints. See evidence/mcp-selection-live-2026-12-31.json.
