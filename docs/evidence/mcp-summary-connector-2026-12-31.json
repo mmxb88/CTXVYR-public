@@ -1,0 +1,153 @@
+{
+  "project": "Atlas fictif",
+  "checkpoint": "3ef4caed0797ad6f005d283f84df2c88d1570db3585299d0e06bb48c977bae96",
+  "action_authorized": false,
+  "evidence_verified": false,
+  "snapshot_only": true,
+  "claims": {
+    "schema": "aco-contradictions-v1",
+    "project": "Atlas fictif",
+    "checkpoint": "3ef4caed0797ad6f005d283f84df2c88d1570db3585299d0e06bb48c977bae96",
+    "cursor": 9,
+    "as_of": "2000-01-01T00:00:00.000000Z",
+    "disagreements": [
+      {
+        "scope": "release",
+        "subject": "tests",
+        "predicate": "status",
+        "category": "hypothesis_disagreement",
+        "alternatives": [
+          {
+            "value": "passed",
+            "claims": [
+              {
+                "id": "claim:0",
+                "key": "claim:0",
+                "kind": "hypothesis",
+                "source": "note A",
+                "evidence_ids": []
+              }
+            ]
+          },
+          {
+            "value": "pending",
+            "claims": [
+              {
+                "id": "claim:1",
+                "key": "claim:1",
+                "kind": "hypothesis",
+                "source": "note B",
+                "evidence_ids": []
+              }
+            ]
+          }
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "excluded": []
+  },
+  "progress": {
+    "schema": "aco-progress-v1",
+    "project": "Atlas fictif",
+    "checkpoint": "3ef4caed0797ad6f005d283f84df2c88d1570db3585299d0e06bb48c977bae96",
+    "cursor": 9,
+    "as_of": "2000-01-01T00:00:00.000000Z",
+    "critical_ids": [
+      "goal"
+    ],
+    "tasks": [
+      {
+        "key": "task:release",
+        "id": "task:release",
+        "objective": "goal",
+        "declared": "pending",
+        "effective": "blocked",
+        "reasons": [
+          "dependency_incomplete:task:tests"
+        ],
+        "ready_for_review": false
+      },
+      {
+        "key": "task:tests",
+        "id": "task:tests",
+        "objective": "goal",
+        "declared": "pending",
+        "effective": "pending",
+        "reasons": [],
+        "ready_for_review": true
+      }
+    ]
+  },
+  "loops": {
+    "schema": "aco-anti-loop-v1",
+    "project": "Atlas fictif",
+    "checkpoint": "3ef4caed0797ad6f005d283f84df2c88d1570db3585299d0e06bb48c977bae96",
+    "cursor": 9,
+    "as_of": "2000-01-01T00:00:00.000000Z",
+    "limits": {
+      "max_attempts": 8,
+      "max_stagnant": 4,
+      "max_cycle_period": 4,
+      "max_receipts": 16
+    },
+    "items": [
+      {
+        "task": "task:release",
+        "effective": "blocked",
+        "status": "task_unavailable",
+        "attempts_recorded": 0,
+        "stagnant_attempts": 0,
+        "structural_progress_credits": 0,
+        "cycle_period": null,
+        "signals": []
+      },
+      {
+        "task": "task:tests",
+        "effective": "pending",
+        "status": "review_required",
+        "attempts_recorded": 4,
+        "stagnant_attempts": 4,
+        "structural_progress_credits": 0,
+        "cycle_period": 1,
+        "signals": [
+          "stagnation_limit_reached",
+          "repeated_action"
+        ]
+      }
+    ],
+    "action_authorized": false
+  },
+  "summary": {
+    "scope": "caller_snapshot",
+    "evidence_verified": false,
+    "action_authorized": false,
+    "counts": {
+      "unresolved_claim_groups": 1,
+      "tasks_needing_loop_review": 1,
+      "ready_for_review_tasks": 1,
+      "task_states": {
+        "blocked": 1,
+        "pending": 1
+      }
+    },
+    "review_items": [
+      {
+        "kind": "claim_disagreement",
+        "path": "/claims/disagreements/0"
+      },
+      {
+        "kind": "repeated_attempts",
+        "path": "/loops/items/1",
+        "task": "task:tests"
+      },
+      {
+        "kind": "blocked_task",
+        "path": "/progress/tasks/0",
+        "task": "task:release"
+      }
+    ],
+    "review_limit": 8,
+    "omitted_review_items": 0
+  }
+}

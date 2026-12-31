@@ -89,3 +89,23 @@ a browser, change protections, create infrastructure or raise quotas.
 These results close the previously blocked test for these explicitly identified
 Python clients. They do not establish universal access for every client,
 network or hosted assistant, nor open the authenticated private engine.
+
+
+## Diagnostic review summary — PR 11
+
+Merged as 55162ce67530b09ed5af231919d0ff359398d75d. Public MCP deployment
+91c5958377d24fb59030def2520fd2b9 at 2026-12-31 04:58:45 UTC. The previous
+live source matched exactly before upload; the new source matched exactly on
+readback. Existing native binding and request/compute limits were preserved.
+
+Local combined tests: 44 passed, one native-only case skipped; all 11 input
+validation cases then passed against freshly retrieved deployed native modules.
+Planner and public regressions passed. Nine new summary cases passed.
+
+Live official SDK: 9/9 passed, including all five tools, summary scope/bounds/
+pointers, structured/text parity, field errors and completion refusal. Initial
+attempt failed locally before any check because socksio was absent; installing
+socksio 1.0.0 resolved the configured proxy dependency. Both reports are retained.
+The actual ChatGPT V2 connector returned one unresolved claim group, one loop
+review, one blocked task and three review pointers on fictional Atlas.
+See docs/evidence/mcp-summary-*.json. No private pilot or site deployment changed.
