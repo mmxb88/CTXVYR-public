@@ -128,3 +128,18 @@ Local: 46 tests passed, one native-only case skipped. Three targeted cases
 failed before the fix and passed afterward. Planner/public regressions passed.
 Official SDK after deployment: 9/9 checks passed, including all five tools.
 See evidence/mcp-category-sdk-2026-12-31.json.
+
+
+## Planner field feedback — PR 13
+
+Merge 884dd45ce3356ee891d29977970b0e3bb7efd5be; deployment
+fbf4b7c035314cd88d22144929de8295 at 2026-12-31 05:05:46 UTC. Source
+matched before upload and after readback. Native binding/quotas preserved.
+
+Local: 47 tests passed, one native-only case skipped; planner regressions passed.
+The new case covers 32 invalid requests across both V2 aliases, with zero native
+compute usage. First live SDK run failed after eight checks with a generic
+TaskGroup exception; the cause was not established. After adding nested error
+reporting and verifying deployed source, a separate run passed 10/10, including
+the precise max_tokens error and completion refusal. Both reports are retained
+as evidence/mcp-budget-sdk*.json; no automatic retries were added.

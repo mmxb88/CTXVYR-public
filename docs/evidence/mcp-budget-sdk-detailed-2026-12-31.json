@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-31T05:06:03.154184+00:00",
+  "endpoint": "https://ctxvyr-mcp.maherdaoudbricki.workers.dev/v2/mcp",
+  "user_agent": "CTXVYR-SDK-Smoke/1.0 (+https://github.com/mmxb88/CTXVYR-public)",
+  "mcp_version": "1.29.0",
+  "httpx_version": "0.28.1",
+  "checks": [
+    "SDK initialization",
+    "SDK five-tool catalog",
+    "SDK build_project_context",
+    "SDK compare_project_claims",
+    "SDK review_project_tasks",
+    "SDK detect_action_loops",
+    "SDK audit_project_state",
+    "SDK receives precise field error",
+    "SDK receives planner budget field error",
+    "SDK receives completion refusal"
+  ],
+  "retries": 0,
+  "data": "fictional",
+  "protocol_version": "2025-11-25",
+  "status": "passed",
+  "passed": 10,
+  "finished_at": "2026-12-31T05:06:10.220209+00:00"
+}

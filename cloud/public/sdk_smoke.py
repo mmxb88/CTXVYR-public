@@ -90,7 +90,10 @@ async def main():
         await run(report)
         report['status']='passed'
     except Exception as exc:
-        report.update(status='failed',error=str(exc))
+        def details(error):
+            children=getattr(error,'exceptions',None)
+            return [item for child in children for item in details(child)] if children else [str(error)]
+        report.update(status='failed',error=str(exc),error_details=details(exc))
     report.update(passed=len(report['checks']),finished_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
