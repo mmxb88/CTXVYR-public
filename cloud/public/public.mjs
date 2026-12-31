@@ -243,6 +243,14 @@ function inputIssue(schema,value,path=''){
   if(schema.minLength!==undefined&&length<schema.minLength)return issue('text_too_short');
   if(schema.maxLength!==undefined&&length>schema.maxLength)return issue('text_too_long');
   if(schema.pattern&&new RegExp(schema.pattern,'u').exec(value)?.[0]!==value)return issue('invalid_format');
+ }else if(schema.type==='number'){
+  if(typeof value!=='number'||!Number.isFinite(value))return issue('expected_number');
+  if(value<schema.minimum||value>schema.maximum)return issue('out_of_range');
+  if(schema.multipleOf!==undefined){
+   // Server-owned decimal steps: use exact scaled round trips, not float modulo.
+   const scale=Math.round(1/schema.multipleOf);
+   if(Math.round(value*scale)/scale!==value)return issue('invalid_precision');
+  }
  }else if(schema.type==='integer'){
   if(!Number.isSafeInteger(value))return issue('expected_integer');
   if(value<schema.minimum||value>schema.maximum)return issue('out_of_range');
@@ -322,8 +330,13 @@ export default {async fetch(req,env){
  const diagnostic=v2?diagnostics.find(t=>t.name===m.params?.name):undefined;
  const inspect=!!diagnostic;
  if((!inspect&&m.params?.name!==tool.name)||!object(m.params?.arguments))return error(-32602,'Invalid tool or arguments');
- if(!v2||inspect){
-  const issue=inputIssue((diagnostic||tool).inputSchema,m.params.arguments)||(inspect?snapshotIssue(m.params.arguments):null);
+ {
+  const args=m.params.arguments;
+  let issue=inputIssue((diagnostic||(v2?planner:tool)).inputSchema,args)||(inspect?snapshotIssue(args):null);
+  if(!issue&&v2&&!inspect){
+   if(args.model==='custom'&&!Object.hasOwn(args,'usd_per_million'))issue={path:'/usd_per_million',reason:'required_for_custom_model'};
+   else if(args.model!=='custom'&&Object.hasOwn(args,'usd_per_million'))issue={path:'/usd_per_million',reason:'custom_model_only'};
+  }
   if(issue)return error(-32602,'Invalid input: '+(issue.path||'/')+' ('+issue.reason+')',{tool:m.params.name,...issue});
  }
  const config=v2&&!inspect?prepare(m.params.arguments):null;

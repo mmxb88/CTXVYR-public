@@ -50,3 +50,29 @@ test('semantic refusals and absent dependencies remain native decisions',{skip:!
  a=select('review_project_tasks');a.tasks[0].depends_on=['ship'];r=await call('review_project_tasks',a);assert.equal(r.result.structuredContent.error,'cyclic_dependencies');
  a=select('review_project_tasks');a.tasks[1].depends_on=['external'];r=await call('review_project_tasks',a);assert.equal(r.result.isError,false);assert.equal(r.result.structuredContent.progress.tasks.find(t=>t.key==='task:ship').effective,'blocked');
 });
+
+test('V2 planner identifies invalid budget fields before native compute',async()=>{
+ const {call,calls}=setup();
+ const valid={project:'Atlas',objective:'Launch',constraints:[],notes:[],model:'custom',usd_per_million:1,max_tokens:500,max_usd:0.01};
+ const cases=[
+  [{max_tokens:0},'/max_tokens','out_of_range'],[{max_tokens:2.5},'/max_tokens','expected_integer'],
+  [{max_usd:-1},'/max_usd','out_of_range'],[{max_usd:'0.01'},'/max_usd','expected_number'],
+  [{max_usd:0.0000000001},'/max_usd','invalid_precision'],[{usd_per_million:0.0001},'/usd_per_million','out_of_range'],
+  [{usd_per_million:1.0001},'/usd_per_million','invalid_precision'],[{reserve_tokens:-1},'/reserve_tokens','out_of_range'],
+  [{model:'unknown'},'/model','invalid_choice'],[{language:'de'},'/language','invalid_choice'],
+  [{count_mode:'unknown'},'/count_mode','invalid_choice'],[{notes:[' ']},'/notes/0','empty_text'],
+  [{task:''},'/task','empty_text'],[{PRIVATE_VALUE_DO_NOT_ECHO:true},'','unexpected_field'],
+  [{model:'claude-sonnet-4-6'},'/usd_per_million','custom_model_only']
+ ];
+ for(const endpoint of ['/v2/mcp','/v2/mcp/']){
+  for(const [patch,path,reason] of cases){
+   const result=await call('build_project_context',{...valid,...patch},endpoint);
+   assert.equal(result.error.code,-32602);assert.deepEqual(result.error.data,{tool:'build_project_context',path,reason});
+   assert.ok(!JSON.stringify(result).includes('PRIVATE_VALUE_DO_NOT_ECHO'));
+  }
+  const missing={...valid};delete missing.usd_per_million;
+  const result=await call('build_project_context',missing,endpoint);
+  assert.deepEqual(result.error.data,{tool:'build_project_context',path:'/usd_per_million',reason:'required_for_custom_model'});
+ }
+ assert.deepEqual(calls,{compute:0,native:0});
+});

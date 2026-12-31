@@ -324,3 +324,19 @@ are review pointers, not execution instructions or a severity ranking.
 `scope` is `caller_snapshot`; `evidence_verified` and `action_authorized` remain
 false. An empty queue is not proof of completion. Semantic refusals have no
 fabricated summary. No memory, model calls, or new authorization is introduced.
+
+### Correcting planner input errors
+
+`build_project_context` now returns the same structured -32602 field feedback
+as the diagnostic tools, before consuming native compute quota. For example,
+`max_tokens: 0` returns `data: {tool: "build_project_context",
+path: "/max_tokens", reason: "out_of_range"}`. Correct only that field and keep
+the user's chosen limits; do not silently increase a budget.
+
+Numeric reasons include `expected_number`, `expected_integer`, `out_of_range`
+and `invalid_precision`. USD supports increments of 0.000000001; custom rates
+support increments of 0.001 USD per million input tokens. Custom models require
+`usd_per_million` (`required_for_custom_model`); listed models reject a supplied
+custom rate (`custom_model_only`). Error messages do not echo supplied values
+or unknown field names. A valid but insufficient budget still returns the
+existing `critical_budget_exceeded` tool result with its minimum requirements.
