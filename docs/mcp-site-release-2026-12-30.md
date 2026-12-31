@@ -109,3 +109,22 @@ socksio 1.0.0 resolved the configured proxy dependency. Both reports are retaine
 The actual ChatGPT V2 connector returned one unresolved claim group, one loop
 review, one blocked task and three review pointers on fictional Atlas.
 See docs/evidence/mcp-summary-*.json. No private pilot or site deployment changed.
+
+
+## Category coverage — PR 12
+
+Merged d70ecfe4d9e787c7e5ad9b015bf29b713bc52d7c; deployment
+a0801d7e06cc4c869b6a96dcbd4994a4 at 2026-12-31 05:02:10 UTC.
+Live source compared exactly before deployment and after readback.
+
+The same fictional audit was called through the ChatGPT connector before and
+after deployment: twelve disagreements previously occupied all eight slots;
+afterward claims, loops, blockers and ready tasks are all visible. Seven omitted
+claim reviews are identified explicitly. Native diagnostics and checkpoint were
+identical across both calls. Complete inputs/results and assertions are in
+evidence/mcp-category-connector-2026-12-31.json.
+
+Local: 46 tests passed, one native-only case skipped. Three targeted cases
+failed before the fix and passed afterward. Planner/public regressions passed.
+Official SDK after deployment: 9/9 checks passed, including all five tools.
+See evidence/mcp-category-sdk-2026-12-31.json.

@@ -1,0 +1,1333 @@
+{
+  "inputs": {
+    "project": "Atlas fairness fixture",
+    "objective": "Review fictional release",
+    "claims": [
+      {
+        "scope": "release",
+        "subject": "check0",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check0",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check1",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check1",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check2",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check2",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check3",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check3",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check4",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check4",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check5",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check5",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check6",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check6",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check7",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check7",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check8",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check8",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check9",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check9",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check10",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check10",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check11",
+        "predicate": "status",
+        "value": "passed",
+        "source": "fixture"
+      },
+      {
+        "scope": "release",
+        "subject": "check11",
+        "predicate": "status",
+        "value": "pending",
+        "source": "fixture"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "tests",
+        "status": "pending",
+        "depends_on": []
+      },
+      {
+        "id": "release",
+        "status": "pending",
+        "depends_on": [
+          "tests"
+        ]
+      },
+      {
+        "id": "docs",
+        "status": "pending",
+        "depends_on": []
+      }
+    ],
+    "attempts": [
+      {
+        "task": "tests",
+        "action": "repeat"
+      },
+      {
+        "task": "tests",
+        "action": "repeat"
+      },
+      {
+        "task": "tests",
+        "action": "repeat"
+      },
+      {
+        "task": "tests",
+        "action": "repeat"
+      }
+    ]
+  },
+  "before": {
+    "project": "Atlas fairness fixture",
+    "checkpoint": "25455ec6aa6061c6c1452fececa3f74e21e257f48f4cc792584920c2e57deedc",
+    "action_authorized": false,
+    "evidence_verified": false,
+    "snapshot_only": true,
+    "claims": {
+      "schema": "aco-contradictions-v1",
+      "project": "Atlas fairness fixture",
+      "checkpoint": "25455ec6aa6061c6c1452fececa3f74e21e257f48f4cc792584920c2e57deedc",
+      "cursor": 32,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "disagreements": [
+        {
+          "scope": "release",
+          "subject": "check0",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:0",
+                  "key": "claim:0",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:1",
+                  "key": "claim:1",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check1",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:2",
+                  "key": "claim:2",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:3",
+                  "key": "claim:3",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check10",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:20",
+                  "key": "claim:20",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:21",
+                  "key": "claim:21",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check11",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:22",
+                  "key": "claim:22",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:23",
+                  "key": "claim:23",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check2",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:4",
+                  "key": "claim:4",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:5",
+                  "key": "claim:5",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check3",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:6",
+                  "key": "claim:6",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:7",
+                  "key": "claim:7",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check4",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:8",
+                  "key": "claim:8",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:9",
+                  "key": "claim:9",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check5",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:10",
+                  "key": "claim:10",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:11",
+                  "key": "claim:11",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check6",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:12",
+                  "key": "claim:12",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:13",
+                  "key": "claim:13",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check7",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:14",
+                  "key": "claim:14",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:15",
+                  "key": "claim:15",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check8",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:16",
+                  "key": "claim:16",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:17",
+                  "key": "claim:17",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check9",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:18",
+                  "key": "claim:18",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:19",
+                  "key": "claim:19",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        }
+      ],
+      "excluded": []
+    },
+    "progress": {
+      "schema": "aco-progress-v1",
+      "project": "Atlas fairness fixture",
+      "checkpoint": "25455ec6aa6061c6c1452fececa3f74e21e257f48f4cc792584920c2e57deedc",
+      "cursor": 32,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "critical_ids": [
+        "goal"
+      ],
+      "tasks": [
+        {
+          "key": "task:docs",
+          "id": "task:docs",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "pending",
+          "reasons": [],
+          "ready_for_review": true
+        },
+        {
+          "key": "task:release",
+          "id": "task:release",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "blocked",
+          "reasons": [
+            "dependency_incomplete:task:tests"
+          ],
+          "ready_for_review": false
+        },
+        {
+          "key": "task:tests",
+          "id": "task:tests",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "pending",
+          "reasons": [],
+          "ready_for_review": true
+        }
+      ]
+    },
+    "loops": {
+      "schema": "aco-anti-loop-v1",
+      "project": "Atlas fairness fixture",
+      "checkpoint": "25455ec6aa6061c6c1452fececa3f74e21e257f48f4cc792584920c2e57deedc",
+      "cursor": 32,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "limits": {
+        "max_attempts": 8,
+        "max_stagnant": 4,
+        "max_cycle_period": 4,
+        "max_receipts": 16
+      },
+      "items": [
+        {
+          "task": "task:docs",
+          "effective": "pending",
+          "status": "no_loop_signal",
+          "attempts_recorded": 0,
+          "stagnant_attempts": 0,
+          "structural_progress_credits": 0,
+          "cycle_period": null,
+          "signals": []
+        },
+        {
+          "task": "task:release",
+          "effective": "blocked",
+          "status": "task_unavailable",
+          "attempts_recorded": 0,
+          "stagnant_attempts": 0,
+          "structural_progress_credits": 0,
+          "cycle_period": null,
+          "signals": []
+        },
+        {
+          "task": "task:tests",
+          "effective": "pending",
+          "status": "review_required",
+          "attempts_recorded": 4,
+          "stagnant_attempts": 4,
+          "structural_progress_credits": 0,
+          "cycle_period": 1,
+          "signals": [
+            "stagnation_limit_reached",
+            "repeated_action"
+          ]
+        }
+      ],
+      "action_authorized": false
+    },
+    "summary": {
+      "scope": "caller_snapshot",
+      "evidence_verified": false,
+      "action_authorized": false,
+      "counts": {
+        "unresolved_claim_groups": 12,
+        "tasks_needing_loop_review": 1,
+        "ready_for_review_tasks": 2,
+        "task_states": {
+          "blocked": 1,
+          "pending": 2
+        }
+      },
+      "review_items": [
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/0"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/1"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/2"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/3"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/4"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/5"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/6"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/7"
+        }
+      ],
+      "review_limit": 8,
+      "omitted_review_items": 7
+    }
+  },
+  "after": {
+    "project": "Atlas fairness fixture",
+    "checkpoint": "25455ec6aa6061c6c1452fececa3f74e21e257f48f4cc792584920c2e57deedc",
+    "action_authorized": false,
+    "evidence_verified": false,
+    "snapshot_only": true,
+    "claims": {
+      "schema": "aco-contradictions-v1",
+      "project": "Atlas fairness fixture",
+      "checkpoint": "25455ec6aa6061c6c1452fececa3f74e21e257f48f4cc792584920c2e57deedc",
+      "cursor": 32,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "disagreements": [
+        {
+          "scope": "release",
+          "subject": "check0",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:0",
+                  "key": "claim:0",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:1",
+                  "key": "claim:1",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check1",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:2",
+                  "key": "claim:2",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:3",
+                  "key": "claim:3",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check10",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:20",
+                  "key": "claim:20",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:21",
+                  "key": "claim:21",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check11",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:22",
+                  "key": "claim:22",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:23",
+                  "key": "claim:23",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check2",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:4",
+                  "key": "claim:4",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:5",
+                  "key": "claim:5",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check3",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:6",
+                  "key": "claim:6",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:7",
+                  "key": "claim:7",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check4",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:8",
+                  "key": "claim:8",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:9",
+                  "key": "claim:9",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check5",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:10",
+                  "key": "claim:10",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:11",
+                  "key": "claim:11",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check6",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:12",
+                  "key": "claim:12",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:13",
+                  "key": "claim:13",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check7",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:14",
+                  "key": "claim:14",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:15",
+                  "key": "claim:15",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check8",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:16",
+                  "key": "claim:16",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:17",
+                  "key": "claim:17",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        },
+        {
+          "scope": "release",
+          "subject": "check9",
+          "predicate": "status",
+          "category": "hypothesis_disagreement",
+          "alternatives": [
+            {
+              "value": "passed",
+              "claims": [
+                {
+                  "id": "claim:18",
+                  "key": "claim:18",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "value": "pending",
+              "claims": [
+                {
+                  "id": "claim:19",
+                  "key": "claim:19",
+                  "kind": "hypothesis",
+                  "source": "fixture",
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "resolution": "unresolved"
+        }
+      ],
+      "excluded": []
+    },
+    "progress": {
+      "schema": "aco-progress-v1",
+      "project": "Atlas fairness fixture",
+      "checkpoint": "25455ec6aa6061c6c1452fececa3f74e21e257f48f4cc792584920c2e57deedc",
+      "cursor": 32,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "critical_ids": [
+        "goal"
+      ],
+      "tasks": [
+        {
+          "key": "task:docs",
+          "id": "task:docs",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "pending",
+          "reasons": [],
+          "ready_for_review": true
+        },
+        {
+          "key": "task:release",
+          "id": "task:release",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "blocked",
+          "reasons": [
+            "dependency_incomplete:task:tests"
+          ],
+          "ready_for_review": false
+        },
+        {
+          "key": "task:tests",
+          "id": "task:tests",
+          "objective": "goal",
+          "declared": "pending",
+          "effective": "pending",
+          "reasons": [],
+          "ready_for_review": true
+        }
+      ]
+    },
+    "loops": {
+      "schema": "aco-anti-loop-v1",
+      "project": "Atlas fairness fixture",
+      "checkpoint": "25455ec6aa6061c6c1452fececa3f74e21e257f48f4cc792584920c2e57deedc",
+      "cursor": 32,
+      "as_of": "2000-01-01T00:00:00.000000Z",
+      "limits": {
+        "max_attempts": 8,
+        "max_stagnant": 4,
+        "max_cycle_period": 4,
+        "max_receipts": 16
+      },
+      "items": [
+        {
+          "task": "task:docs",
+          "effective": "pending",
+          "status": "no_loop_signal",
+          "attempts_recorded": 0,
+          "stagnant_attempts": 0,
+          "structural_progress_credits": 0,
+          "cycle_period": null,
+          "signals": []
+        },
+        {
+          "task": "task:release",
+          "effective": "blocked",
+          "status": "task_unavailable",
+          "attempts_recorded": 0,
+          "stagnant_attempts": 0,
+          "structural_progress_credits": 0,
+          "cycle_period": null,
+          "signals": []
+        },
+        {
+          "task": "task:tests",
+          "effective": "pending",
+          "status": "review_required",
+          "attempts_recorded": 4,
+          "stagnant_attempts": 4,
+          "structural_progress_credits": 0,
+          "cycle_period": 1,
+          "signals": [
+            "stagnation_limit_reached",
+            "repeated_action"
+          ]
+        }
+      ],
+      "action_authorized": false
+    },
+    "summary": {
+      "scope": "caller_snapshot",
+      "evidence_verified": false,
+      "action_authorized": false,
+      "counts": {
+        "unresolved_claim_groups": 12,
+        "tasks_needing_loop_review": 1,
+        "ready_for_review_tasks": 2,
+        "task_states": {
+          "blocked": 1,
+          "pending": 2
+        }
+      },
+      "review_items": [
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/0"
+        },
+        {
+          "kind": "repeated_attempts",
+          "path": "/loops/items/2",
+          "task": "task:tests"
+        },
+        {
+          "kind": "blocked_task",
+          "path": "/progress/tasks/1",
+          "task": "task:release"
+        },
+        {
+          "kind": "task_review",
+          "path": "/progress/tasks/0",
+          "task": "task:docs"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/1"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/2"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/3"
+        },
+        {
+          "kind": "claim_disagreement",
+          "path": "/claims/disagreements/4"
+        }
+      ],
+      "review_limit": 8,
+      "omitted_review_items": 7,
+      "omitted_by_kind": {
+        "claim_disagreement": 7
+      }
+    }
+  },
+  "checks": {
+    "native_unchanged": true,
+    "categories_visible": true,
+    "omissions_correct": true,
+    "limit": true
+  },
+  "deployment": "a0801d7e06cc4c869b6a96dcbd4994a4",
+  "merge": "d70ecfe4d9e787c7e5ad9b015bf29b713bc52d7c"
+}
